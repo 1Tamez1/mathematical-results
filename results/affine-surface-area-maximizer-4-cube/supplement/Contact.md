@@ -76,4 +76,4 @@ Indeed all maximizing pairs $`(M,Z)`$ have $`Z=\partial M`$, by (LP2) and the de
 
 **Reproduction and rejected shortcuts.** Check the mixed second-order term in the affine factor of $`T_t`$, multiply the support inequality by its positive denominator before separating, and keep the term $`v\cdot X`$ in the linear tests. Affine tests alone omit the last condition of (C2) with the prescribed c. Replacing the nonnegative weight $`1-Y\cdot z`$ by a signed weight would lose convex containment. Notes Origins and Compactness supply (O1) and the compactness facts. Projection gives symmetry but leaves open equality between two different symmetric optimizers. The fixed-tolerance lattice statement depends on a separate analytic counting argument. No prior-art or machine certification is assumed.
 
-Inputs: Note Compactness, Note Origins, Note Rigidity, Note Projection, Note LatticeGlobal.
+Inputs: Note [Compactness](Compactness.md), Note [Origins](Origins.md), Note [Rigidity](Rigidity.md), Note [Projection](Projection.md), Note [LatticeGlobal](LatticeGlobal.md).

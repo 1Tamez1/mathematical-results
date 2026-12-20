@@ -2,9 +2,9 @@
 
 ## 1. Statements
 
-Let $`K=[-1,1]^d,\ d=m+1\ge4,\ \beta=1/(d+1),\ \alpha=1-\beta,\ b=\alpha-\beta=m\beta`$. Fix any body $`M`$ of first-order stationarity for generalized affine area in $`K`$, in the sense of Note J1 (1). In particular all global maximizers are allowed. Compare it with any unconditional convex body $`N`$ with all axial intercepts one. Thus $`N`$ is invariant under the coordinate sign changes, contains the crosspolytope and lies in $`K`$. We impose no permutation symmetry or regularity on $`N`$.
+Let $`K=[-1,1]^d,\ d=m+1\ge4,\ \beta=1/(d+1),\ \alpha=1-\beta,\ b=\alpha-\beta=m\beta`$. Fix any body $`M`$ of first-order stationarity for generalized affine area in $`K`$, in the sense of Note [J1](J1-Stationary.md) (1). In particular all global maximizers are allowed. Compare it with any unconditional convex body $`N`$ with all axial intercepts one. Thus $`N`$ is invariant under the coordinate sign changes, contains the crosspolytope and lies in $`K`$. We impose no permutation symmetry or regularity on $`N`$.
 
-On any such body $`L`$ of positive area let $`\rho_L`$ be the law of $`w_i=X_i Y_i`$ for $`X`$ sampled by affine area divided by $`\Omega(L)`$, where the outer normal $`Y`$ is normalized by $`X\cdot Y=1`$. These are the squares of the signed coordinates of Note Q3. Reflection symmetry supplies independent uniform signs. We write $`{\rm Ent}(P\mid Q)=\int\log(dP/dQ)\,dP`$, infinite if $`P`$ is not absolutely continuous with respect to $`Q`$.
+On any such body $`L`$ of positive area let $`\rho_L`$ be the law of $`w_i=X_i Y_i`$ for $`X`$ sampled by affine area divided by $`\Omega(L)`$, where the outer normal $`Y`$ is normalized by $`X\cdot Y=1`$. These are the squares of the signed coordinates of Note [Q3](Q3-PlaneProjections.md). Reflection symmetry supplies independent uniform signs. We write $`{\rm Ent}(P\mid Q)=\int\log(dP/dQ)\,dP`$, infinite if $`P`$ is not absolutely continuous with respect to $`Q`$.
 
 Use the open probability simplex $`\Sigma`$ with coordinates $`w_1,\ldots,w_m`$, $`w_d=1-\sum_{i\le m} w_i`$. Put
 $$
@@ -58,7 +58,7 @@ where $`\lambda_0`$ is the law of coordinate squares on the uniform unit sphere.
 
 ## 2. Logarithmic coordinates
 
-Use Note Lat-L1 §1 with one coordinate per block. The continuous extensions to the closed simplex use the convention of omitting terms with zero weight. For the unique positive maximizing coordinates $`x_i=x_{L,i}(w)`$,
+Use Note [Lat-L1](Lat-L1-LogBlocks.md) §1 with one coordinate per block. The continuous extensions to the closed simplex use the convention of omitting terms with zero weight. For the unique positive maximizing coordinates $`x_i=x_{L,i}(w)`$,
 $$
  \ell_i(F_L)=\log x_i= F_L+(e_i-w)\cdot DF_L,\quad
       \mathcal L f=\sum_i\ell_i(f)=d f+\sum_{i\le m}(1-d w_i)\partial_i f .
@@ -78,7 +78,7 @@ $$
                                               \det(I-T_L)^\beta ,
  \end{split}
 $$
-the affine area on the weight simplex is $`k_L\,d\lambda`$. This follows from the paired cone Jacobians of Note Lat-L1 (67), with $`\det G=(\prod_i w_i)^{-1}`$. The formula includes arbitrary unconditional input bodies and the density integrates to $`\Omega(L)`$. The contributing points have all positive products $`w_i`$ almost surely for affine area. In particular $`\rho_L=k_L\lambda/\Omega(L)`$ when defined, $`0\le k_L\le1`$, and $`1+\sum_i|\log w_i|`$ is $`\lambda`$-integrable.
+the affine area on the weight simplex is $`k_L\,d\lambda`$. This follows from the paired cone Jacobians of Note [Lat-L1](Lat-L1-LogBlocks.md) (67), with $`\det G=(\prod_i w_i)^{-1}`$. The formula includes arbitrary unconditional input bodies and the density integrates to $`\Omega(L)`$. The contributing points have all positive products $`w_i`$ almost surely for affine area. In particular $`\rho_L=k_L\lambda/\Omega(L)`$ when defined, $`0\le k_L\le1`$, and $`1+\sum_i|\log w_i|`$ is $`\lambda`$-integrable.
 
 ## 3. Uniform interior matrix bounds for the stationary base
 
@@ -92,9 +92,9 @@ $$
      G[dw,dw]=g_0+2g+g_1,\quad F_M''[dw,dw]=g_0+g,\quad
                         (G-F_M'')[dw,dw]=g_1+g.                          \tag{7}
 $$
-Indeed $`dw_i=Y_i\,dX_i+X_i\,dY_i`$ and the Hessian forms are respectively the sums of $`dw_i`$ times $`d\log w_i,d\log X_i,d\log Y_i`$. The weight coordinates are regular there by Note Q3 §2 or directly from $`g>0`$ and this formula.
+Indeed $`dw_i=Y_i\,dX_i+X_i\,dY_i`$ and the Hessian forms are respectively the sums of $`dw_i`$ times $`d\log w_i,d\log X_i,d\log Y_i`$. The weight coordinates are regular there by Note [Q3](Q3-PlaneProjections.md) §2 or directly from $`g>0`$ and this formula.
 
-On a compact free core we have $`g_0+g_1\le Cg`$, uniformly. Use Note J1 and the compact free chart estimates of Note J2. The ratio $`Y_i/X_i`$ extends positively across each free mirror by gauge evenness and positive transverse curvature. At the pole $`e_d`$ use the inward graph $`X=(x,1-u)`$, $`Y=(Du,1)/(1-u+x\cdot Du)`$. For $`r=|x|`$ the estimates in Note J1 (4) give $`D^2u\asymp r^{a-2} I`$, $`a=m^2/2`$, and $`g=D^2u[dx,dx]/(1-u+x\cdot Du)`$. For $`i\le m`$, $`Y_i/X_i\asymp r^{a-2}`$ uniformly, also very near mirrors by dividing the odd scaled gradient component using its differentiated estimate. Also $`|dY_i|\le C r^{a-2}|dx|`$ for $`i\le m`$, $`Y_d/X_d\asymp1`$ and $`|dX_d|+|dY_d|\le Cr^{a-1}|dx|`$. This proves the same comparison on the remaining caps. Now (7) gives the matrix bounds of Q2. In addition
+On a compact free core we have $`g_0+g_1\le Cg`$, uniformly. Use Note [J1](J1-Stationary.md) and the compact free chart estimates of Note [J2](J2-Critical.md). The ratio $`Y_i/X_i`$ extends positively across each free mirror by gauge evenness and positive transverse curvature. At the pole $`e_d`$ use the inward graph $`X=(x,1-u)`$, $`Y=(Du,1)/(1-u+x\cdot Du)`$. For $`r=|x|`$ the estimates in Note [J1](J1-Stationary.md) (4) give $`D^2u\asymp r^{a-2} I`$, $`a=m^2/2`$, and $`g=D^2u[dx,dx]/(1-u+x\cdot Du)`$. For $`i\le m`$, $`Y_i/X_i\asymp r^{a-2}`$ uniformly, also very near mirrors by dividing the odd scaled gradient component using its differentiated estimate. Also $`|dY_i|\le C r^{a-2}|dx|`$ for $`i\le m`$, $`Y_d/X_d\asymp1`$ and $`|dX_d|+|dY_d|\le Cr^{a-1}|dx|`$. This proves the same comparison on the remaining caps. Now (7) gives the matrix bounds of Q2. In addition
 $$
              d\rho_M\ge c\,d\lambda_0 .                                  \tag{8}
 $$
@@ -106,7 +106,7 @@ Each $`Y_i/X_i`$ is bounded above and the areas are uniformly bounded.
 
 For smooth $`f`$ vanishing at all vertices or $`f=F_N-F_M`$, the log supports $`F_M+s f`$ define feasible bodies for **both** signs of sufficiently small $`s`$. For the rough case both normalized Hessians are bounded between zero and $`I`$ at the input bodies. The uniform interior margin of §3 therefore suffices even for negative $`s`$. In the smooth case $`G^{-1}=\operatorname{diag}(w_1,\ldots,w_m)-w'w'^{\,t}`$ is bounded, where $`w'`$ is the column of the first $`m`$ coordinates. Thus the same assertion holds with a test-dependent interval. The local Hessian inequalities give both convexities on the whole open simplex. The vertex values remain zero.
 
-The Hausdorff displacement is $`O(|s|)`$ by (6). The area formula differentiates at zero by domination, since both matrices in its determinant factors stay uniformly positive, $`\mathcal L f`$ is bounded by $`C(1+\sum|\log w_i|)`$ and the exponential factor stays at most one. Stationarity in Note J1 (1) forces the derivative to vanish. Dividing by $`\Omega(M)>0`$ gives (2) with zero right side. Subtract the affine interpolant of the vertex values for any smooth $`f`$, observing that $`\mathcal L`$ applied to an affine function yields the sum of the vertex values. This proves (2). For (3) apply it to $`f(w)=\psi(\theta\cdot w)`$. Taylor's formula from $`W`$ to each $`\theta_i`$ with integral remainder gives exactly (3) tested by $`\psi''`$. All smooth tests in that variable occur, and (8) gives the strict positivity. For (4) take $`N=K`$, so $`F_N=0`$, and use $`m\alpha=db`$.
+The Hausdorff displacement is $`O(|s|)`$ by (6). The area formula differentiates at zero by domination, since both matrices in its determinant factors stay uniformly positive, $`\mathcal L f`$ is bounded by $`C(1+\sum|\log w_i|)`$ and the exponential factor stays at most one. Stationarity in Note [J1](J1-Stationary.md) (1) forces the derivative to vanish. Dividing by $`\Omega(M)>0`$ gives (2) with zero right side. Subtract the affine interpolant of the vertex values for any smooth $`f`$, observing that $`\mathcal L`$ applied to an affine function yields the sum of the vertex values. This proves (2). For (3) apply it to $`f(w)=\psi(\theta\cdot w)`$. Taylor's formula from $`W`$ to each $`\theta_i`$ with integral remainder gives exactly (3) tested by $`\psi''`$. All smooth tests in that variable occur, and (8) gives the strict positivity. For (4) take $`N=K`$, so $`F_N=0`$, and use $`m\alpha=db`$.
 
 At almost every $`w`$, put $`f=F_N-F_M`$. The log ratio of densities is
 $$
@@ -183,9 +183,9 @@ in coordinates about the center. For small $`t`$, $`\|f_t''\|_\infty`$ is suffic
 
 ## 7. Inputs and limits
 
-* Note Lat-L1, §1 including (66)–(67) for arbitrary unconditional bodies and the converse. No rank condition is used.
-* Note J1, (1), J1–2 and (4) for the original cube.
-* Note J2, §§2–3 for uniform free charts.
-* Note Q3, §§1–3 for the signed coordinates, the free change of variables and the interpretation of the law.
+* Note [Lat-L1](Lat-L1-LogBlocks.md), §1 including (66)–(67) for arbitrary unconditional bodies and the converse. No rank condition is used.
+* Note [J1](J1-Stationary.md), (1), J1–2 and (4) for the original cube.
+* Note [J2](J2-Critical.md), §§2–3 for uniform free charts.
+* Note [Q3](Q3-PlaneProjections.md), §§1–3 for the signed coordinates, the free change of variables and the interpretation of the law.
 
-For background on (7) and the smooth logarithmic Bochner identity see [Hu and Ivaki, §8, Proposition 8.2 and Theorem 8.10](https://arxiv.org/pdf/2606.04774v3#page=43). We derived the identities used here directly. The powers in §6 are also the familiar orders in Note U1, §§4–6, where the comparison quantity is different. No entropy estimate for two arbitrary bodies is deduced from (5) without the stationary premise of (1). There is no uniqueness claim for the cube maximization problem.
+For background on (7) and the smooth logarithmic Bochner identity see [Hu and Ivaki, §8, Proposition 8.2 and Theorem 8.10](https://arxiv.org/pdf/2606.04774v3#page=43). We derived the identities used here directly. The powers in §6 are also the familiar orders in Note [U1](U1-StabilityAll.md), §§4–6, where the comparison quantity is different. No entropy estimate for two arbitrary bodies is deduced from (5) without the stationary premise of (1). There is no uniqueness claim for the cube maximization problem.

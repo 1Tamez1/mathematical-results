@@ -16,35 +16,35 @@ $$
 $$
 The constants are existential. There is no assumption of uniqueness, regularity or symmetry on the competitor.
 
-**S2.** At any $`M\in\mathcal M`$ use the local family $`p(k)`$ of feasible gauges from Note A1 with base $`p=p(0)`$, and let $`M(k)`$ be the body with gauge $`p(k)`$. There is $`c_M>0`$ such that every feasible $`L`$ sufficiently close to $`M`$ has gauge $`q`$ about zero and satisfies, with $`k=\ell(q-p)`$,
+**S2.** At any $`M\in\mathcal M`$ use the local family $`p(k)`$ of feasible gauges from Note [A1](A1-Analytic.md) with base $`p=p(0)`$, and let $`M(k)`$ be the body with gauge $`p(k)`$. There is $`c_M>0`$ such that every feasible $`L`$ sufficiently close to $`M`$ has gauge $`q`$ about zero and satisfies, with $`k=\ell(q-p)`$,
 $$
                  \Omega(M(k))-\Omega(L)
                      \ \ge\ c_M\|q-p(k)\|_\infty^2
                      \ \ge\ c'_M d_H(L,M(k))^2 .                          \tag{2}
 $$
-Here $`\ell`$ consists of the finitely many smooth linear measurements of Note A1 on spherical gauges. In particular for each small $`k`$, $`M(k)`$ is the unique maximizer among sufficiently close feasible bodies with those moments, on a fixed neighborhood of $`M`$. This is a local constrained comparison. If the nullspace of Note A1 is zero at every global maximizer, the family is finite and $`P=2`$ is possible in (1).
+Here $`\ell`$ consists of the finitely many smooth linear measurements of Note [A1](A1-Analytic.md) on spherical gauges. In particular for each small $`k`$, $`M(k)`$ is the unique maximizer among sufficiently close feasible bodies with those moments, on a fixed neighborhood of $`M`$. This is a local constrained comparison. If the nullspace of Note [A1](A1-Analytic.md) is zero at every global maximizer, the family is finite and $`P=2`$ is possible in (1).
 
 **S3.** Near every $`M`$, the maximizing family is exactly the image by $`k\mapsto M(k)`$ of the zero set of the nonnegative real analytic function
 $$
                             \Phi(k)= A-\Omega(M(k)).
 $$
-This is a local parametrization with Lipschitz inverse on its image. The compact family $`\mathcal M`$ has finitely many connected components and is locally connected. Either it is finite or it contains a nonconstant real analytic arc of global maximizers, with analyticity in the gauge spaces of Note A1. The dichotomy leaves uniqueness open.
+This is a local parametrization with Lipschitz inverse on its image. The compact family $`\mathcal M`$ has finitely many connected components and is locally connected. Either it is finite or it contains a nonconstant real analytic arc of global maximizers, with analyticity in the gauge spaces of Note [A1](A1-Analytic.md). The dichotomy leaves uniqueness open.
 
 The proof is for the fixed cube. The assertions transport to its invertible affine images, with constants and gauge measurements in normalized coordinates, by affine covariance and equivalence of the two Hausdorff metrics. We first prove (2), including for competitors whose curvature may concentrate or vanish.
 
 ## 2. Inputs and reduction to smooth competitor gauges
 
-Use A1–3 of Note A1 at $`p`$. Recall the degree-one gauge convention and write on $`\mathbb S^3`$
+Use A1–3 of Note [A1](A1-Analytic.md) at $`p`$. Recall the degree-one gauge convention and write on $`\mathbb S^3`$
 $$
  A_v=\nabla^2_Sv+v I,\qquad \beta=1/5,\quad F(B)=(\det B)^\beta,\quad
                        J(q)=\int q^{-3} F(A_q)\,d\omega=\Omega(L).
 $$
-For $`v`$ in an affine chart $`v_c(x)=v(n+x)`$, $`x\perp n`$, the local formulas use $`D^2v_c`$ in place of $`A_v`$, as in Note A1 §2. On buffered charts the two Hessians differ by uniformly invertible linear pullback and a bounded positive scalar. The points $`E=\{\pm e_i\}`$ are the eight poles. For $`m=p(k)`$ and $`f=F(A_m)`$, all sufficiently small $`k`$ satisfy the uniform bounds
+For $`v`$ in an affine chart $`v_c(x)=v(n+x)`$, $`x\perp n`$, the local formulas use $`D^2v_c`$ in place of $`A_v`$, as in Note [A1](A1-Analytic.md) §2. On buffered charts the two Hessians differ by uniformly invertible linear pullback and a bounded positive scalar. The points $`E=\{\pm e_i\}`$ are the eight poles. For $`m=p(k)`$ and $`f=F(A_m)`$, all sufficiently small $`k`$ satisfy the uniform bounds
 $$
  A_m\asymp r^{5/2}I,\qquad f\asymp r^{3/2},\qquad
       m(n+x)=1+O(r^{9/2})\quad(r=|x|\text{ near a pole }n).                \tag{3}
 $$
-The first two use powers replaced by one on the remaining core. This follows from Note A1 (1) and Sobolev embedding on fixed translated strips. All $`m`$ stay uniformly bounded in $`C^2`$, and $`m\to p`$ there as $`k\to0`$. The nullspace $`\mathcal K`$ of the continuous nonpositive form $`Q=J''(p)`$ in the Note A1 space $`\mathcal E`$ has coordinates $`\ell|_{\mathcal K}`$. No symmetry is required for $`\mathcal E`$. Its local condition is
+The first two use powers replaced by one on the remaining core. This follows from Note [A1](A1-Analytic.md) (1) and Sobolev embedding on fixed translated strips. All $`m`$ stay uniformly bounded in $`C^2`$, and $`m\to p`$ there as $`k\to0`$. The nullspace $`\mathcal K`$ of the continuous nonpositive form $`Q=J''(p)`$ in the Note [A1](A1-Analytic.md) space $`\mathcal E`$ has coordinates $`\ell|_{\mathcal K}`$. No symmetry is required for $`\mathcal E`$. Its local condition is
 $$
               r^{-9/4}v_c(r\theta)\in H^2(dt_{\rm cyl}\,d\theta),
                                 \qquad t_{\rm cyl}=-\log r .              \tag{4}
@@ -70,7 +70,7 @@ These expressions are taken off the poles. With $`|X|`$ the Frobenius norm,
 $$
                      \mathcal D\ge c_0 f\min(|X|^2,|X|).                  \tag{6}
 $$
-Indeed divide by $`f`$ and use the tangent gap of $`\det^\beta`$ at $`I`$ evaluated at $`I+X>0`$. Near $`I`$ this follows by (5) of Note A1. Away from $`I`$ the gap is strictly positive by strict concavity and also on singular nonnegative matrices since $`1-3\beta>0`$. At infinity the tangent grows linearly while the determinant power grows at most as the power $`3\beta<1`$. Compactness yields (6).
+Indeed divide by $`f`$ and use the tangent gap of $`\det^\beta`$ at $`I`$ evaluated at $`I+X>0`$. Near $`I`$ this follows by (5) of Note [A1](A1-Analytic.md). Away from $`I`$ the gap is strictly positive by strict concavity and also on singular nonnegative matrices since $`1-3\beta>0`$. At infinity the tangent grows linearly while the determinant power grows at most as the power $`3\beta<1`$. Compactness yields (6).
 
 The exact expansion, with integrals against $`d\omega`$, is
 $$
@@ -81,7 +81,7 @@ $$
                         -\int q^{-3}\mathcal D .                         \tag{7}
 \end{split}
 $$
-The first line uses Note A1 (2), since $`g`$ is $`C^2`$ and its moments are zero. The coefficient is bounded below by a positive constant. The second line is $`O(t^2)`$. The mixed integrand is bounded by $`C |g| f |X|`$. On $`|X|\le1`$ use Young's inequality, and on $`|X|>1`$ use small $`t`$, absorbing at most half the last integral up to $`O(t^2)`$. Thus (5) forces
+The first line uses Note [A1](A1-Analytic.md) (2), since $`g`$ is $`C^2`$ and its moments are zero. The coefficient is bounded below by a positive constant. The second line is $`O(t^2)`$. The mixed integrand is bounded by $`C |g| f |X|`$. On $`|X|\le1`$ use Young's inequality, and on $`|X|>1`$ use small $`t`$, absorbing at most half the last integral up to $`O(t^2)`$. Thus (5) forces
 $$
         \sum_{n\in E}g(n)+\int f\min(|X|^2,|X|)\le C t^2 .                 \tag{8}
 $$
@@ -174,9 +174,9 @@ $$
      \liminf \int q^{-3}\mathcal D/t^2
        \ \ge\ -\tfrac12\int p^{-3}D^2F(A_p)[A_{v_*},A_{v_*}].              \tag{18}
 $$
-To see this, first work on a fixed compact free region. For $`0<\epsilon<1/2`$ keep only $`|X|\le\epsilon`$ by nonnegativity. The discarded normalized Hessian has $`L^1`$ norm $`O_\epsilon(t)`$ there by (8), using $`|X|\le |X|^2/\epsilon`$ for the intermediate part. The retained normalized Hessians therefore still converge weakly in $`L^2`$ to the same limit on this region. Taylor's inequality for the gap at the identity gives its quadratic expression times $`1-O(\epsilon)`$ as a lower bound, by the strictly positive negative Hessian in (5) of Note A1. Weak lower semicontinuity for the positive quadratic form, uniform convergence of coefficients away from the poles, and then $`\epsilon\downarrow0`$ prove the estimate on this region. Exhaust the free part. The full integral on the right is finite by (4).
+To see this, first work on a fixed compact free region. For $`0<\epsilon<1/2`$ keep only $`|X|\le\epsilon`$ by nonnegativity. The discarded normalized Hessian has $`L^1`$ norm $`O_\epsilon(t)`$ there by (8), using $`|X|\le |X|^2/\epsilon`$ for the intermediate part. The retained normalized Hessians therefore still converge weakly in $`L^2`$ to the same limit on this region. Taylor's inequality for the gap at the identity gives its quadratic expression times $`1-O(\epsilon)`$ as a lower bound, by the strictly positive negative Hessian in (5) of Note [A1](A1-Analytic.md). Weak lower semicontinuity for the positive quadratic form, uniform convergence of coefficients away from the poles, and then $`\epsilon\downarrow0`$ prove the estimate on this region. Exhaust the free part. The full integral on the right is finite by (4).
 
-By (5) the limsup of $`(J(q)-J(m))/t^2`$ is nonnegative. The preceding estimates and Note A1 (6) imply
+By (5) the limsup of $`(J(q)-J(m))/t^2`$ is nonnegative. The preceding estimates and Note [A1](A1-Analytic.md) (6) imply
 $$
                            0\le \tfrac12 Q(v_*,v_*)\le0 .
 $$
@@ -184,7 +184,7 @@ Thus $`v_*\in\mathcal K`$. But $`\ell(v_*)=0`$ forces $`v_*=0`$, contradicting i
 
 ## 7. Analytic consequences and the global estimate
 
-For small $`k`$ the reference $`M(k)`$ lies in the same fixed neighborhood and has moments $`k`$. Hence (2) yields the constrained uniqueness in S2. Since these bodies are feasible, $`\Phi\ge0`$, and it is analytic by Note A1. Any maximizer near $`M`$ has $`\Phi(k)=0`$ and must equal $`M(k)`$ by (2). Conversely every such zero gives a maximizer. Shrinking the parameter ball and the physical neighborhood as necessary gives a parametrization of the maximizing family locally, with continuous and locally Lipschitz map and inverse. Indeed the family is analytic into $`C^2`$ gauges and the inverse is obtained by the bounded linear measurements on gauges, using the norm comparison in §2. More explicitly one may take a small parameter ball all of whose reference bodies lie in the comparison neighborhood, then intersect that neighborhood with the condition that the measured parameter belongs to this ball.
+For small $`k`$ the reference $`M(k)`$ lies in the same fixed neighborhood and has moments $`k`$. Hence (2) yields the constrained uniqueness in S2. Since these bodies are feasible, $`\Phi\ge0`$, and it is analytic by Note [A1](A1-Analytic.md). Any maximizer near $`M`$ has $`\Phi(k)=0`$ and must equal $`M(k)`$ by (2). Conversely every such zero gives a maximizer. Shrinking the parameter ball and the physical neighborhood as necessary gives a parametrization of the maximizing family locally, with continuous and locally Lipschitz map and inverse. Indeed the family is analytic into $`C^2`$ gauges and the inverse is obtained by the bounded linear measurements on gauges, using the norm comparison in §2. More explicitly one may take a small parameter ball all of whose reference bodies lie in the comparison neighborhood, then intersect that neighborhood with the condition that the measured parameter belongs to this ball.
 
 By the finite-dimensional semianalytic set results of [Bierstone and Milman, Corollaries 2.7 and 2.11](https://www.numdam.org/item/10.1007/BF02699126.pdf#page=10), the analytic zero set is locally connected, has locally finitely many components and admits a locally finite analytic stratification compatible with it. These assertions are used inside open parameter neighborhoods, shrinking to relatively compact subneighborhoods. Compactness of $`\mathcal M`$ gives finitely many connected components, since its components are open in the locally connected family. If it is infinite, take a nonisolated point. A small relatively compact parameter neighborhood there must meet a positive-dimensional analytic stratum of the zero set, since a finite union of connected zero-dimensional strata is finite. A nonconstant analytic arc in this stratum maps by $`p(k)`$ to the required arc with distinct points, since the parameters are recovered by $`\ell`$. This proves S3.
 
@@ -203,8 +203,8 @@ The sum $`\|q-p(k)\|_\infty+\operatorname{dist}(k,Z)`$ bounds $`d_H(L,\mathcal M
 
 ## 8. Provenance, boundary tests and limits
 
-* Note A1, A1–3, (1)–(6) and the spaces of §§3–5. Use the local result at each 4D cube optimizer, including the eight contact evaluations, the fact that $`\ell`$ separates the **whole** kernel and the analytic family of feasible gauges. The affine slope mentioned in Note A1 §8 has cylinder rate $`-5/4`$ and is already excluded by $`\mathcal E`$. An unrestricted degree-one crossing at $`+5/4`$ corresponds to physical order $`r^{7/2}`$. The slope here is excluded by (13)–(16) before using the Hilbert-space kernel statement.
-* The compactness and upper semicontinuity input for the global step is the same as for Note C1, namely Compactness §1, with weight one and fixed compact wall.
+* Note [A1](A1-Analytic.md), A1–3, (1)–(6) and the spaces of §§3–5. Use the local result at each 4D cube optimizer, including the eight contact evaluations, the fact that $`\ell`$ separates the **whole** kernel and the analytic family of feasible gauges. The affine slope mentioned in Note [A1](A1-Analytic.md) §8 has cylinder rate $`-5/4`$ and is already excluded by $`\mathcal E`$. An unrestricted degree-one crossing at $`+5/4`$ corresponds to physical order $`r^{7/2}`$. The slope here is excluded by (13)–(16) before using the Hilbert-space kernel statement.
+* The compactness and upper semicontinuity input for the global step is the same as for Note [C1](C1-Contacts.md), namely Compactness §1, with weight one and fixed compact wall.
 * Variable §§1–2, is prior work on inward smoothing, comparing gauges with one rough competitor, and the concave tangent gap. These ingredients were rederived here. Its near-ellipsoid theorem is not used for the cube. Flux, also concerns support-distance powers there, using translation estimates different from the argument (9)–(17).
 * [Bierstone and Milman, Semianalytic and subanalytic sets, Publ. Math. IHÉS 67 (1988)](https://www.numdam.org/item/10.1007/BF02699126.pdf). The finite-dimensional inputs are Corollaries 2.7 and 2.11 and Theorem 6.4 with Remark 6.5. We use them only after establishing the comparison for arbitrary nearby convex competitors.
 * To test the proof, a linear function through a pole has zero chart Hessian and does not satisfy (4). Ignoring feasibility at positive radii in (15) would therefore leave a gap even with a pointwise zero limit at the pole. Likewise a unit supremum can disappear under mere weak $`L^2`$ convergence. The spherical mean estimate is used in dimension three of the chart to avoid that loss. The argument does not give an explicit exponent in the possibly degenerate case or exclude multiple isolated maximizers.

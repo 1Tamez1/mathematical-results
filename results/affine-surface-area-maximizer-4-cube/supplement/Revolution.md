@@ -116,4 +116,4 @@ The profiles are radial. At radius $`\rho>0`$ the Hessian on a tangential direct
 
 **Reproduction, consequences and limits.** Verify that (V2) transfers to pairs only after the transverse-line Jacobian test, that the mixed derivative in (V1) fixes the relative shape matrix, and that (V5) is a measure inequality. Discarding singular derivatives before §4 would leave a gap. The comparison in §4 needs only $`0<\beta<1`$. This proves uniqueness and hence a uniform deficit outside each Hausdorff neighborhood by compactness, with no claimed explicit power in these higher dimensions. Together with [Rigidity §1](Rigidity.md) the common variational optimizer for uniform continuous and unweighted all-lattice-polytope laws has full site boundary under their respective admissibility constraints. This proof does not cover an arbitrary wall in $`d\ge4`$, where the family of horizontal symmetrizations need not be feasible. No stochastic statement or Lean certificate is assumed for the new geometric steps.
 
-Inputs: Note Compactness, Note Rigidity, Note Uniqueness.
+Inputs: Note [Compactness](Compactness.md), Note [Rigidity](Rigidity.md), Note [Uniqueness](Uniqueness.md).

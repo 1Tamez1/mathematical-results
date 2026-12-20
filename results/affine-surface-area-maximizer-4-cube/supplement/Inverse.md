@@ -16,7 +16,7 @@ For a nonnegative probability density $`\rho`$ supported in a bounded chart box 
 $$
                       \det D^2V\ge |B^m|\rho\quad\text{a.e.}                \tag{I3}
 $$
-Here and below Hessians in a determinant are a.e. Alexandrov Hessians. Here is a construction to fix the direction of the inequality. A related transport to a ball occurs in Note Strip (R10). No stochastic claim there is needed.
+Here and below Hessians in a determinant are a.e. Alexandrov Hessians. Here is a construction to fix the direction of the inequality. A related transport to a ball occurs in Note [Strip](Strip.md) (R10). No stochastic claim there is needed.
 
 Approximate the uniform law of the unit ball by finitely many distinct points $`p_j`$ in the ball, of positive masses $`a_j`$ summing to one. Minimize
 $$
@@ -54,4 +54,4 @@ Test against all nonnegative unit $`L^m(D)`$ functions in the form $`\rho^{1/m}`
 
 **Checks and scope.** The exponents in (I1) use the difference between $`1-\beta`$ and $`1-b`$. A fixed Euclidean gauge perturbation alone gives only $`f^{-2/m}\in L^1`$. In $`m=3`$, (I2) gives $`1/f\in L^1_{\rm loc}`$, sufficient for the line argument of Rigidity §3 to extend the absence of a singular distributional Hessian to d=4. It does not by itself give positivity on every line in higher dimensions, strict convexity, or general uniqueness. Reproduce (I3) using a finite atomic **target** and check the global bound on the homogeneous extension before testing (I2). No code or smooth approximation of the maximizing body is needed.
 
-Inputs: Note Rigidity, Note Strip.
+Inputs: Note [Rigidity](Rigidity.md), Note [Strip](Strip.md).

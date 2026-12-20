@@ -1,16 +1,16 @@
 # Note F26. Harmonic compression and entropy in the four-cube comparison
 
-Keep the original four-cube, zero volume coefficient and the stationary reference of F22 F2. Use strictly ordered reference points, omitting the largest label zero as in F24–25. The physical coordinate $`s`$ is that of F22 §2. Use the paired algebraic test $`\mathcal G`$ of F14 (4)–(5), with positive target weights of sum one, $`r_i=\bar w_i/w_i`$.
+Keep the original four-cube, zero volume coefficient and the stationary reference of [F22](F22-FixedRoot.md) F2. Use strictly ordered reference points, omitting the largest label zero as in F24–25. The physical coordinate $`s`$ is that of [F22](F22-FixedRoot.md) §2. Use the paired algebraic test $`\mathcal G`$ of [F14](F14-PressureError.md) (4)–(5), with positive target weights of sum one, $`r_i=\bar w_i/w_i`$.
 
 **F1.** If $`0<s\le 2^{-10}`$, all $`r_i\le1024`$, and $`0\le Y\le I`$, then $`\mathcal G>0`$ unless all ratios are one and $`Y=\Pi`$. No lower bound on $`d_0`$ and no ratio ordering of the target are needed for this part. The proof gives an explicit logarithmic estimate in (15) below.
 
-**F2.** Thus under the two ratio bounds of F14 (2) the entire end and panels 0 through 6 are removed from the remaining negativity test F25 (2a), since F24 covers larger ratios. A global maximizer different from the stationary body requires a positive-measure set in (2a) with $`s>2^{-10}`$. The sign elsewhere and uniqueness remain open.
+**F2.** Thus under the two ratio bounds of [F14](F14-PressureError.md) (2) the entire end and panels 0 through 6 are removed from the remaining negativity test [F25](F25-EqualWeights.md) (2a), since F24 covers larger ratios. A global maximizer different from the stationary body requires a positive-measure set in (2a) with $`s>2^{-10}`$. The sign elsewhere and uniqueness remain open.
 
 F14 already establishes a qualitative estimate near the vertex. Here a separate compression argument gives quantitative control for the true reference on the indicated region, including weights approaching zero. The interval input uses only the first stage of the F24 computation.
 
 ## 1. Negative rank-one updates
 
-Use $`f(y)=y^\beta(1-y)^\alpha,\ \beta=.2,\alpha=.8`$, and $`G(t)=\min_{0<y<1}(ty-\log f(y))`$, $`p=G'`$ as in F23 §4. Write $`j(t)=tp(t)`$. For symmetric $`A`$, any unit column $`n`$, and real $`h`$,
+Use $`f(y)=y^\beta(1-y)^\alpha,\ \beta=.2,\alpha=.8`$, and $`G(t)=\min_{0<y<1}(ty-\log f(y))`$, $`p=G'`$ as in [F23](F23-CompactTest.md) §4. Write $`j(t)=tp(t)`$. For symmetric $`A`$, any unit column $`n`$, and real $`h`$,
 $$
  \operatorname{tr}G(A-hnn^t)\ge\operatorname{tr}G(A)+G(m-h)-G(m),
        \qquad m=(\log f)'(n^t p(A)n).                                   \tag{1}
@@ -26,7 +26,7 @@ $$
  a=7/15,\quad b=76/105,\quad p_t=1/7,\quad p_r=7/19,\quad
  c=1/75,\quad \delta=.08,\quad \sigma=2/21,\quad \ell=45/19,\quad\rho=152/875.
 $$
-Thus $`p(a)=p_t,p(-b)=p_r,\ c+a p_t=\delta`$. Here $`a`$ is a slope, distinct from the F14 shift. For the affine part of F14 (14) write $`L+D:Y`$ with
+Thus $`p(a)=p_t,p(-b)=p_r,\ c+a p_t=\delta`$. Here $`a`$ is a slope, distinct from the F14 shift. For the affine part of [F14](F14-PressureError.md) (14) write $`L+D:Y`$ with
 $$
  D=a X-(a d+b d^\sigma)ee^t,\quad
  L=C_1+(D_1-c)d-E_1 d^\sigma+c\sum r_i,
@@ -35,7 +35,7 @@ $$
  C_1=.76+9.5\rho\ell,\quad D_1=\delta+b p_r+\rho/1.2,\quad
  E_1=\rho(9.5\ell+1/1.2).
 $$
-These follow by collecting terms in F14 (14), or F24 (6) at the vertex. Put $`A_1=C_1+D_1,\ B_1=A_1-E_1`$. Then $`D_1=\sigma A_1,\ B_1=.84+b p_r`$.
+These follow by collecting terms in [F14](F14-PressureError.md) (14), or [F24](F24-ExtremeRatios.md) (6) at the vertex. Put $`A_1=C_1+D_1,\ B_1=A_1-E_1`$. Then $`D_1=\sigma A_1,\ B_1=.84+b p_r`$.
 
 For every $`\lambda>0`$ use the logarithmic comparison
 $$
@@ -76,19 +76,19 @@ by integration of $`\chi'`$. The bound on $`A`$ is weighted arithmetic-geometric
 
 ## 3. Exact change to matrix coordinates
 
-Return to the actual reference. Use the unscaled $`L,D,N,S,\Pi,F_i,v_i`$ of F25 §2, so the matrix coefficient is the original congruence $`D=B_*^t(S+E)B_*,\ N=B_*B_*^t`$ and
+Return to the actual reference. Use the unscaled $`L,D,N,S,\Pi,F_i,v_i`$ of [F25](F25-EqualWeights.md) §2, so the matrix coefficient is the original congruence $`D=B_*^t(S+E)B_*,\ N=B_*B_*^t`$ and
 $$
   \mathcal G=L+D:Y-(\textstyle\prod_{i=0}^3 r_i)^\delta
                             \mathfrak f(Y)/\mathfrak f(\Pi).
 $$
-Here and below the scaling in F23 §2 has been divided out. Use $`d_i=(1-\bar w_i)/(1-w_i)`$, $`\ell_i=\operatorname{tr}((\Pi+.2I)F_i)/(.24 w_i)`$, $`B_i=b_i^*+2.4(\bar w_i-1/4)`$ as in F24 §4. Write $`P=1-w_0,\ n=(\sqrt{w_i/P})_{i>0}`$, $`h=\sum_i\sqrt{w_i}r_i v_i`$, and $`\kappa=1-3\delta=.76`$. For all $`\lambda>0`$ put
+Here and below the scaling in [F23](F23-CompactTest.md) §2 has been divided out. Use $`d_i=(1-\bar w_i)/(1-w_i)`$, $`\ell_i=\operatorname{tr}((\Pi+.2I)F_i)/(.24 w_i)`$, $`B_i=b_i^*+2.4(\bar w_i-1/4)`$ as in [F24](F24-ExtremeRatios.md) §4. Write $`P=1-w_0,\ n=(\sqrt{w_i/P})_{i>0}`$, $`h=\sum_i\sqrt{w_i}r_i v_i`$, and $`\kappa=1-3\delta=.76`$. For all $`\lambda>0`$ put
 $$
  \mathcal Q=\lambda L-1-\log\lambda+\operatorname{tr}G(\lambda D)
        +\log\mathfrak f(\Pi)-\delta\sum_i\log r_i .
 $$
 This is the minimum over $`0<Y<I`$ of
 $`\lambda(L+D:Y)-1-\log\lambda-\log((\prod r_i)^\delta
-\mathfrak f(Y)/\mathfrak f(\Pi))`$, by F23 §4.
+\mathfrak f(Y)/\mathfrak f(\Pi))`$, by [F23](F23-CompactTest.md) §4.
 
 For this $`\lambda`$, take
 $$
@@ -105,9 +105,9 @@ $$
  h=\sqrt{P/w_0}\,(R/z-I)n .                                              \tag{5}
  \end{split}
 $$
-Indeed $`N`$ from F25 (2) equals
+Indeed $`N`$ from [F25](F25-EqualWeights.md) (2) equals
 $`J^{-1/2}(\operatorname{diag}(r_i)_{i>0}-P(n_i r_i)_{i>0}(n_i r_i)_{i>0}^t)J^{-1/2}`$
-with $`J=I-Pnn^t`$, by F23 §3. Hence $`N>0`$ and the determinant uses $`1-Pd=\bar w_0`$. The other identities follow from $`v_i^t v_j=\mathbf1_{i=j}-\sqrt{w_i w_j}`$, $`v_0=-\sqrt P n`$. In particular $`\lambda D`$ is orthogonally congruent to $`R^{1/2}(S+E)R^{1/2}`$.
+with $`J=I-Pnn^t`$, by [F23](F23-CompactTest.md) §3. Hence $`N>0`$ and the determinant uses $`1-Pd=\bar w_0`$. The other identities follow from $`v_i^t v_j=\mathbf1_{i=j}-\sqrt{w_i w_j}`$, $`v_0=-\sqrt P n`$. In particular $`\lambda D`$ is orthogonally congruent to $`R^{1/2}(S+E)R^{1/2}`$.
 
 Write $`S_0=aI-(a+b)nn^t,\ B=c_0w_0`$, retaining $`c_i`$ of F24. Define, with $`\Pi=p(S)`$ throughout this function,
 $$
@@ -128,7 +128,7 @@ $$
   &+\lambda\sum_{i>0}c_i\{K(d_i)B_i+d_i K'(d_i)(\bar w_i/1.2-w_i\ell_i)\}.   \tag{6}
 \end{split}
 $$
-For verification, expand F24 (6). The terms before the corrections give $`\kappa\chi(\lambda)+\delta(\operatorname{tr}R-3-\log\det R)-j(S):R+(\delta I-j(S)-.776S):H`$ together with the two spectral terms $`\operatorname{tr}G(Z+\Theta)+\log\mathfrak f(\Pi)`$. Label zero uses $`F_0=w_0nn^t,\ z K(d)=10.5\rho A,\ z d K'(d)=\rho(y-U)`$. Substituting $`S_0,1`$ and $`z`$ in place of $`S,B`$ and $`\lambda`$ in these main terms gives exactly $`Q_0`$, since $`p(S_0)`$ has radial eigenvalue $`p_r`$ and transverse eigenvalue $`p_t`$. Thus (6) has no assumption relating eigenvectors of $`R,S`$.
+For verification, expand [F24](F24-ExtremeRatios.md) (6). The terms before the corrections give $`\kappa\chi(\lambda)+\delta(\operatorname{tr}R-3-\log\det R)-j(S):R+(\delta I-j(S)-.776S):H`$ together with the two spectral terms $`\operatorname{tr}G(Z+\Theta)+\log\mathfrak f(\Pi)`$. Label zero uses $`F_0=w_0nn^t,\ z K(d)=10.5\rho A,\ z d K'(d)=\rho(y-U)`$. Substituting $`S_0,1`$ and $`z`$ in place of $`S,B`$ and $`\lambda`$ in these main terms gives exactly $`Q_0`$, since $`p(S_0)`$ has radial eigenvalue $`p_r`$ and transverse eigenvalue $`p_t`$. Thus (6) has no assumption relating eigenvectors of $`R,S`$.
 
 The physical bounds used below are
 $$
@@ -142,7 +142,7 @@ They are checked in §7. Here $`\xi`$ denotes the normalized exponentials in F24
 
 ## 4. Spectral change, with the linear terms canceled
 
-In this section allow $`S,B`$ along the segment from $`S_0,1`$ to their final values. We use Frobenius norms unless specified. All eigenvalues of $`S`$ lie in $`[-.735,.478]`$, hence those of $`\Pi`$ lie in $`[.139,.372]`$ by $`-.29\le p'\le0`$ (F24 §3). Also
+In this section allow $`S,B`$ along the segment from $`S_0,1`$ to their final values. We use Frobenius norms unless specified. All eigenvalues of $`S`$ lie in $`[-.735,.478]`$, hence those of $`\Pi`$ lie in $`[.139,.372]`$ by $`-.29\le p'\le0`$ ([F24](F24-ExtremeRatios.md) §3). Also
 $$
  j(x)=\tfrac12(1+x-\sqrt{(x+.6)^2+.64}),\quad
              .096\le j'(x)\le .585\quad(-.735\le x\le.478).
@@ -291,23 +291,23 @@ Consequently for every $`\lambda>0`$,
 $$
  \boxed{\mathcal Q\ge .0002\|R^{1/2}-I\|_F^2+.34\chi(z)+.003\eta^2.}      \tag{15}
 $$
-For every interior $`Y`$, divide the objective above (5) by $`\lambda`$ and let $`\lambda\to\infty`$. This gives $`L+D:Y\ge .34 r_0>0`$, and hence the same for all $`0\le Y\le I`$ by continuity. The boundary cases follow immediately. For interior $`Y`$ take $`\lambda=1/(L+D:Y)`$. The objective becomes the log of the ratio of $`L+D:Y`$ to the positive determinant term, so equality requires $`R=I,\ z=1`$. Then $`y=1,\ d=1,\ r_0=1,\ \lambda=1`$, and (5) gives $`h=0`$, so every $`r_i=1`$. Equality then requires $`Y=\Pi`$ by F25 (1). This proves F1 under (7), and F2 follows by F24 F2 and F25 F2.
+For every interior $`Y`$, divide the objective above (5) by $`\lambda`$ and let $`\lambda\to\infty`$. This gives $`L+D:Y\ge .34 r_0>0`$, and hence the same for all $`0\le Y\le I`$ by continuity. The boundary cases follow immediately. For interior $`Y`$ take $`\lambda=1/(L+D:Y)`$. The objective becomes the log of the ratio of $`L+D:Y`$ to the positive determinant term, so equality requires $`R=I,\ z=1`$. Then $`y=1,\ d=1,\ r_0=1,\ \lambda=1`$, and (5) gives $`h=0`$, so every $`r_i=1`$. Equality then requires $`Y=\Pi`$ by [F25](F25-EqualWeights.md) (1). This proves F1 under (7), and F2 follows by [F24](F24-ExtremeRatios.md) F2 and [F25](F25-EqualWeights.md) F2.
 
 ## 7. Physical check and scalar bound
 
-Use the F24 §§2–3 transfer on the physical reference. All of these bounds involve only the reference, so they apply even in F1 where no target ratio conditions are imposed. For instance one can apply F24 F1 with temporary target weights $`\xi`$, which satisfy both ratio conditions. In this section $`m=(\sqrt{z_i})_{i>0}`$ denotes the physical angular vector of F24 §5, distinct from the unit $`n`$ of (5). Use the trial angular vector $`g`$ of F24 §2. Then
+Use the [F24](F24-ExtremeRatios.md) §§2–3 transfer on the physical reference. All of these bounds involve only the reference, so they apply even in F1 where no target ratio conditions are imposed. For instance one can apply [F24](F24-ExtremeRatios.md) F1 with temporary target weights $`\xi`$, which satisfy both ratio conditions. In this section $`m=(\sqrt{z_i})_{i>0}`$ denotes the physical angular vector of [F24](F24-ExtremeRatios.md) §5, distinct from the unit $`n`$ of (5). Use the trial angular vector $`g`$ of [F24](F24-ExtremeRatios.md) §2. Then
 $$
         \|n-g\|\le .000501 .
 $$
-Indeed $`n_i=g_i\sqrt{e_i/\bar e'}`$ for the derivatives in F24 (3), with $`\bar e'=\sum_{i>0}g_i^2 e_i`$, $`1-.001\le e_i\le1+.001`$. Thus the squared norm equals $`2(1-\mathbb E\sqrt e/\sqrt{\bar e'})`$ for probabilities $`g_i^2`$. Rationalize the difference and use $`{\rm Var}(\sqrt e)\le(\sqrt{1.001}-\sqrt{.999})^2/4`$. It follows that
+Indeed $`n_i=g_i\sqrt{e_i/\bar e'}`$ for the derivatives in [F24](F24-ExtremeRatios.md) (3), with $`\bar e'=\sum_{i>0}g_i^2 e_i`$, $`1-.001\le e_i\le1+.001`$. Thus the squared norm equals $`2(1-\mathbb E\sqrt e/\sqrt{\bar e'})`$ for probabilities $`g_i^2`$. Rationalize the difference and use $`{\rm Var}(\sqrt e)\le(\sqrt{1.001}-\sqrt{.999})^2/4`$. It follows that
 $$
  \|S-S_0\|_F\le.0068+
  \|S_{\rm tr}-a I+(a+b)mm^t\|_F+
                  1.684\big(\max_i |g_i/m_i-1|+.000501\big).              \tag{16}
 $$
-Here $`1.684>(a+b)\sqrt2`$ and $`\|nn^t-mm^t\|_F\le\sqrt2\|n-m\|`$. Use the continuous quotients in the trial fields. For $`s\le2^{-24}`$ the F24 §5 end estimates give at most .0004 for the matrix term and .00004 for the maximum in (16), so (7) follows there including $`c_0`$ by $`.001+.005(1.001)<.0061`$ and $`P<2^{-51}`$.
+Here $`1.684>(a+b)\sqrt2`$ and $`\|nn^t-mm^t\|_F\le\sqrt2\|n-m\|`$. Use the continuous quotients in the trial fields. For $`s\le2^{-24}`$ the [F24](F24-ExtremeRatios.md) §5 end estimates give at most .0004 for the matrix term and .00004 for the maximum in (16), so (7) follows there including $`c_0`$ by $`.001+.005(1.001)<.0061`$ and $`P<2^{-51}`$.
 
-On F21 panels $`i=0,\ldots,6`$, use the first stage of F24 §6 without subdivision. They have full angular rectangles $`0\le u\le1/3,\ 0\le v\le1/2,\ z=(u,(1-u)v,(1-u)(1-v))`$. To check the matrix term of (16), the three diagonal Bernstein arrays 28,31,33 are corrected by subtracting $`7/15`$ and adding $`(25/21) z_i`$. The coefficients of a multilinear function at the array degrees are its values on the corresponding uniform grid, since the Bernstein averages of the grid coordinates are the variables themselves. For the off-diagonal entries add $`25/21`$ to each of the three quotient fields and use $`\sum_{i\ne j} z_i z_j\le2/3`$. Square and sum, taking the common errors of the arrays into account. For (7) use F24 (3),(5) and the indicated fields directly.
+On F21 panels $`i=0,\ldots,6`$, use the first stage of [F24](F24-ExtremeRatios.md) §6 without subdivision. They have full angular rectangles $`0\le u\le1/3,\ 0\le v\le1/2,\ z=(u,(1-u)v,(1-u)(1-v))`$. To check the matrix term of (16), the three diagonal Bernstein arrays 28,31,33 are corrected by subtracting $`7/15`$ and adding $`(25/21) z_i`$. The coefficients of a multilinear function at the array degrees are its values on the corresponding uniform grid, since the Bernstein averages of the grid coordinates are the variables themselves. For the off-diagonal entries add $`25/21`$ to each of the three quotient fields and use $`\sum_{i\ne j} z_i z_j\le2/3`$. Square and sum, taking the common errors of the arrays into account. For (7) use [F24](F24-ExtremeRatios.md) (3),(5) and the indicated fields directly.
 
 Finally (8) uses the bound $`|p''(x)|/2\le.112`$. In terms of $`q=p(x)`$, the absolute value divided by two is
 $$
@@ -318,19 +318,19 @@ This follows by inverse differentiation. The rational replay bounds the four fac
 
 ## 8. Inputs and limits
 
-* Note F14 §§1–2,4–6, identity and qualitative vertex comparison.
-* Note F20 §§2–3,8, physical coordinates and trial coefficients.
-* Note F21 §§2,5–6,8, domains, tensors and arithmetic.
-* Note F22 F2, §§2,4–6,8, stationary root, physical fields and end.
-* Note F23 §§2–4, frame, logarithmic reduction and the unmodified matrix.
-* Note F24 F1–2, §§2–6,8, transfer, extreme cases and first-stage fields.
-* Note F25 F1–2 and §§2–3,6, notation and remaining negativity test.
+* Note [F14](F14-PressureError.md) §§1–2,4–6, identity and qualitative vertex comparison.
+* Note [F20](F20-AxisEnd.md) §§2–3,8, physical coordinates and trial coefficients.
+* Note [F21](F21-TrialCheck.md) §§2,5–6,8, domains, tensors and arithmetic.
+* Note [F22](F22-FixedRoot.md) F2, §§2,4–6,8, stationary root, physical fields and end.
+* Note [F23](F23-CompactTest.md) §§2–4, frame, logarithmic reduction and the unmodified matrix.
+* Note [F24](F24-ExtremeRatios.md) F1–2, §§2–6,8, transfer, extreme cases and first-stage fields.
+* Note [F25](F25-EqualWeights.md) F1–2 and §§2–3,6, notation and remaining negativity test.
 
 Bounding the shift of the spectral term by a constant times the change of its matrix argument alone loses the vanishing at equality. Even for a fixed base error this would give a first-order loss under a small weight change, whereas the costs in (15) vanish quadratically. Equation (9) retains the cancellation. The effective test only removes the specified polar region of the fixed-wall comparison.
 
 ## 9. Running the computation
 
-Use F24 §8 inputs, platform and instructions for the first stage, including its **fields.py**. Use **harmonic.py** below with its final line feed and assertions enabled. Use a fresh directory, or reuse the identical first-stage arrays from that replay. The needed first-stage rows are 0 through 6. The eight output lines give the panel, strict upper bounds in billionths on the matrix term of (16), its angular maximum, the full right hand side of (16), and then the bounds on $`P, |c_0-1|,\max_{i>0} c_i,1-\xi_0`$, followed by the scalar success message.
+Use [F24](F24-ExtremeRatios.md) §8 inputs, platform and instructions for the first stage, including its **fields.py**. Use **harmonic.py** below with its final line feed and assertions enabled. Use a fresh directory, or reuse the identical first-stage arrays from that replay. The needed first-stage rows are 0 through 6. The eight output lines give the panel, strict upper bounds in billionths on the matrix term of (16), its angular maximum, the full right hand side of (16), and then the bounds on $`P, |c_0-1|,\max_{i>0} c_i,1-\xi_0`$, followed by the scalar success message.
 
 ```sh
 g++ -std=c++17 -O3 -march=native -fPIC -shared cert.cc -o cert.so

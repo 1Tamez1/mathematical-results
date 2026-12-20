@@ -189,4 +189,4 @@ A numerical check compares (Y10) and (Y8) using exact rational monomial integrat
 
 For the analytic proof, check (Y3) with the full derivative including the implicit gauge, (Y5) before expanding the determinant weights, and the factor $`1/2`$ on the negative Hessian in (Y7). The companion proof Origins, especially §6, is essential. The numerical test verifies identities only.
 
-Inputs: Note Origins, Note Uniqueness, Note Compactness.
+Inputs: Note [Origins](Origins.md), Note [Uniqueness](Uniqueness.md), Note [Compactness](Compactness.md).

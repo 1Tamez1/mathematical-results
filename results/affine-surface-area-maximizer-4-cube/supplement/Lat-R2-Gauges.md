@@ -16,7 +16,7 @@ The last case addresses the interior regularity issue in [Sheng, Trudinger and W
 
 ## 2. Chart and smooth system
 
-We use the chart geometry in Note Lat-B1 §6. With $`h(y)=P_K(y,1)`$ we have $`\phi\ge h>0`$. The surface point is $`(y,1)/\phi(y)`$ and the area density is
+We use the chart geometry in Note [Lat-B1](Lat-B1-Caps.md) §6. With $`h(y)=P_K(y,1)`$ we have $`\phi\ge h>0`$. The surface point is $`(y,1)/\phi(y)`$ and the area density is
 $$
              \phi^{-m}(\det D^2_{\rm ae}\phi)^\theta .                     \tag{6}
 $$
@@ -226,6 +226,6 @@ If all contacts satisfy the hypothesis, no supporting face through a free point 
 
 For a spherical wall and a concentric sphere the normal chart has $`\phi(y)`$ proportional to $`\sqrt{1+|y|^2}`$, hence $`\det D^2\phi`$ proportional to $`(1+|y|^2)^{-(m+2)/2}`$. The section radius and the radius of its slope image are both of order $`\sqrt a`$ at the pole. At $`p=2+1/(m-1)`$ the volume comparison in §7 becomes an equality of exponents and gives no conclusion. The approximation first takes $`j\to\infty`$ at fixed chart size for the variational comparison, then uses estimates on the convergent approximants on fixed small sections. The two appearances of $`F`$ have different requirements. Its sign suffices in (14), while (15) is used only where $`F=0`$. Attempting to force all incident faces into an ordinary Euclidean graph by a single projection would require an additional transversality argument. The value weight in (6) also prevents applying the unweighted graph approximation theorem directly.
 
-The gauge formula and perturbation use Note Lat-B1 §6, which credits Note Rigidity §1. The section tests extend Note Lat-R1 §§2–4. Both arguments used here are given above. The contact analysis is related to Note Corners (C10)–(C13), whose general-wall differentiability conclusion stops at $`m=4`$. The ordinary graph analyticity step also occurs in Note W1 in its four-dimensional setting. No results about specific maximizing bodies are needed. The fixed point method is related to [Le, *W4,p solution to the second boundary value problem*, §§2–3](https://arxiv.org/pdf/1506.06727v1), with the different weight and penalties handled in §§2–4 above.
+The gauge formula and perturbation use Note [Lat-B1](Lat-B1-Caps.md) §6, which credits Note [Rigidity](Rigidity.md) §1. The section tests extend Note [Lat-R1](Lat-R1-Profiles.md) §§2–4. Both arguments used here are given above. The contact analysis is related to Note [Corners](Corners.md) (C10)–(C13), whose general-wall differentiability conclusion stops at $`m=4`$. The ordinary graph analyticity step also occurs in Note [W1](W1-Separation.md) in its four-dimensional setting. No results about specific maximizing bodies are needed. The fixed point method is related to [Le, *W4,p solution to the second boundary value problem*, §§2–3](https://arxiv.org/pdf/1506.06727v1), with the different weight and penalties handled in §§2–4 above.
 
 PDF SHA-256 digests in citation order are Sheng–Trudinger–Wang, De Philippis–Figalli, Trudinger–Wang boundary, Le 2012, Trudinger–Wang Plateau, Morrey and Le 2015. The last is methodological. Classical comparison, maximum principles, Schauder theory, the Leray–Schauder degree, standard facts on convex functions and the usual interior analyticity theorem are used in their standard forms.

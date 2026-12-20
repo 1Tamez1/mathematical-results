@@ -7,26 +7,26 @@ $$
            K(z)=\{X:\lambda_n\cdot X\le1,\ n\in E\},
                    \qquad \lambda_n=n+z_n.
 $$
-Write $`\mathcal S(z)`$ for all compact convex subsets $`M\subseteq K(z)`$ with interior satisfying the first-order condition Note J1 (1) relative to $`K(z)`$. For degree-one gauges $`q`$ about zero put
+Write $`\mathcal S(z)`$ for all compact convex subsets $`M\subseteq K(z)`$ with interior satisfying the first-order condition Note [J1](J1-Stationary.md) (1) relative to $`K(z)`$. For degree-one gauges $`q`$ about zero put
 $$
    A_q=\nabla^2_S q+q I,\quad F(B)=(\det B)^\beta,\quad f_q=F((A_q)_{\rm ac}),
           \qquad J(q)=\int_{\mathbb S^m}q^{-m} f_q\,d\omega .
 $$
 Regularity of a gauge is understood on the sphere or equivalently on the punctured ambient space. This is the generalized affine area $`\Omega`$. Use $`\Phi(t)=t^2`$ for $`m=3`$, $`t^2/(1+\log^+(1/t))`$ for $`m=4`$, $`t^{m/2}`$ for $`m>4`$, and $`\Phi(0)=0`$.
 
-**J1.** At any $`M\in\mathcal S(0)`$ let $`p=p_M`$ and use the full energy space $`\mathcal E`$ of Note B1. The Hessian $`Q=J''(p)`$ on compact free tests extends to this space and has finite positive index $`i`$ and finite nullity $`j`$. Here positive index means the largest dimension of a positive definite subspace, and nullity is the dimension of the kernel of the associated bilinear form. For a $`G`$-invariant Hilbert norm as in §2 the nonnegative spectral space consists of $`G`$-invariant vectors. There are $`i+j`$ invariant moment functionals $`\ell`$, given by smooth densities supported on the free core, and a family of gauges $`P(k,z)`$ feasible in $`K(z)`$, defined for $`k\in\mathbb R^{i+j},z`$ near zero, such that
+**J1.** At any $`M\in\mathcal S(0)`$ let $`p=p_M`$ and use the full energy space $`\mathcal E`$ of Note [B1](B1-AnalyticAll.md). The Hessian $`Q=J''(p)`$ on compact free tests extends to this space and has finite positive index $`i`$ and finite nullity $`j`$. Here positive index means the largest dimension of a positive definite subspace, and nullity is the dimension of the kernel of the associated bilinear form. For a $`G`$-invariant Hilbert norm as in §2 the nonnegative spectral space consists of $`G`$-invariant vectors. There are $`i+j`$ invariant moment functionals $`\ell`$, given by smooth densities supported on the free core, and a family of gauges $`P(k,z)`$ feasible in $`K(z)`$, defined for $`k\in\mathbb R^{i+j},z`$ near zero, such that
 $$
     P(0,0)=p,\quad \ell(P(k,z)-p)=k,\quad
           V(k,z)=J(P(k,z))\ \text{ is real analytic}.
 $$
-It has the moving contact expansion and multiplier identities of Note M1 (1)–(2), with $`\Lambda=\nabla_k V`$. The dependence of gauges is analytic in moving coordinates, continuously differentiable into $`C^2`$ in fixed coordinates. At $`(0,0)`$, $`\nabla_k V=0`$ and $`D^2_k V`$ has $`i`$ positive and $`j`$ zero eigenvalues. At $`z=0`$ every chart member is $`G`$-invariant.
+It has the moving contact expansion and multiplier identities of Note [M1](M1-Moving.md) (1)–(2), with $`\Lambda=\nabla_k V`$. The dependence of gauges is analytic in moving coordinates, continuously differentiable into $`C^2`$ in fixed coordinates. At $`(0,0)`$, $`\nabla_k V=0`$ and $`D^2_k V`$ has $`i`$ positive and $`j`$ zero eigenvalues. At $`z=0`$ every chart member is $`G`$-invariant.
 
 **J2.** All sufficiently close feasible gauges $`q`$ of arbitrary compact convex competitors in $`K(z)`$ have the following path to their matched member. Take $`k=\ell(q-p),\ P=P(k,z),\ w=q-P`$, and $`q_t=(1-t)q+tP`$. The path stays feasible at the same moments. Uniformly for $`0\le s<t\le1`$,
 $$
  J(q_t)-J(q_s)\ge c\,(t-s)\left(
  \Phi((1-t)\|w\|_\infty)+(1-t)\|w\|_{H^1}^2+\sum_{n\in E}w(Z_n)\right),       \tag{1}
 $$
-where $`Z_n`$ are the contact rays normalized by $`n\cdot Z_n=1`$ as in Note M1. In particular
+where $`Z_n`$ are the contact rays normalized by $`n\cdot Z_n=1`$ as in Note [M1](M1-Moving.md). In particular
 $$
  J(P)-J(q)\ge c'\left(\Phi(\|w\|_\infty)+\|w\|_{H^1}^2+\sum_{n\in E}w(Z_n)\right).
                                                                             \tag{2}
@@ -46,18 +46,18 @@ Locally near $`M`$ one takes $`A_*=\Omega(M)`$. In particular all stationary val
 
 ## 2. A finite-dimensional choice with strictly negative complement
 
-We use Note J1 for the fixed stationary $`M`$, so the gauge has the expansion $`p(n+x)=1+C_M|x|^a+O_*(|x|^{a+1})`$, is analytic with positive $`A_p`$ on the core, and has free stationarity. Write $`v_c=v(n+x)`$, $`r=|x|`$, $`\tau=-\log r`$, $`\theta=x/r`$. The Hilbert norm on $`\mathcal E`$ consists of the $`H^2`$ norm on a compact core off $`E`$ and the $`H^2(d\tau\,d\theta)`$ norms of $`r^{-h}v_c`$ on overlapping ends. Make it invariant by averaging the squared norm over $`G`$. For $`A=A_p`$ the quadratic form is
+We use Note [J1](J1-Stationary.md) for the fixed stationary $`M`$, so the gauge has the expansion $`p(n+x)=1+C_M|x|^a+O_*(|x|^{a+1})`$, is analytic with positive $`A_p`$ on the core, and has free stationarity. Write $`v_c=v(n+x)`$, $`r=|x|`$, $`\tau=-\log r`$, $`\theta=x/r`$. The Hilbert norm on $`\mathcal E`$ consists of the $`H^2`$ norm on a compact core off $`E`$ and the $`H^2(d\tau\,d\theta)`$ norms of $`r^{-h}v_c`$ on overlapping ends. Make it invariant by averaging the squared norm over $`G`$. For $`A=A_p`$ the quadratic form is
 $$
  Q(v,v)=\int\left\{p^{-m}D^2F(A)[A_v,A_v]
        -2m p^{-m-1}v DF(A)[A_v]+m(m+1)p^{-m-2}f_p v^2\right\}.            \tag{4}
 $$
-All unspecified integrals are over the sphere with round measure. The estimates in Note B1 §2 before imposing the global sign show continuity and
+All unspecified integrals are over the sphere with round measure. The estimates in Note [B1](B1-AnalyticAll.md) §2 before imposing the global sign show continuity and
 $$
              Q(v,v)\le-c_0\|v\|_{\mathcal E}^2+C_0\|v\|_{H^1(B)}^2
 $$
 for a fixed enlarged compact core $`B`$. Indeed the cylindrical Hessian has radial entry $`(h-\partial_\tau)(h-1-\partial_\tau)`$ on $`r^{-h}v_c`$, controlling its first two radial derivatives and its value since $`h>1`$. Together with the mixed and angular blocks it controls the whole $`H^2`$ norm on the full cylinder. The leading negative determinant term is coercive on these blocks with bounded comparable weights. The two lower terms carry the decaying powers $`r^a,r^{2a}`$. Cutoff errors on the core are absorbed up to its lower norm. By compactness of restriction to $`H^1(B)`$ and the spectral theorem for the bounded self-adjoint operator of $`Q`$, the spectral space on $`[-c_0/2,\infty)`$ is finite-dimensional. Indeed an infinite orthonormal sequence in it would have vanishing lower norms. Thus the nonnegative spectral space $`U`$ has dimension $`i+j<\infty`$, and $`Q`$ is strictly negative with a uniform gap on $`U^\perp`$.
 
-We verify that $`U`$ is pointwise invariant under $`G`$. For a generating reflection with line direction $`e`$, any smooth compact free variation $`v`$ odd under the reflection satisfies the inequality of Note B1 §3 on every compact subdomain $`B'`$ of the open projection avoiding the projected contacts,
+We verify that $`U`$ is pointwise invariant under $`G`$. For a generating reflection with line direction $`e`$, any smooth compact free variation $`v`$ odd under the reflection satisfies the inequality of Note [B1](B1-AnalyticAll.md) §3 on every compact subdomain $`B'`$ of the open projection avoiding the projected contacts,
 $$
            -Q(v,v)\ge c_{B'}\int_{B'} \left|D^2
                        \left(\frac{-v(X(y))}{\partial_e p(X(y))}\right)\right|^2dy .
@@ -74,11 +74,11 @@ is an isomorphism from $`\mathcal E\times\mathbb R^{i+j}`$ to $`\mathcal E^*\tim
 
 ## 3. Analytic comparison family
 
-With (5) in place of the weak inverse of Note M1, repeat its §§2–4. We specify the inputs so this does not use a maximum assumption. The strong space has contact representative
+With (5) in place of the weak inverse of Note [M1](M1-Moving.md), repeat its §§2–4. We specify the inputs so this does not use a maximum assumption. The strong space has contact representative
 $$
          v_c=-Y_n\cdot\nabla_x p_c+r^a U_n(\theta)+r^{a+1/2} V_n ,
 $$
-where $`Y_n\perp n`$, $`U_n`$ consists of degrees zero and two, and $`V_n`$ is in cylinder $`H^s`$ with fixed integer $`s>m/2+6`$, using ordinary $`H^s`$ on the core. The first target space is the free Euler density with the same core order reduced by four, and density $`r^{1/2}H^{s-4}`$ against $`d\tau\,d\theta`$ at each end. The unrestricted improvement from the weak solution to these spaces in M1 §2 uses the base expansion in Note J1, the indicial factorization of Note K1 §2 and compact free support of the moments. In particular the entire translation term solves the linearized equation on the tail, since the free equation in the chart is autonomous, and is removed on crossing rate $`h-1`$. Only degrees zero and two occur next at $`h`$ before $`h+1/2`$. The signs of the bounded part of the quadratic form play no role after the weak solution has been obtained.
+where $`Y_n\perp n`$, $`U_n`$ consists of degrees zero and two, and $`V_n`$ is in cylinder $`H^s`$ with fixed integer $`s>m/2+6`$, using ordinary $`H^s`$ on the core. The first target space is the free Euler density with the same core order reduced by four, and density $`r^{1/2}H^{s-4}`$ against $`d\tau\,d\theta`$ at each end. The unrestricted improvement from the weak solution to these spaces in M1 §2 uses the base expansion in Note [J1](J1-Stationary.md), the indicial factorization of Note [K1](K1-Coefficients.md) §2 and compact free support of the moments. In particular the entire translation term solves the linearized equation on the tail, since the free equation in the chart is autonomous, and is removed on crossing rate $`h-1`$. Only degrees zero and two occur next at $`h`$ before $`h+1/2`$. The signs of the bounded part of the quadratic form play no role after the weak solution has been obtained.
 
 Thus the same derivative (5) on the strong spaces is invertible, with the dimension of the multiplier and moment spaces now $`i+j`$. The implicit construction of M1 §3 solves the free equation with source $`\ell^*\xi`$ and moments $`k`$, using moving coordinates equal to translation near the contacts and the identity on the moment supports. It gives the stated analytic regularity and a family of feasible gauges, in the coordinates $`Z_n=n+y_n`$, $`y_n\perp n`$, of the form
 $$
@@ -123,7 +123,7 @@ $$
          \int r^{2-m}|B_1|\le C s_0,\qquad
                           w(Z_n)=O(s_0^2).
 $$
-Thus on a subsequence $`v\to v_*`$ strongly in $`L^2`$, with $`\|v_*\|_2=1,\ \ell(v_*)=0,\ v_*\in\mathcal E`$, and $`B_2\rightharpoonup A_{v_*}`$ weakly in $`L^2`$ on compact free patches. To specify why this step applies, integration by parts gives a uniform $`H^1`$ bound, since the large Hessian term costs $`O(\eta)`$ against $`v`$. In the moving charts the value at zero is $`O(s_0)`$, and $`v(Z_n+x)\ge-C|x|^a/s_0`$. In the dyadic affine approximation of M1 §5 and Note U1 §3 these estimates bound the mean slope at scale $`R\asymp\sqrt{s_0}`$ by
+Thus on a subsequence $`v\to v_*`$ strongly in $`L^2`$, with $`\|v_*\|_2=1,\ \ell(v_*)=0,\ v_*\in\mathcal E`$, and $`B_2\rightharpoonup A_{v_*}`$ weakly in $`L^2`$ on compact free patches. To specify why this step applies, integration by parts gives a uniform $`H^1`$ bound, since the large Hessian term costs $`O(\eta)`$ against $`v`$. In the moving charts the value at zero is $`O(s_0)`$, and $`v(Z_n+x)\ge-C|x|^a/s_0`$. In the dyadic affine approximation of M1 §5 and Note [U1](U1-StabilityAll.md) §3 these estimates bound the mean slope at scale $`R\asymp\sqrt{s_0}`$ by
 $`C(R^{h-1}+s_0/R+R^{a-1}/s_0)=o(1)`$. They eliminate both the constant and linear traces of the limit. The resulting scaled $`L^2`$ Poincaré estimates on overlapping annuli give the full energy condition as there. This uses only the displayed bounds and the obstacle, without a sign assumption on the full $`Q`$.
 
 Divide (7) by $`s_0^2`$. The first integral on the second line converges before its minus sign to $`\int u''(p)v_*^2 f_p`$ by strong convergence. In the next integral replace $`f_q-f_P`$ by $`DF(A_P)[A_w]`$, with normalized error $`O(\eta\mathcal B/s_0^2)=o(1)`$ since their difference is the first tangent gap up to sign and that gap is bounded above too by $`C f_P\min(|X|^2,|X|)`$. The last two integrals thus both tend before the minus sign to
@@ -163,7 +163,7 @@ by (2) and Taylor expansion. All nearby bodies have a common inner ball, so thei
 
 ## 6. Compact families and critical values
 
-All stationary bodies for walls tending to $`K`$ approach $`\mathcal S(0)`$ and have areas converging along converging body subsequences. Indeed Note MP1 §4's compactness argument applies unchanged to the varying walls. In its notation Note AF4 §2 gives $`c_\nu/(1-\beta)-K(z)/d\subseteq M_z`$, ensuring a uniform inradius. Along a converging subsequence use a common interior origin for the tail. The self-stationary class of Note AF3 is closed at full-dimensional limits, its area is continuous and its support pressures converge weakly. Since $`h_{K(z)}\to h_K`$ uniformly, $`\int(h_{K(z)}-h_{M_z})\,d\lambda_{M_z}=0`$ passes to the limit. The limit is stationary in $`K`$ by AF3 F7. It contains zero in its interior by Note J1, so our common gauge coordinates apply for all small $`z`$.
+All stationary bodies for walls tending to $`K`$ approach $`\mathcal S(0)`$ and have areas converging along converging body subsequences. Indeed Note [MP1](MP1-MountainPass.md) §4's compactness argument applies unchanged to the varying walls. In its notation Note [AF4](AF4-RegularContacts.md) §2 gives $`c_\nu/(1-\beta)-K(z)/d\subseteq M_z`$, ensuring a uniform inradius. Along a converging subsequence use a common interior origin for the tail. The self-stationary class of Note [AF3](AF3-FlowStationarity.md) is closed at full-dimensional limits, its area is continuous and its support pressures converge weakly. Since $`h_{K(z)}\to h_K`$ uniformly, $`\int(h_{K(z)}-h_{M_z})\,d\lambda_{M_z}=0`$ passes to the limit. The limit is stationary in $`K`$ by AF3 F7. It contains zero in its interior by Note [J1](J1-Stationary.md), so our common gauge coordinates apply for all small $`z`$.
 
 Take closed parameter balls with open enlargements within each chart, and body neighborhoods small enough to have moments inside the parameter balls. Finitely many such neighborhoods cover $`\mathcal S(0)`$ by compactness, hence all $`\mathcal S(z)`$ for small $`z`$. By J2 the critical parameters in these balls map onto the full stationary family. On the compact product with a closed small wall-parameter ball each critical set $`\nabla_k V=0`$ is semianalytic. By Bierstone–Milman Theorem 3.14 its fibers at fixed $`z`$ have uniformly bounded numbers of connected components. Their continuous images give the component bound for the stationary bodies. At fixed $`z`$, the area is locally constant on the critical set by the analytic gradient inequality of Bierstone–Milman Proposition 6.8 applied to $`V(\cdot,z)`$ minus its value at a critical point. Thus there are uniformly finitely many values. Continuity of area on the stationary family gives constancy on each of its components.
 
@@ -184,7 +184,7 @@ For an empty parameter list or constant $`V_0`$ this difference is zero directly
 
 ## 7. Versions and scope
 
-* Note J1, J1–2 on the original symmetric wall. Note B1, §§2–4 for the energy and reflection calculations. Note K1, §2 for the indicial factorization.
-* Note M1, §§2–4 after replacing the weak isomorphism by (5), and the estimates in §5 under the bounds explicitly checked here. Note U1, §§2–6 for the zero-trace, weak pairing, smoothing and Green estimates. Global optimality from those manuscripts is not assumed for the reference. In particular (4) has no asserted sign on the full space.
-* Note AF3, F7–8. Note AF4, §2. Note MP1, §4 compactness. No use of its inactive-wall hypothesis in M3.
+* Note [J1](J1-Stationary.md), J1–2 on the original symmetric wall. Note [B1](B1-AnalyticAll.md), §§2–4 for the energy and reflection calculations. Note [K1](K1-Coefficients.md), §2 for the indicial factorization.
+* Note [M1](M1-Moving.md), §§2–4 after replacing the weak isomorphism by (5), and the estimates in §5 under the bounds explicitly checked here. Note [U1](U1-StabilityAll.md), §§2–6 for the zero-trace, weak pairing, smoothing and Green estimates. Global optimality from those manuscripts is not assumed for the reference. In particular (4) has no asserted sign on the full space.
+* Note [AF3](AF3-FlowStationarity.md), F7–8. Note [AF4](AF4-RegularContacts.md), §2. Note [MP1](MP1-MountainPass.md), §4 compactness. No use of its inactive-wall hypothesis in M3.
 * [Bierstone and Milman, Semianalytic and subanalytic sets](https://www.numdam.org/item/10.1007/BF02699126.pdf), Theorem 3.14 and Proposition 6.8. The area formula with varying $`z`$ controls all critical values that occur, without predicting how many survive.

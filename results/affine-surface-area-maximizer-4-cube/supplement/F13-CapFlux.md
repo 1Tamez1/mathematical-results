@@ -2,21 +2,21 @@
 
 ## 1. Statements
 
-Use the original $`[-1,1]^4`$, generalized affine area $`\Omega`$, zero volume coefficient. The reference $`M`$ is first-order stationary as in Note J1 (1). The target $`N`$ is **any** unconditional convex body with unit axial intercepts. This includes either order of every possible pair of global maximizers, by Note J1 and J2. Use the fixed shift $`a=1/7`$ and set
+Use the original $`[-1,1]^4`$, generalized affine area $`\Omega`$, zero volume coefficient. The reference $`M`$ is first-order stationary as in Note [J1](J1-Stationary.md) (1). The target $`N`$ is **any** unconditional convex body with unit axial intercepts. This includes either order of every possible pair of global maximizers, by Note [J1](J1-Stationary.md) and J2. Use the fixed shift $`a=1/7`$ and set
 $$
   \alpha=4/5,\quad \beta=1/5,\quad b=3/5,\quad k=4b,\qquad
   \delta=\beta-ba=4/35,\quad \mu=1-2\delta=27/35,\quad \sigma=\delta/\mu=4/27 .
 $$
 
-**F1.** There is an explicit divergence correction to Note F12 (2), given in (3)–(4) below. It preserves the exact integral comparison even for a rough target. The adjusted upper tangent test is still affine in the target Hessian before comparison with the determinant product. Thus the scalar elimination of Note F12 §4 applies with updated affine coefficients.
+**F1.** There is an explicit divergence correction to Note [F12](F12-WeightTest.md) (2), given in (3)–(4) below. It preserves the exact integral comparison even for a rough target. The adjusted upper tangent test is still affine in the target Hessian before comparison with the determinant product. Thus the scalar elimination of Note [F12](F12-WeightTest.md) §4 applies with updated affine coefficients.
 
-**F2.** On sufficiently small reference vertex neighborhoods, the corrected upper tangent dominates for *all* these targets, with the quantitative remainder (6). The constants are uniform. No closeness, two-sided weight ratio bounds, target pressure equation or leading asymptotic agreement is assumed. The proof covers all matrices in the closed target interval at each admissible weight. This removes the obstruction in Note F11 F3 there. The uncorrected upper tangent can fail even at realizable smooth data with the full cube symmetry.
+**F2.** On sufficiently small reference vertex neighborhoods, the corrected upper tangent dominates for *all* these targets, with the quantitative remainder (6). The constants are uniform. No closeness, two-sided weight ratio bounds, target pressure equation or leading asymptotic agreement is assumed. The proof covers all matrices in the closed target interval at each admissible weight. This removes the obstruction in Note [F11](F11-ShiftedDual.md) F3 there. The uncorrected upper tangent can fail even at realizable smooth data with the full cube symmetry.
 
-**F3.** To certify a unique global maximizer it suffices to find one such $`M`$ for which the corrected upper tangent dominates at every remaining pair of weights allowed by Note F12 (10), for the full target matrix interval. One may add a further divergence with the properties specified in §6. The test on the remaining region, including the transition of the cutoff, is open. The correction gives no sign for that transition by itself.
+**F3.** To certify a unique global maximizer it suffices to find one such $`M`$ for which the corrected upper tangent dominates at every remaining pair of weights allowed by Note [F12](F12-WeightTest.md) (10), for the full target matrix interval. One may add a further divergence with the properties specified in §6. The test on the remaining region, including the transition of the cutoff, is open. The correction gives no sign for that transition by itself.
 
 ## 2. Integral and flux
 
-Use the open probability simplex of four weights $`w`$, with $`u=(w_1,w_2,w_3)`$, $`x=u-e/4,\ e=(1,1,1)^t`$. Recall the chart of Note F12 §§2–3,
+Use the open probability simplex of four weights $`w`$, with $`u=(w_1,w_2,w_3)`$, $`x=u-e/4,\ e=(1,1,1)^t`$. Recall the chart of Note [F12](F12-WeightTest.md) §§2–3,
 $$
  \begin{split}
  F&=\max_{X\in M,\ X_i>0}\sum_i w_i\log X_i,\quad
@@ -62,7 +62,7 @@ $$
        \Omega(M)-\Omega(N)=16\int_{\mathbb R^3}\bar v\Phi(z)G_\tau\,dp .     \tag{4}
 $$
 
-To prove (4), the product rule applies locally a.e. by local $`C^{1,1}`$ regularity of $`\bar\psi`$. Both the vector in (3) and its divergence are integrable. Indeed $`|K|+d|K'|\le C(1+d)`$, $`L_{ss}/s,\bar L_{ss}/\bar s\le 1/a`$ by the matrix intervals, and $`\partial_e\log\Phi`$ is bounded on this cap by §3. Also $`\bar v/v`$ is bounded, $`v\Phi\,dp`$ is proportional to the reference area law and $`1+d\le 1+\sum_i\bar w_i/w_i`$ is integrable against it by Note F12 §3. Integrating with smooth cutoffs on balls increasing to the whole space gives zero integral for the divergence. At fixed reference and paired weights, the addition is affine in $`\bar L`$, proving F1 by the calculation in Note F12 §4.
+To prove (4), the product rule applies locally a.e. by local $`C^{1,1}`$ regularity of $`\bar\psi`$. Both the vector in (3) and its divergence are integrable. Indeed $`|K|+d|K'|\le C(1+d)`$, $`L_{ss}/s,\bar L_{ss}/\bar s\le 1/a`$ by the matrix intervals, and $`\partial_e\log\Phi`$ is bounded on this cap by §3. Also $`\bar v/v`$ is bounded, $`v\Phi\,dp`$ is proportional to the reference area law and $`1+d\le 1+\sum_i\bar w_i/w_i`$ is integrable against it by Note [F12](F12-WeightTest.md) §3. Integrating with smooth cutoffs on balls increasing to the whole space gives zero integral for the divergence. At fixed reference and paired weights, the addition is affine in $`\bar L`$, proving F1 by the calculation in Note [F12](F12-WeightTest.md) §4.
 
 ## 3. Uniform reduction at a vertex
 
@@ -96,10 +96,10 @@ $$
       \bar L_{ss}/\bar s=(1-\bar s) l(q),\qquad q=\bar n^t Y\bar n .
  \end{split}                                                            \tag{7}
 $$
-Indeed $`T=J^{1/2}S_0 F''S_0 J^{1/2}`$. Use Note F11 (10)–(11), with the angular estimates in Note F10 §2. Multiplying $`L^\#`$ by the normalized radial vector gives the formula for $`L_{ss}`$. In the equation $`L^{-1}Le=e`$ use (11) there with $`|Le|=O(s)`$, giving the coordinate estimates for $`Le`$. In detail,
+Indeed $`T=J^{1/2}S_0 F''S_0 J^{1/2}`$. Use Note [F11](F11-ShiftedDual.md) (10)–(11), with the angular estimates in Note [F10](F10-RayPressure.md) §2. Multiplying $`L^\#`$ by the normalized radial vector gives the formula for $`L_{ss}`$. In the equation $`L^{-1}Le=e`$ use (11) there with $`|Le|=O(s)`$, giving the coordinate estimates for $`Le`$. In detail,
 $`(a+1/2)(Le)_i/u_i=1+(5/18)L_{ss}/s+O(s^{2/9})`$.
 
-For $`f(q)=q^\beta(1-q)^\alpha,\ \mathfrak f(Y)=\det f(Y)`$ one has $`\Phi=\mathrm{const}_a(\det P)^\delta\mathfrak f(\Pi)`$ by (1). Along $`\partial_e`$ the derivatives of $`\log u_i`$ are the displayed coordinate estimates, that of $`\log w_4`$ is $`O(s)`$, and those of $`\log y_i`$ are $`O(s^{2/9})`$. In particular $`\partial_e T=O(s^{2/9})`$. To see the error control up to the sides, the remainder in $`S_0 F''S_0`$ is a matrix with entries $`\sqrt{y_i y_j}\,O_*(s^{2/9})`$ by F11 (11) after subtracting $`aH''`$. The stars allow $`s\partial_s`$ and angular derivatives. The derivative of the root factors is controlled by the logarithmic estimates. Thus $`\partial_e\log\Phi=3\delta l_r+O(s^{2/9})`$, since $`\det P=\prod_i w_i`$. Also $`\bar s=O(s^{(a+2/9)/(1+a)})`$ by Note F12 (4), and $`3\delta l_r+3k/4=l_r`$. The last identity of (7) follows by (5).
+For $`f(q)=q^\beta(1-q)^\alpha,\ \mathfrak f(Y)=\det f(Y)`$ one has $`\Phi=\mathrm{const}_a(\det P)^\delta\mathfrak f(\Pi)`$ by (1). Along $`\partial_e`$ the derivatives of $`\log u_i`$ are the displayed coordinate estimates, that of $`\log w_4`$ is $`O(s)`$, and those of $`\log y_i`$ are $`O(s^{2/9})`$. In particular $`\partial_e T=O(s^{2/9})`$. To see the error control up to the sides, the remainder in $`S_0 F''S_0`$ is a matrix with entries $`\sqrt{y_i y_j}\,O_*(s^{2/9})`$ by [F11](F11-ShiftedDual.md) (11) after subtracting $`aH''`$. The stars allow $`s\partial_s`$ and angular derivatives. The derivative of the root factors is controlled by the logarithmic estimates. Thus $`\partial_e\log\Phi=3\delta l_r+O(s^{2/9})`$, since $`\det P=\prod_i w_i`$. Also $`\bar s=O(s^{(a+2/9)/(1+a)})`$ by Note [F12](F12-WeightTest.md) (4), and $`3\delta l_r+3k/4=l_r`$. The last identity of (7) follows by (5).
 
 Define the model, with the same $`n,X,Y,d,q`$, by
 $$
@@ -115,7 +115,7 @@ $$
 $$
 Moreover the difference tends to zero in $`C^2`$ in the independent variables $`X,Y`$ on a fixed small neighborhood of $`I,\Pi_0`$, uniformly in $`n`$ and $`M`$.
 
-Indeed Note F12 (6) gives the uncorrected affine part as
+Indeed Note [F12](F12-WeightTest.md) (6) gives the uncorrected affine part as
 $$
       1-3\delta+Q(T):\bar P^\#+R(T):\bar L^\#
                        +(Q(T)-kR(T))[Z,Z],\qquad Z=A(\bar u-u).
@@ -165,7 +165,7 @@ Finally $`H_1\ge c_1\operatorname{tr}X`$ for $`\operatorname{tr}X`$ sufficiently
 
 ## 5. Strict margin and transfer
 
-There is a uniform quadratic lower bound for $`H_0`$ near $`I,\Pi_0`$. Indeed in independent matrix variables $`X`$ and $`D=X^{1/2}l(Y)X^{1/2}`$, this is exactly the normalized tangent gap of the function (1) of $`P,L`$ treated as independent, at $`P=I,L=l(\Pi_0)`$. The Hessian calculation Note F11 (15) applies with $`Z=0`$ and arbitrary symmetric increments of both matrices. In fact the first line and the negative square there are the two log determinant derivatives with the affine matrix arguments. The completion in F11 §4 uses no constraint on the increment of $`P`$. Here all $`t_i`$ lie in $`[11/50,51/100]`$, so $`B_{ij}\ge3/100`$, $`\gamma>0`$ there and after elimination of the $`L`$ increment at least $`5/8`$ of the positive diagonal part remains. With zero $`P`$ increment the $`L`$ part is positive definite by $`\gamma>0`$. This proves strict positivity of the gap Hessian. The change from $`X,Y`$ to $`X,D`$ is locally invertible and smooth. The value and first derivatives vanish at equality. Compactness in $`n`$ proves the stated uniform bound.
+There is a uniform quadratic lower bound for $`H_0`$ near $`I,\Pi_0`$. Indeed in independent matrix variables $`X`$ and $`D=X^{1/2}l(Y)X^{1/2}`$, this is exactly the normalized tangent gap of the function (1) of $`P,L`$ treated as independent, at $`P=I,L=l(\Pi_0)`$. The Hessian calculation Note [F11](F11-ShiftedDual.md) (15) applies with $`Z=0`$ and arbitrary symmetric increments of both matrices. In fact the first line and the negative square there are the two log determinant derivatives with the affine matrix arguments. The completion in [F11](F11-ShiftedDual.md) §4 uses no constraint on the increment of $`P`$. Here all $`t_i`$ lie in $`[11/50,51/100]`$, so $`B_{ij}\ge3/100`$, $`\gamma>0`$ there and after elimination of the $`L`$ increment at least $`5/8`$ of the positive diagonal part remains. With zero $`P`$ increment the $`L`$ part is positive definite by $`\gamma>0`$. This proves strict positivity of the gap Hessian. The change from $`X,Y`$ to $`X,D`$ is locally invertible and smooth. The value and first derivatives vanish at equality. Compactness in $`n`$ proves the stated uniform bound.
 
 For $`0<\tau<1`$, $`H_\tau=(1-\tau)H_0+\tau H_1`$. Near equality this is bounded below by the preceding quadratic times $`1-\tau`$. At large trace, the linear bound of §4 persists for $`\tau`$ sufficiently close to one since $`|H_1-H_0|\le C(1+\operatorname{tr}X)`$. On the remaining compact set outside the fixed equality neighborhood $`H_1`$ is strictly positive uniformly by §4, and the same holds for $`H_\tau`$ sufficiently close to $`H_1`$. Fix one such $`\tau<1`$.
 
@@ -187,19 +187,19 @@ $$
 $$
 with $`V_*`$ smooth, compactly supported in the remaining open $`p`$-region uniformly in $`\bar x`$, smooth through the closed target simplex. The integral of the addition vanishes, and at fixed weights the addition is again affine in $`\bar L`$. More generally only zero integral for all the tested bodies, no change on the inner caps and affinity in $`\bar L`$ are used here for such a replacement.
 
-A global maximizer exists by compactness and upper semicontinuity as in Note MP1 §2, with positive area by the inscribed ball. For any global maximizer $`N`$, the weights obey the constraints in (14) by Note F12 F3. The hyperplanes of tied entries are null. Thus (4), (6), and (14) imply $`\Omega(M)\ge\Omega(N)`$, hence equality. On each inner cap $`\bar x=x`$ a.e. and so everywhere by continuity. The two dual potentials are analytic on $`\mathbb R^3`$ by Note F11 §2 applied to both stationary bodies. Thus their gradients coincide everywhere. The constant difference is zero by the vertex values under duality, and the log supports determine the bodies by Note Q4 §2. This gives F3. Equivalently a tie forces a strict failure in the remaining region for every stationary reference and every such correction, using a distinct maximizing target.
+A global maximizer exists by compactness and upper semicontinuity as in Note [MP1](MP1-MountainPass.md) §2, with positive area by the inscribed ball. For any global maximizer $`N`$, the weights obey the constraints in (14) by Note [F12](F12-WeightTest.md) F3. The hyperplanes of tied entries are null. Thus (4), (6), and (14) imply $`\Omega(M)\ge\Omega(N)`$, hence equality. On each inner cap $`\bar x=x`$ a.e. and so everywhere by continuity. The two dual potentials are analytic on $`\mathbb R^3`$ by Note [F11](F11-ShiftedDual.md) §2 applied to both stationary bodies. Thus their gradients coincide everywhere. The constant difference is zero by the vertex values under duality, and the log supports determine the bodies by Note [Q4](Q4-SimplexEntropy.md) §2. This gives F3. Equivalently a tie forces a strict failure in the remaining region for every stationary reference and every such correction, using a distinct maximizing target.
 
 The restriction to the remaining region is material. Cutting off (3) introduces $`\chi' L_{ss} K`$, which can have the wrong sign. No estimate here settles (14), or the weaker comparison limited to actual paired maximizing targets.
 
 ## 7. Inputs and scope
 
-* Note F12, §§1–4 and (10). Rough comparison with a J1 reference, cap weight bounds, integrability, matrix interval and scalar test, target weight constraints.
-* Note F11, §§1–4 and F3. Stationary chart, uniform expansions including derivatives, strict independent matrix Hessian via (15), and the obstruction for the uncorrected comparison.
-* Note F10, §2 (9)–(10). Angular error estimates as extended to stationary bodies in Note F11 §2.
-* Note J1, (1) and J1–2. Original cube stationary class, symmetry and contacts.
-* Note J2, §§5–6. Stationary coverage.
-* Note Q4, §§2–3. Log supports and interior matrix bounds.
+* Note [F12](F12-WeightTest.md), §§1–4 and (10). Rough comparison with a J1 reference, cap weight bounds, integrability, matrix interval and scalar test, target weight constraints.
+* Note [F11](F11-ShiftedDual.md), §§1–4 and F3. Stationary chart, uniform expansions including derivatives, strict independent matrix Hessian via (15), and the obstruction for the uncorrected comparison.
+* Note [F10](F10-RayPressure.md), §2 (9)–(10). Angular error estimates as extended to stationary bodies in Note [F11](F11-ShiftedDual.md) §2.
+* Note [J1](J1-Stationary.md), (1) and J1–2. Original cube stationary class, symmetry and contacts.
+* Note [J2](J2-Critical.md), §§5–6. Stationary coverage.
+* Note [Q4](Q4-SimplexEntropy.md), §§2–3. Log supports and interior matrix bounds.
 
-* Note MP1, §2 first paragraph. Existence for the compact cube with zero volume coefficient.
+* Note [MP1](MP1-MountainPass.md), §2 first paragraph. Existence for the compact cube with zero volume coefficient.
 
 All inequalities are analytic. The constants for sufficiently small cap size and closeness of $`\tau`$ to one are existential. There is no assertion of a global sign, uniqueness or a stationary counterexample.

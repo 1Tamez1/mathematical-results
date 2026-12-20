@@ -1,6 +1,6 @@
 # Note LatticeLocal. Local pressure for all lattice polytopes
 
-This is a local counting result for lattice vertex sets of arbitrary polytopes, with no central symmetry or zonotope constraint. It supplies the common constant needed for comparison with the enclosed affine-area law. The local paraboloid, support tests and separated tiling are adapted from Note Local (L2)–(L3). That file treats continuous labelled volume. Its replication map need not preserve a lattice. Here we count unlabelled sets and use equidistribution of rescaled lattices in both directions of the proof.
+This is a local counting result for lattice vertex sets of arbitrary polytopes, with no central symmetry or zonotope constraint. It supplies the common constant needed for comparison with the enclosed affine-area law. The local paraboloid, support tests and separated tiling are adapted from Note [Local](Local.md) (L2)–(L3). That file treats continuous labelled volume. Its replication map need not preserve a lattice. Here we count unlabelled sets and use equidistribution of rescaled lattices in both directions of the proof.
 
 ## 1. Statement
 

@@ -146,4 +146,4 @@ Consequently $`|v|/(2R)\le 28\eta/r+8\delta`$, using $`(1+x)^3\le1+7x`$ on $`[0,
 
 **Reproduce and test.** Check the mixed second-form entry is zero in (U4), use precisely the same *relative* height in the two sections, and apply the equal-width argument again to Q in **all** directions. Using ordinary Minkowski addition in place of Q discards (U4). Approximating arbitrary bodies by polytopes would give a vacuous lower bound in (U3). The proof is analytic. The links below are prior inputs or explicitly separated consequences.
 
-Inputs: Note Compactness, Note Rigidity, Note LatticeGlobal.
+Inputs: Note [Compactness](Compactness.md), Note [Rigidity](Rigidity.md), Note [LatticeGlobal](LatticeGlobal.md).

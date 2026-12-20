@@ -2,7 +2,7 @@
 
 ## 1. Statements
 
-Take a cube or regular simplex $`K`$ of inradius one centered at zero in dimension $`d=m+1\ge4`$, with unit facet normals $`E`$ and full symmetry group $`G`$. Write $`A(H)`$ for maximum generalized affine area $`\Omega`$ over all compact convex subsets of a convex body $`H`$, including thin sets with value zero. Let $`M`$ be stationary in $`K`$ as in Note J1 (1). Put $`p=p_M,\ A_0=\Omega(M)`$. In the Note J2 chart use the fixed original wall, with
+Take a cube or regular simplex $`K`$ of inradius one centered at zero in dimension $`d=m+1\ge4`$, with unit facet normals $`E`$ and full symmetry group $`G`$. Write $`A(H)`$ for maximum generalized affine area $`\Omega`$ over all compact convex subsets of a convex body $`H`$, including thin sets with value zero. Let $`M`$ be stationary in $`K`$ as in Note [J1](J1-Stationary.md) (1). Put $`p=p_M,\ A_0=\Omega(M)`$. In the Note [J2](J2-Critical.md) chart use the fixed original wall, with
 $$
  P(k)=P(k,0),\quad M(k)=\{P(k)\le1\},\quad
  \ell(P(k)-p)=k,\quad V(k)=\Omega(M(k)),\quad
@@ -63,7 +63,7 @@ These tests do not exhibit a stationary body with positive index, failure of eit
 
 ## 2. Analytic comparison and weighted estimates
 
-Set $`a=m^2/2,\ \beta=1/(m+2),\ A_q=\nabla^2_S q+q I,\ F(A)=(\det A)^\beta`$. Use ordinary spherical area $`d\omega`$. Then $`J(q)=\int q^{-m}F((A_q)_{\rm ac})\,d\omega`$. By Note J2 J1–2 and §§3–4 and the expansion Note M1 (1) at the fixed wall, all $`P(k)`$ are feasible in $`K`$, invariant, and the contact rays are fixed by the stabilizers at $`n\in E`$. In the chart $`n+x,\ x\perp n,\ r=|x|`$ one has
+Set $`a=m^2/2,\ \beta=1/(m+2),\ A_q=\nabla^2_S q+q I,\ F(A)=(\det A)^\beta`$. Use ordinary spherical area $`d\omega`$. Then $`J(q)=\int q^{-m}F((A_q)_{\rm ac})\,d\omega`$. By Note [J2](J2-Critical.md) J1–2 and §§3–4 and the expansion Note [M1](M1-Moving.md) (1) at the fixed wall, all $`P(k)`$ are feasible in $`K`$, invariant, and the contact rays are fixed by the stabilizers at $`n\in E`$. In the chart $`n+x,\ x\perp n,\ r=|x|`$ one has
 $$
  \begin{split}
  P(k)_c&=1+C(k)r^a+r^{a+1/2} V_{k,n},\\
@@ -84,12 +84,12 @@ $$
                  \Delta_S w=B\,d\omega+\mu,\quad
           \|B\|_2\le C\sqrt D,\qquad \|\mu\|_{\rm TV}\le C D.              \tag{6}
 $$
-The first is Note J2 (2). For the second, the tangent-gap estimate Note U1 (6)–(7) applies to $`P(k)`$ by (4) and (5) with $`\ell(w)=0`$, before using any sign of the original Hessian. Thus for smooth $`q`$ with $`A_q>0`$,
+The first is Note [J2](J2-Critical.md) (2). For the second, the tangent-gap estimate Note [U1](U1-StabilityAll.md) (6)–(7) applies to $`P(k)`$ by (4) and (5) with $`\ell(w)=0`$, before using any sign of the original Hessian. Thus for smooth $`q`$ with $`A_q>0`$,
 $$
  \int F(A_{P(k)})\min(|X|^2,|X|)\le C(D+\|w\|_2^2)\le C'D,\qquad
                 X=A_{P(k)}^{-1/2}A_w A_{P(k)}^{-1/2}.
 $$
-The pieces $`|X|\le1,\ |X|>1`$ give $`L^2,L^1`$ bounds on $`A_w`$ with weights $`r^{4-m-a},r^{2-m}`$ respectively by (4) and $`F(A_{P(k)})\asymp r^{a-m}`$. Both weights are bounded below. Take the trace and subtract $`mw`$. For rough gauges use the smooth approximations from above of Note J2 §5 with convergence of areas, matched parameters and uniform convergence. Weak compactness in $`L^2`$ and weak star compactness for measures give (6).
+The pieces $`|X|\le1,\ |X|>1`$ give $`L^2,L^1`$ bounds on $`A_w`$ with weights $`r^{4-m-a},r^{2-m}`$ respectively by (4) and $`F(A_{P(k)})\asymp r^{a-m}`$. Both weights are bounded below. Take the trace and subtract $`mw`$. For rough gauges use the smooth approximations from above of Note [J2](J2-Critical.md) §5 with convergence of areas, matched parameters and uniform convergence. Weak compactness in $`L^2`$ and weak star compactness for measures give (6).
 
 ## 3. From finitely many inequalities to a sign estimate
 
@@ -111,7 +111,7 @@ Apply (7) with $`g=P(k)-p,\ s=t,\ f=q-p,\ b=0`$. Indeed the facets imply $`q(z)\
 $$
                         \int f_-\,d\omega\ge c t.                         \tag{8}
 $$
-By Note X1 (2) at $`p`$, the two $`L^2`$ sign fractions are bounded below since $`q\ne p`$ and $`J(q)\ge J(p)`$. Also $`\|f\|_2\ge c t`$ by the moment densities, and $`\|f/t\|_{H^1}\le C`$ by (6). Compactness in $`L^2`$ proves (8) by contradiction.
+By Note [X1](X1-Transverse.md) (2) at $`p`$, the two $`L^2`$ sign fractions are bounded below since $`q\ne p`$ and $`J(q)\ge J(p)`$. Also $`\|f\|_2\ge c t`$ by the moment densities, and $`\|f/t\|_{H^1}\le C`$ by (6). Compactness in $`L^2`$ proves (8) by contradiction.
 
 Choose $`r=\min(\delta,\gamma\sqrt t)`$ for small fixed $`\gamma>0`$. In (7) the terms through $`\delta(s+\sqrt D)`$ can be made smaller than half the lower bound (8). Thus $`r<\delta`$. If the term containing $`\sqrt D`$ in the remaining pair is at least $`c't`$, then $`D\ge c''\delta^{-m}\Phi(t)`$ by the displayed choices of $`L_m`$ and $`\delta\le1`$. If the last term is at least $`c't`$, use $`tr^{m-2}\asymp t^{m/2}\ge\Phi(t)`$ for small $`t`$. This proves (3).
 
@@ -173,7 +173,7 @@ The quadratic remainder in area is bounded by the same last quantity. In fact al
 $$
  C R_0^{a-m}\left(w^2+R_0^{4-2a}|D^2 w|^2\right).
 $$
-Here one can use the affine-chart area formula of Note B1 §2, or its degree-one spherical transformation. At overlaps bound the square by a constant times the sum of squares. A summand contributes at most $`C R_0^a n\Phi(t)`$ after scaling and using (9). The core has the same estimate with scale one. This proves (2). If $`i>0`$, choose a unit vector $`e`$ with $`D^2V(0)[e,e]>0`$ and use (2) at scale $`u=L_0t,\ k=u e`$. Choose $`L_0>C_0`$ large enough for $`V(k)-A_0\ge c_1 u^2>2 C_1t^2`$. A facet count below a sufficiently small constant times $`t^2/\Phi(t)`$ contradicts the asserted upper cost, since $`u^2/\Phi(u)\asymp t^2/\Phi(t)`$. This proves X3.
+Here one can use the affine-chart area formula of Note [B1](B1-AnalyticAll.md) §2, or its degree-one spherical transformation. At overlaps bound the square by a constant times the sum of squares. A summand contributes at most $`C R_0^a n\Phi(t)`$ after scaling and using (9). The core has the same estimate with scale one. This proves (2). If $`i>0`$, choose a unit vector $`e`$ with $`D^2V(0)[e,e]>0`$ and use (2) at scale $`u=L_0t,\ k=u e`$. Choose $`L_0>C_0`$ large enough for $`V(k)-A_0\ge c_1 u^2>2 C_1t^2`$. A facet count below a sufficiently small constant times $`t^2/\Phi(t)`$ contradicts the asserted upper cost, since $`u^2/\Phi(u)\asymp t^2/\Phi(t)`$. This proves X3.
 
 ## 6. Deducing the criterion and rates
 
@@ -187,14 +187,14 @@ Take $`\delta=C_0 N^{-1/m}`$ with $`C_0`$ large enough that $`H_\delta`$ has at 
 
 ## 7. Inputs and limits
 
-* Note X1, X2 at the base for (8).
-* Note J2, analytic chart at all original stationary bodies and rough comparison.
-* Note M1, fixed-contact specialization of (1)–(2) as transferred in Note J2.
-* Note U1, tangent gaps and approximation.
-* Note J1, original contact geometry.
-* Note V1, §§2–4 as antecedent for finite cuts at a maximizer. Its maximality hypothesis is not imposed here.
-* Note B1, §2 for the local area formula.
-* Note M2, §5 for the graph method.
-* [Bierstone and Milman, Semianalytic and subanalytic sets, Publ. Math. IHÉS 67 (1988)](https://www.numdam.org/item/10.1007/BF02699126.pdf). Definition 3.1, Theorems 3.10 and 0.1. The proof in §6 uses the closed compact graph and the proper map, as in the parameter branch method of Note M2 §5.
+* Note [X1](X1-Transverse.md), X2 at the base for (8).
+* Note [J2](J2-Critical.md), analytic chart at all original stationary bodies and rough comparison.
+* Note [M1](M1-Moving.md), fixed-contact specialization of (1)–(2) as transferred in Note [J2](J2-Critical.md).
+* Note [U1](U1-StabilityAll.md), tangent gaps and approximation.
+* Note [J1](J1-Stationary.md), original contact geometry.
+* Note [V1](V1-SelectionAll.md), §§2–4 as antecedent for finite cuts at a maximizer. Its maximality hypothesis is not imposed here.
+* Note [B1](B1-AnalyticAll.md), §2 for the local area formula.
+* Note [M2](M2-Measurements.md), §5 for the graph method.
+* [Bierstone and Milman, Semianalytic and subanalytic sets, Publ. Math. IHÉS 67 (1988)](https://www.numdam.org/item/10.1007/BF02699126.pdf). Definition 3.1, Theorems 3.10 and 0.1. The proof in §6 uses the closed compact graph and the proper map, as in the parameter branch method of Note [M2](M2-Measurements.md) §5.
 
 At the boundary value $`\nu=m/2`$ in $`m>4`$ the test passes. In $`m=4`$ a quadratic gain fails it because of the logarithm. A count of planes without the self-uniqueness test cannot by itself guarantee selection of $`M`$. The kernel in §4 is only a comparison construction, with no assertion of a sharp leading constant in (1).

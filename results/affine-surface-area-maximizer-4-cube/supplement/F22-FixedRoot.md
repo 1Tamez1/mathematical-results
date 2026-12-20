@@ -2,7 +2,7 @@
 
 ## 1. Statement
 
-Consider the generalized affine area of compact convex subsets of $`K=[-1,1]^4`$, with zero volume coefficient. Take exactly the trial $`q`$ in Note F20 §2 and §8. Use Note F16 §§1–3, in particular its physical charts, $`N,\|\cdot\|_*`$ and the signed-permutation invariant class
+Consider the generalized affine area of compact convex subsets of $`K=[-1,1]^4`$, with zero volume coefficient. Take exactly the trial $`q`$ in Note [F20](F20-AxisEnd.md) §2 and §8. Use Note [F16](F16-TrialContinuation.md) §§1–3, in particular its physical charts, $`N,\|\cdot\|_*`$ and the signed-permutation invariant class
 $$
   \mathcal B=\{p=q+u:u\in\mathcal X_8,\ \|u\|_*\le d\},\qquad d=.001 .
 $$
@@ -14,7 +14,7 @@ $$
 $$
 for every $`p\in\mathcal B`$ and all invariant free tests, hence also for the invariant energy space. No pressure equation on $`p`$ is required.
 
-**F2.** There is exactly one body stationary in the sense of Note J1 (1) with gauge in $`\mathcal B`$. Writing its gauge as $`p_*`$, we have
+**F2.** There is exactly one body stationary in the sense of Note [J1](J1-Stationary.md) (1) with gauge in $`\mathcal B`$. Writing its gauge as $`p_*`$, we have
 $$
  \begin{split}
    N(p_*-q)&\le 1.287\cdot10^{-10},\\
@@ -37,7 +37,7 @@ Here is the structure of the proof. A change of radial curves gives a sufficient
 
 Use $`A=9/2,\ \lambda=9/4,\ \alpha=4/5,\ \beta=1/5,\ k=12/5,\ a=1/5,\ \delta=2/25`$. Write $`a_q=AC`$ for the leading trial parameter in F20. Take the positive physical sector with coordinate zero set to one and $`X_i\in(0,1)`$ for $`i=1,2,3`$. Other sectors and octants follow by symmetry. Use F20, F21 notation $`R=|X|,\ \theta=X/R,\ s=\rho^2,\ n_i=\sqrt{z_i},\ y_i=s z_i,\ P=s^\lambda,\ X_i=\sqrt{s}\,n_i\sqrt{L_i}/\sqrt{1-P}`$. In this paper $`P`$ is a scalar. Denote the covariance of weights in F17 by $`P_w`$. Write $`H=D^2_X q,\ \widehat H=R^{2-A}H,\ f=(\det\widehat H)^{1/5}`$.
 
-Keep $`n`$ fixed on each radial curve. Then $`0<s<s_*=(1+\max z_i)^{-1}\le3/4`$. By F20 (7) and F21 §3,
+Keep $`n`$ fixed on each radial curve. Then $`0<s<s_*=(1+\max z_i)^{-1}\le3/4`$. By [F20](F20-AxisEnd.md) (7) and [F21](F21-TrialCheck.md) §3,
 $$
  \begin{split}
   d\mu_q&=s^\lambda h(s,n)\,d\log s\,dn,\quad
@@ -48,9 +48,9 @@ $$
          \tfrac12(\eta_i^{-1}+\lambda P/(1-P)).
  \end{split}                                                             \tag{3}
 $$
-Here $`dn`$ is sphere area, $`U_0=R/\rho,\ J_0=dX/d(\sqrt{y_i})_i`$. Use $`g,\bar a,\mathfrak D,\eta_i`$ from F21 §§2–3. The velocity formula follows from $`F_i/F_i'=\sqrt{y_i}\eta_i`$.
+Here $`dn`$ is sphere area, $`U_0=R/\rho,\ J_0=dX/d(\sqrt{y_i})_i`$. Use $`g,\bar a,\mathfrak D,\eta_i`$ from [F21](F21-TrialCheck.md) §§2–3. The velocity formula follows from $`F_i/F_i'=\sqrt{y_i}\eta_i`$.
 
-Use F17 (3) at **$`q`$**, the solution for parameter zero in that paper. Take its $`\mathcal Q`$, the second derivative of F14 (5) at equality in independent weight and inverse Hessian changes $`\dot w,\dot L`$. Write $`H_1=-V\dot w'`$ for the vector called $`H`$ in F17 (3), where $`V=U+aP_w^{-1},\ L=V^{-1},\ U^{-1}=P_w+\operatorname{diag}(X)H\operatorname{diag}(X)/q`$. Put
+Use [F17](F17-RayCoercivity.md) (3) at **$`q`$**, the solution for parameter zero in that paper. Take its $`\mathcal Q`$, the second derivative of [F14](F14-PressureError.md) (5) at equality in independent weight and inverse Hessian changes $`\dot w,\dot L`$. Write $`H_1=-V\dot w'`$ for the vector called $`H`$ in [F17](F17-RayCoercivity.md) (3), where $`V=U+aP_w^{-1},\ L=V^{-1},\ U^{-1}=P_w+\operatorname{diag}(X)H\operatorname{diag}(X)/q`$. Put
 $$
   \Gamma=H_1^t U^{-1}(U^{-1}-P_w)^{-1}U^{-1} H_1,\qquad
   B=(v^t U^{-1}H_1/P)^2,\qquad D=H_1^t(U^{-1}-L)H_1 .
@@ -61,7 +61,7 @@ $$
           \mathcal Q\ \ge\ .135\,(\Gamma+B/8)
                      \qquad\text{for all }\dot w,\dot L.                 \tag{4}
 $$
-This uses a different $`B`$ from F17, with a different factor. In the forced-equation calculation of F17 §2 at parameter zero, put $`\zeta=\psi/q`$. For the changes induced by $`\psi`$, $`\Gamma=q(\nabla\zeta)^tH^{-1}\nabla\zeta`$, $`0\le D\le\Gamma`$, and $`B=(\partial_{\log s}\zeta/P)^2`$ by the logarithmic gradient identity there. For the upper bound on $`D`$ use $`0<U^{-1}-P_w\le U^{-1}`$.
+This uses a different $`B`$ from F17, with a different factor. In the forced-equation calculation of [F17](F17-RayCoercivity.md) §2 at parameter zero, put $`\zeta=\psi/q`$. For the changes induced by $`\psi`$, $`\Gamma=q(\nabla\zeta)^tH^{-1}\nabla\zeta`$, $`0\le D\le\Gamma`$, and $`B=(\partial_{\log s}\zeta/P)^2`$ by the logarithmic gradient identity there. For the upper bound on $`D`$ use $`0<U^{-1}-P_w\le U^{-1}`$.
 
 For a test zero near the pole apply Cauchy–Schwarz on the curve:
 $$
@@ -84,7 +84,7 @@ $$
  \quad E_q=-J''(q)[\psi,\psi].
  \end{split}
 $$
-In all integrals on the full sphere the eight sectors are counted once. The two identities F17 (7) and (8) at $`q`$ are
+In all integrals on the full sphere the eight sectors are counted once. The two identities [F17](F17-RayCoercivity.md) (7) and (8) at $`q`$ are
 $$
  E_q=\int\{\mathcal Q-r_q[(1+k)\zeta^2+D]\}\,d\mu_q
     = T_q-1.2(G+Z)-3\int r_q\zeta^2\,d\mu_q .                             \tag{6}
@@ -100,7 +100,7 @@ $$
  \sup\|\widehat H\|_{\rm op} q^{3/2}/\sqrt f
        \le 1.3^6/.029^2<5800.
 $$
-For the last inequality bound the largest eigenvalue by the determinant divided by the product of the other two. By F21 §3 the same supremum using $`\theta^t\widehat H\theta`$ in the numerator is at most $`3.021`$. With $`d\omega=d\log R\,d\theta,\ N=N(\psi)`$, radial Hardy as in F21 §3 gives
+For the last inequality bound the largest eigenvalue by the determinant divided by the product of the other two. By [F21](F21-TrialCheck.md) §3 the same supremum using $`\theta^t\widehat H\theta`$ in the numerator is at most $`3.021`$. With $`d\omega=d\log R\,d\theta,\ N=N(\psi)`$, radial Hardy as in [F21](F21-TrialCheck.md) §3 gives
 $$
        \|R^{-A/2}\psi\|_2\le1.08 N,\qquad
        \|R^{1-A/2}\nabla\psi\|_2\le106 N
@@ -112,7 +112,7 @@ $$
  R^{2A-4}\|\widehat H\|_{\rm op}(\theta^t\widehat H\theta)|D_q\psi|^2,
  \qquad (4/5)^2\cdot5800\cdot3.021<106^2 .
 $$
-Moreover $`R|\nabla\log q|\le3`$, since $`q\ge1`$ and every coordinate derivative has magnitude at most one by the unit intercepts. Use $`R^A |r_q|\le10^{-9}`$ by F20 (2) and F21 §2, including $`s>S`$. Since $`d\mu_q=q^{-3} f R^A d\omega,\ R\le\sqrt3`$, we get
+Moreover $`R|\nabla\log q|\le3`$, since $`q\ge1`$ and every coordinate derivative has magnitude at most one by the unit intercepts. Use $`R^A |r_q|\le10^{-9}`$ by [F20](F20-AxisEnd.md) (2) and [F21](F21-TrialCheck.md) §2, including $`s>S`$. Since $`d\mu_q=q^{-3} f R^A d\omega,\ R\le\sqrt3`$, we get
 $$
  \begin{split}
  \int |r_q|\zeta^2\,d\mu_q
@@ -126,7 +126,7 @@ In the second line use $`q\nabla\zeta=\nabla\psi-\psi\nabla\log q`$. This suffic
 
 ## 3. Transfer to every gauge in the enclosure
 
-Take $`p=q+u\in\mathcal B`$. Write $`Y=D_q\psi,\ B=I+D_q u,\ \ell=d\mu_p/d\mu_q`$ in this section. Then $`1-d\le p/q\le1+d`$ and $`(1-d)I\le B\le(1+d)I`$. By F16 (1)–(4)
+Take $`p=q+u\in\mathcal B`$. Write $`Y=D_q\psi,\ B=I+D_q u,\ \ell=d\mu_p/d\mu_q`$ in this section. Then $`1-d\le p/q\le1+d`$ and $`(1-d)I\le B\le(1+d)I`$. By [F16](F16-TrialContinuation.md) (1)–(4)
 $$
  \ell_-\le\ell\le\ell_+,\qquad
  \ell_-=(1+d)^{-3}(1-d)^{3/5}>.9964,\qquad
@@ -137,7 +137,7 @@ $$
          T_p\ge\ell_-(1-\sqrt{2.5}\,d/(1-d))^2 T_q\ge .993 T_q .
 $$
 
-For the remaining terms use F16 (6) directly. The eigenvalues of $`\ell(q/p)B^{-1}`$, and also $`\ell(q/p)^2`$, are in $`[1-.0057,1+.0057]`$, since the lower and upper bounds are $`\ell_-/(1+d)^2,\ell_+/(1-d)^2`$. Use the exact endpoints here, in particular $`(1+d)^3<(1.0057)^5(1-d)^{25}`$. Hence
+For the remaining terms use [F16](F16-TrialContinuation.md) (6) directly. The eigenvalues of $`\ell(q/p)B^{-1}`$, and also $`\ell(q/p)^2`$, are in $`[1-.0057,1+.0057]`$, since the lower and upper bounds are $`\ell_-/(1+d)^2,\ell_+/(1-d)^2`$. Use the exact endpoints here, in particular $`(1+d)^3<(1.0057)^5(1-d)^{25}`$. Hence
 $$
  \begin{split}
  E_p&\ge E_q-.007 T_q-.012\,N\sqrt Z-.0684 Z\\
@@ -149,17 +149,17 @@ $$
  E_p\ge \big(.093\cdot.08-.9\cdot.00061-.00045-10^{-7}\big)N^2
                                                      >.006N^2              \tag{9}
 $$
-for $`N>0`$. The left hand form extends continuously by F16 (6), by the trial energy bounds and by metric and density comparison. Thus F1 follows by density.
+for $`N>0`$. The left hand form extends continuously by [F16](F16-TrialContinuation.md) (6), by the trial energy bounds and by metric and density comparison. Thus F1 follows by density.
 
-By F21 F1–3 we now have all the hypotheses of F19 F2, with (1) for the first part of F16 (5). This gives a stationary gauge $`p_*\in\mathcal B`$, with stationarity among all competitors as in F16 §6. Apply (1) along straight segments in this convex class. Its differences lie in the invariant energy space. Along such segments differentiation of the area twice is valid by domination, since both the Hessian increments in the trial metric and the relative gauge increments are bounded, and the density is dominated by $`\ell_+ d\mu_q`$. The segments are feasible by F16 (3)–(4). The first derivative from $`p_*`$ toward any other member is nonpositive by stationarity, since the Hausdorff displacement is at most a constant times the parameter by the gauge bounds. This gives the last line of (2) and rules out any other stationary body there by interchanging endpoints.
+By [F21](F21-TrialCheck.md) F1–3 we now have all the hypotheses of [F19](F19-TrialTolerances.md) F2, with (1) for the first part of [F16](F16-TrialContinuation.md) (5). This gives a stationary gauge $`p_*\in\mathcal B`$, with stationarity among all competitors as in [F16](F16-TrialContinuation.md) §6. Apply (1) along straight segments in this convex class. Its differences lie in the invariant energy space. Along such segments differentiation of the area twice is valid by domination, since both the Hessian increments in the trial metric and the relative gauge increments are bounded, and the density is dominated by $`\ell_+ d\mu_q`$. The segments are feasible by [F16](F16-TrialContinuation.md) (3)–(4). The first derivative from $`p_*`$ toward any other member is nonpositive by stationarity, since the Hausdorff displacement is at most a constant times the parameter by the gauge bounds. This gives the last line of (2) and rules out any other stationary body there by interchanging endpoints.
 
-For the first line take the difference of the endpoint first derivatives in the direction $`p_*-q`$ and use (1) and the weak bound in F21. The first derivative at $`q`$ is the free pairing by the zero values at the poles or by cutoff as in F16 §2. Thus $`N(p_*-q)\le (7.72\cdot10^{-13})/.006`$. The same initial derivative bound and (1) give $`J(p_*)-J(q)\le(7.72\cdot10^{-13})^2/(2\cdot.006)`$, proving the middle line. For (2a), $`J_0^{\rm mass}=8M(C)/k>25`$ by F16 §2 and F21 (1), with $`M(C)`$ the size of one point mass. The scalar discrepancy in F21 (1), divided by $`k`$, together with (2) proves the stated area bound. Note J1 J2 gives $`C_*/C=(J(p_*)/J_0^{\rm mass})^{-5/2}`$. On $`[.999,1.001]`$ the absolute derivative of this power is at most $`2.51`$.
+For the first line take the difference of the endpoint first derivatives in the direction $`p_*-q`$ and use (1) and the weak bound in F21. The first derivative at $`q`$ is the free pairing by the zero values at the poles or by cutoff as in [F16](F16-TrialContinuation.md) §2. Thus $`N(p_*-q)\le (7.72\cdot10^{-13})/.006`$. The same initial derivative bound and (1) give $`J(p_*)-J(q)\le(7.72\cdot10^{-13})^2/(2\cdot.006)`$, proving the middle line. For (2a), $`J_0^{\rm mass}=8M(C)/k>25`$ by [F16](F16-TrialContinuation.md) §2 and [F21](F21-TrialCheck.md) (1), with $`M(C)`$ the size of one point mass. The scalar discrepancy in [F21](F21-TrialCheck.md) (1), divided by $`k`$, together with (2) proves the stated area bound. Note [J1](J1-Stationary.md) J2 gives $`C_*/C=(J(p_*)/J_0^{\rm mass})^{-5/2}`$. On $`[.999,1.001]`$ the absolute derivative of this power is at most $`2.51`$.
 
-The full nonnegative spectral space at $`p_*`$ is invariant pointwise under the symmetry group by Note J2 J1. The energy norms in that statement and here are equivalent by the positive free Hessians and common power at the eight axes, as in F16 §2. Since (1) excludes every nonzero nonnegative direction in the invariant subspace, both index and nullity vanish. Note J2 J2 with zero moments now gives the asserted strict local maximality for arbitrary compact convex competitors. Finally every stationary gauge differs from $`q`$ by a member of $`\mathcal X_8`$ by Note J1 J1–2 and F20 F1. Indeed after removing the leading term its remainder divided by $`R^5`$ and its cylinder derivatives are $`O(R^{1/2})`$. Thus every other stationary gauge must have $`\|p-q\|_*>.001`$. This proves F2 subject to (4).
+The full nonnegative spectral space at $`p_*`$ is invariant pointwise under the symmetry group by Note [J2](J2-Critical.md) J1. The energy norms in that statement and here are equivalent by the positive free Hessians and common power at the eight axes, as in [F16](F16-TrialContinuation.md) §2. Since (1) excludes every nonzero nonnegative direction in the invariant subspace, both index and nullity vanish. Note [J2](J2-Critical.md) J2 with zero moments now gives the asserted strict local maximality for arbitrary compact convex competitors. Finally every stationary gauge differs from $`q`$ by a member of $`\mathcal X_8`$ by Note [J1](J1-Stationary.md) J1–2 and [F20](F20-AxisEnd.md) F1. Indeed after removing the leading term its remainder divided by $`R^5`$ and its cylinder derivatives are $`O(R^{1/2})`$. Thus every other stationary gauge must have $`\|p-q\|_*>.001`$. This proves F2 subject to (4).
 
 ## 4. Evaluation of the pointwise test
 
-We give details to identify the precise algebraic calculation. The trial has F21 (14) tensors. Put $`t_i=f_{(i)}`$ there, and use the velocity $`v_i`$ of (3) above. Define
+We give details to identify the precise algebraic calculation. The trial has [F21](F21-TrialCheck.md) (14) tensors. Put $`t_i=f_{(i)}`$ there, and use the velocity $`v_i`$ of (3) above. Define
 $$
  \begin{split}
  W_i&=\eta_i t_i/g,\quad \omega=\sum z_i W_i,\quad
@@ -168,7 +168,7 @@ $$
  R_1=\operatorname{diag}(\eta)T^{(2)}\operatorname{diag}(\eta)/g .
  \end{split}
 $$
-These weights equal $`X_i q_i/q`$ with the omitted weight $`w_0`$ supplied by homogeneity. Applying congruence by $`\operatorname{diag}(1/(\sqrt P\, n_i))`$ to $`P_w`$ and $`U^{-1}-P_w`$ gives $`M,R_1`$ respectively, by F21 (14). Thus the ratio variables $`r_i=\dot w_i/w_i`$ and the congruent image $`E`$ of $`\dot L`$ range over $`\mathbb R^3`$ and symmetric matrices. Under that same fixed congruence put
+These weights equal $`X_i q_i/q`$ with the omitted weight $`w_0`$ supplied by homogeneity. Applying congruence by $`\operatorname{diag}(1/(\sqrt P\, n_i))`$ to $`P_w`$ and $`U^{-1}-P_w`$ gives $`M,R_1`$ respectively, by [F21](F21-TrialCheck.md) (14). Thus the ratio variables $`r_i=\dot w_i/w_i`$ and the congruent image $`E`$ of $`\dot L`$ range over $`\mathbb R^3`$ and symmetric matrices. Under that same fixed congruence put
 $$
  \begin{split}
  D_1&=\operatorname{diag}(W_i r_i)-P\{d b^t+b d^t\},\quad
@@ -212,7 +212,7 @@ $$
        [b_l^*+k(w_l-1/4)-2D_l'(L_1)]+2t_l'D_l'(E)\right\}.              \tag{11}
  \end{split}
 $$
-This follows either by log determinant differentiation or by congruence in F17 §4 before minimization. In the correction use $`\dot d_l=t_l'`$ and $`D_l'(E)`$ for the diagonal variation divided by $`1-w_l`$ from F14 (5). All matrices paired with $`E`$ here include both symmetric off-diagonal entries.
+This follows either by log determinant differentiation or by congruence in [F17](F17-RayCoercivity.md) §4 before minimization. In the correction use $`\dot d_l=t_l'`$ and $`D_l'(E)`$ for the diagonal variation divided by $`1-w_l`$ from [F14](F14-PressureError.md) (5). All matrices paired with $`E`$ here include both symmetric off-diagonal entries.
 
 Here are formulas for the correction coefficients. With $`\kappa=3/19`$ put
 $$
@@ -222,7 +222,7 @@ $$
  \xi_0&=1/v_0,\qquad \xi_i=t z_i N_i/v_0 .
  \end{split}
 $$
-Indeed $`\xi_i/\xi_0=X_i^{10/7}(w_i/w_0)^{2/7}`$ as in F17 §1. Put $`\varphi(y)=y^\beta(1-y)^\alpha,\ c_*=\varphi(7/19)\varphi(1/7)^2 a_q^{12/95}`$, the F15 (14) normalization. Then
+Indeed $`\xi_i/\xi_0=X_i^{10/7}(w_i/w_0)^{2/7}`$ as in [F17](F17-RayCoercivity.md) §1. Put $`\varphi(y)=y^\beta(1-y)^\alpha,\ c_*=\varphi(7/19)\varphi(1/7)^2 a_q^{12/95}`$, the [F15](F15-TrialInverse.md) (14) normalization. Then
 $$
  \begin{split}
  \mathcal F&=\frac{a^{3/5}(1+a)^{12/5}(\det R_1)^{1/5}(\det M)^{4/5}}
@@ -234,11 +234,11 @@ $$
                   \left(\frac{1+t(N_0-z_i N_i)}{N_0}\right)^\kappa .
  \end{split}                                                             \tag{12}
 $$
-To see the first line take the generalized eigenvalues $`\eta`$ of $`R_1`$ relative to $`M`$. F14's $`\Pi`$ has eigenvalues $`a\eta/(1+a+a\eta)`$, so $`\mathcal F=\mathfrak f(\Pi)`$. Now substitute into F14 (5) with $`\widehat\Phi=(\prod_l w_l)^\delta\mathcal F`$. The powers of $`s`$ in $`A_0'`$ cancel. In the last line $`t^{2-\kappa}=s^{5/2}`$.
+To see the first line take the generalized eigenvalues $`\eta`$ of $`R_1`$ relative to $`M`$. F14's $`\Pi`$ has eigenvalues $`a\eta/(1+a+a\eta)`$, so $`\mathcal F=\mathfrak f(\Pi)`$. Now substitute into [F14](F14-PressureError.md) (5) with $`\widehat\Phi=(\prod_l w_l)^\delta\mathcal F`$. The powers of $`s`$ in $`A_0'`$ cancel. In the last line $`t^{2-\kappa}=s^{5/2}`$.
 
 ## 5. The small end
 
-We prove (4) for $`0<s\le S=2^{-24}`$ by comparison to its limit. In (3) use $`3.3<\det J_0<3.5`$, $`1.49<U_0<1.51,\ 1\le q\le1.001,\ .15<\det\widehat H<.18`$, by F20 §§5–6. These give the density bounds in (4).
+We prove (4) for $`0<s\le S=2^{-24}`$ by comparison to its limit. In (3) use $`3.3<\det J_0<3.5`$, $`1.49<U_0<1.51,\ 1\le q\le1.001,\ .15<\det\widehat H<.18`$, by [F20](F20-AxisEnd.md) §§5–6. These give the density bounds in (4).
 
 Write $`m_0=a_q\lambda^{9/4}\in(2.23,2.24)`$, $`\epsilon=10^{-5}`$. In this section scale $`M,R_1,L_1,D_1,E,W_i,\omega,d,b`$ by division by $`m_0`$ and $`G_1,V_1,V_2,Q,Q'`$ by multiplication by $`m_0`$, indicating these scaled quantities with a tilde. This leaves the trace and square terms in (11) unchanged, while its term $`2P b^t(Q-kQ')b`$ gains a factor $`m_0`$ when expressed in tildes. Put $`x=|r|,\ y=|\widetilde E|`$, using Euclidean and Frobenius norms. At the limit use the data
 $$
@@ -260,11 +260,11 @@ $$
  \Gamma\le10^{-12}x^2,\qquad B\le5e^2+10^{-5}x^2 .                      \tag{13}
  \end{split}
 $$
-For details, $`P\le2^{-54},\ t<2^{-32},\ 1-10^{-7}\le L_i/\lambda\le1,\ 1\le\eta_i\le1+10^{-7}`$. Also $`1\le q\le1+10^{-12}`$ by F20. From F20 (10), undoing the two radial factors in $`B_{\rm end}-I`$,
+For details, $`P\le2^{-54},\ t<2^{-32},\ 1-10^{-7}\le L_i/\lambda\le1,\ 1\le\eta_i\le1+10^{-7}`$. Also $`1\le q\le1+10^{-12}`$ by F20. From [F20](F20-AxisEnd.md) (10), undoing the two radial factors in $`B_{\rm end}-I`$,
 $$
  \|\widehat H/a_q-I-\tfrac52\theta\theta^t\|_{\rm op}\le 7.7\cdot10^{-6}.
 $$
-Integrating the diagonal difference from the mirror $`X_i=0`$ at fixed other coordinates gives $`|q_i/(a_q R^{5/2} X_i)-1|\le7.7\cdot10^{-6}`$, since $`s`$ is nondecreasing in each absolute coordinate by the equation of F20 §2. Use
+Integrating the diagonal difference from the mirror $`X_i=0`$ at fixed other coordinates gives $`|q_i/(a_q R^{5/2} X_i)-1|\le7.7\cdot10^{-6}`$, since $`s`$ is nondecreasing in each absolute coordinate by the equation of [F20](F20-AxisEnd.md) §2. Use
 $$
  \begin{split}
  \widetilde W_i&=\frac{q_i}{a_q R^{5/2} X_i}
@@ -305,7 +305,7 @@ $$
 $$
 The bracket multiplying $`(t_0')^2`$ changes by at most $`33\epsilon`$. Inserting in (11), the correction changes by at most $`15\epsilon(x+y)^2`$, using $`\theta_0<.158`$. For instance the $`(t_0')^2`$ term before multiplying by $`\theta_0`$ costs at most $`(7\cdot2.38+4.21\cdot2.38+33)\epsilon x^2`$, the mixed term at most $`21\epsilon xy`$, and the other labels have $`|t_i'|\le10^{-14}x`$. This proves (13).
 
-It remains to bound the limiting form, uniformly in the angle. Rotate to the basis with first vector $`n`$, writing $`r,t`$ in subscripts for radial and transverse entries in this paragraph. Use $`D^0`$ in this basis, so $`D^0_{rr}=e,\ |D^0|=x`$. Write $`V_i,U_i`$ for the corresponding diagonal values of $`\widetilde V_1^0,\widetilde V_2^0`$ above. As in F17 §4 put
+It remains to bound the limiting form, uniformly in the angle. Rotate to the basis with first vector $`n`$, writing $`r,t`$ in subscripts for radial and transverse entries in this paragraph. Use $`D^0`$ in this basis, so $`D^0_{rr}=e,\ |D^0|=x`$. Write $`V_i,U_i`$ for the corresponding diagonal values of $`\widetilde V_1^0,\widetilde V_2^0`$ above. As in [F17](F17-RayCoercivity.md) §4 put
 $$
  \begin{split}
  R_i&=-a\alpha V_i+(1+a)\beta U_i,\qquad
@@ -330,7 +330,7 @@ $$
 $$
 The two transverse directions give the same $`tt`$ entries also for an off-diagonal pair. In particular $`|b_*|^2/\gamma\le(c^2+2B_{tt}^2)x^2/\gamma<.015 x^2`$ for $`x>0`$, and $`|b_*|\le .15\gamma x`$.
 
-Complete squares as in F17 (9), now with correction $`-\theta_0 l_r e^2+2\theta_0 e\,\widetilde E_{rr}`$. The minimum of $`\mathcal Q_0`$ over $`\widetilde E`$ equals
+Complete squares as in [F17](F17-RayCoercivity.md) (9), now with correction $`-\theta_0 l_r e^2+2\theta_0 e\,\widetilde E_{rr}`$. The minimum of $`\mathcal Q_0`$ over $`\widetilde E`$ equals
 $$
              C e^2+\sum_{(i,j)\ne(r,r)} B_{ij}(D^0_{ij})^2-b_*^2/\gamma .
 $$
@@ -352,11 +352,11 @@ The coefficients on the error terms are respectively below $`.028`$ and $`.002`$
 
 ## 6. The remaining panels
 
-Use the sixteen closed panels of F21 §2. Their union includes all required data with $`s\ge S`$, up to a transverse permutation. We test on entire panels, with no omission based on correlations or the sector inequalities. We give the computation in §8. All arithmetic tests use the exact coefficients in F20. They use no approximation of a stationary body or sampling hypothesis.
+Use the sixteen closed panels of [F21](F21-TrialCheck.md) §2. Their union includes all required data with $`s\ge S`$, up to a transverse permutation. We test on entire panels, with no omission based on correlations or the sector inequalities. We give the computation in §8. All arithmetic tests use the exact coefficients in F20. They use no approximation of a stationary body or sampling hypothesis.
 
 ### Inputs to the quadratic form
 
-Use the Chebyshev algebra, order changes and rounding of F21 §6, including the identical integer multiplication and conversion routines. At each panel use its functions **geom**, **dyn**, **recjet** with order cutoffs $`(55,75,94,105,114)`$ and EXTRA zero. Only enclosures for $`s,z_i,L_i,\eta_i,P,\ t_i,\ T^{(2)},\ g,\mathfrak D`$ are used subsequently. Drop to order zero, pruning the last four fields or lists at 45 bits first and using 54 bits thereafter except at the final Bernstein conversion. Every dropped term is charged as in F21. The mask in class **V** stores the parity of the powers of $`n_i`$ as in F21 (14). A product replaces $`n_i^2`$ by $`z_i`$ for each repeated bit. Only equal masks are added, except for exact zeros.
+Use the Chebyshev algebra, order changes and rounding of [F21](F21-TrialCheck.md) §6, including the identical integer multiplication and conversion routines. At each panel use its functions **geom**, **dyn**, **recjet** with order cutoffs $`(55,75,94,105,114)`$ and EXTRA zero. Only enclosures for $`s,z_i,L_i,\eta_i,P,\ t_i,\ T^{(2)},\ g,\mathfrak D`$ are used subsequently. Drop to order zero, pruning the last four fields or lists at 45 bits first and using 54 bits thereafter except at the final Bernstein conversion. Every dropped term is charged as in F21. The mask in class **V** stores the parity of the powers of $`n_i`$ as in [F21](F21-TrialCheck.md) (14). A product replaces $`n_i^2`$ by $`z_i`$ for each repeated bit. Only equal masks are added, except for exact zeros.
 
 The code **vfield** and **vars22** evaluate (3) and the coefficients of (10)–(12), with $`w,\mathtt{w0}`$ in the returned list denoting $`w_0,\omega`$, respectively. In (12) one may use
 $$
@@ -365,13 +365,13 @@ $$
                                 \prod_i \frac{\eta_i^2}{L_i},\qquad
  \det((1+a)M+aR_1)=\det V_1(\det M)^2 .
 $$
-Indeed the determinant of $`\widehat G`$ in F21 (14) is $`(1-P)/\bar a`$, and (3) of that paper uses a row factor $`L_i`$. The first identity is the rank-one determinant formula. For clarity the common factor called **phi** before multiplication by the power of $`v_0`$ is
+Indeed the determinant of $`\widehat G`$ in [F21](F21-TrialCheck.md) (14) is $`(1-P)/\bar a`$, and (3) of that paper uses a row factor $`L_i`$. The first identity is the rank-one determinant formula. For clarity the common factor called **phi** before multiplication by the power of $`v_0`$ is
 $$
  \frac{c_*}{a^{3/5}(1+a)^{12/5}}\,
     \det V_1\,g^{3/5}\bar a^{2/5}\mathfrak D^{-1/5}(1-P)^{-2/5}
              w_0^{28/25}\prod_i W_i^{28/25}L_i^{1/5}\eta_i^{-2/5}N_i^{2/25}.
 $$
-Thus **A0** is this factor times $`v_0^{-(4\delta+\kappa+2)} N_0^\kappa`$. The leading parameter $`a_q`$ is computed from F20 (6) by **normpole** in F21, which returns an enclosure of $`1/(\lambda m_0)`$, and $`m_0=a_q\lambda^{9/4}`$.
+Thus **A0** is this factor times $`v_0^{-(4\delta+\kappa+2)} N_0^\kappa`$. The leading parameter $`a_q`$ is computed from [F20](F20-AxisEnd.md) (6) by **normpole** in F21, which returns an enclosure of $`1/(\lambda m_0)`$, and $`m_0=a_q\lambda^{9/4}`$.
 
 ### Powers and reciprocals
 
@@ -401,7 +401,7 @@ $$
 $$
 The cross block is stored as the upper right rectangle of a symmetric quadratic form. For example its first two terms are $`-a\alpha`$ and $`-(1+a)\beta`$ times the corresponding middle blocks above.
 
-Eliminate each of the six $`E`$ variables in order by its one-dimensional Schur complement. Every pivot has a certified reciprocal with positive mean as above. The resulting symmetric three by three matrix has no remaining parity factors. Prune at 19 bits and convert all six upper entries to Bernstein coefficients with the **same three degrees**, the componentwise maximum over their retained Chebyshev lists, by F21 (19). At a common control index let $`B'`$ denote the symmetric matrix of downward rounded coefficients in units $`2^{-26}`$, with $`e_{ij}`$ the total error bounds in those units including the rounding. Use
+Eliminate each of the six $`E`$ variables in order by its one-dimensional Schur complement. Every pivot has a certified reciprocal with positive mean as above. The resulting symmetric three by three matrix has no remaining parity factors. Prune at 19 bits and convert all six upper entries to Bernstein coefficients with the **same three degrees**, the componentwise maximum over their retained Chebyshev lists, by [F21](F21-TrialCheck.md) (19). At a common control index let $`B'`$ denote the symmetric matrix of downward rounded coefficients in units $`2^{-26}`$, with $`e_{ij}`$ the total error bounds in those units including the rounding. Use
 $$
                       B'-\operatorname{diag}\left(\sum_j e_{ij}\right)_i .
 $$
@@ -413,21 +413,21 @@ For $`h`$ use its constant coefficient minus the absolute sum of all other coeff
 
 The nine inputs are listed below. Each is used only for the original unit-inradius four-cube and zero volume term.
 
-* Note J1, Stationary, (1) and J1–2 on the full stationary class.
-* Note J2, Critical, J1–2 on the full energy space and all nearby competitors at the original wall.
-* Note F14, PressureError, §2 (4)–(5) and the shift $`1/5`$.
-* Note F15, TrialInverse, (7) and (14), normalization of the correction.
-* Note F16, TrialContinuation, §§1–3,6 for the class and continuation to a stationary gauge.
-* Note F17, RayCoercivity, §§1,2,4 identities at parameter zero and square completion.
-* Note F19, TrialTolerances, §1 F2 including the five rows.
-* Note F20, AxisEnd, §§1–3,5–6,8 for the exact dyadic trial, coordinates and small end.
-* Note F21, TrialCheckR, F1–3 including §§2–3 for the pointwise pressure bound and $`K_*`$, §§4–6 for the tensors and verified arithmetic operations, §8 for the two arithmetic files.
+* Note [J1](J1-Stationary.md), Stationary, (1) and J1–2 on the full stationary class.
+* Note [J2](J2-Critical.md), Critical, J1–2 on the full energy space and all nearby competitors at the original wall.
+* Note [F14](F14-PressureError.md), PressureError, §2 (4)–(5) and the shift $`1/5`$.
+* Note [F15](F15-TrialInverse.md), TrialInverse, (7) and (14), normalization of the correction.
+* Note [F16](F16-TrialContinuation.md), TrialContinuation, §§1–3,6 for the class and continuation to a stationary gauge.
+* Note [F17](F17-RayCoercivity.md), RayCoercivity, §§1,2,4 identities at parameter zero and square completion.
+* Note [F19](F19-TrialTolerances.md), TrialTolerances, §1 F2 including the five rows.
+* Note [F20](F20-AxisEnd.md), AxisEnd, §§1–3,5–6,8 for the exact dyadic trial, coordinates and small end.
+* Note [F21](F21-TrialCheck.md), TrialCheckR, F1–3 including §§2–3 for the pointwise pressure bound and $`K_*`$, §§4–6 for the tensors and verified arithmetic operations, §8 for the two arithmetic files.
 
-In the transfer it is important to use the exact density endpoints. Using $`1.0037/(1-d)^2`$ as an upper bound would miss $`1.0057`$. The algebraic test on independent changes in (4) is at equality. For the global comparison of F14 (2) one still needs the sign with a quantitative margin at all the indicated rival data of a stationary reference. No bound on $`J(p)`$ for arbitrary $`p`$ outside the stated local conclusions or count of all stationary bodies is obtained here.
+In the transfer it is important to use the exact density endpoints. Using $`1.0037/(1-d)^2`$ as an upper bound would miss $`1.0057`$. The algebraic test on independent changes in (4) is at equality. For the global comparison of [F14](F14-PressureError.md) (2) one still needs the sign with a quantitative margin at all the indicated rival data of a stationary reference. No bound on $`J(p)`$ for arbitrary $`p`$ outside the stated local conclusions or count of all stationary bodies is obtained here.
 
 ## 8. Running the computation
 
-Use a fresh directory, the F20 §8 JSON as **axis48-v1.json**, exactly 82008 bytes without final LF. Take **cert.cc** and **cert.py** from F21 §8, with their final LFs. Save **cert.py** as **trial.py**, unchanged. Their respective hashes are and. The comment at the top of **force.py** refers to these files, identical in F21. Use the same platform and build command as F21 §8 for **cert.so** and run Python 3.12 with assertions enabled on the absolute path of **force.py** below. No previously computed coefficients except the JSON enter the calculation.
+Use a fresh directory, the [F20](F20-AxisEnd.md) §8 JSON as **axis48-v1.json**, exactly 82008 bytes without final LF. Take **cert.cc** and **cert.py** from [F21](F21-TrialCheck.md) §8, with their final LFs. Save **cert.py** as **trial.py**, unchanged. Their respective hashes are and. The comment at the top of **force.py** refers to these files, identical in F21. Use the same platform and build command as [F21](F21-TrialCheck.md) §8 for **cert.so** and run Python 3.12 with assertions enabled on the absolute path of **force.py** below. No previously computed coefficients except the JSON enter the calculation.
 
 The eight entries in each output row give panel number starting at zero, lower and upper bounds on $`h`$ rounded outward after multiplication by $`10^3`$, the minimum lower bound on the six pivot **means** rounded down after multiplication by $`10^5`$, the three Bernstein array sizes (degrees plus one), and the maximum entry error in units $`2^{-26}`$. The pivot reciprocals and determinant signs are checked in the calculation. The sharper bounds on $`h`$ used in (4) are read directly from the output.
 

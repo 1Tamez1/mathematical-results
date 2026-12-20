@@ -79,4 +79,4 @@ For a reflection preserving K the reflected optimizer is another optimizer with 
 
 **Reproduction and limits.** Check the witness sign and nonzero cutoff in (P11), the upper sublevel endpoint bound in (P13), and the unequal denominators in $`N_\pm`$. Working at an origin inside the zero plane would erase that last test. A nontrivial singular part of a graph Hessian would also invalidate the inference from a.e. equality in §3. These arguments are analytic. No stochastic or regularity conjecture enters the proof.
 
-Inputs: Note Rigidity, Note Hessian.
+Inputs: Note [Rigidity](Rigidity.md), Note [Hessian](Hessian.md).

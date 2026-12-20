@@ -6,6 +6,8 @@ The papers below are preprints. Each entry links to the manuscript, its source a
 
 ## Convex geometry and probability
 
+Two questions of Bárány motivate the first three papers. Which convex subset of a given body has the greatest affine surface area? How does that maximum determine the probability that a random sample is in convex position? [Bárány’s formula (3.1)](https://users.renyi.hu/~barany/cikkek/79.pdf#page=5) concerns the probability. [Bárány, Bureaux and Lund, Section 6, Question 1](https://arxiv.org/pdf/1610.06400#page=17) asks for a limit shape when every lattice polytope in the container is equally likely.
+
 ### Uniqueness of the maximal affine body in dimension three, and limit shapes of random points and lattice polytopes
 
 Every convex body in three dimensions has a unique convex subset of largest affine surface area. This gives a common limit shape for two models of random polytopes.
@@ -61,6 +63,8 @@ The minimum digital alphabet for recovery with bounded disturbances and a prescr
 The written proofs are proposals for mathematical review. Their verification records explain the steps checked, external results used and limitations of the calculations. Numerical tests of individual identities have a narrower scope than a proof.
 
 For papers with Lean proofs, the declaration index identifies the formal statements. Each project includes its toolchain and dependency manifest. A successful build checks the declarations under the listed axioms. Correspondence with the prose still requires reading the statements.
+
+From the repository root, run `python3 -IB tools/check_references.py` with Python 3.10 or later to check the [local references](tools/check_references.py), including the lines linked from both Lean indexes. Each paper has separate instructions for its mathematical checks.
 
 To report an error, [open an issue](https://github.com/1Tamez1/mathematical-results/issues/new) with the paper title, version, page and equation or theorem number. To cite a paper, give the author, title, manuscript date and a link pinned to the commit consulted.
 

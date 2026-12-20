@@ -66,4 +66,4 @@ By (Y9), a hypothetical nonuniqueness sequence near a ball in $`d\ge5`$ must ret
 
 For reproduction check first (O7) before Hölder, then the Jacobian difference term in (O9), then the uniform line bound at (I4). Bounding the mass of $`\omega_e`$ only on the entire box would not justify (I4). The sign test in dimension five uses the exact polynomial (Y9). These are analytic implications, without a machine-verification claim.
 
-Inputs: Note Origins, Note FourWall, Note Projection.
+Inputs: Note [Origins](Origins.md), Note [FourWall](FourWall.md), Note [Projection](Projection.md).

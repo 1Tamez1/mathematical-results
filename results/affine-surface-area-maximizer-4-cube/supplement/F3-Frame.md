@@ -2,7 +2,7 @@
 
 ## 1. Statements
 
-Use only $`K=[-1,1]^4`$. Let $`A`$ denote the maximum of generalized affine area $`\Omega=\int\kappa^{1/5}dS`$ over all compact convex subsets of $`K`$, assigning zero to thin sets. Write $`\mathcal S`$ for the stationary bodies with interior as in Note J1 (1). Thus the limsup of the gain divided by Hausdorff displacement along distinct converging competitors in $`K`$ is nonpositive.
+Use only $`K=[-1,1]^4`$. Let $`A`$ denote the maximum of generalized affine area $`\Omega=\int\kappa^{1/5}dS`$ over all compact convex subsets of $`K`$, assigning zero to thin sets. Write $`\mathcal S`$ for the stationary bodies with interior as in Note [J1](J1-Stationary.md) (1). Thus the limsup of the gain divided by Hausdorff displacement along distinct converging competitors in $`K`$ is nonpositive.
 
 Here is a test of a stationary $`M`$, with no choice of variation required. On the smooth positively curved part of its boundary, use the outer unit normal $`n`$, the position $`x`$, the support $`h`$ and
 $$
@@ -19,7 +19,7 @@ $$
 $$
 The endomorphism norm is Hilbert–Schmidt. No sign is imposed on the individual $`c_i`$. Formula (1) uses at most third derivatives of the support. Its domain in $`b`$ has dimension three.
 
-**F1.** If $`\mathcal D_M(n)`$ is positive semidefinite for every $`n\in D`$, the full fixed-wall area Hessian has zero positive index and zero nullity on the energy space of Note J2. The body is a strict local maximum. Consequently it suffices for uniqueness of the **global** maximizer to prove this pointwise matrix test only at stationary bodies in the band
+**F1.** If $`\mathcal D_M(n)`$ is positive semidefinite for every $`n\in D`$, the full fixed-wall area Hessian has zero positive index and zero nullity on the energy space of Note [J2](J2-Critical.md). The body is a strict local maximum. Consequently it suffices for uniqueness of the **global** maximizer to prove this pointwise matrix test only at stationary bodies in the band
 $$
                             2^{-7/5} A<\Omega(M)<A .                      \tag{2}
 $$
@@ -38,7 +38,7 @@ The new step is a signed sum of squares for the full invariant Hessian, (9) belo
 
 ## 2. Tangent frames and divergence
 
-We give details to distinguish Euclidean ambient products from the affine metric operations. Let $`d\rho=s\det B\,d\omega`$ be affine area, $`d\omega`$ round area. The Blaschke connections $`\nabla,\nabla^*`$ of Note OS1 §2 are conjugate for $`g`$, preserve $`\rho`$, and give
+We give details to distinguish Euclidean ambient products from the affine metric operations. Let $`d\rho=s\det B\,d\omega`$ be affine area, $`d\omega`$ round area. The Blaschke connections $`\nabla,\nabla^*`$ of Note [OS1](OS1-OneSided.md) §2 are conjugate for $`g`$, preserve $`\rho`$, and give
 $$
  \begin{split}
  \partial_i x_{*j}&=x_*(\nabla_i\partial_j)-g_{ij}\xi,\qquad
@@ -46,7 +46,7 @@ $$
  \partial_i\eta_{*j}&=\eta_*(\nabla_i^*\partial_j)-g(R\partial_i,\partial_j)\eta .
  \end{split}                                                             \tag{4}
 $$
-Here the subscripts on the partial derivatives are local manifold indices. Indeed $`d\eta\cdot dx=g`$, $`\eta\cdot dx=\xi\cdot d\eta=0`$ and $`\eta\cdot\xi=1`$ give the dual equation by differentiation. The pressure is supported on the eight omitted normals and $`\operatorname{tr}R=0`$ on $`D`$, by Note J1 and the local support variation as in Note X1 §2.
+Here the subscripts on the partial derivatives are local manifold indices. Indeed $`d\eta\cdot dx=g`$, $`\eta\cdot dx=\xi\cdot d\eta=0`$ and $`\eta\cdot\xi=1`$ give the dual equation by differentiation. The pressure is supported on the eight omitted normals and $`\operatorname{tr}R=0`$ on $`D`$, by Note [J1](J1-Stationary.md) and the local support variation as in Note [X1](X1-Transverse.md) §2.
 
 Let $`f`$ be smooth, compactly supported in $`D`$, invariant under all coordinate sign changes. Write
 $$
@@ -54,7 +54,7 @@ $$
  U=(\nabla W)_0,\quad Y=(\nabla^*W)_0,\quad H_b=(\operatorname{sym}J_b)_0,
  \qquad P=\int g(RW,W)\,d\rho .
 $$
-A subscript zero means trace-free part. The endomorphisms $`\nabla W,\nabla^* W`$ are self-adjoint with trace $`z`$. Write $`\alpha=4/5,\ \beta=1/5,\ D_z=\int z^2d\rho`$. For the support Hessian $`\mathcal Q`$, use Note OS1 (4)–(5) and the intermediate divergence identity there. They are local calculations integrated with compact support here. They give
+A subscript zero means trace-free part. The endomorphisms $`\nabla W,\nabla^* W`$ are self-adjoint with trace $`z`$. Write $`\alpha=4/5,\ \beta=1/5,\ D_z=\int z^2d\rho`$. For the support Hessian $`\mathcal Q`$, use Note [OS1](OS1-OneSided.md) (4)–(5) and the intermediate divergence identity there. They are local calculations integrated with compact support here. They give
 $$
  \begin{split}
  -\mathcal Q(sf)/\alpha &= \beta D_z-P+\int f^2 |R|^2 d\rho,\\
@@ -126,9 +126,9 @@ In (9), $`b`$ is the function of $`W`$ defined above. The sufficient test (1) al
 
 ## 4. Checking the ends and the chamber vertices
 
-At a normal with $`k\ge2`$ nonzero entries of common absolute value, $`\eta,\xi`$ are parallel to $`n`$ by symmetry. Thus $`c_i=n_i^2`$. The tangent space splits into the sum-zero space on those $`k`$ coordinates after changing signs to make them positive, and the space supported on the remaining coordinates. The matrix $`B`$ is scalar on each and has no cross term by the coordinate symmetries. On this tangent space $`d\eta=I/s`$. The compression of $`\operatorname{diag}b`$ preserves the splitting, so $`J_b`$ is self-adjoint. Hence $`\mathcal D_M(n)[b]\ge |b|^2`$, using $`(c\cdot b)^2\le\sum c_i b_i^2`$. The bound on fixed neighborhoods follows by compactness of $`\mathcal S`$ and smooth convergence on free compacta from Note J1 §5 and Note J2 §§2–3. In the latter charts at zero wall change the moment parameters converge with the gauge, and the high Sobolev order on the core suffices for the three derivatives used in (1).
+At a normal with $`k\ge2`$ nonzero entries of common absolute value, $`\eta,\xi`$ are parallel to $`n`$ by symmetry. Thus $`c_i=n_i^2`$. The tangent space splits into the sum-zero space on those $`k`$ coordinates after changing signs to make them positive, and the space supported on the remaining coordinates. The matrix $`B`$ is scalar on each and has no cross term by the coordinate symmetries. On this tangent space $`d\eta=I/s`$. The compression of $`\operatorname{diag}b`$ preserves the splitting, so $`J_b`$ is self-adjoint. Hence $`\mathcal D_M(n)[b]\ge |b|^2`$, using $`(c\cdot b)^2\le\sum c_i b_i^2`$. The bound on fixed neighborhoods follows by compactness of $`\mathcal S`$ and smooth convergence on free compacta from Note [J1](J1-Stationary.md) §5 and Note [J2](J2-Critical.md) §§2–3. In the latter charts at zero wall change the moment parameters converge with the gauge, and the high Sobolev order on the core suffices for the three derivatives used in (1).
 
-Near the fourth positive contact use $`x=(v,1-u(v))`$, $`r=|v|,\ \theta=v/r`$, $`T=\theta\otimes\theta`$. Write $`q=(\det D^2u)^{-1/5}`$, $`a=9/2`$, $`C=C_M`$ as in Note J1 (4). In these coordinates
+Near the fourth positive contact use $`x=(v,1-u(v))`$, $`r=|v|,\ \theta=v/r`$, $`T=\theta\otimes\theta`$. Write $`q=(\det D^2u)^{-1/5}`$, $`a=9/2`$, $`C=C_M`$ as in Note [J1](J1-Stationary.md) (4). In these coordinates
 $$
  \eta=q(\nabla u,1),\quad g=qD^2u,\quad
  q=q_0 r^{-3/2}(1+O_*(r)),\qquad
@@ -152,7 +152,7 @@ Its skew part comes from $`(B_0T-TB_0)/2`$ with the two factors $`G^{-1/2}`$. Co
 $$
             |L_b|^2=\tfrac17 |(I-T)B_0\theta|^2+O(r)|b|^2 .                \tag{10}
 $$
-The limiting $`c_i`$ are nonnegative and sum to one. Using their variance inequality in (1) gives at least $`(1-3/7-O(r))|b|^2`$, proving F2. The normal charts cover uniform neighborhoods by Note J1 (4) and the uniform positive upper and lower bounds on $`C`$.
+The limiting $`c_i`$ are nonnegative and sum to one. Using their variance inequality in (1) gives at least $`(1-3/7-O(r))|b|^2`$, proving F2. The normal charts cover uniform neighborhoods by Note [J1](J1-Stationary.md) (4) and the uniform positive upper and lower bounds on $`C`$.
 
 ## 5. Energy and global consequences
 
@@ -162,20 +162,20 @@ For a compact free gauge variation $`u_0`$, use the support velocity
 $$
        \psi(n)=-h(n)(u_0/p)(x(n)/|x(n)|),\qquad f=\psi/s,\quad p=p_M.
 $$
-By Note X1 §2 its gauge Hessian $`Q(u_0,u_0)`$ equals $`\mathcal Q(sf)`$. Compactly supported smooth invariant variations are dense in the invariant energy space by cylindrical cutoffs, smoothing and averaging. By Note J2 §2 the gauge form is continuous there. Thus (9) gives $`Q\le0`$ on this subspace.
+By Note [X1](X1-Transverse.md) §2 its gauge Hessian $`Q(u_0,u_0)`$ equals $`\mathcal Q(sf)`$. Compactly supported smooth invariant variations are dense in the invariant energy space by cylindrical cutoffs, smoothing and averaging. By Note [J2](J2-Critical.md) §2 the gauge form is continuous there. Thus (9) gives $`Q\le0`$ on this subspace.
 
 If equality holds at a general invariant vector $`u_0`$, take such an approximating sequence. On every compact subset of $`D`$ avoiding the coordinate mirrors, the corresponding $`f`$'s converge in $`H^2`$, so the integrals of all the nonnegative terms there converge, and all vanish in the limit. In particular $`b=0`$ a.e. by definiteness, $`\bar a=0`$ by (6), and $`W=\sum a_i E_i=0`$ a.e. The mirrors themselves have measure zero. As $`f\in H^2_{\mathrm{loc}}(D)`$, it is a single constant on $`D`$. A nonzero constant would make $`u_0`$ of order $`r^{3/2}`$ in the gauge contact coordinate of radius $`r`$, since $`s`$ at the corresponding graph point is comparable to $`r^{3/2}`$ by §4. This is excluded by the energy requirement $`r^{-9/4}u_0\in L^2(dr/r\,d\theta)`$ there. Thus equality forces $`u_0=0`$.
 
-Note J2 J1 and §2 place the entire nonnegative spectral space in the invariant subspace. This proves zero positive index and zero nullity, and the gap and strict local maximum follow from Note J2 §§1–2. A global tie forces a stationary point as in Note J6 J2 (3), with positive index plus nullity at least one, in (2). This proves F1.
+Note [J2](J2-Critical.md) J1 and §2 place the entire nonnegative spectral space in the invariant subspace. This proves zero positive index and zero nullity, and the gap and strict local maximum follow from Note [J2](J2-Critical.md) §§1–2. A global tie forces a stationary point as in Note [J6](J6-IndexSupport.md) J2 (3), with positive index plus nullity at least one, in (2). This proves F1.
 
-Finally the subset of $`\mathcal S`$ on which the positive index plus nullity is nonzero is compact. Its complement consists of points with zero-dimensional Note J2 chart, isolated among stationary bodies. At each member of this compact subset, (1) has a negative value on some unit $`b`$ at an open chamber normal by F1, continuity and symmetry. The same strict inequality with a negative margin holds on a small closed ball there and for all stationary bodies in a neighborhood, by the core convergence above. Use a finite subcover, shrinking the radii and margins if needed. If the subset is empty any one open chamber test is vacuously sufficient. This proves F3.
+Finally the subset of $`\mathcal S`$ on which the positive index plus nullity is nonzero is compact. Its complement consists of points with zero-dimensional Note [J2](J2-Critical.md) chart, isolated among stationary bodies. At each member of this compact subset, (1) has a negative value on some unit $`b`$ at an open chamber normal by F1, continuity and symmetry. The same strict inequality with a negative margin holds on a small closed ball there and for all stationary bodies in a neighborhood, by the core convergence above. Use a finite subcover, shrinking the radii and margins if needed. If the subset is empty any one open chamber test is vacuously sufficient. This proves F3.
 
 ## 6. Inputs and scope
 
-* Note J1, J1–2, (4) and free compactness in §5 for the original cube.
-* Note OS1, §2 including (4)–(5) on compact free tests. We use both connection identities, without applying the one-sided sign test to sign-changing velocities.
-* Note X1, §2 for support transfer and comparison of the contact radial and graph variables.
-* Note J2, J1–3 and §§2–3 for the full energy, reflection restriction and local charts.
-* Note J6, J2 (3) at the original wall for arbitrary global maximizing pairs.
+* Note [J1](J1-Stationary.md), J1–2, (4) and free compactness in §5 for the original cube.
+* Note [OS1](OS1-OneSided.md), §2 including (4)–(5) on compact free tests. We use both connection identities, without applying the one-sided sign test to sign-changing velocities.
+* Note [X1](X1-Transverse.md), §2 for support transfer and comparison of the contact radial and graph variables.
+* Note [J2](J2-Critical.md), J1–3 and §§2–3 for the full energy, reflection restriction and local charts.
+* Note [J6](J6-IndexSupport.md), J2 (3) at the original wall for arbitrary global maximizing pairs.
 
 The reference in §2 motivates a division and is not a theorem input. All results are under the inputs above.

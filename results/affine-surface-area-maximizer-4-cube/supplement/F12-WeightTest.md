@@ -2,11 +2,11 @@
 
 ## 1. Scope and conclusions
 
-Keep the original cube $`[-1,1]^4`$, generalized affine area with zero volume coefficient, and a first-order stationary reference $`M`$ as in Note J1 (1). In particular all global maximizers are allowed. Use any fixed $`1/8\le a\le3/20`$. Put $`\alpha=4/5,\ \beta=1/5,\ b=3/5,\ k=4b,\ \delta=\beta-ba`$.
+Keep the original cube $`[-1,1]^4`$, generalized affine area with zero volume coefficient, and a first-order stationary reference $`M`$ as in Note [J1](J1-Stationary.md) (1). In particular all global maximizers are allowed. Use any fixed $`1/8\le a\le3/20`$. Put $`\alpha=4/5,\ \beta=1/5,\ b=3/5,\ k=4b,\ \delta=\beta-ba`$.
 
-We address the comparison in Note F11 F1 for an ordered pair. The goal there is to prove that the tangent to the integrand at $`M`$ gives an upper bound at a rival $`N`$ when the two weights are paired at the same dual coordinate. Here are three steps.
+We address the comparison in Note [F11](F11-ShiftedDual.md) F1 for an ordered pair. The goal there is to prove that the tangent to the integrand at $`M`$ gives an upper bound at a rival $`N`$ when the two weights are paired at the same dual coordinate. Here are three steps.
 
-**F1.** The exact comparison F11 (3) is valid with an arbitrary unconditional convex body $`N`$ with unit axial intercepts, including polytopes. It uses a.e. Hessians at $`N`$. Pairing may then move weights by unbounded relative factors. The extension requires an integrable pressure test, proved in §3.
+**F1.** The exact comparison [F11](F11-ShiftedDual.md) (3) is valid with an arbitrary unconditional convex body $`N`$ with unit axial intercepts, including polytopes. It uses a.e. Hessians at $`N`$. Pairing may then move weights by unbounded relative factors. The extension requires an integrable pressure test, proved in §3.
 
 **F2.** At each pair of weights the question whether the tangent dominates for *every* admissible target Hessian reduces to a scalar test in §4 with at most one positive root. At coincident weights the test reduces to the single inequality (8). Uniformly near each vertex of the simplex the tangent dominates for every target Hessian as soon as the weight ratios are sufficiently close to one. The target need not have the same contact profiles there.
 
@@ -14,7 +14,7 @@ Consequently any distinct global maximizing pair requires failure of the scalar 
 
 **F3.** At a fixed dual coordinate with strictly ordered entries, the region of possible target weights for a signed-permutation invariant body is exactly the polytope cut out by (10) in the simplex. At every strict interior choice all the interior Hessians used in F2 are realized, even with the permutation symmetry. Thus the scalar test is sharp for independent pointwise choices, including as an obstruction when a test fails at a boundary weight.
 
-The full weight polytope is too large to prove the desired bound, by F11 F3. The transfer to all weights paired by actual global maximizers remains open. Pointwise failures do not imply any gain of total area.
+The full weight polytope is too large to prove the desired bound, by [F11](F11-ShiftedDual.md) F3. The transfer to all weights paired by actual global maximizers remains open. Pointwise failures do not imply any gain of total area.
 
 ## 2. Notation and area
 
@@ -39,13 +39,13 @@ $$
          =16\int_{\mathbb R^3}\bar v
                  \{\Phi(\bar z)-\Phi(z)-d\Phi(z)[\bar z-z]\}\,dp .        \tag{2}
 $$
-For $`M`$, the regularity and contact data used below are those of Note J1, J2 and Q3 as in Note F11. The spectrum of $`G^{-1/2} U G^{-1/2}`$ lies in a fixed compact subinterval of $`(0,1)`$ by Note Q4. For $`N`$, Note Lat-L1 §1 and Note Q4 §§2–3 give a continuous log support on the closed simplex, locally $`C^{1,1}`$ in the interior, with $`0\le\bar U\le\bar G`$ a.e. Both log supports vanish at the vertices.
+For $`M`$, the regularity and contact data used below are those of Note [J1](J1-Stationary.md), J2 and Q3 as in Note [F11](F11-ShiftedDual.md). The spectrum of $`G^{-1/2} U G^{-1/2}`$ lies in a fixed compact subinterval of $`(0,1)`$ by Note [Q4](Q4-SimplexEntropy.md). For $`N`$, Note [Lat-L1](Lat-L1-LogBlocks.md) §1 and Note [Q4](Q4-SimplexEntropy.md) §§2–3 give a continuous log support on the closed simplex, locally $`C^{1,1}`$ in the interior, with $`0\le\bar U\le\bar G`$ a.e. Both log supports vanish at the vertices.
 
-For either body the dual map covers the whole space by strict convexity and the inward derivative of $`aH`$ at the boundary, as in Note F11 §2. It is locally bi-Lipschitz by the Hessian bounds including $`aG`$. Thus $`L=(U+aG)^{-1}`$ a.e. by differentiating inverse maps, and null sets are preserved locally. In particular
+For either body the dual map covers the whole space by strict convexity and the inward derivative of $`aH`$ at the boundary, as in Note [F11](F11-ShiftedDual.md) §2. It is locally bi-Lipschitz by the Hessian bounds including $`aG`$. Thus $`L=(U+aG)^{-1}`$ a.e. by differentiating inverse maps, and null sets are preserved locally. In particular
 $$
               \frac{P}{1+a}\ \le\ L\ \le\ \frac{P}{a}.                   \tag{3}
 $$
-Using the a.e. Jacobian in the change of variables of Note F11 §2 gives area density $`16v\Phi(z)`$ in $`dp`$ by the full unconditional area formula in Note Lat-L1 (67) and Note Q4 §2. The same applies to the target, even if its area is zero.
+Using the a.e. Jacobian in the change of variables of Note [F11](F11-ShiftedDual.md) §2 gives area density $`16v\Phi(z)`$ in $`dp`$ by the full unconditional area formula in Note [Lat-L1](Lat-L1-LogBlocks.md) (67) and Note [Q4](Q4-SimplexEntropy.md) §2. The same applies to the target, even if its area is zero.
 
 ## 3. The first variation at a rough target
 
@@ -58,12 +58,12 @@ $$
    p_i-p_j=\log(X_i/X_j)+a\log(w_i/w_j),
    \qquad  w_i\le X_i\le1
 $$
-at the optimizing point for the log support, and the same holds for the barred variables. This is Note Lat-L1 (66) and Note Q4 (6). In particular $`(1+a)\log\bar w_i\le p_i-p_j`$. With
+at the optimizing point for the log support, and the same holds for the barred variables. This is Note [Lat-L1](Lat-L1-LogBlocks.md) (66) and Note [Q4](Q4-SimplexEntropy.md) (6). In particular $`(1+a)\log\bar w_i\le p_i-p_j`$. With
 $$
           \lambda=\frac{a+2/9}{1+a}>0,\qquad
           \theta=\frac{a+1/2}{1+a}>\frac12 ,
 $$
-Note F11 (10) and the free-face estimates there imply
+Note [F11](F11-ShiftedDual.md) (10) and the free-face estimates there imply
 $$
  \begin{array}{ll}
      \bar w_i\le C s^\lambda y_i^\theta\ (i\le3),\quad
@@ -81,24 +81,24 @@ We claim
 $$
            |d_x g|+\|P^{1/2} g'' P^{1/2}\|\le C B_0\quad\text{a.e.}       \tag{5}
 $$
-The formulas for the first two derivatives of $`-k^{-1}\log(\bar v/v)`$ are $`Vd_*`$ and $`V(\bar L-L)V+(\partial V)d_*`$, as in F11 (14). These identities hold locally a.e. by local $`C^{1,1}`$ regularity. At the fourth vertex use (11) there. The diagonal part of the first formula is bounded by $`C B_0`$, the remainder by $`C|d_*|/s\le C B_0`$. For the derivative of $`V`$ use the differentiated diagonal terms $`O(|d_{*,i}|/u_i^2)`$ and remaining terms $`O(|d_*|/s^2)`$ before normalization. The free-face calculation uses $`V=(1/2+a)G+`$ smooth. For the other terms, $`P^{-1/2}\bar P P^{-1/2}\le B_0 I`$ since the covariance of any list under $`\bar w`$ is bounded by testing its centered square at the $`w`$-mean. Also
+The formulas for the first two derivatives of $`-k^{-1}\log(\bar v/v)`$ are $`Vd_*`$ and $`V(\bar L-L)V+(\partial V)d_*`$, as in [F11](F11-ShiftedDual.md) (14). These identities hold locally a.e. by local $`C^{1,1}`$ regularity. At the fourth vertex use (11) there. The diagonal part of the first formula is bounded by $`C B_0`$, the remainder by $`C|d_*|/s\le C B_0`$. For the derivative of $`V`$ use the differentiated diagonal terms $`O(|d_{*,i}|/u_i^2)`$ and remaining terms $`O(|d_*|/s^2)`$ before normalization. The free-face calculation uses $`V=(1/2+a)G+`$ smooth. For the other terms, $`P^{-1/2}\bar P P^{-1/2}\le B_0 I`$ since the covariance of any list under $`\bar w`$ is bounded by testing its centered square at the $`w`$-mean. Also
 $$
             |P^{-1/2}d_*|^2=\sum_i(\bar w_i-w_i)^2/w_i\le B_0 .
 $$
 This handles $`V(\bar L-L)V`$ by (3) and the first-derivative square from exponentiation. This proves (5). Off the vertices the derivative bound implies continuous extension, for instance by moving each point a fraction $`\epsilon`$ toward the center with cost $`O(\epsilon^\theta)`$ locally uniformly there, then using continuity in the interior.
 
-The integral of $`k(g-x\cdot dg)+R:g''`$ against $`\rho`$ is zero, where $`R=\alpha U^{-1}-\beta(G-U)^{-1}`$. To justify this extension of F11 (8), compose $`g`$ with the contraction $`x\mapsto(1-\epsilon)x`$ and smooth at scale at most $`\epsilon^2`$ by convolution with a nonnegative smooth unit mass kernel. Apply the smooth pressure formula with the actual vertex values, which tend to zero. This version follows from the zero-trace version by subtracting the affine interpolant. The bounds above give a common integrable majorant. In fact each displaced weight is bounded below by a fixed positive multiple of its original weight, hence the same is true of $`P`$ by the minimum formula for variances. Both exponents $`\lambda-\theta,\theta-1`$ in the cap majorant are negative. For convergence one can first send the smoothing scale to zero for each fixed contraction, then let $`\epsilon\downarrow0`$. Local $`L^1`$ convergence of the Hessians under contraction follows by approximation by continuous functions on compact interior neighborhoods. The common integrable bounds control the boundary strips in both steps.
+The integral of $`k(g-x\cdot dg)+R:g''`$ against $`\rho`$ is zero, where $`R=\alpha U^{-1}-\beta(G-U)^{-1}`$. To justify this extension of [F11](F11-ShiftedDual.md) (8), compose $`g`$ with the contraction $`x\mapsto(1-\epsilon)x`$ and smooth at scale at most $`\epsilon^2`$ by convolution with a nonnegative smooth unit mass kernel. Apply the smooth pressure formula with the actual vertex values, which tend to zero. This version follows from the zero-trace version by subtracting the affine interpolant. The bounds above give a common integrable majorant. In fact each displaced weight is bounded below by a fixed positive multiple of its original weight, hence the same is true of $`P`$ by the minimum formula for variances. Both exponents $`\lambda-\theta,\theta-1`$ in the cap majorant are negative. For convergence one can first send the smoothing scale to zero for each fixed contraction, then let $`\epsilon\downarrow0`$. Local $`L^1`$ convergence of the Hessians under contraction follows by approximation by continuous functions on compact interior neighborhoods. The common integrable bounds control the boundary strips in both steps.
 
-The perspective derivative in direction $`\bar v-v`$, divided by $`\Omega(M)`$ and written in $`du`$, is now given locally a.e. by Note F11 (9). It is integrable, since the increments $`dP=\bar P-P+d_* d_*^t`$ and $`dL=\bar L-L-kd_*d_*^t`$ there are bounded by $`C B_0`$ in the $`P`$ normalization. The matrices in (1) at $`M`$ are bounded below by positive multiples of $`P`$. The extra divergence has zero integral. Indeed $`L dg=-(\bar v/v)d_*`$ exactly. On the truncated face $`w_i=\epsilon`$ the normal flux away from vertices has integral $`O(\epsilon^{\theta-1/2})`$. Near the fourth vertex and $`i\le3`$, (4) and the preceding density bound give at most
+The perspective derivative in direction $`\bar v-v`$, divided by $`\Omega(M)`$ and written in $`du`$, is now given locally a.e. by Note [F11](F11-ShiftedDual.md) (9). It is integrable, since the increments $`dP=\bar P-P+d_* d_*^t`$ and $`dL=\bar L-L-kd_*d_*^t`$ there are bounded by $`C B_0`$ in the $`P`$ normalization. The matrices in (1) at $`M`$ are bounded below by positive multiples of $`P`$. The extra divergence has zero integral. Indeed $`L dg=-(\bar v/v)d_*`$ exactly. On the truncated face $`w_i=\epsilon`$ the normal flux away from vertices has integral $`O(\epsilon^{\theta-1/2})`$. Near the fourth vertex and $`i\le3`$, (4) and the preceding density bound give at most
 $$
              C\epsilon^{\theta-1/2}\int_\epsilon^1
                                     s^{\lambda-\theta-1/2}\,ds=o(1).
 $$
-Here the other two inverse square roots at fixed sum integrate to $`\pi`$. This tends to zero also in the logarithmic case, and the same estimates apply at the other vertices. The divergence theorem on interior truncations applies to a locally Lipschitz vector field. Subtracting the integrated first variation as in F11 §3 proves (2).
+Here the other two inverse square roots at fixed sum integrate to $`\pi`$. This tends to zero also in the logarithmic case, and the same estimates apply at the other vertices. The divergence theorem on interior truncations applies to a locally Lipschitz vector field. Subtracting the integrated first variation as in [F11](F11-ShiftedDual.md) §3 proves (2).
 
 ## 4. Scalar elimination
 
-Keep $`M,p`$ fixed. Use the normalization of F11 F2 by $`P^{-1/2}`$ in an orthonormal basis with normalized $`L`$ diagonal, entries $`1/(a+t_i)`$. Put
+Keep $`M,p`$ fixed. Use the normalization of [F11](F11-ShiftedDual.md) F2 by $`P^{-1/2}`$ in an orthonormal basis with normalized $`L`$ diagonal, entries $`1/(a+t_i)`$. Put
 $$
   \pi_i=\frac{a(1-t_i)}{a+t_i},\quad \Pi=\operatorname{diag}(\pi_i),\quad
   S_i=\frac{\beta(1+a)}{1-t_i}-\frac{\alpha a}{t_i},
@@ -110,7 +110,7 @@ $$
       =X^{1/2}\left[\frac{I}{1+a}+\frac{Y}{a(1+a)}\right] X^{1/2},
                          \qquad 0\le Y\le I .
 $$
-In this section $`X,Y`$ designate matrices. With $`f(Y)=\det(Y)^\beta\det(I-Y)^\alpha`$, (1) and the first differential in F11 §4 give
+In this section $`X,Y`$ designate matrices. With $`f(Y)=\det(Y)^\beta\det(I-Y)^\alpha`$, (1) and the first differential in [F11](F11-ShiftedDual.md) §4 give
 $$
  \begin{split}
  \Phi(\bar z)/\Phi(z)&=D f(Y),\qquad D=(\det X)^\delta/f(\Pi),\\
@@ -168,9 +168,9 @@ $$
 $$
 This assertion applies to the data themselves, without a realization assumption. Indeed in this range $`1/4\le\pi_1\le1/3`$, $`9/100\le\pi_2,\pi_3\le1/8`$, giving a strict uniform margin in (8).
 
-If (9) failed for arbitrarily small $`\epsilon`$, take a sequence of strict violations or of equalities with $`\bar z\ne z`$. Pass to convergent subsequences of the base spectra, shift and normalized target matrices $`Y`$. The variance minimum formula in §3 gives $`X\to I`$, and $`|Z|^2\le\epsilon^2`$. Thus (6) passes to a coincident-weight calculation, regardless of convergence to a lower dimensional face. By (8) and its equality statement $`Y-\Pi\to0`$. In the reference normalization the endpoint $`L`$'s therefore differ by $`o(1)`$. On the whole affine segment in $`z`$, the normalized $`P`$ differs from $`I`$ by $`o(1)`$ and the normalized $`L`$ from its reference by $`o(1)`$, by the two rank-one corrections in Note F11 §4. Hence all along it the matrices are admissible with $`t_i\in[11/50,51/100]`$, and $`1-\max w_i\le1/128`$ there. The strict concavity along each such nonconstant segment by F11 (6) contradicts the choice of sequence.
+If (9) failed for arbitrarily small $`\epsilon`$, take a sequence of strict violations or of equalities with $`\bar z\ne z`$. Pass to convergent subsequences of the base spectra, shift and normalized target matrices $`Y`$. The variance minimum formula in §3 gives $`X\to I`$, and $`|Z|^2\le\epsilon^2`$. Thus (6) passes to a coincident-weight calculation, regardless of convergence to a lower dimensional face. By (8) and its equality statement $`Y-\Pi\to0`$. In the reference normalization the endpoint $`L`$'s therefore differ by $`o(1)`$. On the whole affine segment in $`z`$, the normalized $`P`$ differs from $`I`$ by $`o(1)`$ and the normalized $`L`$ from its reference by $`o(1)`$, by the two rank-one corrections in Note [F11](F11-ShiftedDual.md) §4. Hence all along it the matrices are admissible with $`t_i\in[11/50,51/100]`$, and $`1-\max w_i\le1/128`$ there. The strict concavity along each such nonconstant segment by [F11](F11-ShiftedDual.md) (6) contradicts the choice of sequence.
 
-The limiting stationary spectrum is $`2/9,1/2,1/2`$ by F11 (10), so the first line of (9) holds uniformly sufficiently close to each vertex. For a global pair the second line holds there by F11 (12) with equal area. If the two bodies differ, the brace of (2) is positive somewhere away from these tails by F11 F1. Thus the scalar test must fail at some such pair of weights. The sign is strict on an open set, so a point can be chosen with strict ordering of the dual entries. The sufficient comparison in §1 follows.
+The limiting stationary spectrum is $`2/9,1/2,1/2`$ by [F11](F11-ShiftedDual.md) (10), so the first line of (9) holds uniformly sufficiently close to each vertex. For a global pair the second line holds there by [F11](F11-ShiftedDual.md) (12) with equal area. If the two bodies differ, the brace of (2) is positive somewhere away from these tails by [F11](F11-ShiftedDual.md) F1. Thus the scalar test must fail at some such pair of weights. The sign is strict on an open set, so a point can be chosen with strict ordering of the dual entries. The sufficient comparison in §1 follows.
 
 ## 6. Which individual weight and Hessian data are feasible?
 
@@ -192,21 +192,21 @@ $$
 $$
 They have product $`\bar w`$ entrywise and both are bounded above by one. This gives (11). With permutation symmetry there can be no strict reversal of their orders, since transposing two entries of the point would improve its supporting functional. Thus the ordering agrees weakly with that of $`p`$, using $`p_i-p_j=(1+a)\log(X'_i/X'_j)+a\log(Y'_i/Y'_j)`$. This yields (10). Conversely (10) ensures simultaneous ordering and permits both lists to be strictly below one, since their largest entries occur at the same index with product less than one. In the unconditional case a choice of $`C`$ giving both lists at most one is exactly (11).
 
-For sufficiency take the convex hull of all sign copies of $`X'`$, the unit axial points and, when needed, the permuted copies as well. This lies in the cube with unit intercepts. The covector $`Y'`$ supports it at $`X'`$ by ordering or directly in the unconditional case. Hence $`\bar w`$ has the prescribed dual coordinate by Note Lat-L1 §1. This includes the weak inequalities.
+For sufficiency take the convex hull of all sign copies of $`X'`$, the unit axial points and, when needed, the permuted copies as well. This lies in the cube with unit intercepts. The covector $`Y'`$ supports it at $`X'`$ by ordering or directly in the unconditional case. Hence $`\bar w`$ has the prescribed dual coordinate by Note [Lat-L1](Lat-L1-LogBlocks.md) §1. This includes the weak inequalities.
 
 Under strict inequalities choose $`C`$ giving both lists strictly below one. Instead of the point use a small closed patch of the ellipsoid with semiaxes $`X'_i/\sqrt{\bar w_i}`$ about $`X'`$, taking its convex hull with the axes and all required copies. The ellipsoid has supporting covector $`Y'`$ there. The patch can be chosen inside the cube, with all nontrivial copies strictly below this supporting plane by strict ordering and positivity. Thus for weights near $`\bar w`$ the maximizing log positions agree with the corresponding ellipsoid positions. Indeed their supporting covectors still separate the other pieces, and the supporting inequality on the ellipsoid holds on the patch. The log support on this neighborhood agrees with $`H/2`$ plus an affine function.
 
-Prescribe any $`0<Y<I`$ in (6). This specifies an interior $`\bar L`$ in (3), hence a log Hessian $`\bar L^{-1}-a\bar G`$ strictly between zero and $`\bar G`$. As in Note F11 §6, add a quadratic in local $`\bar G`$-normalized coordinates times a radial cutoff in a sufficiently small ball. Use a cutoff from one to zero over a sufficiently long logarithmic interval below the outer radius. Its first two logarithmic derivatives can be arbitrarily small, so the normalized new Hessian stays strictly between zero and the local normalized entropy Hessian in the patch. The perturbation vanishes to first order at the selected point. Make disjoint permuted copies when needed. The unchanged and changed regions together preserve both log convexity conditions and the vertex values. The Note Lat-L1 converse therefore gives the required feasible body.
+Prescribe any $`0<Y<I`$ in (6). This specifies an interior $`\bar L`$ in (3), hence a log Hessian $`\bar L^{-1}-a\bar G`$ strictly between zero and $`\bar G`$. As in Note [F11](F11-ShiftedDual.md) §6, add a quadratic in local $`\bar G`$-normalized coordinates times a radial cutoff in a sufficiently small ball. Use a cutoff from one to zero over a sufficiently long logarithmic interval below the outer radius. Its first two logarithmic derivatives can be arbitrarily small, so the normalized new Hessian stays strictly between zero and the local normalized entropy Hessian in the patch. The perturbation vanishes to first order at the selected point. Make disjoint permuted copies when needed. The unchanged and changed regions together preserve both log convexity conditions and the vertex values. The Note [Lat-L1](Lat-L1-LogBlocks.md) converse therefore gives the required feasible body.
 
 Finally the strict choices of $`\bar w`$ are dense in each stated region. The ball data $`\bar w_i\propto\exp(p_i/(a+1/2))`$ are strict. Use linear interpolation toward them for (10). For (11) use the same interpolation, since each pairwise inequality is the hypograph bound $`\bar w_i\le C_{ij}\bar w_j^{a/(1+a)}`$ with a positive constant. The interior target matrices are dense in the closed interval. Thus if the scalar test fails even at a boundary choice, there are strict data with a strict violation by continuity of (6). The construction realizes that violation for a feasible body on an open set, since its log support is smooth and strictly curved on the chosen patch. This is a pointwise sharpness statement, with the body allowed to depend on the data.
 
 ## 7. Inputs and scope
 
-* Note F11, (1)–(15) and §6. Shifted chart, stationary pressure including zero vertex traces, cap estimates, dual gradient, curvature sign from (6) and local cutoff construction.
-* Note J1, J1–2 and (4). Original cube stationary class.
-* Note J2, §§5–6. Stationary coverage.
-* Note Q3, §§2–3. Signed reciprocal coordinates and free regularity.
-* Note Q4, §§2–4. Area and bounds on log supports.
-* Note Lat-L1, §1 (66)–(67). Unconditional log supports, converse and full a.e. area formula.
+* Note [F11](F11-ShiftedDual.md), (1)–(15) and §6. Shifted chart, stationary pressure including zero vertex traces, cap estimates, dual gradient, curvature sign from (6) and local cutoff construction.
+* Note [J1](J1-Stationary.md), J1–2 and (4). Original cube stationary class.
+* Note [J2](J2-Critical.md), §§5–6. Stationary coverage.
+* Note [Q3](Q3-PlaneProjections.md), §§2–3. Signed reciprocal coordinates and free regularity.
+* Note [Q4](Q4-SimplexEntropy.md), §§2–4. Area and bounds on log supports.
+* Note [Lat-L1](Lat-L1-LogBlocks.md), §1 (66)–(67). Unconditional log supports, converse and full a.e. area formula.
 
 All targets in the rough extension have unit intercepts, hence interior. The scalar optimization is an upper comparison with independently varying matrices at specified weights. It does not impose the differential equation of a stationary target.

@@ -6,7 +6,7 @@ Diego Tamez · 20 December 2026
 
 For a convex body $K$ in three dimensions, maximize the integral of the fourth root of Gauss curvature over the boundary of a convex subset of $K$. Theorem 1.1 gives uniqueness without smoothness or symmetry assumptions on $K$. The argument adds parallel sections at equal relative heights and uses concavity of affine surface area divided by the square root of the width.
 
-Theorems 1.2 and 1.3 concern concentration on the family of maximizers in every fixed dimension. The proof for uniform random points uses the [convex-position limit law](../barany-convex-position-limit/). Section 7 gives the lattice counting argument, including the passage from a local paraboloid to a general convex body. In dimension three the two models have the same unique limit shape. For fixed positive Hausdorff tolerance the respective exponential speeds are $n$ and $n^{3/2}$.
+Theorems 1.2 and 1.3 concern concentration on the family of maximizers in every fixed dimension. The proof for uniform random points uses the [convex-position limit law](../barany-convex-position-limit/). Section 7 gives the lattice counting argument, including the passage from a local paraboloid to a general convex body. In dimension three the two models have the same unique limit shape. This gives a proposed affirmative answer to [Bárány, Bureaux and Lund, Section 6, Question 1](https://arxiv.org/pdf/1610.06400#page=17) for every three-dimensional container. For fixed positive Hausdorff tolerance the respective exponential speeds are $n$ and $n^{3/2}$.
 
 ## Reproduction
 

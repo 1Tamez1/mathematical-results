@@ -24,15 +24,15 @@ $$
 $$
 These normalizations are before any affine change. The results can be applied in these coordinates after pulling back an affine image of $`K`$, using affine covariance.
 
-We use only local annular regularity and a direct variation of all caps. In particular no regularity of the rest of the free boundary is needed. The weighted identity extends Note T1, which adapted the level formulas of the September 2026 OpenAI affine Bernstein preprint. The profile compactness input Note Lat-R1 simplifies the limiting argument substantially.
+We use only local annular regularity and a direct variation of all caps. In particular no regularity of the rest of the free boundary is needed. The weighted identity extends Note [T1](T1-Tangent.md), which adapted the level formulas of the September 2026 OpenAI affine Bernstein preprint. The profile compactness input Note [Lat-R1](Lat-R1-Profiles.md) simplifies the limiting argument substantially.
 
 ## 2. Local input and pressure
 
-Note C1 gives the exact contacts and the two-sided bounds $`u(x)\asymp |x|^a,\ g(y)\asymp |y|^{q_0}`$. Each maximizer is invariant under the full reflection group of its wall. By Note Lat-R1 the inward graphs are smooth with positive Hessians on a common small punctured patch. For any choices of maximizers and scales tending to zero the rescaled graphs have subsequences converging locally uniformly and in $`C^4`$ on compact sets off zero. Each limit is smooth with positive Hessian there. On fixed closed annuli away from zero there are uniform $`C^{4,\alpha}`$ estimates and positive upper and lower Hessian bounds for the rescalings, for any fixed $`0<\alpha<1`$. These estimates also give all higher interior derivative bounds. Indeed on a slightly larger annulus the affine maximal graph equation
+Note [C1](C1-Contacts.md) gives the exact contacts and the two-sided bounds $`u(x)\asymp |x|^a,\ g(y)\asymp |y|^{q_0}`$. Each maximizer is invariant under the full reflection group of its wall. By Note [Lat-R1](Lat-R1-Profiles.md) the inward graphs are smooth with positive Hessians on a common small punctured patch. For any choices of maximizers and scales tending to zero the rescaled graphs have subsequences converging locally uniformly and in $`C^4`$ on compact sets off zero. Each limit is smooth with positive Hessian there. On fixed closed annuli away from zero there are uniform $`C^{4,\alpha}`$ estimates and positive upper and lower Hessian bounds for the rescalings, for any fixed $`0<\alpha<1`$. These estimates also give all higher interior derivative bounds. Indeed on a slightly larger annulus the affine maximal graph equation
 $$
         (\operatorname{cof}D^2u):D^2[(\det D^2u)^{\beta-1}]=0
 $$
-is uniformly elliptic of order four up to an overall sign, with leading symbol a positive multiple of $`(\xi^T(D^2u)^{-1}\xi)^2`$ after that sign choice. The leading coefficients are smooth functions of $`D^2u`$, and the other terms are quadratic in $`D^3u`$ with such coefficients. Differentiate and apply the interior linear elliptic Schauder estimate on smaller annuli, iterating for any prescribed order. In using Note Lat-R1 the nonnegative local comparison follows from the uniform graph patches of C1, as detailed in Note Lat-R1 §4.
+is uniformly elliptic of order four up to an overall sign, with leading symbol a positive multiple of $`(\xi^T(D^2u)^{-1}\xi)^2`$ after that sign choice. The leading coefficients are smooth functions of $`D^2u`$, and the other terms are quadratic in $`D^3u`$ with such coefficients. Differentiate and apply the interior linear elliptic Schauder estimate on smaller annuli, iterating for any prescribed order. In using Note [Lat-R1](Lat-R1-Profiles.md) the nonnegative local comparison follows from the uniform graph patches of C1, as detailed in Note [Lat-R1](Lat-R1-Profiles.md) §4.
 
 Write $`A=D^2u,\ F=(\det A)^\beta`$. For any smooth radial cutoff $`\chi`$ compactly supported inside the small graph patch and equal to one near zero,
 $$
@@ -154,7 +154,7 @@ $$
   (D^2z)^{-1}:D^2 z_{ee}
        =\left|(D^2z)^{-1/2}(\partial_eD^2z)(D^2z)^{-1/2}\right|^2\ge0 .
 $$
-The degree-zero function $`z_{ee}`$ attains a maximum on the unit sphere, hence in the connected open punctured space. The strong maximum principle gives a constant there. This holds for every $`e`$, so $`z`$ is quadratic. Invariance under the facet stabilizer makes its matrix scalar, by irreducibility on the tangent space as in Note C1. Thus $`v(x)=C'|x|^a`$ for some $`C'>0`$.
+The degree-zero function $`z_{ee}`$ attains a maximum on the unit sphere, hence in the connected open punctured space. The strong maximum principle gives a constant there. This holds for every $`e`$, so $`z`$ is quadratic. Invariance under the facet stabilizer makes its matrix scalar, by irreducibility on the tangent space as in Note [C1](C1-Contacts.md). Thus $`v(x)=C'|x|^a`$ for some $`C'>0`$.
 
 To identify $`C'`$, pass (3) to the limit with a radial cutoff equal to one near zero. Only a fixed annulus contributes. The limiting tensor has tangential eigenvalue $`L r^{2-m}`$ and radial eigenvalue $`L r^{2-m}/(a-1)`$, with $`L=(a C')^{-2/(m+2)}(a-1)^\beta`$. Since $`\int_0^\infty r\chi''\,dr=1,\ \int_0^\infty\chi'\,dr=-1`$, we have
 $$
@@ -177,6 +177,6 @@ This proves (2).
 
 ## 6. Checks and provenance
 
-* At $`m=3`$ the matrix in (6) is $`\tfrac1{33}\left(\begin{smallmatrix}297&117\\117&63\end{smallmatrix}\right)`$, giving the identity of Note T1. Formula (2) gives $`7\Omega/8`$ for the four-dimensional cube, and $`7\Omega/5`$ for the four-dimensional simplex. At $`m=2`$ both the determinant and the radial pressure factor vanish. No conclusion in that case follows from this argument.
-* Note C1, all-maximizer contact scope. Note Lat-R1, R1–5 and §4 for annular compactness. No use of global Plateau regularity or a pre-existing homogeneity assertion.
-* The level method adapts [OpenAI, The affine Bernstein theorem in dimensions three through nine, §§4.1–4.3](https://raw.githubusercontent.com/openai/math/main/preprints/The-affine-Bernstein-theorem-in-dimensions-three-through-nine-September-24-2026/main.pdf), PDF, and Note T1. The calculation here is in one base variable, with a different scale weight and a log-height identity. We invoke no entire affine Bernstein theorem for these singular graphs.
+* At $`m=3`$ the matrix in (6) is $`\tfrac1{33}\left(\begin{smallmatrix}297&117\\117&63\end{smallmatrix}\right)`$, giving the identity of Note [T1](T1-Tangent.md). Formula (2) gives $`7\Omega/8`$ for the four-dimensional cube, and $`7\Omega/5`$ for the four-dimensional simplex. At $`m=2`$ both the determinant and the radial pressure factor vanish. No conclusion in that case follows from this argument.
+* Note [C1](C1-Contacts.md), all-maximizer contact scope. Note [Lat-R1](Lat-R1-Profiles.md), R1–5 and §4 for annular compactness. No use of global Plateau regularity or a pre-existing homogeneity assertion.
+* The level method adapts [OpenAI, The affine Bernstein theorem in dimensions three through nine, §§4.1–4.3](https://raw.githubusercontent.com/openai/math/main/preprints/The-affine-Bernstein-theorem-in-dimensions-three-through-nine-September-24-2026/main.pdf), PDF, and Note [T1](T1-Tangent.md). The calculation here is in one base variable, with a different scale weight and a log-height identity. We invoke no entire affine Bernstein theorem for these singular graphs.

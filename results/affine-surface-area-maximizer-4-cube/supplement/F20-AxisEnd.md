@@ -2,9 +2,9 @@
 
 ## 1. Scope
 
-For the generalized affine area in the original four-cube with zero volume coefficient, the conditional approach of Note F16, F19 requires simultaneous tests on one invariant trial. Here is a specific homogeneous function with a check of the singular end of those tests. The coefficients in §8 define the function on the entire punctured space. The estimates are local to the eight axis neighborhoods specified below. In particular we leave open positivity of the gauge Hessian everywhere, the remaining chart, pressure and coercivity estimates, existence of a stationary root in the prescribed enclosure and the global comparison for that root. There is no uniqueness conclusion here.
+For the generalized affine area in the original four-cube with zero volume coefficient, the conditional approach of Note [F16](F16-TrialContinuation.md), F19 requires simultaneous tests on one invariant trial. Here is a specific homogeneous function with a check of the singular end of those tests. The coefficients in §8 define the function on the entire punctured space. The estimates are local to the eight axis neighborhoods specified below. In particular we leave open positivity of the gauge Hessian everywhere, the remaining chart, pressure and coercivity estimates, existence of a stationary root in the prescribed enclosure and the global comparison for that root. There is no uniqueness conclusion here.
 
-Use Note F16 (1)–(2) and §3, Note F19 (2)–(4) for notation. In a physical chart at one of the eight signed coordinate vectors write $`q(X)=q(n_{\rm pole}+X)`$, $`R=|X|,\ \theta=X/R,\ A=9/2,\ \lambda=A/2,\ H=D^2q,\ \widehat H=R^{2-A}H`$. Put $`S=2^{-24}`$. Let $`\mathcal D`$ in each chart be $`0<s\le S`$ in the variables of §2. It contains $`0<R\le1.49\sqrt S`$ and lies in $`0<R<.00037`$.
+Use Note [F16](F16-TrialContinuation.md) (1)–(2) and §3, Note [F19](F19-TrialTolerances.md) (2)–(4) for notation. In a physical chart at one of the eight signed coordinate vectors write $`q(X)=q(n_{\rm pole}+X)`$, $`R=|X|,\ \theta=X/R,\ A=9/2,\ \lambda=A/2,\ H=D^2q,\ \widehat H=R^{2-A}H`$. Put $`S=2^{-24}`$. Let $`\mathcal D`$ in each chart be $`0<s\le S`$ in the variables of §2. It contains $`0<R\le1.49\sqrt S`$ and lies in $`0<R<.00037`$.
 
 **F1.** The function in §2 is signed-permutation invariant, degree one, smooth off the poles and $`C^2`$ on the punctured space, with
 $$
@@ -21,13 +21,13 @@ $$
 $$
 Here the sphere at one pole is the whole two-sphere. The weight uses .08 even though the domain is much smaller.
 
-**F2.** Note F19 (3) and (4) hold for every row-one center $`0<|X_*|\le.00035`$, using its whole ball. In the union $`\mathcal D_8`$ of the eight chart regions, for free tests in F16, with its norm squared integral (2) restricted to $`\mathcal D_8`$,
+**F2.** Note [F19](F19-TrialTolerances.md) (3) and (4) hold for every row-one center $`0<|X_*|\le.00035`$, using its whole ball. In the union $`\mathcal D_8`$ of the eight chart regions, for free tests in F16, with its norm squared integral (2) restricted to $`\mathcal D_8`$,
 $$
  \left|\int_{\mathcal D_8}\mathscr R(q)\psi\right|
        \le 10^{-15} N_{\mathcal D_8}(\psi),\qquad
  \int_{\mathcal D_8}|\mathscr R(q)| q\,dX < 2\cdot10^{-11}.              \tag{3}
 $$
-The integrals use only free Euler densities. The second bound is for the integral in F16 (9), excluding the point masses.
+The integrals use only free Euler densities. The second bound is for the integral in [F16](F16-TrialContinuation.md) (9), excluding the point masses.
 
 ## 2. Definition and coordinates
 
@@ -111,7 +111,7 @@ $$
  \widehat H=U^{-5/2}D_0 G^t M G,\qquad
  Z:=P r_q=3P-\frac{g}{5}\operatorname{tr}(M^{-1}N).                      \tag{8}
 $$
-Indeed $`W_c=q^{-3}(\det H)^{-4/5}=W/D_0`$ by (7). The stress of F16 (1) is $`W_c\operatorname{cof}H`$. The cofactor of a Hessian is divergence free by commutation of derivatives in the alternating products. Thus
+Indeed $`W_c=q^{-3}(\det H)^{-4/5}=W/D_0`$ by (7). The stress of [F16](F16-TrialContinuation.md) (1) is $`W_c\operatorname{cof}H`$. The cofactor of a Hessian is divergence free by commutation of derivatives in the alternating products. Thus
 $`r_q=3-(q/5)\operatorname{tr}(H^{-1}D_X^2 W_c)/W_c`$, giving (8).
 
 For details of the evaluation let $`\delta_i=s\partial_{y_i}`$, treating $`y_1,y_2,y_3`$ as independent and $`y_0=1-s`$.
@@ -196,7 +196,7 @@ This proves (2). For (3), write $`c_0=a^{3/5}(A-1)^{1/5}<.71`$. Then
 $$
   R^3\mathscr R(q)=-c_0 R^A b(q,B_{\rm end})r_q .
 $$
-The bound on the scalar integral follows from (2) by Cauchy–Schwarz, using $`8(1.001)(.71)\sqrt{4\pi(.00037)/.08}`$ times the one-pole bound. For the weak estimate, F16 §2 twice along the rays, dropping the nonnegative outer boundary terms on the left of the Hardy inequalities, gives
+The bound on the scalar integral follows from (2) by Cauchy–Schwarz, using $`8(1.001)(.71)\sqrt{4\pi(.00037)/.08}`$ times the one-pole bound. For the weak estimate, [F16](F16-TrialContinuation.md) §2 twice along the rays, dropping the nonnegative outer boundary terms on the left of the Hardy inequalities, gives
 $$
  \|R^{-A/2}\psi\|_{L^2(\mathcal D_8,dt\,d\theta)}
  \le \frac{1}{(A/2)(A/2-1)}
@@ -228,7 +228,7 @@ Differentiating $`H-H_0=aR^{A-2}\Delta`$ gives
 $$
  |D^j(q-q_0)|\le a R^{A-j} e_j\epsilon,\qquad e_3=29,\quad e_4=450.
 $$
-For the second derivative of $`R^{A-2}`$ use $`(A-2)\sqrt{2+(A-3)^2}R^{A-4}`$. In the normalization of F19 (4) the model tensor norms with its own metric are
+For the second derivative of $`R^{A-2}`$ use $`(A-2)\sqrt{2+(A-3)^2}R^{A-4}`$. In the normalization of [F19](F19-TrialTolerances.md) (4) the model tensor norms with its own metric are
 $$
  C^0_3=\sqrt{\frac{7(A-2)^2}{a(A-1)}},\qquad
  C^0_4=\frac1a\sqrt{13\left(\frac{(A-2)(A-3)}{A-1}\right)^2+24(A-2)^2}.
@@ -243,10 +243,10 @@ which are below $`7,50`$, respectively. The other tests of (3) and (4) in F19 fo
 
 Both results below concern the original four-cube. Their normalizations transfer to the present piece of each chart. We use no statement of sufficiency for partial checks.
 
-* Note F16, TrialContinuation, §§1–3, pressure, energy, end matrix and radial bounds.
-* Note F19, TrialTolerances, §1 (2)–(4), end and full ball tolerances.
+* Note [F16](F16-TrialContinuation.md), TrialContinuation, §§1–3, pressure, energy, end matrix and radial bounds.
+* Note [F19](F19-TrialTolerances.md), TrialTolerances, §1 (2)–(4), end and full ball tolerances.
 
-A bound by absolute coefficients alone on the radial sum of (11) would lose the cancellation between nearby exponents. The squared integral uses these cross terms explicitly. Extending the same small-parameter expansion about zero over the rest of the chamber is problematic, already because of the finite radii of the factors with $`r>0`$. The checks here move the remaining pressure and physical derivative requirements to a region separated from zero. The test in the first line of F19 (2) for the total pressure still needs the complementary region. No assertion is made for different coefficients or a limiting trial.
+A bound by absolute coefficients alone on the radial sum of (11) would lose the cancellation between nearby exponents. The squared integral uses these cross terms explicitly. Extending the same small-parameter expansion about zero over the rest of the chamber is problematic, already because of the finite radii of the factors with $`r>0`$. The checks here move the remaining pressure and physical derivative requirements to a region separated from zero. The test in the first line of [F19](F19-TrialTolerances.md) (2) for the total pressure still needs the complementary region. No assertion is made for different coefficients or a limiting trial.
 
 ## 8. Certificate
 

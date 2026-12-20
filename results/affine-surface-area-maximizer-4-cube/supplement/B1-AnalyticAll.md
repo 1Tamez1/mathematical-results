@@ -35,17 +35,17 @@ $$
 $$
 The scalar function $`J(p(k))`$ is real analytic, $`\Lambda(0)=0`$, and $`c(0)=m(m+1)J(p)/((m+2)|E|)`$. Moreover $`DC(0)=0`$, so no kernel direction changes the leading contact coefficient to first order. The left hand side in (2) is defined without assuming both signs of $`v`$ are feasible. Nearby reference gauges are not asserted to maximize. If $`l=0`$, the parameter space is a singleton with empty moment list.
 
-We give a dimension-dependent extension of the construction of Note A1, with Note K1 supplying the general indicial polynomial and uniform local behavior. Terms involving $`H^s`$ use the ordinary Sobolev spaces on the round cylinder.
+We give a dimension-dependent extension of the construction of Note [A1](A1-Analytic.md), with Note [K1](K1-Coefficients.md) supplying the general indicial polynomial and uniform local behavior. Terms involving $`H^s`$ use the ordinary Sobolev spaces on the round cylinder.
 
 ## 2. Gauge coefficients and basic estimates
 
-Note C1, G1a, H1 and K1 give a common interior ball, the stated symmetries, unique contact at each $`n`$, positive curvature and analyticity off them, and inward graph $`u=C r^a+O_*(r^{a+1})`$ at each contact. The star denotes estimates with arbitrary fixed cylinder derivatives. In the chart,
+Note [C1](C1-Contacts.md), G1a, H1 and K1 give a common interior ball, the stated symmetries, unique contact at each $`n`$, positive curvature and analyticity off them, and inward graph $`u=C r^a+O_*(r^{a+1})`$ at each contact. The star denotes estimates with arbitrary fixed cylinder derivatives. In the chart,
 $$
                      p_c=1+p_c u(x/p_c)=1+C r^a+O_*(r^{a+1}).
 $$
 Indeed $`p_c\to1`$, the implicit equation in $`p_c`$ has derivative $`1+O(r^a)`$ upon moving all terms to one side, and differentiated substitution gives first $`p_c-1=O_*(r^a)`$, then the stated error. On the core the gauge is smooth with positive $`A_p`$, by radial transversality and positive curvature.
 
-For the area formula, parametrize $`X=(n+x)/q_c`$ with unnormalized normal $`N=\nabla q(n+x)`$, $`N\cdot X=1`$. The Euclidean surface element is $`|N|q_c^{-m-1}\,dx`$, by the determinant of $`X`$ and its tangent derivatives, and the second form is $`D^2q_c/(q_c|N|)`$. Hence the affine area element is $`q_c^{-m} F(D^2q_c)\,dx`$. The computation at Alexandrov second-order points is the same under the locally bi-Lipschitz radial parametrization. The restriction of the degree-one Hessian to the sphere is $`A_q`$, and in the chart $`D^2q_c`$ is its pullback by orthogonal projection to the tangent at $`(n+x)/|n+x|`$ times $`|n+x|^{-1}`$. The projection has absolute determinant $`|n+x|^{-1}`$, giving the spherical formula. This uses the gauge convention of Origins and Note A1 §2.
+For the area formula, parametrize $`X=(n+x)/q_c`$ with unnormalized normal $`N=\nabla q(n+x)`$, $`N\cdot X=1`$. The Euclidean surface element is $`|N|q_c^{-m-1}\,dx`$, by the determinant of $`X`$ and its tangent derivatives, and the second form is $`D^2q_c/(q_c|N|)`$. Hence the affine area element is $`q_c^{-m} F(D^2q_c)\,dx`$. The computation at Alexandrov second-order points is the same under the locally bi-Lipschitz radial parametrization. The restriction of the degree-one Hessian to the sphere is $`A_q`$, and in the chart $`D^2q_c`$ is its pullback by orthogonal projection to the tangent at $`(n+x)/|n+x|`$ times $`|n+x|^{-1}`$. The projection has absolute determinant $`|n+x|^{-1}`$, giving the spherical formula. This uses the gauge convention of Origins and Note [A1](A1-Analytic.md) §2.
 
 In the chart replace $`A_v`$ by $`D^2v_c`$ and $`d\omega`$ by $`dx`$ in variation formulas. For a symmetric matrix $`B`$,
 $$
@@ -122,7 +122,7 @@ $$
   A_L=(a-1)L+h^2+(a-1)m(m-2)/2,\qquad
   B_L=((a-1)m/2)^2(4L+(m-2)^2).
 $$
-Here $`\Delta`$ is the sphere Laplacian on $`\mathbb S^{m-1}`$, and the coefficients of $`\mathcal P_1`$ through order four are $`O_*(e^{-t})`$. Indeed (3)–(4) with the model Hessian $`D^2(Cr^a)`$ and scalar factor $`p_c^{-m}`$ replaced by one in the top pairing give exactly Note K1 (6)–(7) up to the negative factor. The dimensionless Hessian error is $`O_*(r)`$, the lower terms carry $`r^a,r^{2a}`$, and cylinder integration by parts preserves these estimates. The range density is $`r^h R^\sharp`$, of weight $`b-h=h+1/2`$. The model kills $`e^{-ht}`$ in degree zero, and applying $`\mathcal P_1`$ to this function gives order $`e^{-(h+1)t}`$. This proves boundedness in the stronger spaces. Weak tests require no extra distribution by density.
+Here $`\Delta`$ is the sphere Laplacian on $`\mathbb S^{m-1}`$, and the coefficients of $`\mathcal P_1`$ through order four are $`O_*(e^{-t})`$. Indeed (3)–(4) with the model Hessian $`D^2(Cr^a)`$ and scalar factor $`p_c^{-m}`$ replaced by one in the top pairing give exactly Note [K1](K1-Coefficients.md) (6)–(7) up to the negative factor. The dimensionless Hessian error is $`O_*(r)`$, the lower terms carry $`r^a,r^{2a}`$, and cylinder integration by parts preserves these estimates. The range density is $`r^h R^\sharp`$, of weight $`b-h=h+1/2`$. The model kills $`e^{-ht}`$ in degree zero, and applying $`\mathcal P_1`$ to this function gives order $`e^{-(h+1)t}`$. This proves boundedness in the stronger spaces. Weak tests require no extra distribution by density.
 
 For a weak solution with data in the stronger range, ordinary interior elliptic estimates give $`H^s`$ on the core and unweighted $`V_0\in H^s`$ on the tails. For the latter use the estimate on translated strips with a fixed larger strip, with right side in $`H^{s-4}`$ and solution in $`L^2`$. Uniform ellipticity and smooth coefficient bounds follow from (7). Squaring and summing uses bounded overlap.
 
@@ -131,7 +131,7 @@ $$
        \pm\sqrt{R_j},\quad\pm\sqrt{R_{j+m}},\qquad
                       R_i=h^2+(a-1)i(i-2)
 $$
-by Note K1 (7). For any fixed weight $`\nu`$ avoiding these rates on the allowed degrees, $`P_0:e^{-\nu t}H^s\to e^{-\nu t}H^{s-4}`$ is an isomorphism on the full cylinder on those degrees. Indeed time Fourier transform after conjugation gives four factors $`i\zeta-\nu+\rho`$ over the listed rates $`\rho`$. Their absolute product is comparable to $`(1+\zeta^2+j(j+m-2))^2`$ by linear growth at large $`j`$ and absence of zeros in the finitely many remaining degrees. This gives the claim by Plancherel. The stabilizer invariants have no degree one or two by Note K1 §2. Thus the only positive rate at most $`h+1/2`$ is $`h`$ in degree zero, since $`R_3-(h+1)^2=m^2-4>0`$.
+by Note [K1](K1-Coefficients.md) (7). For any fixed weight $`\nu`$ avoiding these rates on the allowed degrees, $`P_0:e^{-\nu t}H^s\to e^{-\nu t}H^{s-4}`$ is an isomorphism on the full cylinder on those degrees. Indeed time Fourier transform after conjugation gives four factors $`i\zeta-\nu+\rho`$ over the listed rates $`\rho`$. Their absolute product is comparable to $`(1+\zeta^2+j(j+m-2))^2`$ by linear growth at large $`j`$ and absence of zeros in the finitely many remaining degrees. This gives the claim by Plancherel. The stabilizer invariants have no degree one or two by Note [K1](K1-Coefficients.md) §2. Thus the only positive rate at most $`h+1/2`$ is $`h`$ in degree zero, since $`R_3-(h+1)^2=m^2-4>0`$.
 
 Cut $`V_0`$ off to zero below a fixed starting time and extend to the full cylinder. If at the right end it is in $`e^{-\nu t}H^s`$ for $`0\le\nu<h`$, its cutoff $`P_0`$-image has weight $`\min(\nu+1,h+1/2)`$ in $`H^{s-4}`$ by (7), with commutator supported on a bounded strip. Increase $`\nu`$ in steps of at most one, avoiding $`h`$, until reaching $`h-1/4`$, then take a last step to $`h+1/2`$. Comparing inverses at the old and new weights, their difference is a homogeneous solution. In each harmonic, integrability with the smaller weight at $`+\infty`$ and the larger at $`-\infty`$ allows only rates strictly between the two. Hence all steps before the last gain weight with no term extracted. At the final step only $`\gamma e^{-ht}`$ occurs. Thus
 $$
@@ -153,7 +153,7 @@ $$
  r^{2-a}D^2 q_c=(C+\gamma)a(I+(a-2)\theta\otimes\theta)
                                   +r^{b-a}W,\quad W\in H^{s-2}.
 $$
-Thus $`r^{m-2}q_c^{-m}DF(D^2 q_c)`$ equals the stress for the displayed leading matrix plus $`r^{b-a}`$ times an $`H^{s-2}`$ matrix, analytically in $`v`$. For these operations $`H^{s-2}`$ is a multiplication algebra. Smooth bounded factors with bounded derivatives through order $`s-2`$ act on it. On a sufficiently distant tail, after factoring out the fixed invertible leading matrix at $`C+\gamma`$, the decaying correction is small in this algebra, so the power series for inversion and the determinant power converge, retaining one decaying factor in each correction. On the compact remainder use expansions about the smooth uniformly positive base fields. Apply the same reasoning to scalar powers of $`q_c`$. The leading stress contribution to (8) vanishes off zero by the radial model equation of Note K1 §2. Two physical derivatives consume two powers of $`r`$ and two Sobolev orders since $`r\partial_{x_i}`$ is a smooth bounded combination of cylinder derivatives. All remaining stress terms therefore give $`r^{b-a}H^{s-4}`$. The scalar term carries the factor $`r^{m+a-m}=r^a`$. This proves the analytic mapping property. The same operations in the area integral with integrable radial factor $`r^a\,dt`$ show real analyticity of $`J(p+v)`$ and justify differentiation in this space.
+Thus $`r^{m-2}q_c^{-m}DF(D^2 q_c)`$ equals the stress for the displayed leading matrix plus $`r^{b-a}`$ times an $`H^{s-2}`$ matrix, analytically in $`v`$. For these operations $`H^{s-2}`$ is a multiplication algebra. Smooth bounded factors with bounded derivatives through order $`s-2`$ act on it. On a sufficiently distant tail, after factoring out the fixed invertible leading matrix at $`C+\gamma`$, the decaying correction is small in this algebra, so the power series for inversion and the determinant power converge, retaining one decaying factor in each correction. On the compact remainder use expansions about the smooth uniformly positive base fields. Apply the same reasoning to scalar powers of $`q_c`$. The leading stress contribution to (8) vanishes off zero by the radial model equation of Note [K1](K1-Coefficients.md) §2. Two physical derivatives consume two powers of $`r`$ and two Sobolev orders since $`r\partial_{x_i}`$ is a smooth bounded combination of cylinder derivatives. All remaining stress terms therefore give $`r^{b-a}H^{s-4}`$. The scalar term carries the factor $`r^{m+a-m}=r^a`$. This proves the analytic mapping property. The same operations in the area integral with integrable radial factor $`r^a\,dt`$ show real analyticity of $`J(p+v)`$ and justify differentiation in this space.
 
 Apply the analytic implicit function theorem at zero to
 $$
@@ -181,10 +181,10 @@ Testing (2) with $`p(k)`$ also gives $`|E|c(k)=(m-m\beta)J(p(k))+\Lambda(k)\cdot
 
 ## 6. Inputs and limits
 
-* Note C1, for symmetry and contact geometry in every dimension in the statement.
-* Note G1, G2 via §2A using Note Lat-R2 R7.
-* Note H1, H1, the common leading graph coefficient. Its level-method attribution to the OpenAI affine Bernstein preprint via Note T1 applies here.
-* Note K1, K1 graph expansion and §2 (6)–(7) for the frozen pairing, polynomial and invariant-sector rates.
-* Note A1, §§2–7 for the four-dimensional cube antecedent to this argument. The dimension-dependent powers, symmetry group, orders of regularity, repeated weight improvement and pressure have been given above.
+* Note [C1](C1-Contacts.md), for symmetry and contact geometry in every dimension in the statement.
+* Note [G1](G1-FreeRegularity.md), G2 via §2A using Note [Lat-R2](Lat-R2-Gauges.md) R7.
+* Note [H1](H1-ContactAll.md), H1, the common leading graph coefficient. Its level-method attribution to the OpenAI affine Bernstein preprint via Note [T1](T1-Tangent.md) applies here.
+* Note [K1](K1-Coefficients.md), K1 graph expansion and §2 (6)–(7) for the frozen pairing, polynomial and invariant-sector rates.
+* Note [A1](A1-Analytic.md), §§2–7 for the four-dimensional cube antecedent to this argument. The dimension-dependent powers, symmetry group, orders of regularity, repeated weight improvement and pressure have been given above.
 
 The degree-one affine slope in physical coordinates has cylinder rate $`1-h<0`$, already excluded by the energy space. The other degree-one rate $`h-1>0`$ would complicate weight improvement without invariance, and degree two would give additional modes at $`h`$. This is why the full-kernel symmetry argument precedes the change of weights.

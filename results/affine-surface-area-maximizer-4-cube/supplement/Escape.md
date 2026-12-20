@@ -1,6 +1,6 @@
 # Note Escape. Gaussian convex position, outliers and a fixed-distance rate
 
-The probabilistic arguments below use [Note Local](Local.md) (L2) and the cube upper bound, plus [Note Boundary](Boundary.md) (B1)–(B3) and §4. The optimizer and gap used only in §4 come from Note Global (G1)–(G2). The implications here are conditional on their stated lemmas. No formal certification of the combined theorem is meant.
+The probabilistic arguments below use [Note Local](Local.md) (L2) and the cube upper bound, plus [Note Boundary](Boundary.md) (B1)–(B3) and §4. The optimizer and gap used only in §4 come from Note [Global](Global.md) (G1)–(G2). The implications here are conditional on their stated lemmas. No formal certification of the combined theorem is meant.
 
 ## 1. Statement
 
@@ -101,7 +101,7 @@ For the bad-hull lower bound, take any compact convex body L at distance strictl
 
 ## 4. Gaussian synthesis and checks
 
-The geometric input from Note Global applies to all compact convex competitors including the witnesses in (E6). Specifically $J_f(L)\le J_*$ with equality at $r_* B$ and $J_f(L)/J_*\le1-c_{\rm gap}(d)\min(1,d_H(L/r_*,B))^{(d+3)/2}$. The normalization agrees since the curvature on a radius R sphere is $R^{-(d-1)}$ and the area factor is $R^{d-1}$. The Gaussian density is raised to b. In particular the sphere's J equals $S(2\pi)^{-db/2}R^{db}e^{-b R^2/2}$ at any radius R. Applying (E5), (E6), §3 and dividing by the unrestricted root proves (E1)–(E2).
+The geometric input from Note [Global](Global.md) applies to all compact convex competitors including the witnesses in (E6). Specifically $J_f(L)\le J_*$ with equality at $r_* B$ and $J_f(L)/J_*\le1-c_{\rm gap}(d)\min(1,d_H(L/r_*,B))^{(d+3)/2}$. The normalization agrees since the curvature on a radius R sphere is $R^{-(d-1)}$ and the area factor is $R^{d-1}$. The Gaussian density is raised to b. In particular the sphere's J equals $S(2\pi)^{-db/2}R^{db}e^{-b R^2/2}$ at any radius R. Applying (E5), (E6), §3 and dividing by the unrestricted root proves (E1)–(E2).
 
 On $\Delta_n\le\epsilon<1$, the normalized hull contains $(1-\epsilon)B$ and lies in $(1+\epsilon)B$ by support functions. Thus on $E_n$ every normalized sample point is within $\epsilon$ of $\partial B$. Conversely for any unit direction u some normalized sample point x has $x\cdot u\ge1-\epsilon$, hence $|x-u|^2\le4\epsilon+\epsilon^2$. Therefore the normalized set of **all** points is within $\sqrt{5\epsilon}$ of the sphere. Equation (E2) supplies the exponential conclusion. This uses the vertex constraint, not just empirical convergence. Gaussian radial invariance preserving the law of the sum of squared norms provides a consistency check but does not prove that any individual radius concentrates.
 

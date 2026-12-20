@@ -10,7 +10,7 @@ $$
 $$
 In particular distinct maximizers are incomparable by inclusion. Both signs of support difference occur away from the contact normals, with a uniform lower bound on each magnitude relative to Hausdorff distance. $`U`$ may be taken from any prescribed dense subset of $`D`$.
 
-This strengthens the local crossing in Note O1 to all distances. The key step concerns the sign at **every zero** of a Dirichlet eigenvalue along the support segment. The intermediate bodies need not be stationary. No uniqueness or effective size of $`U`$ follows.
+This strengthens the local crossing in Note [O1](O1-Crossing.md) to all distances. The key step concerns the sign at **every zero** of a Dirichlet eigenvalue along the support segment. The intermediate bodies need not be stationary. No uniqueness or effective size of $`U`$ follows.
 
 ## 2. Forms on a fixed space
 
@@ -21,7 +21,7 @@ $$
 $$
 Write $`r`$ for distance to the nearest pole on disjoint small caps and replace it by a function comparable to one on the remaining core. Use round area in all integrals over $`D`$.
 
-The inputs from Note O1 §2 are real analyticity and positive definite $`Hh,Hk`$ on $`D`$, and
+The inputs from Note [O1](O1-Crossing.md) §2 are real analyticity and positive definite $`Hh,Hk`$ on $`D`$, and
 $$
  A_t\asymp r^{-5/7}I,\qquad C_t\asymp \rho I,\qquad
                   \rho=r^{-10/7},\qquad \delta=O(r^{9/7}).                 \tag{2}
@@ -70,7 +70,7 @@ $$
        =6\int\delta[Hw,Hw,A]
        =\int \delta\det A\big\{(\operatorname{tr}R_w)^2-|R_w|^2\big\}.       \tag{4}
 $$
-Here $`[\,\cdot,\cdot,\cdot\,]`$ is the trilinear polarization of determinant, normalized by $`[A,A,A]=\det A`$, and $`|\cdot|`$ is the Frobenius norm. The first equality differentiates $`3\int w[Hw,A_t,A_t]`$. The second uses the polarized divergence-free identity Note O1 (7) with compact support provided by $`w`$. The last follows by taking the second derivative of $`\det(A+sHw)`$ at zero.
+Here $`[\,\cdot,\cdot,\cdot\,]`$ is the trilinear polarization of determinant, normalized by $`[A,A,A]=\det A`$, and $`|\cdot|`$ is the Frobenius norm. The first equality differentiates $`3\int w[Hw,A_t,A_t]`$. The second uses the polarized divergence-free identity Note [O1](O1-Crossing.md) (7) with compact support provided by $`w`$. The last follows by taking the second derivative of $`\det(A+sHw)`$ at zero.
 
 Apply (4) to $`w=\chi_\epsilon v`$. The left hand side tends to $`\dot B_t(v)`$ by continuity on $`V`$. Since $`\operatorname{tr}R_v=0`$, only cutoff errors appear in the positive trace-square term. By (2) its integral is at most
 $$
@@ -99,8 +99,8 @@ Now (6) at $`t=0`$ gives strict negativity immediately to the right. By continui
 
 ## 4. Finite tests, checks and limits
 
-For distinct ordered pairs put $`f_{M,N}=(h_N-h_M)/d_H(M,N)`$. The closure of these functions in $`C(\mathbb S^3)`$ is compact and every member has both signs on $`D`$. Indeed the maximizing family is compact. When the limiting distance is positive this follows directly from support convergence and §3, using both orders. When it vanishes use Note O1 §4, which gives uniform subsequential convergence of normalized differences and strict values of both signs off $`E`$. Each function in the closure is strictly positive somewhere on any prescribed dense subset of $`D`$. The resulting open sets of functions positive at one such fixed point cover the closure. A finite subcover and compactness give (1), with the empty case immediate.
+For distinct ordered pairs put $`f_{M,N}=(h_N-h_M)/d_H(M,N)`$. The closure of these functions in $`C(\mathbb S^3)`$ is compact and every member has both signs on $`D`$. Indeed the maximizing family is compact. When the limiting distance is positive this follows directly from support convergence and §3, using both orders. When it vanishes use Note [O1](O1-Crossing.md) §4, which gives uniform subsequential convergence of normalized differences and strict values of both signs off $`E`$. Each function in the closure is strictly positive somewhere on any prescribed dense subset of $`D`$. The resulting open sets of functions positive at one such fixed point cover the closure. A finite subcover and compactness give (1), with the empty case immediate.
 
 As sign checks, $`R=\operatorname{diag}(-2,1,1)`$ gives the factor $`-6`$ in (4), while $`R=I`$ gives $`+6`$. The trace-zero condition at a zero of $`\lambda`$ is essential. The weighted space matters too. Without removing pole values, linear forms give invariant zero modes for the cofactor operator and cannot satisfy (5). Finally, supports with equal poles can cross, and nothing in (4) for a sign-changing difference gives this argument a strict sign.
 
-The single input is Note O1, §§2–4 and O1, within the 4D cube scope. The previous separated-pair tests O2 were only necessary conditions.
+The single input is Note [O1](O1-Crossing.md), §§2–4 and O1, within the 4D cube scope. The previous separated-pair tests O2 were only necessary conditions.

@@ -31,7 +31,7 @@ $$
           \text{ and smoothly on compact subsets of }\mathbb S^m\setminus E.
                                                                            \tag{2}
 $$
-With $`p=p_M`$ one has $`\int p^{-d-1}|v|\,d\omega=1`$. The limit belongs to the **full energy kernel** of $`Q_M=J''(p)`$ of Note J2. In particular it is invariant under the entire original symmetry group. This holds for every subsequential limit.
+With $`p=p_M`$ one has $`\int p^{-d-1}|v|\,d\omega=1`$. The limit belongs to the **full energy kernel** of $`Q_M=J''(p)`$ of Note [J2](J2-Critical.md). In particular it is invariant under the entire original symmetry group. This holds for every subsequential limit.
 
 The energy space $`\mathcal E`$ means $`H^2`$ on the core and, at each $`n\in E`$, in the chart $`n+x`$ with $`x\perp n,\ r=|x|`$, the condition
 $$
@@ -46,7 +46,7 @@ $$
 $$
 For a zero kernel the list can be empty, so there is at most one stationary body near $`M`$ in each of these arbitrary nearby walls. If every global maximizer in $`K`$ has zero kernel, there are finitely many of them and this number bounds the number of global maximizers in every sufficiently close wall. In particular **a unique global maximizer with zero kernel gives uniqueness in a full Hausdorff neighborhood**.
 
-**L3.** Let $`M',N'\to M`$ in $`H,\widetilde H\to K`$ as in L2, with no restriction on the relative sizes $`t=|M'\triangle N'|`$, $`\epsilon=d_H(H,\widetilde H)`$. For any lift $`\gamma_{M'}`$ satisfying Note AF3 F8 (4) at zero, define
+**L3.** Let $`M',N'\to M`$ in $`H,\widetilde H\to K`$ as in L2, with no restriction on the relative sizes $`t=|M'\triangle N'|`$, $`\epsilon=d_H(H,\widetilde H)`$. For any lift $`\gamma_{M'}`$ satisfying Note [AF3](AF3-FlowStationarity.md) F8 (4) at zero, define
 $$
  P_{M'}(N')=\int h_{M'}(N)(p_{N'}(X)-1)\,d\gamma_{M'}(N,X).
 $$
@@ -66,9 +66,9 @@ These are local or conditional conclusions. No kernel is asserted to vanish. Exi
 
 ## 2. Compactness and free equations
 
-We detail the compactness inputs. For walls approaching $`K`$, all stationary bodies approach $`\mathcal S(K)`$ and contain a common centered ball for large indices. Indeed the proof in Note J2 §6 needs only convergence of the walls for this step. By Note MP1 §4 the stationary bodies have uniform inradius. At each full-dimensional cluster limit use the continuity on the self-stationary class, including weak convergence of pressures, from Note AF3 F7–8. The contact identity $`\lambda_L(h_H-h_L)=0`$ passes to the limit by uniform convergence and implies stationarity. Every limit contains a common centered ball by Note J1. All gauge and graph comparisons below are on fixed ball bounds. In particular the total pressure is uniformly bounded since $`\int h_L\,d\lambda_L=dm\beta\,\Omega(L)`$.
+We detail the compactness inputs. For walls approaching $`K`$, all stationary bodies approach $`\mathcal S(K)`$ and contain a common centered ball for large indices. Indeed the proof in Note [J2](J2-Critical.md) §6 needs only convergence of the walls for this step. By Note [MP1](MP1-MountainPass.md) §4 the stationary bodies have uniform inradius. At each full-dimensional cluster limit use the continuity on the self-stationary class, including weak convergence of pressures, from Note [AF3](AF3-FlowStationarity.md) F7–8. The contact identity $`\lambda_L(h_H-h_L)=0`$ passes to the limit by uniform convergence and implies stationarity. Every limit contains a common centered ball by Note [J1](J1-Stationary.md). All gauge and graph comparisons below are on fixed ball bounds. In particular the total pressure is uniformly bounded since $`\int h_L\,d\lambda_L=dm\beta\,\Omega(L)`$.
 
-Write $`p_i=p_{M_i}, q_i=p_{N_i}`$, and for this paragraph allow arbitrary rates of convergence to $`M`$. For any fixed $`0<s<\beta`$, $`\rho=m+2-2s`$, Note MP5 M13 yields
+Write $`p_i=p_{M_i}, q_i=p_{N_i}`$, and for this paragraph allow arbitrary rates of convergence to $`M`$. For any fixed $`0<s<\beta`$, $`\rho=m+2-2s`$, Note [MP5](MP5-VolumeMoments.md) M13 yields
 $$
  \begin{split}
  |\Omega(N_i)-\Omega(M_i)|+d_H(M_i,N_i)^\rho
@@ -80,7 +80,7 @@ Indeed shrink $`N_i`$ about zero by $`1-C_0\epsilon_i`$ to fit $`H_i`$, using th
 
 On fixed compact free patches of $`M`$ the nearby boundaries converge smoothly and have positive curvature for large indices. Here are details valid for the stationary bodies even if there is no regularity near their own contact sets. Use physical graph balls on buffered patches in the interior of $`K`$. The opposing endpoint is separated. All these conditions persist for large indices. The convex inward graph functions are affine maximal there in the sense of the definition on p. 8 of Trudinger–Wang. Indeed any convex graph replacement fixed on an outer collar can be mixed in with a small positive coefficient. This stays convex by gluing, stays in the wall by slack, and the Hausdorff change is bounded by a constant times the coefficient. Since graph area is the integral of the concave function $`F(D^2u)`$ of the a.e. Hessian, an improvement contradicts stationarity.
 
-The limit graph is strictly convex, smooth and positively curved by Note J1. For any center in a smaller ball, the heights on the boundary of a fixed small ball about it have a uniform positive gap above all supporting planes at the center for the approximating graphs. This follows by convex convergence to the smooth strictly convex limit and compactness. In particular the cone over the boundary values is strictly above the graph on every punctured radial segment. Equality at an interior parameter of a chord of a convex function would force equality throughout that chord and some subgradient at the center attaining its directional derivative would give zero boundary gap. Apply Sheng–Trudinger–Wang, Lemma 2.3 and Proposition 2.1, to get smooth positive curvature. The supports have a common modulus of strict convexity on buffered compact subsets. For each fixed separation, positive gaps for the limit and the finitely many earlier smooth graphs give a positive infimum. Trudinger–Wang, Theorem 4.2 with zero right side, followed by interior bootstrapping gives smooth convergence. In particular one may use the common determinant bounds in their (4.8) on smaller sets.
+The limit graph is strictly convex, smooth and positively curved by Note [J1](J1-Stationary.md). For any center in a smaller ball, the heights on the boundary of a fixed small ball about it have a uniform positive gap above all supporting planes at the center for the approximating graphs. This follows by convex convergence to the smooth strictly convex limit and compactness. In particular the cone over the boundary values is strictly above the graph on every punctured radial segment. Equality at an interior parameter of a chord of a convex function would force equality throughout that chord and some subgradient at the center attaining its directional derivative would give zero boundary gap. Apply Sheng–Trudinger–Wang, Lemma 2.3 and Proposition 2.1, to get smooth positive curvature. The supports have a common modulus of strict convexity on buffered compact subsets. For each fixed separation, positive gaps for the limit and the finitely many earlier smooth graphs give a positive infimum. Trudinger–Wang, Theorem 4.2 with zero right side, followed by interior bootstrapping gives smooth convergence. In particular one may use the common determinant bounds in their (4.8) on smaller sets.
 
 In any such graph chart write $`u_i,\widetilde u_i`$ for the two functions. Their differences divided by $`t_i`$ have bounded local $`L^1`$ norm by slicing the symmetric difference on buffered graph patches. They solve the difference of the two equations $`\operatorname{div}\operatorname{div}DF(D^2u)=0`$, so a linear fourth-order equation in double divergence form with coefficients the averaged $`D^2F`$ between the two Hessians. These are uniformly smooth and uniformly negative definite on symmetric matrices on compact subpatches. Interior estimates give smooth local compactness of the divided differences. For example obtain the interior bounds from $`L^2`$ by the coercive Hessian estimate with cutoff, differentiating and bootstrapping. One may use the $`L^2`$ bound directly here since graph differences are bounded pointwise by a constant times $`|q_i-p_i|`$ at the radial points of the first graph, by the vertical transversality for the second gauge. The radial changes of variables have uniformly bounded Jacobians in both directions. Smooth inversion of these same graph coordinates gives the smooth convergence of gauge differences in (2), and free stationarity gives
 $$
@@ -94,7 +94,7 @@ Use the inward graph near a fixed $`n\in E`$, in the physical coordinates
 $$
              X=x+(1-u(x))n,\qquad x\perp n .
 $$
-For the moment $`u`$ is the graph of any one stationary body $`L`$ in these coordinates. Use a ball $`B`$ whose boundary lies in a smooth strictly positively curved free collar. It need not be centered at zero. The top graph over a slightly larger ball has a separated opposite endpoint and all its supporting normals have $`N\cdot n`$ bounded below by a positive constant. Use the zero-origin lift $`\gamma_L`$ of Note AF3 F8. On this graph set
+For the moment $`u`$ is the graph of any one stationary body $`L`$ in these coordinates. Use a ball $`B`$ whose boundary lies in a smooth strictly positively curved free collar. It need not be centered at zero. The top graph over a slightly larger ball has a separated opposite endpoint and all its supporting normals have $`N\cdot n`$ bounded below by a positive constant. Use the zero-origin lift $`\gamma_L`$ of Note [AF3](AF3-FlowStationarity.md) F8. On this graph set
 $$
         d\mu_u=(N\cdot n)d\gamma_L,\qquad
         b_N=\frac{N-(N\cdot n)n}{N\cdot n}\in\partial u(x).
@@ -112,7 +112,7 @@ $$
  \int_B(F_w-F_u)
         \le \mathcal B_{u,B}(w-u)-\int_B(w-u)\,d\mu_u.                   \tag{9}
 $$
-To see this use a smooth cutoff equal to one on $`B`$ and a little beyond, tapering to zero in the collar, and perturb $`u`$ by $`\theta\psi`$ where $`\psi`$ is this cutoff times $`w-u`$. For small positive $`\theta`$ the resulting graph remains convex, by interpolation on $`B`$ and positive curvature on the collar. Its extension by the unchanged top graph is convex as an inward function, by local convexity on the full interior projection. The gap to the opposite endpoint is preserved. Thus it gives a convex body $`V_\theta`$ at Hausdorff distance $`O(\theta)`$. The lift comparison Note AF3 (5) allows $`V_\theta`$ to leave the wall. Its error $`O(d_H(L,V_\theta)|L\triangle V_\theta|)`$ is $`O(\theta^2)`$.
+To see this use a smooth cutoff equal to one on $`B`$ and a little beyond, tapering to zero in the collar, and perturb $`u`$ by $`\theta\psi`$ where $`\psi`$ is this cutoff times $`w-u`$. For small positive $`\theta`$ the resulting graph remains convex, by interpolation on $`B`$ and positive curvature on the collar. Its extension by the unchanged top graph is convex as an inward function, by local convexity on the full interior projection. The gap to the opposite endpoint is preserved. Thus it gives a convex body $`V_\theta`$ at Hausdorff distance $`O(\theta)`$. The lift comparison Note [AF3](AF3-FlowStationarity.md) (5) allows $`V_\theta`$ to leave the wall. Its error $`O(d_H(L,V_\theta)|L\triangle V_\theta|)`$ is $`O(\theta^2)`$.
 
 In detail, write $`p_{V_\theta}(X)=1+\delta`$, $`\delta=O(\theta)`$ uniformly. At affected lifted pairs put $`y=x/(1+\delta)`$. The radial point $`X/(1+\delta)`$ is on the changed graph. Using $`u(y)\ge u(x)+b_N\cdot(y-x)`$ in the radial identity gives
 $$
@@ -132,7 +132,7 @@ Indeed use the graph $`u(x+s e)`$ on $`B`$ for signed small $`s`$, blending it b
 $$
                        \mathcal B_{u,B}(1)=\mu_u(B).                      \tag{12}
 $$
-In particular at the limiting graph of $`M`$, on small centered balls the last mass is $`P=dm\beta\,\Omega(M)/|E|>0`$ by Note J1 (2), since the normal at the single contact there is $`n`$.
+In particular at the limiting graph of $`M`$, on small centered balls the last mass is $`P=dm\beta\,\Omega(M)/|E|>0`$ by Note [J1](J1-Stationary.md) (2), since the normal at the single contact there is $`n`$.
 
 ## 4. Opposite translations
 
@@ -187,7 +187,7 @@ $$
        =-\int_{B_R\setminus B_r}D^2F(D^2u)[D^2g,D^2g]
        \ \ge c_0\int_{B_R\setminus B_r}|x|^{4-m-a}|D^2g|^2.              \tag{17}
 $$
-Indeed $`D^2u\asymp |x|^{a-2} I`$ and $`F_u\asymp |x|^{a-m}`$ by Note J1, and $`F`$ has strictly negative definite second derivative at positive definite matrices. Thus $`-C_*\le\mathcal D(r)\le\mathcal D(R)`$ by (16) with $`\lambda=0`$. The weighted integral is finite down to the contact.
+Indeed $`D^2u\asymp |x|^{a-2} I`$ and $`F_u\asymp |x|^{a-m}`$ by Note [J1](J1-Stationary.md), and $`F`$ has strictly negative definite second derivative at positive definite matrices. Thus $`-C_*\le\mathcal D(r)\le\mathcal D(R)`$ by (16) with $`\lambda=0`$. The weighted integral is finite down to the contact.
 
 It follows that for some constant $`c`$ and vector $`l`$,
 $$
@@ -199,7 +199,7 @@ for each fixed derivative order $`j`$. To see this take dyadic radii $`r_j\downa
 $$
            |c_j-c_{j+1}|+r_j|l_j-l_{j+1}|\le C r_j^h (b_j+b_{j+1}).
 $$
-Since $`h>1`$, both sequences converge and the scaled tails $`r_j^{-h}|c_j-c|`$, $`r_j^{1-h}|l_j-l|`$ belong to $`\ell^2`$ by geometric summation. This proves the cylinder estimate. The residual solves the same linearized equation since affine functions have zero Hessian. On rescaled annuli the coefficients after removing the power $`r_j^{4-m-a}`$ are uniformly smooth and coercive up to sign by Note J1 (4). Interior estimates give the differentiated assertion on smaller overlapping annuli.
+Since $`h>1`$, both sequences converge and the scaled tails $`r_j^{-h}|c_j-c|`$, $`r_j^{1-h}|l_j-l|`$ belong to $`\ell^2`$ by geometric summation. This proves the cylinder estimate. The residual solves the same linearized equation since affine functions have zero Hessian. On rescaled annuli the coefficients after removing the power $`r_j^{4-m-a}`$ are uniformly smooth and coercive up to sign by Note [J1](J1-Stationary.md) (4). Interior estimates give the differentiated assertion on smaller overlapping annuli.
 
 For the constant trace use (9) in both directions with $`s=0`$ on $`B_r`$. The pressure contributions to the upper bounds are at most $`C\epsilon_i`$, and the two boundary forms on $`g_i`$ converge to the same value. Thus
 $$
@@ -212,7 +212,7 @@ $$
  \le \tfrac12(\mathcal B_{u_i,B_R}-\mathcal B_{\widetilde u_i,B_R})
                 (\widetilde u_i-u_i)+C\epsilon_i\ \le C_R t_i^2 .
 $$
-The lower bound is the determinant midpoint gap of Note AF3 §2, by determinant-root concavity and $`m\beta<1`$. The upper bound uses smooth convergence of the normalized differences on the fixed collar. The left side of (19) is consequently bounded in absolute value by
+The lower bound is the determinant midpoint gap of Note [AF3](AF3-FlowStationarity.md) §2, by determinant-root concavity and $`m\beta<1`$. The upper bound uses smooth convergence of the normalized differences on the fixed collar. The left side of (19) is consequently bounded in absolute value by
 $$
        C_R\limsup_i\left(\int_{B_r}(F_{\widetilde u_i}+F_{u_i})\right)^{1/2}
                       \longrightarrow 0\quad(r\downarrow0).
@@ -234,7 +234,7 @@ To transfer (18) to the gauge use $`x=y/p(n+y)`$, so $`X(x)=(n+y)/p(n+y)`$. By (
 $$
               v(n+y)=p(n+y)\,\partial_n p(n+y)\, g(y/p(n+y)).
 $$
-Note J1 (4) makes the change of cylinder variables and its inverse bounded in derivatives through order two with Jacobians bounded away from zero. Explicitly it preserves angles and changes log radius by $`-\log p(n+y)`$ with scaled derivatives $`O(|y|^a)`$. The scalar factors and the ratio of the two weights have bounded scaled derivatives as well. Since $`c=l=0`$, this proves (3). Smooth compact free tests are dense in $`\mathcal E`$ by cutting off the cylinder tails, so (8) gives the full kernel assertion, including invariance by Note J2. This proves L1.
+Note [J1](J1-Stationary.md) (4) makes the change of cylinder variables and its inverse bounded in derivatives through order two with Jacobians bounded away from zero. Explicitly it preserves angles and changes log radius by $`-\log p(n+y)`$ with scaled derivatives $`O(|y|^a)`$. The scalar factors and the ratio of the two weights have bounded scaled derivatives as well. Since $`c=l=0`$, this proves (3). Smooth compact free tests are dense in $`\mathcal E`$ by cutting off the cylinder tails, so (8) gives the full kernel assertion, including invariance by Note [J2](J2-Critical.md). This proves L1.
 
 ## 6. Local consequences
 
@@ -253,15 +253,15 @@ $$
 $$
 If $`t_i/s_i`$ has positive limit, apply L1 and multiply by that limit. If it tends to zero, $`\|v_i\|_1\to0`$ by radial volume comparison, so $`v_0=0`$, and the free graph estimates in §2 work verbatim with $`s_i`$.
 
-Write $`R(z)=z^{-m}`$ for the scalar weight, and $`I_i=\mathcal I_{M_i}(q_i)`$ from Note AF3 (3), namely
+Write $`R(z)=z^{-m}`$ for the scalar weight, and $`I_i=\mathcal I_{M_i}(q_i)`$ from Note [AF3](AF3-FlowStationarity.md) (3), namely
 $$
  I_i=\int \big[R(p_i)(f_{q_i}-f_{p_i})+R'(p_i)f_{p_i}(q_i-p_i)\big]\,d\omega .
 $$
-Use any allowed lift and abbreviate $`P_i=P_{M_i}(N_i)`$. The lift comparison (4) of Note AF3 gives $`I_i\le-P_i`$, and application to the gauge midpoint gives
+Use any allowed lift and abbreviate $`P_i=P_{M_i}(N_i)`$. The lift comparison (4) of Note [AF3](AF3-FlowStationarity.md) gives $`I_i\le-P_i`$, and application to the gauge midpoint gives
 $$
      I_i+c_2\int(\sqrt{f_{q_i}}-\sqrt{f_{p_i}})^2\,d\omega\le-P_i.          \tag{21}
 $$
-Here $`P_i\ge-C\epsilon_i`$, since $`q_i(X)\ge h_{M_i}(N)/h_{N_i}(N)`$ on the lift, $`h_{M_i}=h_{H_i}`$ there, and $`h_{N_i}\le h_{\widetilde H_i}`$. The functions $`f_{p_i}, f_{q_i}`$ are uniformly bounded by Note AF3, proof of F8 on fixed ball bounds. Taylor's formula gives
+Here $`P_i\ge-C\epsilon_i`$, since $`q_i(X)\ge h_{M_i}(N)/h_{N_i}(N)`$ on the lift, $`h_{M_i}=h_{H_i}`$ there, and $`h_{N_i}\le h_{\widetilde H_i}`$. The functions $`f_{p_i}, f_{q_i}`$ are uniformly bounded by Note [AF3](AF3-FlowStationarity.md), proof of F8 on fixed ball bounds. Taylor's formula gives
 $$
  J(q_i)-J(p_i)-I_i=\int [R(q_i)-R(p_i)-R'(p_i)(q_i-p_i)]f_{p_i}\,d\omega
              +\int [R(q_i)-R(p_i)](f_{q_i}-f_{p_i})\,d\omega .            \tag{22}
@@ -295,7 +295,7 @@ by dropping the nonnegative square of the support difference divided by $`h_{N_i
 
 ## 8. Sources and scope checks
 
-* Note J1, J1–2 for the limiting body, including the contact expansions with differentiated errors. Note J2, §§2 and 6 for the weak kernel, invariance, compactness argument and its inputs. The approximating walls may change arbitrarily in Hausdorff distance.
-* Note AF3, F7–8, (3)–(5) and the uniform radial density bound in the proof. Note MP1, §§2 and 4 for upper semicontinuity and the uniform inradius. Note MP5, M13 with zero volume density. Note MP4, M10–12 motivate testing arbitrary approaching walls. The proof here compares a coalescing pair directly and does not assume its limit test gives (3).
-* [Sheng, Trudinger and Wang, Lemma 2.3 and Proposition 2.1](https://maths-people.anu.edu.au/~wang/publications/3-MathZ2006.pdf#page=5). As in Note J1 the dual exponent in the discussion of (2.12) is $`-1/(m+2)`$ from (2.11), covered by Lemma 2.2. [Trudinger and Wang, The affine Plateau problem, definition on p. 8, Theorem 4.2 and (4.8)](https://arxiv.org/pdf/math/0405541#page=17).
+* Note [J1](J1-Stationary.md), J1–2 for the limiting body, including the contact expansions with differentiated errors. Note [J2](J2-Critical.md), §§2 and 6 for the weak kernel, invariance, compactness argument and its inputs. The approximating walls may change arbitrarily in Hausdorff distance.
+* Note [AF3](AF3-FlowStationarity.md), F7–8, (3)–(5) and the uniform radial density bound in the proof. Note [MP1](MP1-MountainPass.md), §§2 and 4 for upper semicontinuity and the uniform inradius. Note [MP5](MP5-VolumeMoments.md), M13 with zero volume density. Note [MP4](MP4-LimitDirection.md), M10–12 motivate testing arbitrary approaching walls. The proof here compares a coalescing pair directly and does not assume its limit test gives (3).
+* [Sheng, Trudinger and Wang, Lemma 2.3 and Proposition 2.1](https://maths-people.anu.edu.au/~wang/publications/3-MathZ2006.pdf#page=5). As in Note [J1](J1-Stationary.md) the dual exponent in the discussion of (2.12) is $`-1/(m+2)`$ from (2.11), covered by Lemma 2.2. [Trudinger and Wang, The affine Plateau problem, definition on p. 8, Theorem 4.2 and (4.8)](https://arxiv.org/pdf/math/0405541#page=17).
 * For a translated copy of a body with its wall, $`t`$ has order $`\epsilon`$, so a nonzero translation does not meet the small-error hypothesis (1) along convergence. For a common wall, $`C_*=0`$ in (16). The pressure at the limiting pole must be positive for the last trace argument. No smoothness of the approximating walls at lifted points was used.

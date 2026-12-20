@@ -12,7 +12,7 @@ $$
  \ \le\ -\pi_d\Big[A(K)-\sup_{\substack{L\subseteq K\\d_H(L,M(K))\ge a}}\Omega(L)\Big]<0 .
                                                                             \tag{17}
 $$
-All ranks and placements count. This bound holds also with **arbitrary** $`K_n\to K`$ replacing the sampling wall and with grids $`x_n+s_n^{-1}T_n\mathbb Z^d`$, where $`s_n\to\infty`$, $`T_n`$ are unimodular real matrices in any fixed compact set and $`x_n`$ arbitrary. In this case replace $`n^{-\tau}`$ by $`s_n^{-\tau}`$, still measuring distances to $`M(K)`$. The positive constant $`\pi_d`$ is from Note Lat-T1.
+All ranks and placements count. This bound holds also with **arbitrary** $`K_n\to K`$ replacing the sampling wall and with grids $`x_n+s_n^{-1}T_n\mathbb Z^d`$, where $`s_n\to\infty`$, $`T_n`$ are unimodular real matrices in any fixed compact set and $`x_n`$ arbitrary. In this case replace $`n^{-\tau}`$ by $`s_n^{-\tau}`$, still measuring distances to $`M(K)`$. The positive constant $`\pi_d`$ is from Note [Lat-T1](Lat-T1-Transfer.md).
 
 **G3.** For every wall $`K`$, even with ties, a maximizer is determined within $`\mathcal M(K)`$ by its support $`h_M`$ wherever it is sufficiently close to the wall support $`h_K`$, in the precise sense of (22) below. Given any $`o\in{\rm int}\,K`$ and $`0<s<1`$, some $`M\in\mathcal M(K)`$ is the **unique** maximizer in
 $$
@@ -52,7 +52,7 @@ Now let $`M\in\mathcal M(K)`$ with an interior origin. Write $`\Sigma_M`$ for th
 $$
                              \mathcal H^{m-1}(\Sigma_M)=0 .                \tag{21}
 $$
-First, by Note Lat-R2 (R6) the spherical area of the union of all normals at points of any compact $`E\subseteq\partial M`$ is at most $`C_M\mathcal H^m(E)`$. To check this, cover the surface with finitely many compact radial chart patches $`X=(y,1)/\phi(y)`$, $`\phi(y)=P_M(y,1)`$, allowing rotations. The parameter maps in both directions are Lipschitz on the patches. The supporting forms of $`M`$ with value one at $`X`$ are
+First, by Note [Lat-R2](Lat-R2-Gauges.md) (R6) the spherical area of the union of all normals at points of any compact $`E\subseteq\partial M`$ is at most $`C_M\mathcal H^m(E)`$. To check this, cover the surface with finitely many compact radial chart patches $`X=(y,1)/\phi(y)`$, $`\phi(y)=P_M(y,1)`$, allowing rotations. The parameter maps in both directions are Lipschitz on the patches. The supporting forms of $`M`$ with value one at $`X`$ are
 $$
                          (p,\phi(y)-p\cdot y),\qquad p\in\partial\phi(y).
 $$
@@ -65,7 +65,7 @@ $$
 $$
 where the first inequality uses the smooth chart $`y\mapsto(y,1)/|(y,1)|`$ with bounded inverse derivative there. Regularity of the measures gives a positive lower bound for $`{\rm MA}[u]`$ on each bounded ball. At a normal of a point with another normal, a nontrivial initial interval toward that other normal lies in the same open hemisphere after normalization. In chart coordinates the common contact gives an affine interval of $`u`$ with the first parameter as endpoint. The auxiliary assertion, rotations and a countable cover prove (21).
 
-If $`n\notin\Sigma_M`$ and $`h_M(n)<h_K(n)`$, every point of the face of $`M`$ in this direction has only the normal $`n`$. None belongs to $`\partial K`$, since any supporting normal of $`K`$ there must also support $`M`$. Thus at any such point the union of all its incident exposed faces is just this free face. Note Lat-R2 (R7) gives positive analytic curvature near the point. In particular that face is a singleton. By the analytic inverse function theorem for the Gauss map, and closedness of the contact graph, the support function is analytic on a neighborhood of $`n`$.
+If $`n\notin\Sigma_M`$ and $`h_M(n)<h_K(n)`$, every point of the face of $`M`$ in this direction has only the normal $`n`$. None belongs to $`\partial K`$, since any supporting normal of $`K`$ there must also support $`M`$. Thus at any such point the union of all its incident exposed faces is just this free face. Note [Lat-R2](Lat-R2-Gauges.md) (R7) gives positive analytic curvature near the point. In particular that face is a singleton. By the analytic inverse function theorem for the Gauss map, and closedness of the contact graph, the support function is analytic on a neighborhood of $`n`$.
 
 The complement on the unit sphere of any set of zero $`\mathcal H^{m-1}`$ measure is dense and path connected. For example in a stereographic chart containing two given points, radial projection of the exceptional set from each point has $`(m-1)`$-area zero by a countable cover away from the point. Thus almost every intermediate point gives two straight segments avoiding the set. Here $`m\ge2`$.
 
@@ -84,7 +84,7 @@ $$
 $$
 is injective. Equality of its support functions gives equality of the two original supports on the open set where their common truncated support strictly exceeds $`s h_K`$. This set contains all contact normals of either optimizer since $`h_K>0`$.
 
-The maximizing family is compact by Note Lat-T1. Choose $`M`$ minimizing over that family the continuous quantity
+The maximizing family is compact by Note [Lat-T1](Lat-T1-Transfer.md). Choose $`M`$ minimizing over that family the continuous quantity
 $$
               J_s(L)=\int_{\mathbb S^{d-1}}(h_L-s h_K)_+\,d\sigma ,
 $$
@@ -96,7 +96,7 @@ As $`h_K>0`$, this open set contains every contact normal of $`M`$ or $`N`$. The
 
 ## 4. Reflections
 
-For the relative result it suffices to prove that every maximizer inherits the indicated reflections when the **initial** wall is smooth with positive curvature. The following is a direct proof in this case of the reflection principle of Note Projection. Fix reflection across $`e^\perp`$. We work with an invariant smooth positively curved $`K`$ and an arbitrary maximizer $`M`$. By Note Lat-R2 (R8), $`M`$ is strictly convex, $`C^1`$, analytic with positive curvature on the free part, and has two-sided quadratic separation at wall contacts. The last hypothesis there holds with $`p=2`$ by the positive second form of $`K`$.
+For the relative result it suffices to prove that every maximizer inherits the indicated reflections when the **initial** wall is smooth with positive curvature. The following is a direct proof in this case of the reflection principle of Note [Projection](Projection.md). Fix reflection across $`e^\perp`$. We work with an invariant smooth positively curved $`K`$ and an arbitrary maximizer $`M`$. By Note [Lat-R2](Lat-R2-Gauges.md) (R8), $`M`$ is strictly convex, $`C^1`$, analytic with positive curvature on the free part, and has two-sided quadratic separation at wall contacts. The last hypothesis there holds with $`p=2`$ by the positive second form of $`K`$.
 
 Over the interior of its orthogonal projection $`D`$ onto $`e^\perp`$ write the fibers as $`[u(y),-v(y)]`$, where $`u,v`$ are convex. Both functions are locally $`C^1`$ since the normal has nonzero vertical component there. Each has positive definite a.e. Hessian and locally absolutely continuous distributional Hessian. Here are details for $`u`$. On the free part the assertion follows from smooth positive curvature. At any contact $`y_0`$ the quadratic bounds in R8 imply
 $$
@@ -118,7 +118,7 @@ If $`K_i\to K`$, after translating an interior point of $`K`$ to zero one has $`
 
 ## 6. Moving walls and grids
 
-We give details to ensure the conclusion concerns actual unweighted grids even if every mesh has a different shift or orientation. Use Note Lat-T1 for the fixed standard grid. Pass in any subsequence to one with $`T_n\to T`$. By reducing $`x_n`$ modulo the sampling lattice assume $`x_n=O(1/s_n)`$. Put $`k_n=\lfloor s_n\rfloor`$ and use the exact affine map
+We give details to ensure the conclusion concerns actual unweighted grids even if every mesh has a different shift or orientation. Use Note [Lat-T1](Lat-T1-Transfer.md) for the fixed standard grid. Pass in any subsequence to one with $`T_n\to T`$. By reducing $`x_n`$ modulo the sampling lattice assume $`x_n=O(1/s_n)`$. Put $`k_n=\lfloor s_n\rfloor`$ and use the exact affine map
 $$
                      B_n(X)=(s_n/k_n)T_n^{-1}(X-x_n) .
 $$
@@ -128,10 +128,10 @@ For an ambient closed restriction $`\mathcal F`$ on original hulls, every limiti
 $$
                     \mathcal L=\{BL:L\subseteq K,\ L\in\mathcal F\}
 $$
-of convex sets, with nonempty sets understood throughout. If this set is empty the event is eventually empty. Otherwise all transformed event hulls are eventually in its closed $`\eta`$-neighborhood for each fixed $`\eta>0`$. Use the closed count bound of Note Lat-T1 in the large ball, then let $`\eta\downarrow0`$ and use upper semicontinuity. Since $`|\det B|=1`$ and $`k_n/s_n\to1`$, the normalized log-count limsup is at most $`\pi_d\sup_{L\subseteq K,L\in\mathcal F}\Omega(L)`$.
+of convex sets, with nonempty sets understood throughout. If this set is empty the event is eventually empty. Otherwise all transformed event hulls are eventually in its closed $`\eta`$-neighborhood for each fixed $`\eta>0`$. Use the closed count bound of Note [Lat-T1](Lat-T1-Transfer.md) in the large ball, then let $`\eta\downarrow0`$ and use upper semicontinuity. Since $`|\det B|=1`$ and $`k_n/s_n\to1`$, the normalized log-count limsup is at most $`\pi_d\sup_{L\subseteq K,L\in\mathcal F}\Omega(L)`$.
 
-For the whole count take any maximizer in $`BK`$, shrink it slightly toward a fixed interior point of $`BK`$, and take a small open Hausdorff neighborhood in the large ball. Its hulls lie in $`B_n K_n`$ eventually by the positive interior margin. Apply the lower bound of Note Lat-T1 and let the shrink tend to zero to get normalized log liminf at least $`\pi_d A(K)`$. These estimates on each convergent matrix subsequence imply the same for the full sequence. Taking $`\mathcal F=\{L:d_H(L,M(K))\ge a\}`$ proves (17) by subtraction and the strict compact gap. No uniformity over unbounded anisotropy has been used.
+For the whole count take any maximizer in $`BK`$, shrink it slightly toward a fixed interior point of $`BK`$, and take a small open Hausdorff neighborhood in the large ball. Its hulls lie in $`B_n K_n`$ eventually by the positive interior margin. Apply the lower bound of Note [Lat-T1](Lat-T1-Transfer.md) and let the shrink tend to zero to get normalized log liminf at least $`\pi_d A(K)`$. These estimates on each convergent matrix subsequence imply the same for the full sequence. Taking $`\mathcal F=\{L:d_H(L,M(K))\ge a\}`$ proves (17) by subtraction and the strict compact gap. No uniformity over unbounded anisotropy has been used.
 
 ## 7. Reproduction and limits
 
-The transfer and upper semicontinuity use Note Lat-T1 (T1)–(T2). The analytic input is Note Lat-R2 (R6)–(R8). The section input is Mooney arXiv:1304.2706v3, Theorem 1.1 and Lemma 2.2, PDF. The endpoint argument is given separately in §2. The reflection principle in §4 is an independent smooth-wall specialization of Note Projection §§1–3. The affine scaling rule follows at second-order points from the surface Jacobian $`|\det T||T^{-t}n|`$ and curvature factor $`|\det T|^{-2}|T^{-t}n|^{-(d+1)}`$; the null exceptional set stays null. When the wall itself is the unique optimizer, (18) gives back the whole wall. More generally, replacing the positive-part integral by an arbitrary support minimum is insufficient because it need not enforce equality on an open neighborhood of every contact normal. The count transfer shrinks the reference optimizer **before** choosing the open neighborhood in the lower bound. The fixed tolerance in (17) does not give a rate at vanishing tolerances.
+The transfer and upper semicontinuity use Note [Lat-T1](Lat-T1-Transfer.md) (T1)–(T2). The analytic input is Note [Lat-R2](Lat-R2-Gauges.md) (R6)–(R8). The section input is Mooney arXiv:1304.2706v3, Theorem 1.1 and Lemma 2.2, PDF. The endpoint argument is given separately in §2. The reflection principle in §4 is an independent smooth-wall specialization of Note [Projection](Projection.md) §§1–3. The affine scaling rule follows at second-order points from the surface Jacobian $`|\det T||T^{-t}n|`$ and curvature factor $`|\det T|^{-2}|T^{-t}n|^{-(d+1)}`$; the null exceptional set stays null. When the wall itself is the unique optimizer, (18) gives back the whole wall. More generally, replacing the positive-part integral by an arbitrary support minimum is insufficient because it need not enforce equality on an open neighborhood of every contact normal. The count transfer shrinks the reference optimizer **before** choosing the open neighborhood in the lower bound. The fixed tolerance in (17) does not give a rate at vanishing tolerances.

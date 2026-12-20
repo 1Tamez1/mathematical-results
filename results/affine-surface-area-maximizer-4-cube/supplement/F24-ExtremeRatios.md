@@ -2,13 +2,13 @@
 
 ## 1. Scope
 
-Keep the original four-cube $`[-1,1]^4`$, generalized affine area and zero volume coefficient. Take **the stationary reference** $`M`$ of Note F22 F2. Use its gauge $`p_*`$ and the trial gauge $`q`$ there. No global maximum hypothesis on $`M`$ is imposed.
+Keep the original four-cube $`[-1,1]^4`$, generalized affine area and zero volume coefficient. Take **the stationary reference** $`M`$ of Note [F22](F22-FixedRoot.md) F2. Use its gauge $`p_*`$ and the trial gauge $`q`$ there. No global maximum hypothesis on $`M`$ is imposed.
 
-Use the strictly ordered points of Note F14 (2) and the independent target matrices of that formula. Relabel in order
+Use the strictly ordered points of Note [F14](F14-PressureError.md) (2) and the independent target matrices of that formula. Relabel in order
 $$
                         \xi_1<\xi_2<\xi_3<\xi_0,
 $$
-where $`\xi`$ denotes the normalized exponentials of F14 §2. Use positive reference and target weight vectors $`w,\bar w`$ of sum one. They are ordered the same way. Throughout, keep **both** ratio bounds of F14 (2). Write
+where $`\xi`$ denotes the normalized exponentials of [F14](F14-PressureError.md) §2. Use positive reference and target weight vectors $`w,\bar w`$ of sum one. They are ordered the same way. Throughout, keep **both** ratio bounds of [F14](F14-PressureError.md) (2). Write
 $$
              r_i=\bar w_i/w_i,\qquad d_i=(1-\bar w_i)/(1-w_i).
 $$
@@ -20,13 +20,13 @@ $$
                \max_{0\le i\le 3} r_i\ge1024
                    \qquad\text{or}\qquad d_0\le 2^{-17},                 \tag{1}
 $$
-we have $`\mathcal G>0`$ in F14 (5) for every $`0\le Y\le I`$.
+we have $`\mathcal G>0`$ in [F14](F14-PressureError.md) (5) for every $`0\le Y\le I`$.
 
-Thus in F23 F3 it remains sufficient to test distinct weights with $`r_i<1024`$ and $`d_0>2^{-17}`$. The result applies also when a transverse weight is arbitrarily close to zero. It gives no sign on the remaining region, and hence by itself gives neither global optimality nor uniqueness.
+Thus in [F23](F23-CompactTest.md) F3 it remains sufficient to test distinct weights with $`r_i<1024`$ and $`d_0>2^{-17}`$. The result applies also when a transverse weight is arbitrarily close to zero. It gives no sign on the remaining region, and hence by itself gives neither global optimality nor uniqueness.
 
 ## 2. Transfer from a physical trial
 
-Use the positive sector and F22 §§2,4, writing $`P_s=s^{9/4}`$ for the radial variable called $`P`$ there. Keep $`P=1-w_0,\ g_i=\sqrt{w_i/P},\ H=\sqrt{w'},\ J=I-HH^t`$ for the variables of F23 (3), with prime denoting the transverse triple. Write $`e^{(i)}`$ for the coordinate vectors and
+Use the positive sector and [F22](F22-FixedRoot.md) §§2,4, writing $`P_s=s^{9/4}`$ for the radial variable called $`P`$ there. Keep $`P=1-w_0,\ g_i=\sqrt{w_i/P},\ H=\sqrt{w'},\ J=I-HH^t`$ for the variables of [F23](F23-CompactTest.md) (3), with prime denoting the transverse triple. Write $`e^{(i)}`$ for the coordinate vectors and
 $$
  v_i=J^{1/2}e^{(i)}\quad(i>0),\qquad v_0=-H,\qquad
  D_i=v_iv_i^t/(1-w_i),\qquad F_i=w_iD_i .
@@ -37,7 +37,7 @@ $$
 $$
 The gauge and supporting vector have the same ordering of coordinates by permutation symmetry and convexity, so sorting the physical rays covers the required points. Use the full homogeneous gradients. Boundary ties can be included by limits in the estimates on a ray.
 
-Write $`W_i=w_i/(P_s z_i)`$ for $`i>0`$, $`z_i=n_i^2`$ in F22. Use $`R_1`$ of F22 §4, the congruent normalized physical Hessian, and $`\mathcal W=\operatorname{diag}(W)`$. Then
+Write $`W_i=w_i/(P_s z_i)`$ for $`i>0`$, $`z_i=n_i^2`$ in F22. Use $`R_1`$ of [F22](F22-FixedRoot.md) §4, the congruent normalized physical Hessian, and $`\mathcal W=\operatorname{diag}(W)`$. Then
 $$
  \begin{split}
  A&=J^{-1/2}\mathcal W^{-1/2}R_1\mathcal W^{-1/2}J^{-1/2},
@@ -47,7 +47,7 @@ $$
  j(S)=\Pi S=.2I-(2/15)A .                                              \tag{2}
  \end{split}
 $$
-Indeed $`A`$ is the normalized $`U^{-1}-P_w`$ of F22 §4 in the F14 frame where the weight covariance $`P_w`$ becomes $`I`$. Thus the $`T`$ of F14 (4) is $`(I+A)^{-1}`$.
+Indeed $`A`$ is the normalized $`U^{-1}-P_w`$ of [F22](F22-FixedRoot.md) §4 in the F14 frame where the weight covariance $`P_w`$ becomes $`I`$. Thus the $`T`$ of [F14](F14-PressureError.md) (4) is $`(I+A)^{-1}`$.
 
 Let $`e_i=\partial_i p_*/\partial_i q,\ \bar e=\sum_i w_i e_i=p_*/q`$. With $`d=.001`$, F22 and the F16 Hessian norm give
 $$
@@ -95,12 +95,12 @@ $$
 $$
 Indeed (2) gives the first and third bounds. The scalar map $`S\mapsto\Pi`$ has derivative bounded in absolute value by .29, since $`.2/p^2+.8/(1-p)^2\ge(.2^{1/3}+.8^{1/3})^3>100/29`$. This carries to Frobenius differences by expressing the two matrices in a left eigenbasis of the first and a right eigenbasis of the second, so each entry is controlled by one divided difference.
 
-For the last bound, the ordered eigenvalues of $`A_*`$ relative to their counterparts in $`A`$ have ratios in $`[(1-d)/(1+d),(1+d)/(1-d)]`$ by (4) and the minimum-maximum principle. For $`p=y/(6+y)`$ the derivative of $`\log f(p)`$ with respect to $`\log y`$ is $`.2-p`$, bounded in absolute value by .3 throughout these comparisons since the trial check leaves a .002 eigenvalue margin on $`\Pi`$ and (5) transfers it. Thus the log change of $`\mathfrak f(\Pi)`$ is at most .001801. In F14 §2 use
+For the last bound, the ordered eigenvalues of $`A_*`$ relative to their counterparts in $`A`$ have ratios in $`[(1-d)/(1+d),(1+d)/(1-d)]`$ by (4) and the minimum-maximum principle. For $`p=y/(6+y)`$ the derivative of $`\log f(p)`$ with respect to $`\log y`$ is $`.2-p`$, bounded in absolute value by .3 throughout these comparisons since the trial check leaves a .002 eigenvalue margin on $`\Pi`$ and (5) transfers it. Thus the log change of $`\mathfrak f(\Pi)`$ is at most .001801. In [F14](F14-PressureError.md) §2 use
 $$
  c_i=\frac{c_*}{\mathfrak f(\Pi)}
    \left(\prod_j \xi_j/w_j\right)^\delta \xi_i^2(1-\xi_i)^{3/19}.
 $$
-The change in $`\log c_*`$ is below $`10^{-10}`$ by F22 (2a),(12) with exponent $`12/95`$. The total log change is at most
+The change in $`\log c_*`$ is below $`10^{-10}`$ by [F22](F22-FixedRoot.md) (2a),(12) with exponent $`12/95`$. The total log change is at most
 $`.32(.002001+.000572)+(2+3/19).000572+.001801+10^{-10}<.004`$.
 
 ## 4. Lower bound for every target matrix
@@ -109,17 +109,17 @@ From here use unstarred notation at the actual reference unless specified. Write
 $$
  K(d)=\rho(d+9.5-10.5d^\sigma),\qquad dK'(d)=\rho(d-d^\sigma).
 $$
-Use F23 §2 without its common positive factor $`t`$, thus
+Use [F23](F23-CompactTest.md) §2 without its common positive factor $`t`$, thus
 $$
  Z=\sum_i\sqrt{w_i}r_i v_i,\quad N=\sum_i r_i v_i v_i^t-ZZ^t=B_*B_*^t,
  \qquad W=B_*YB_*^t,\quad 0\le W\le N,
 $$
-where $`B_*`$ is now the target factor of F14 (4). Put
+where $`B_*`$ is now the target factor of [F14](F14-PressureError.md) (4). Put
 $$
  \ell_i=D_i:(\Pi+.2I)/.24,\quad B_i=b_i^*+k(\bar w_i-1/4),\quad
  E=\sum_i c_i K'(d_i) F_i/.24 .
 $$
-Then $`F_i:N=\bar w_i d_i`$ by the diagonal covariance formula, and $`|Z|^2=\sum_i r_i\bar w_i-1`$. Expanding F23 (4),(10) before the matrix symmetrization gives
+Then $`F_i:N=\bar w_i d_i`$ by the diagonal covariance formula, and $`|Z|^2=\sum_i r_i\bar w_i-1`$. Expanding [F23](F23-CompactTest.md) (4),(10) before the matrix symmetrization gives
 $$
  \begin{split}
  \mathcal G={}&.68+\sum_i r_i(\delta-v_i^t j(S)v_i)-.776\, Z^t S Z\\
@@ -146,7 +146,7 @@ $$
  \end{split}
 $$
 
-Here are the scalar bounds used in the computation. Put $`\zeta_i=(\xi_i/\xi_0)^{7/12}`$ for $`i>0`$. By F14 (2) we can take
+Here are the scalar bounds used in the computation. Put $`\zeta_i=(\xi_i/\xi_0)^{7/12}`$ for $`i>0`$. By [F14](F14-PressureError.md) (2) we can take
 $$
  \bar w_i\le p_i=\min\left\{\frac1{5-i},
                          \frac{\zeta_i}{1+\sum_{j=i}^3\zeta_j}\right\},
@@ -177,7 +177,7 @@ Apply weighted arithmetic-geometric means to $`C'/.68`$ and $`b_i r_i/\delta`$ w
 
 ## 5. Coefficients and end region
 
-Use the sixteen panels of F21 §2, the same $`z=(u,(1-u)v,(1-u)(1-v))`$ and $`P_s=s^{9/4}`$. The code below computes trial fields on these panels. In the first row of the following list, $`g_{\rm tr}`$ is the trial section value in F21. Use $`W,\omega,L_i,N_i,\xi_i,Q',L_1`$ as in F22 §4. With zero-based indices the forty fields are
+Use the sixteen panels of [F21](F21-TrialCheck.md) §2, the same $`z=(u,(1-u)v,(1-u)(1-v))`$ and $`P_s=s^{9/4}`$. The code below computes trial fields on these panels. In the first row of the following list, $`g_{\rm tr}`$ is the trial section value in F21. Use $`W,\omega,L_i,N_i,\xi_i,Q',L_1`$ as in [F22](F22-FixedRoot.md) §4. With zero-based indices the forty fields are
 
 * 0–8, $`P_s,w_0,\omega,\sqrt{w_0},P_s\omega,\sqrt{P_s\omega},s^{19/14},g_{\rm tr},c_0`$.
 * 9–20, triples $`W_i,N_i,\sqrt{W_i/\omega},w_i`$.
@@ -189,9 +189,9 @@ $$
         S=R Q'R^t/.24,\qquad
         \Pi=.24 R^{-t} L_1 R^{-1}-.2I.
 $$
-These identities follow by (2) and F22 §4, using $`R^t R=M`$ there. The coefficients $`c_i`$ are the $`A_i'`$ of F22 (12). Apply (3),(5) to these fields. The trial eigenvalue check of §6 uses only the trial fields and the proposed tolerance, prior to using (5). In bounding $`j`$ in (7) the computation uses the trial product $`\Pi S`$ and a .0033 operator allowance.
+These identities follow by (2) and [F22](F22-FixedRoot.md) §4, using $`R^t R=M`$ there. The coefficients $`c_i`$ are the $`A_i'`$ of [F22](F22-FixedRoot.md) (12). Apply (3),(5) to these fields. The trial eigenvalue check of §6 uses only the trial fields and the proposed tolerance, prior to using (5). In bounding $`j`$ in (7) the computation uses the trial product $`\Pi S`$ and a .0033 operator allowance.
 
-There is also a separate end $`0<s\le 2^{-24}`$, designated by index $`-1`$, where only the angular domain of panel 0 is needed. By F22 §5, with $`m_0=a_q(9/4)^{9/4}\in(2.23,2.24)`$,
+There is also a separate end $`0<s\le 2^{-24}`$, designated by index $`-1`$, where only the angular domain of panel 0 is needed. By [F22](F22-FixedRoot.md) §5, with $`m_0=a_q(9/4)^{9/4}\in(2.23,2.24)`$,
 $$
  \begin{split}
  P_s&\le 2^{-54},\qquad 1-10^{-7}\le L_i/(9/4)\le1,\qquad
@@ -206,13 +206,13 @@ $$
 $$
 The product $`j`$ also has error below .0004 by (2). The tolerances on these matrices are added to the transfer errors.
 
-Finally use $`c_0=1\pm.001,\ |c_i|\le10^{-10}`$ for $`i>0`$ on this trial end. In F22 (12) the limit is 1 for $`c_0`$ as shown there. The log errors from the limits of each of $`W_i,N_i,N_0`$ are below $`10^{-5}`$, that of the denominator $`v_0=1+s^{19/14}N_0`$ below $`10^{-8}`$. The log error of $`\mathfrak f(\Pi)`$ is below $`10^{-4}`$ using the preceding operator error on $`A`$ and the eigenvalue argument of §3. These suffice by direct substitution, using the factor $`s^{5/2}`$ in the transverse coefficients.
+Finally use $`c_0=1\pm.001,\ |c_i|\le10^{-10}`$ for $`i>0`$ on this trial end. In [F22](F22-FixedRoot.md) (12) the limit is 1 for $`c_0`$ as shown there. The log errors from the limits of each of $`W_i,N_i,N_0`$ are below $`10^{-5}`$, that of the denominator $`v_0=1+s^{19/14}N_0`$ below $`10^{-8}`$. The log error of $`\mathfrak f(\Pi)`$ is below $`10^{-4}`$ using the preceding operator error on $`A`$ and the eigenvalue argument of §3. These suffice by direct substitution, using the factor $`s^{5/2}`$ in the transverse coefficients.
 
 ## 6. Finite checks
 
 The computation in §8 has two stages.
 
-1. For each panel, use F22 §6 and F21 §6 for the Chebyshev enclosures including all remainders, with the same parity convention in products. The further products, inverses and rational powers in the field generation use these same operations. After dropping to order zero, discard coefficients below $`2^{-27}`$, any individual degree above 18 and any total degree above 24, charging their absolute values to the error. Use the F21 tensor conversion to Bernstein coefficients, with output unit $`2^{-31}`$, rounding down and charging one unit as well as the upward-rounded error. The saved dimensions, common error and integer arrays, with the panel center and radii, are the only input to the second stage.
+1. For each panel, use [F22](F22-FixedRoot.md) §6 and [F21](F21-TrialCheck.md) §6 for the Chebyshev enclosures including all remainders, with the same parity convention in products. The further products, inverses and rational powers in the field generation use these same operations. After dropping to order zero, discard coefficients below $`2^{-27}`$, any individual degree above 18 and any total degree above 24, charging their absolute values to the error. Use the F21 tensor conversion to Bernstein coefficients, with output unit $`2^{-31}`$, rounding down and charging one unit as well as the upward-rounded error. The saved dimensions, common error and integer arrays, with the panel center and radii, are the only input to the second stage.
 2. On each current box use the minimum and maximum Bernstein coefficients, widened by the common error. Split by de Casteljau midpoint averages along one coordinate, flooring each average and adding the degree to the error. The integer range check at every node is $`2^{42}`$ in absolute value, so the signed 64-bit sums suffice. Choices of split only affect the cost. The rounded panel coordinates are used with an added error $`(3+\text{depth})2^{-49}`$, covering initial conversion, halving and addition at depth at most 48. A box can be dropped on the geometric tests $`u>(1-u)v`$ or $`s(1+(1-u)(1-v))>1`$, with a further $`10^{-14}`$ guard on these few operations. All other boxes have to pass or split. The end uses the first panel's angular box and the end replacements of §5.
 
 Here are further details of the second stage. The numerical interval type is a center and absolute radius in binary64, round to nearest, with no contraction. The additive padding for a magnitude $`x`$ is $`2^{-46}|x|+2^{-970}`$. For addition the sum of input radii bounds the exact error about the exact center sum. For multiplication use $`(|y|+b)a+|x|b`$ for centers $`x,y`$ with radii $`a,b`$. Each sum or product operation adds the padding at the combined magnitude of the computed center and radius. This covers the roundings of the center and the nonnegative radius expression, each involving at most six operations with relative error at most $`2^{-53}`$ and absolute underflow allowance $`2^{-1074}`$ per operation. The same padding is used when converting rounded endpoints to center and radius or extracting endpoints, including for reciprocals of positive intervals, squares and square roots. Fixed rational combinations in the computation use the same padding or the slack of the transfer bounds. No overflow, invalid operation or division by zero is allowed. Rational powers of nonnegative arguments use proposed endpoints verified by taking positive integer powers on both sides. A very small positive argument can first be enclosed between zero and a larger threshold. Negative powers are taken by reciprocal only on strictly positive lower bounds.
@@ -223,23 +223,23 @@ Finally $`r_0\le4`$. Cover (1) by successively imposing $`r_i\ge1024`$ for one t
 
 ## 7. Inputs and limits
 
-* Note F14 §§1–2,6, reference, ratios, normalized comparison.
-* Note F16 §§1–3, relative physical norm and symmetric gauges.
-* Note F20 §§2–3,8, physical coordinates and trial coefficients.
-* Note F21 §§2,5–6,8, panel domains, tensors and arithmetic.
-* Note F22 F2 and §§4–6,8, actual stationary root, coefficient interval, fields, arithmetic and end estimates.
-* Note F23 F3, §§2,4, fixed-reference sufficiency and exact algebra before symmetrization.
+* Note [F14](F14-PressureError.md) §§1–2,6, reference, ratios, normalized comparison.
+* Note [F16](F16-TrialContinuation.md) §§1–3, relative physical norm and symmetric gauges.
+* Note [F20](F20-AxisEnd.md) §§2–3,8, physical coordinates and trial coefficients.
+* Note [F21](F21-TrialCheck.md) §§2,5–6,8, panel domains, tensors and arithmetic.
+* Note [F22](F22-FixedRoot.md) F2 and §§4–6,8, actual stationary root, coefficient interval, fields, arithmetic and end estimates.
+* Note [F23](F23-CompactTest.md) F3, §§2,4, fixed-reference sufficiency and exact algebra before symmetrization.
 
 These are sufficient tests on part of the target domain. No classification of global maximizers follows here.
 
 ## 8. Running the computation
 
-Use a fresh directory, the F21 §8 platform with IEC 60559 binary64 and round to nearest, and the following inputs. The trial JSON has no final line feed. All source blocks include their final line feed.
+Use a fresh directory, the [F21](F21-TrialCheck.md) §8 platform with IEC 60559 binary64 and round to nearest, and the following inputs. The trial JSON has no final line feed. All source blocks include their final line feed.
 
-* F20 §8 **axis48-v1.json**, 82008 bytes.
-* F21 §8 **cert.cc**.
-* F21 §8 **cert.py** saved unchanged as **trial.py**.
-* F22 §8 **force.py**.
+* [F20](F20-AxisEnd.md) §8 **axis48-v1.json**, 82008 bytes.
+* [F21](F21-TrialCheck.md) §8 **cert.cc**.
+* [F21](F21-TrialCheck.md) §8 **cert.py** saved unchanged as **trial.py**.
+* [F22](F22-FixedRoot.md) §8 **force.py**.
 
 Use the source blocks below in the same directory, with all assertions enabled. Use Python 3.12 and NumPy as in F21. Leave EXTRA unset.
 

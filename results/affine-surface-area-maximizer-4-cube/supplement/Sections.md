@@ -87,4 +87,4 @@ For $`\ell<H/2`$, the cap contains the contraction of L by factor $`1/(4R)`$ abo
 
 **Checks.** Use the doubled section to make the competitor exactly equal to the old gauge near its boundary, even when the exposed face is not a point. Use a dyadic boundary decomposition before applying Hölder in (S6); a uniform bound on the total gradient image of the normalized section is not available. The only optimality input in (S8) is the absolute deficit. The argument is analytic and uses no empirical law, determinant PDE estimate or Lean assumption.
 
-Inputs: Note Rigidity, Note Inverse.
+Inputs: Note [Rigidity](Rigidity.md), Note [Inverse](Inverse.md).

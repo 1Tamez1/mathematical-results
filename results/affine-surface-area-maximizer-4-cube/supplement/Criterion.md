@@ -116,4 +116,4 @@ Indeed M is strictly convex, so any admissible optimizing pair must include all 
 
 To reproduce, first check (R4) for a nonsmooth support, including the full matrix measure. Then test one smooth function where the wall is slack. In (R6) keep C in a fixed slot before iterating the inequalities. In (R7) discarding $`S_L^\perp`$ too early invalidates the equality argument. Test the scope against the cube and against a single extra point (R9). [Elliptic](Elliptic.md) gives smooth self-maximizers outside this class. Thus the hypothesis (R1) cannot be derived from maximality. The comparison here excludes all polytope walls for this method, without implying multiple maximizers in any of them. The issue for [BBL §6 Question 1](https://arxiv.org/pdf/1610.06400#page=17) in other walls persists.
 
-Inputs: Note Elliptic, Note Compactness, Note LatticeGlobal.
+Inputs: Note [Elliptic](Elliptic.md), Note [Compactness](Compactness.md), Note [LatticeGlobal](LatticeGlobal.md).

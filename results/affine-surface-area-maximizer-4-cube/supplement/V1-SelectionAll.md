@@ -34,9 +34,9 @@ $$
 $$
 If all $`s_u\le0`$ the matching $`A-A_s\ge c\Phi_m(\epsilon)`$ holds. The constants and smallness threshold may be chosen uniformly over $`M\in\mathcal M`$.
 
-**V4.** For the local estimate at a fixed $`M`$, let $`l`$ be the dimension of the full energy kernel in Note B1. If $`l>0`$, $`l+1`$ additional tangencies from the prescribed dense set suffice for (1) with this $`M`$ and all $`L`$ sufficiently close to it. If $`l=0`$, none is needed. When $`3\le m\le7`$ and $`l>0`$, at least $`l+1`$ additional active halfspace constraints are necessary for the local bound $`\Delta(L)\ge c\Phi_m(d_H(L,M))`$ on competitors satisfying the cuts, among finite systems of halfspaces containing $`M`$ added to $`K`$.
+**V4.** For the local estimate at a fixed $`M`$, let $`l`$ be the dimension of the full energy kernel in Note [B1](B1-AnalyticAll.md). If $`l>0`$, $`l+1`$ additional tangencies from the prescribed dense set suffice for (1) with this $`M`$ and all $`L`$ sufficiently close to it. If $`l=0`$, none is needed. When $`3\le m\le7`$ and $`l>0`$, at least $`l+1`$ additional active halfspace constraints are necessary for the local bound $`\Delta(L)\ge c\Phi_m(d_H(L,M))`$ on competitors satisfying the cuts, among finite systems of halfspaces containing $`M`$ added to $`K`$.
 
-**V5.** Fix $`M`$, use the local comparison gauges $`p(k)`$ of Note B1 centered there, and write $`h(k)`$ for their supports. Put
+**V5.** Fix $`M`$, use the local comparison gauges $`p(k)`$ of Note [B1](B1-AnalyticAll.md) centered there, and write $`h(k)`$ for their supports. Put
 $$
   \Psi(k)=A-J(p(k)),\quad
   T_u b=Dh(0,u)b,\qquad
@@ -48,11 +48,11 @@ $$
 $$
 For $`s=t y`$, $`t\downarrow0`$ and fixed $`y\in\mathbb R^U`$, there is the following dichotomy when $`3\le m\le11`$. If $`Tb\le y`$ has a solution $`b`$, additionally required to have $`\Psi_4(b)=0`$ when $`8\le m\le11`$, then $`A-A_{ty}=o(\Phi_m(t))`$. Otherwise $`A-A_{ty}\asymp\Phi_m(t)`$. Here $`\Psi_4`$ is the homogeneous degree-four Taylor term at zero, possibly identically zero. Section 6 also gives a test for a fixed arbitrary finite list of local cuts, using a finite Taylor polynomial in all dimensions.
 
-The offsets $`h_M(u)`$ are existential and depend on the specified body. The statements do not decide uniqueness for the original wall, for the shifted walls or globally for the minimal local list in V4. The proof extends Note P1 and uses the all-dimensional results of Note Z1, B1 and U1.
+The offsets $`h_M(u)`$ are existential and depend on the specified body. The statements do not decide uniqueness for the original wall, for the shifted walls or globally for the minimal local list in V4. The proof extends Note [P1](P1-Selection.md) and uses the all-dimensional results of Note [Z1](Z1-Balance.md), B1 and U1.
 
 ## 2. Sign of every kernel direction
 
-Fix $`M`$ with gauge $`p`$. Let $`p(k)`$ be the analytic comparison family of Note B1 with its invariant moment coordinates $`\ell`$, and write $`M(k)`$, $`h(k)`$ for its bodies and supports. Let $`v=Dp(0)b\ne0`$ range over the full kernel, and $`g=Dh(0)b`$ on $`D=\mathbb S^m\setminus E`$. With $`h=h_M`$ and $`X(u)`$ the unique support point at $`u`$,
+Fix $`M`$ with gauge $`p`$. Let $`p(k)`$ be the analytic comparison family of Note [B1](B1-AnalyticAll.md) with its invariant moment coordinates $`\ell`$, and write $`M(k)`$, $`h(k)`$ for its bodies and supports. Let $`v=Dp(0)b\ne0`$ range over the full kernel, and $`g=Dh(0)b`$ on $`D=\mathbb S^m\setminus E`$. With $`h=h_M`$ and $`X(u)`$ the unique support point at $`u`$,
 $$
                               g(u)=-h(u)v(X(u)).                          \tag{3}
 $$
@@ -96,7 +96,7 @@ $$
 $$
 Choose the site for $`k-k'`$ at zero, use continuity of the finitely many derivatives and integrate on the segment. If $`l=0`$ the parameter difference is always zero and the local positive-part penalty can be omitted.
 
-For $`M\in\mathcal M`$ and $`L\subseteq K`$ both sufficiently close to $`M_0`$, Note U1 (2) in this fixed chart gives
+For $`M\in\mathcal M`$ and $`L\subseteq K`$ both sufficiently close to $`M_0`$, Note [U1](U1-StabilityAll.md) (2) in this fixed chart gives
 $$
   M=M_0(k'),\qquad \Phi_m(d_H(L,M_0(k)))\le C_0\Delta(L),\qquad
                 \|p_L-p(k)\|_2^2\le C_0\Delta(L),
@@ -120,7 +120,7 @@ These violations can be repaired by adding $`C_2 t^2 b_0`$ to $`p(tb)`$, where $
 
 ## 4. Global tests and the selecting walls
 
-Take finitely many local neighborhoods covering the compact family $`\mathcal M`$ and use the union of their sites. The bound (1) applies on a neighborhood of the diagonal $`L=M`$ in the product of $`\mathcal M`$ with the compact competitor class. Add finitely many sites giving the signed test Note Z1 (2) for distinct maximizing pairs. They can come from our prescribed dense set by applying Z1 to its translates under $`G`$ and transporting the sites back by invariance. Add one arbitrary prescribed site if necessary so $`U`$ is nonempty. On the compact complement of the diagonal neighborhood, the left hand side in (1) is lower semicontinuous by upper semicontinuity of affine area. A zero there would require a distinct maximizing $`L`$ with $`h_L\le h_M`$ on $`U`$, impossible by Z1. The positive minimum there, when nonempty, and boundedness of distances prove V1.
+Take finitely many local neighborhoods covering the compact family $`\mathcal M`$ and use the union of their sites. The bound (1) applies on a neighborhood of the diagonal $`L=M`$ in the product of $`\mathcal M`$ with the compact competitor class. Add finitely many sites giving the signed test Note [Z1](Z1-Balance.md) (2) for distinct maximizing pairs. They can come from our prescribed dense set by applying Z1 to its translates under $`G`$ and transporting the sites back by invariance. Add one arbitrary prescribed site if necessary so $`U`$ is nonempty. On the compact complement of the diagonal neighborhood, the left hand side in (1) is lower semicontinuous by upper semicontinuity of affine area. A zero there would require a distinct maximizing $`L`$ with $`h_L\le h_M`$ on $`U`$, impossible by Z1. The positive minimum there, when nonempty, and boundedness of distances prove V1.
 
 Each unit normal in $`E\cup U`$ supports $`M`$ at a point satisfying every other defining inequality strictly, by the unique outer normal there. This yields a relative neighborhood in the corresponding plane inside $`P_M(0)`$, proving the facet claim. The uniqueness and lower bound in V2 follow immediately from (1) since the excess is zero.
 
@@ -130,7 +130,7 @@ This asymmetry and the presence of all facets persist uniformly for small $`\eps
 
 ## 5. Perturbing the offsets
 
-The supports $`h_M`$ converge smoothly with $`M`$ on compact free patches as in Note Z1 §2. Hence we have uniform positive bounds for their curvature matrices $`Hh_M`$ on disjoint small closed free patches about $`U`$, and common inner and outer bounds. On each patch choose a nonnegative smooth support bump $`b_{u,\epsilon}`$ of height $`\epsilon`$ at $`u`$, supported in its interior, with sufficiently small uniform $`C^2`$ norm and squared $`H^2`$ norm $`O(\Phi_m(\epsilon))`$. These are the same scalar bumps as in Note U1 §7 using the Note SC1 §6 construction. In dimension $`m=3`$ they are fixed bumps times $`\epsilon`$, in $`m>4`$ use scale $`C_3\sqrt\epsilon`$ for sufficiently large fixed $`C_3`$, and in $`m=4`$ use the logarithmic cutoff there in a fixed coordinate ball. No pairing by symmetry is required here.
+The supports $`h_M`$ converge smoothly with $`M`$ on compact free patches as in Note [Z1](Z1-Balance.md) §2. Hence we have uniform positive bounds for their curvature matrices $`Hh_M`$ on disjoint small closed free patches about $`U`$, and common inner and outer bounds. On each patch choose a nonnegative smooth support bump $`b_{u,\epsilon}`$ of height $`\epsilon`$ at $`u`$, supported in its interior, with sufficiently small uniform $`C^2`$ norm and squared $`H^2`$ norm $`O(\Phi_m(\epsilon))`$. These are the same scalar bumps as in Note [U1](U1-StabilityAll.md) §7 using the Note [SC1](SC1-Stationary.md) §6 construction. In dimension $`m=3`$ they are fixed bumps times $`\epsilon`$, in $`m>4`$ use scale $`C_3\sqrt\epsilon`$ for sufficiently large fixed $`C_3`$, and in $`m=4`$ use the logarithmic cutoff there in a fixed coordinate ball. No pairing by symmetry is required here.
 
 Then $`h_M-\sum b_{u,\epsilon}`$ is the support of a body $`L\subseteq M`$. In fact its degree-one extension remains locally convex away from zero by the positive curvature matrix on the affected patches and equality to the old support elsewhere. Positivity on opposite rays and homogeneity give convexity also on lines through zero. The resulting body satisfies all the shifted constraints. Its distance from $`M`$ is $`\epsilon`$. On the affected patches use the smooth area density $`(\det Hh)^{1-\beta}`$. The first variation vanishes by free stationarity and Taylor expansion gives
 $$
@@ -140,7 +140,7 @@ Outside those patches the supports and their boundary data agree, including at t
 
 ## 6. The reduced cost and a finite Taylor test
 
-Fix $`M`$ and the analytic comparison family centered there. First consider any finite list of distinct free normals, using $`e_s(k)`$ as in V5 with this list and with value zero for an empty list. For nearby $`L`$ obeying the shifted cuts, pass to $`k`$ by its moments. By Note U1 (2), for some $`c_6>0`$,
+Fix $`M`$ and the analytic comparison family centered there. First consider any finite list of distinct free normals, using $`e_s(k)`$ as in V5 with this list and with value zero for an empty list. For nearby $`L`$ obeying the shifted cuts, pass to $`k`$ by its moments. By Note [U1](U1-StabilityAll.md) (2), for some $`c_6>0`$,
 $$
  \Delta(L)\ge \Psi(k)+c_6\Phi_m(d_H(L,M(k)))
                          \ge\Psi(k)+c_6\Phi_m(e_s(k)).                   \tag{8}
@@ -165,11 +165,11 @@ Indeed if this condition fails, choose the sequence for that direction. Then $`e
 
 ## 7. Inputs and checks
 
-* Note G1, G2 by §2A using Note Lat-R2 R7, and G3 for free stationarity.
-* Note H1, H1, smooth normalized annuli with the common radial leading term.
-* Note Z1, Z1–2 and §§2–3, for the pair sign test, diagonal weight and cofactor calculus. The $`L^1`$ continuity there is for the weight multiplied by $`r^q`$.
-* Note B1, B1–3, the full kernel, analytic comparison family and its pressure.
-* Note U1, U1–3, compactness and upper semicontinuity as in §6, and the bump construction in §7 using Note SC1 §6. The $`L^2`$ part of U2 is important for transferring kernel directions also when $`m\ge4`$.
-* Note P1, four-dimensional cube antecedent. The linearized analytic regularity in §2 uses [Morrey §6.7 Theorem 6.7.6](https://www.math.sci.hokudai.ac.jp/~jimbo/morrey.pdf#page=141), scan.
+* Note [G1](G1-FreeRegularity.md), G2 by §2A using Note [Lat-R2](Lat-R2-Gauges.md) R7, and G3 for free stationarity.
+* Note [H1](H1-ContactAll.md), H1, smooth normalized annuli with the common radial leading term.
+* Note [Z1](Z1-Balance.md), Z1–2 and §§2–3, for the pair sign test, diagonal weight and cofactor calculus. The $`L^1`$ continuity there is for the weight multiplied by $`r^q`$.
+* Note [B1](B1-AnalyticAll.md), B1–3, the full kernel, analytic comparison family and its pressure.
+* Note [U1](U1-StabilityAll.md), U1–3, compactness and upper semicontinuity as in §6, and the bump construction in §7 using Note [SC1](SC1-Stationary.md) §6. The $`L^2`$ part of U2 is important for transferring kernel directions also when $`m\ge4`$.
+* Note [P1](P1-Selection.md), four-dimensional cube antecedent. The linearized analytic regularity in §2 uses [Morrey §6.7 Theorem 6.7.6](https://www.math.sci.hokudai.ac.jp/~jimbo/morrey.pdf#page=141), scan.
 
 When $`l=0`$, the local bound has no need of a cut, whereas the global construction deliberately uses a nonempty list for asymmetry. When $`m=8`$ the exponent $`m/2`$ coincides with four. A fourth-order loss therefore need not contradict the local target, which accounts for the upper cutoff on the unconditional counting necessity in V4. The estimates in (7) are up to fixed factors, without an exact leading coefficient.

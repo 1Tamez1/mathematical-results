@@ -38,7 +38,7 @@ All results are local at an arbitrary global maximizer. We do not assume that $`
 
 ## 2. Gauge formulas and ends
 
-The inputs are Note C1, W1, T1 and D1 within their 4D cube scopes. In particular every maximizer contains a common interior ball, has all signed symmetries, meets the wall just at the eight facet centers and is smooth with positive curvature off those points. In each graph chart at $`n`$, write $`u`$ for the inward height from the facet on the facing surface. By D1,
+The inputs are Note [C1](C1-Contacts.md), W1, T1 and D1 within their 4D cube scopes. In particular every maximizer contains a common interior ball, has all signed symmetries, meets the wall just at the eight facet centers and is smooth with positive curvature off those points. In each graph chart at $`n`$, write $`u`$ for the inward height from the facet on the facing surface. By D1,
 $$
        u(x)=C|x|^a+O_*(|x|^\lambda),\qquad \lambda=(9+\sqrt{249})/4 ,
 $$
@@ -208,7 +208,7 @@ Testing the rest of the variation in the free equation, by $`C^2`$ approximation
 
 ## 8. Provenance and checks
 
-* Note C1, for contact geometry and symmetry. Note W1, for free positive curvature, strict convexity and smoothness. The C11 convention used there concerns distinct supporting planes with possibly coincident faces.
-* Note T1, for the common model and its normalization, with the method attribution to the OpenAI affine Bernstein preprint §§4.1–4.3 there. Note D1, for the conormal rate (1), model flux (5) and cylinder calculation (6)–(9). No uniform secant or finite sampling assertion is used.
+* Note [C1](C1-Contacts.md), for contact geometry and symmetry. Note [W1](W1-Separation.md), for free positive curvature, strict convexity and smoothness. The C11 convention used there concerns distinct supporting planes with possibly coincident faces.
+* Note [T1](T1-Tangent.md), for the common model and its normalization, with the method attribution to the OpenAI affine Bernstein preprint §§4.1–4.3 there. Note [D1](D1-Difference.md), for the conormal rate (1), model flux (5) and cylinder calculation (6)–(9). No uniform secant or finite sampling assertion is used.
 * Origins (O1), and Projection §3, motivate the gauge formula and the reflection test. Both calculations needed here are supplied above. The proof uses standard interior elliptic estimates, Sobolev embedding and the analytic implicit function theorem. It does not use a general theory of elliptic equations at conical points.
 * The power checks are $`-7/2+2(h-2)+3=0`$, $`b-h=11/4`$, $`3/2<h<11/4<\sqrt{249}/4`$. The first weight shift would lose control of an affine slope in a space allowing such a term. The second shift uses the absence of degree two on signed-invariant functions, which is why the kernel argument precedes it. A derivative of the family in the kernel need not integrate to a family of global maximizers.

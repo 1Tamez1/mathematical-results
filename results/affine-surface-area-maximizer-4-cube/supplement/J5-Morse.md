@@ -12,7 +12,7 @@ $$
 $$
 Write $`S_c`$ for the stationary bodies at level $`c>0`$. Stationarity requires interior and nonpositive limsup of the gain of $`J`$ divided by Hausdorff displacement along distinct converging competitors. Use ordinary singular homology over $`\mathbb F_2`$, with Betti numbers $`b_r`$, and a tilde for reduced homology. Call $`c`$ a critical value if $`S_c\ne\varnothing`$.
 
-Use the bounded open moment domain $`B\subset\mathbb R^D`$, analytic function $`V=V(\cdot,z)`$ and correspondence of Note J3 (1). For a connected component $`F`$ of $`S_c`$ denote its moment image by $`Z_F`$. Write
+Use the bounded open moment domain $`B\subset\mathbb R^D`$, analytic function $`V=V(\cdot,z)`$ and correspondence of Note [J3](J3-Saddles.md) (1). For a connected component $`F`$ of $`S_c`$ denote its moment image by $`Z_F`$. Write
 $$
  \begin{split}
  Y_c&=\{k\in B: V(k)\ge c\},\\
@@ -49,13 +49,13 @@ In particular the right side at $`a=A`$ bounds $`\widetilde b_r(\mathcal M)`$. I
 
 ## 2. Regular levels and the punctured level
 
-Compactness, upper semicontinuity of $`J`$, positivity at stationary bodies and local interpolation are used as in Note MP1 with zero volume term. Note J2 J3 and Note J3 J1 give finiteness of the values and components, and compactness of the stationary family. Every $`X_c`$ for $`c>0`$ is compact and contains only bodies with interior when nonempty.
+Compactness, upper semicontinuity of $`J`$, positivity at stationary bodies and local interpolation are used as in Note [MP1](MP1-MountainPass.md) with zero volume term. Note [J2](J2-Critical.md) J3 and Note [J3](J3-Saddles.md) J1 give finiteness of the values and components, and compactness of the stationary family. Every $`X_c`$ for $`c>0`$ is compact and contains only bodies with interior when nonempty.
 
-Fix $`0<c<A`$. For any compact $`L\subset X_c\setminus S_c`$, the construction in Note J4 §4 gives a continuous deformation of $`\mathcal X`$ from the identity to $`\Phi`$, a continuous $`T:\mathcal X\to[0,1]`$ strictly below one on $`L`$, and $`\eta>0`$ with
+Fix $`0<c<A`$. For any compact $`L\subset X_c\setminus S_c`$, the construction in Note [J4](J4-ConePass.md) §4 gives a continuous deformation of $`\mathcal X`$ from the identity to $`\Phi`$, a continuous $`T:\mathcal X\to[0,1]`$ strictly below one on $`L`$, and $`\eta>0`$ with
 $$
          J(\Phi(M))\ \ge\ T(M)J(M)+(1-T(M))(c+\eta).                       \tag{5}
 $$
-Here the construction is applied only on the indicated compact set for the choice of the finite cover. To recall the details, near each member of $`L`$ interpolate gauges to one fixed feasible target with area exceeding $`c`$ by more than the quadratic error of Note MP1 (5). Use the member itself when above $`c`$, or a sufficiently close better competitor by nonstationarity at $`c`$. On a small neighborhood a move of time $`s`$ gives area at least $`(1-s)J(M)+s(c+\eta)`$ for a common positive $`\eta`$ after finite selection. Choose continuous cutoffs supported there and one on cores covering $`L`$. Apply in order with each time equal to the cutoff at the current input. The product of the complementary times gives $`T`$. If $`T(M)=1`$ the entire trajectory is constant and thus $`M\notin L`$. All intermediate maps preserve $`X_u`$ for $`0<u\le c+\eta`$ and preserve $`X_c\setminus S_c`$, since a positive move starting at level at least $`c`$ gives a strict excess.
+Here the construction is applied only on the indicated compact set for the choice of the finite cover. To recall the details, near each member of $`L`$ interpolate gauges to one fixed feasible target with area exceeding $`c`$ by more than the quadratic error of Note [MP1](MP1-MountainPass.md) (5). Use the member itself when above $`c`$, or a sufficiently close better competitor by nonstationarity at $`c`$. On a small neighborhood a move of time $`s`$ gives area at least $`(1-s)J(M)+s(c+\eta)`$ for a common positive $`\eta`$ after finite selection. Choose continuous cutoffs supported there and one on cores covering $`L`$. Apply in order with each time equal to the cutoff at the current input. The product of the complementary times gives $`T`$. If $`T(M)=1`$ the entire trajectory is constant and thus $`M\notin L`$. All intermediate maps preserve $`X_u`$ for $`0<u\le c+\eta`$ and preserve $`X_c\setminus S_c`$, since a positive move starting at level at least $`c`$ gives a strict excess.
 
 For a regular $`c`$ take $`L=X_c`$. By compactness, upper semicontinuity and (5), some $`\epsilon>0,\ \epsilon<\eta`$, has $`\Phi(X_{c-\epsilon})\subset X_{c+\epsilon}`$. Indeed $`T`$ stays bounded away from one on $`X_{c-\epsilon}`$ for small $`\epsilon`$. Restricting this homotopy gives equivalences by inclusion between all superlevels in the interval. This also holds locally above $`A`$ where the superlevels are empty. Subdivision proves the regular closed band assertion.
 
@@ -67,11 +67,11 @@ induces an isomorphism on homology. A cycle on the right has compact support the
 
 ## 3. Moving exactly to a critical level
 
-The chart gives a body with gauge $`P(k)=P(k,z)`$, $`\ell(P(k))=k`$, for each moment in $`B`$. On an open neighborhood of $`S_c`$ in $`\mathcal X`$ gauges $`q`$ about zero exist and vary continuously, and the interpolation from $`q`$ to $`P(\ell(q))`$ raises area strictly unless constant by Note J3 J1 and Note J2 (1)–(2). In particular
+The chart gives a body with gauge $`P(k)=P(k,z)`$, $`\ell(P(k))=k`$, for each moment in $`B`$. On an open neighborhood of $`S_c`$ in $`\mathcal X`$ gauges $`q`$ about zero exist and vary continuously, and the interpolation from $`q`$ to $`P(\ell(q))`$ raises area strictly unless constant by Note [J3](J3-Saddles.md) J1 and Note [J2](J2-Critical.md) (1)–(2). In particular
 $$
                   V(\ell(q))\ge J(q).                                     \tag{7}
 $$
-All stationary bodies there are the indicated chart members. Put $`Z_c=\bigcup_{F\subset S_c}Z_F`$, compact in $`B`$. Take a compact neighborhood $`W`$ of $`Z_c`$ inside $`B`$ given by a finite union of closed balls with interiors covering $`Z_c`$. The compact set $`Y_c\cap W`$ is semianalytic in the ambient space because $`V`$ is analytic near $`W`$. There is a continuous neighborhood retraction $`R_c`$ to it. Indeed apply [Łojasiewicz, *Triangulation of semi-analytic sets*, Theorem 1, pp. 463–464](https://www.numdam.org/article/ASNSP_1964_3_18_4_449_0.pdf#page=16) and use the normalized barycentric coordinates on the full subcomplex after one subdivision as in Note J4 §2.
+All stationary bodies there are the indicated chart members. Put $`Z_c=\bigcup_{F\subset S_c}Z_F`$, compact in $`B`$. Take a compact neighborhood $`W`$ of $`Z_c`$ inside $`B`$ given by a finite union of closed balls with interiors covering $`Z_c`$. The compact set $`Y_c\cap W`$ is semianalytic in the ambient space because $`V`$ is analytic near $`W`$. There is a continuous neighborhood retraction $`R_c`$ to it. Indeed apply [Łojasiewicz, *Triangulation of semi-analytic sets*, Theorem 1, pp. 463–464](https://www.numdam.org/article/ASNSP_1964_3_18_4_449_0.pdf#page=16) and use the normalized barycentric coordinates on the full subcomplex after one subdivision as in Note [J4](J4-ConePass.md) §2.
 
 Choose open $`U,U'`$ around $`S_c`$ with $`\overline U\subset U'`$ and $`\overline{U'}`$ in the chart neighborhood above, with moments in $`{\rm int}\,W`$ and in the domain of $`R_c`$. For $`c<A`$ use (5) on $`L=X_c\setminus U`$, omitting the motion when $`L`$ is empty. Then for all small $`\epsilon>0`$
 $$
@@ -102,7 +102,7 @@ $$
                 X_a\hookrightarrow X_b\quad\text{is nullhomotopic for
                  some } 2^{1-\kappa}a<b<a .                              \tag{10}
 $$
-Indeed interpolate by Minkowski addition with one fixed global maximizer $`M_0`$. Note J4 §3 applies with the first body any $`L\in X_a`$. The lower bound is $`((1-s)^\kappa+s^\kappa)a`$ at parameter $`s`$. The strict gain on $`[1/4,3/4]`$ is uniform for fixed $`a`$, since the determinant density $`D_L`$ of the support radii satisfies $`\int D_L^{\kappa/m}\ge a`$ and $`\int D_L`$ is uniformly bounded. Thus some fixed positive lower threshold for $`D_L`$ holds on sets of uniformly positive measure by Hölder. The density for $`M_0`$ is positive almost everywhere, so a sufficiently small fixed positive threshold for that density retains uniformly positive measure in the intersection. This gives a uniform gain by strict superadditivity of the scalar power with exponent $`\kappa>1`$, exactly as there. Compactness of the remaining parameter intervals gives (10). Below the least stationary area the inclusion in (10) is a homotopy equivalence. Hence $`X_a`$ is contractible there.
+Indeed interpolate by Minkowski addition with one fixed global maximizer $`M_0`$. Note [J4](J4-ConePass.md) §3 applies with the first body any $`L\in X_a`$. The lower bound is $`((1-s)^\kappa+s^\kappa)a`$ at parameter $`s`$. The strict gain on $`[1/4,3/4]`$ is uniform for fixed $`a`$, since the determinant density $`D_L`$ of the support radii satisfies $`\int D_L^{\kappa/m}\ge a`$ and $`\int D_L`$ is uniformly bounded. Thus some fixed positive lower threshold for $`D_L`$ holds on sets of uniformly positive measure by Hölder. The density for $`M_0`$ is positive almost everywhere, so a sufficiently small fixed positive threshold for that density retains uniformly positive measure in the intersection. This gives a uniform gain by strict superadditivity of the scalar power with exponent $`\kappa>1`$, exactly as there. Compactness of the remaining parameter intervals gives (10). Below the least stationary area the inclusion in (10) is a homotopy equivalence. Hence $`X_a`$ is contractible there.
 
 ## 5. Counting classes
 
@@ -118,19 +118,19 @@ $$
 $$
 with $`D_{-1}=0`$. The second formula telescopes to the Betti numbers of a point. Hence (3) holds with $`R(t)=\sum_{n,c}D_n(c)t^n`$.
 
-If $`F`$ is a single nondegenerate stationary point, in analytic local coordinates $`V=c+|x|^2-|y|^2`$ with $`\dim x=i`$, by the quadratic splitting of Note J3 §4. In a product of small balls retract the superlevel to $`y=0`$, preserving its complement of the critical point since $`x=0`$ in the superlevel forces $`y=0`$. The pair of the $`i`$-ball and that ball punctured at zero has homology of dimension one in degree $`i`$ only, including $`i=0`$. All stationary points of nullity zero are isolated, which proves the nondegenerate assertion by compactness when this holds everywhere.
+If $`F`$ is a single nondegenerate stationary point, in analytic local coordinates $`V=c+|x|^2-|y|^2`$ with $`\dim x=i`$, by the quadratic splitting of Note [J3](J3-Saddles.md) §4. In a product of small balls retract the superlevel to $`y=0`$, preserving its complement of the critical point since $`x=0`$ in the superlevel forces $`y=0`$. The pair of the $`i`$-ball and that ball punctured at zero has homology of dimension one in degree $`i`$ only, including $`i=0`$. All stationary points of nullity zero are isolated, which proves the nondegenerate assertion by compactness when this holds everywhere.
 
 For (4), the left side is at most $`\sum_{c\ge a} B_r(c)-\mathbf 1_{\{r=0\}}`$ by §4. Telescoping as far as $`X_a`$ gives
 $$
           \sum_{c\ge a}D_r(c)+\widetilde b_r(X_a)
 $$
-for this upper bound. In (10) choose $`b`$ regular, decreasing it slightly if necessary. Since the inclusion $`X_a\to X_b`$ kills all reduced homology, the sum of the kernel dimensions at levels $`b<c<a`$ is at least $`\widetilde b_r(X_a)`$. This follows by composing inclusions across these finitely many levels and using subadditivity of kernel dimension for compositions. In degree zero the kernel dimension is unchanged on passing to reduced groups between nonempty spaces. Now $`D_r(A)=0`$, and (11) in degree $`r+1`$ bounds $`D_r(c)`$ by the sum of $`\dim C_{r+1}(F)`$ over components other than components of maxima, since the latter contribute fully to the cokernel. This proves (4). The nonzero top reduced Betti number of any nonsingleton maximizing set is Note J4 §2, using link parity when its dimension is positive.
+for this upper bound. In (10) choose $`b`$ regular, decreasing it slightly if necessary. Since the inclusion $`X_a\to X_b`$ kills all reduced homology, the sum of the kernel dimensions at levels $`b<c<a`$ is at least $`\widetilde b_r(X_a)`$. This follows by composing inclusions across these finitely many levels and using subadditivity of kernel dimension for compositions. In degree zero the kernel dimension is unchanged on passing to reduced groups between nonempty spaces. Now $`D_r(A)=0`$, and (11) in degree $`r+1`$ bounds $`D_r(c)`$ by the sum of $`\dim C_{r+1}(F)`$ over components other than components of maxima, since the latter contribute fully to the cokernel. This proves (4). The nonzero top reduced Betti number of any nonsingleton maximizing set is Note [J4](J4-ConePass.md) §2, using link parity when its dimension is positive.
 
 ## 6. Inputs and limits
 
-* Note J2, J1–3, strict moment paths, finiteness and regularity for small changes of the original planes.
-* Note J3, J1 and §4, common analytic chart, index and quadratic splitting.
-* Note J4, §§2–4, topology of the global maximizing family, Minkowski deformation and local motions for compact convex walls with interior.
-* Note MP1, M1–2 and §§2–4, no volume term. No M3 interior premise is used.
+* Note [J2](J2-Critical.md), J1–3, strict moment paths, finiteness and regularity for small changes of the original planes.
+* Note [J3](J3-Saddles.md), J1 and §4, common analytic chart, index and quadratic splitting.
+* Note [J4](J4-ConePass.md), §§2–4, topology of the global maximizing family, Minkowski deformation and local motions for compact convex walls with interior.
+* Note [MP1](MP1-MountainPass.md), M1–2 and §§2–4, no volume term. No M3 interior premise is used.
 
 For the compatible triangulation in §§3–4 use the cited 1964 article of Łojasiewicz, PDF. We use ordinary singular homology facts including excision and the exact sequence of a pair. The argument does not assume continuity of area on the competitor space or extend the analytic chart to new wall normals.

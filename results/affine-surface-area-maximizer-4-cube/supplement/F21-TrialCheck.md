@@ -2,29 +2,29 @@
 
 ## 1. Statement
 
-Consider the generalized affine area in the single fixed cube $`[-1,1]^4`$ with zero volume coefficient. Take **exactly** the homogeneous function in Note F20 §2, with its §8 integers. Use Note F16 (1)–(5) and §3 and the five rows of Note F19 §1. The checks here apply on the whole indicated domains, including across the boundaries of physical sectors.
+Consider the generalized affine area in the single fixed cube $`[-1,1]^4`$ with zero volume coefficient. Take **exactly** the homogeneous function in Note [F20](F20-AxisEnd.md) §2, with its §8 integers. Use Note [F16](F16-TrialContinuation.md) (1)–(5) and §3 and the five rows of Note [F19](F19-TrialTolerances.md) §1. The checks here apply on the whole indicated domains, including across the boundaries of physical sectors.
 
-**F1.** This function $`q`$ is a signed-permutation invariant gauge as in F16 §1. It is smooth with positive gauge Hessian off the eight coordinate poles, with
+**F1.** This function $`q`$ is a signed-permutation invariant gauge as in [F16](F16-TrialContinuation.md) §1. It is smooth with positive gauge Hessian off the eight coordinate poles, with
 $$
  q(n_{\rm pole}+X)=1+C R^A+O_*(R^{A+1}),\qquad A=9/2,\quad R=|X|,
  \quad .360634<a:=AC<.360635 .
 $$
-In the weak estimate of F16 (5) and the pressure comparison of F16 (9) it satisfies
+In the weak estimate of [F16](F16-TrialContinuation.md) (5) and the pressure comparison of [F16](F16-TrialContinuation.md) (9) it satisfies
 $$
  \left|\int\mathscr R(q)\psi\right|\le 7.72\cdot10^{-13}N(\psi),
  \qquad |8M(C)-kJ(q)|\le 4.85\cdot10^{-10}.                         \tag{1}
 $$
 As in F16, $`\mathscr R`$ is the free Euler density and $`M(C)`$ the size of the point mass at each pole. The test in the first estimate can be any invariant free test in F16, with extension by energy density.
 
-**F2.** All of F19 (2) holds. In its last line the bound can be taken to be $`1.5\cdot10^{-11}`$ on the full sphere at one pole.
+**F2.** All of [F19](F19-TrialTolerances.md) (2) holds. In its last line the bound can be taken to be $`1.5\cdot10^{-11}`$ on the full sphere at one pole.
 
-**F3.** All of F19 (3) and (4) holds, including the full balls prescribed in that paper.
+**F3.** All of [F19](F19-TrialTolerances.md) (3) and (4) holds, including the full balls prescribed in that paper.
 
-These are simultaneous trial checks. They leave two separate tasks in the proposed route to uniqueness. One needs energy coercivity, for example F17 (4) at solutions in the specified enclosure, to get a stationary root by F16 and F19. One then needs the comparison with rival data, for example F14 (2) at the root, to force every global maximizer to equal it. Neither assertion is assumed in the calculations here or proved by them. We give a finite reproducible calculation with error bounds below.
+These are simultaneous trial checks. They leave two separate tasks in the proposed route to uniqueness. One needs energy coercivity, for example [F17](F17-RayCoercivity.md) (4) at solutions in the specified enclosure, to get a stationary root by F16 and F19. One then needs the comparison with rival data, for example [F14](F14-PressureError.md) (2) at the root, to force every global maximizer to equal it. Neither assertion is assumed in the calculations here or proved by them. We give a finite reproducible calculation with error bounds below.
 
 ## 2. Coordinates, domains and pointwise calculation
 
-Use F20 §§2–3. In a physical chart abbreviate $`q=q(n_{\rm pole}+X)`$, $`X\perp n_{\rm pole}`$. Put $`H=D^2_Xq,\ \widehat H=R^{2-A}H,\ \theta=X/R,\ \lambda=9/4,\ S=2^{-24}`$. We use $`n`$ for the variable direction in F20 (5), distinct from the fixed pole. Thus $`v_i=\rho n_i`$ is a signed square root of $`y_i,\ s=\rho^2=1-y_0,\ z_i=n_i^2,\ P=s^\lambda,\ D_0=\sqrt{1-P}`$. Write
+Use [F20](F20-AxisEnd.md) §§2–3. In a physical chart abbreviate $`q=q(n_{\rm pole}+X)`$, $`X\perp n_{\rm pole}`$. Put $`H=D^2_Xq,\ \widehat H=R^{2-A}H,\ \theta=X/R,\ \lambda=9/4,\ S=2^{-24}`$. We use $`n`$ for the variable direction in [F20](F20-AxisEnd.md) (5), distinct from the fixed pole. Thus $`v_i=\rho n_i`$ is a signed square root of $`y_i,\ s=\rho^2=1-y_0,\ z_i=n_i^2,\ P=s^\lambda,\ D_0=\sqrt{1-P}`$. Write
 $$
  L_i=L(y_i)=\{1-(1-y_i)^\lambda\}/y_i,\quad
  F_i=v_i\sqrt{L_i},\quad X_i=F_i/D_0,\quad
@@ -35,7 +35,7 @@ Use continuous extension at zero for $`L`$. Take the three transverse coordinate
 $$
   z=(u,(1-u)v,(1-u)(1-v)),\qquad 0\le u\le1/3,\quad 0\le v\le1/2.
 $$
-Only unsubscripted $`v`$ denotes the scalar here. In particular with $`y_0=1-s`$ the operators in F20 (9) become
+Only unsubscripted $`v`$ denotes the scalar here. In particular with $`y_0=1-s`$ the operators in [F20](F20-AxisEnd.md) (9) become
 $$
  \delta_i=s\partial_{y_i}=s\partial_s+(\mathbf1_{i=1}-u)\partial_u
   +\frac{\mathbf1_{i=2}-(1-\mathbf1_{i=1})v}{1-u}\partial_v.            \tag{2}
@@ -52,7 +52,7 @@ Take the following sixteen closed rectangular panels with the indicated $`s`$-ra
 
 These lower limits are no larger than the bounds just proved on their panels. The panels cover all the required sorted data for $`s\ge S`$.
 
-Here are details of evaluating the geometry with no square roots of $`z_i`$ in the arithmetic. In F20 (7)–(9) write
+Here are details of evaluating the geometry with no square roots of $`z_i`$ in the arithmetic. In [F20](F20-AxisEnd.md) (7)–(9) write
 $$
  \bar a=D_0 a_0=1-P+\lambda P\sum z_i\eta_i,\quad
  \eta_i=L_i/(\lambda(1-y_i)^{5/4}),\quad
@@ -65,7 +65,7 @@ $$
  \bar M_{ij}=2\delta_{ij} b_i L_i(g_i+9G_0/8)
                    +4L_i z_j(g_{ij}+c_2 G_0).                            \tag{3}
 $$
-Here $`\delta_{ij}`$ is the Kronecker symbol. The interval checks prove $`g>0,\ \mathfrak D>0`$ on the panels, see §§5–6 and the computation below. For instance these two quantities have certified reciprocals and positive constant Chebyshev coefficients including errors. Positivity follows by continuity and positive Chebyshev mean. By F20 (7) this proves nonvanishing of $`\det H`$ on the covered region. The inertia is fixed by continuation from the small end along physical rays, where $`H>0`$ by F20 F1. Thus $`H>0`$ throughout the required chart regions. As these sectors cover the punctured space by homogeneity, F20 F1 gives a positive homogeneous function with positive gauge Hessian off the poles and zero transverse Hessian at the poles. It is convex on every line, also through the origin after setting $`q(0)=0`$, hence a gauge. Its body has unit intercepts and lies in the cube by reflection symmetry. On sectors $`1\le q\le 4`$ by the intercepts, convexity and reflections.
+Here $`\delta_{ij}`$ is the Kronecker symbol. The interval checks prove $`g>0,\ \mathfrak D>0`$ on the panels, see §§5–6 and the computation below. For instance these two quantities have certified reciprocals and positive constant Chebyshev coefficients including errors. Positivity follows by continuity and positive Chebyshev mean. By [F20](F20-AxisEnd.md) (7) this proves nonvanishing of $`\det H`$ on the covered region. The inertia is fixed by continuation from the small end along physical rays, where $`H>0`$ by [F20](F20-AxisEnd.md) F1. Thus $`H>0`$ throughout the required chart regions. As these sectors cover the punctured space by homogeneity, [F20](F20-AxisEnd.md) F1 gives a positive homogeneous function with positive gauge Hessian off the poles and zero transverse Hessian at the poles. It is convex on every line, also through the origin after setting $`q(0)=0`$, hence a gauge. Its body has unit intercepts and lies in the cube by reflection symmetry. On sectors $`1\le q\le 4`$ by the intercepts, convexity and reflections.
 
 For the free Euler calculation use $`w_i=\delta_i\log W`$, where F20's $`W`$ has logarithm, up to a constant,
 $$
@@ -73,12 +73,12 @@ $$
    \tfrac85\log\bar a-\tfrac45\log(1-P)+2\sum_i\log(1-y_i).
 $$
 In (3) replace $`g_i,g_{ij},G_0`$ by
-$`w_i,\ \delta_i w_j-w_j+w_iw_j,\ P(1-2\sum z_i\eta_i w_i)/\bar a`$, respectively, obtaining $`\bar N`$. By F20 (8)–(9)
+$`w_i,\ \delta_i w_j-w_j+w_iw_j,\ P(1-2\sum z_i\eta_i w_i)/\bar a`$, respectively, obtaining $`\bar N`$. By [F20](F20-AxisEnd.md) (8)–(9)
 $$
       Z=P r_q=3P-\frac{g}{5}\operatorname{tr}(\bar M^{-1}\bar N),
                  \qquad R^A r_q=U^A Z.                                   \tag{4}
 $$
-We use the absolute coefficient bound for $`Z`$ on each panel, with $`U\le 1.5/\sqrt{1-s_+^\lambda}`$, $`s_+`$ its upper endpoint. This gives $`R^A |r_q|<2\cdot10^{-11}`$ there. On $`0<s\le S`$ we use the $`10^{-9}`$ bound in F20 (2).
+We use the absolute coefficient bound for $`Z`$ on each panel, with $`U\le 1.5/\sqrt{1-s_+^\lambda}`$, $`s_+`$ its upper endpoint. This gives $`R^A |r_q|<2\cdot10^{-11}`$ there. On $`0<s\le S`$ we use the $`10^{-9}`$ bound in [F20](F20-AxisEnd.md) (2).
 
 ## 3. Weak pressure and mass discrepancy
 
@@ -91,22 +91,22 @@ The weak constant can be taken to be
 $$
            10^{-15}+\tfrac{16}{45}K_*\sqrt{W_*}.                         \tag{6}
 $$
-Indeed $`R^3\mathscr R(q)=-q^{-4} f R^A r_q`$. The first term is F20 (3). For the second apply Cauchy–Schwarz and bound $`\|R^{-A/2}\psi\|_{L^2(d\omega)}`$ on whole sector rays, including $`s<S`$. Apply F16 §2 twice to the radial derivatives, with $`h=A/2,A/2-1`$ and vanishing data toward zero. This costs $`1/[(A/2)(A/2-1)]=16/45`$ and leaves the norm of $`R^{2-A/2}\partial_{RR}\psi`$. Use
+Indeed $`R^3\mathscr R(q)=-q^{-4} f R^A r_q`$. The first term is [F20](F20-AxisEnd.md) (3). For the second apply Cauchy–Schwarz and bound $`\|R^{-A/2}\psi\|_{L^2(d\omega)}`$ on whole sector rays, including $`s<S`$. Apply [F16](F16-TrialContinuation.md) §2 twice to the radial derivatives, with $`h=A/2,A/2-1`$ and vanishing data toward zero. This costs $`1/[(A/2)(A/2-1)]=16/45`$ and leaves the norm of $`R^{2-A/2}\partial_{RR}\psi`$. Use
 $$
    |\partial_{RR}\psi|\le R^{A-2}\theta^t\widehat H\theta\,|D_q\psi|,
      \qquad d\mu=q^{-3}f R^A d\omega.
 $$
-This proves (6), without needing to bound transverse derivatives with the radial entry. On $`s\le S`$, $`K_* `$ restricted there is at most 2 by F20 §5, using $`\det\widehat H>.15`$ and $`\|\widehat H\|_{\rm op}\le1.27`$.
+This proves (6), without needing to bound transverse derivatives with the radial entry. On $`s\le S`$, $`K_* `$ restricted there is at most 2 by [F20](F20-AxisEnd.md) §5, using $`\det\widehat H>.15`$ and $`\|\widehat H\|_{\rm op}\le1.27`$.
 
-Let $`W_j`$ be upper bounds for the portions of $`W_*`$ in the panels. The second test of (1) follows by F16 (9) from
+Let $`W_j`$ be upper bounds for the portions of $`W_*`$ in the panels. The second test of (1) follows by [F16](F16-TrialContinuation.md) (9) from
 $$
  \int|\mathscr R(q)|q\,dX
  \le 2\cdot10^{-11}+
        4\sum_j \sqrt{\frac{32\pi W_j}{A(1.5 s_{j,-})^{A/2}}} .            \tag{7}
 $$
-Here $`s_{j,-}`$ denotes a lower endpoint. Use F20 (3), $`q\le4`$ and Cauchy–Schwarz with the same weights, integrating $`R^{-A}d\omega`$ above the lower radius. In the actual sectors $`y_i\le1/2`$, so $`L_i\ge L(1/2)>1.5`$, $`R^2\ge1.5s`$.
+Here $`s_{j,-}`$ denotes a lower endpoint. Use [F20](F20-AxisEnd.md) (3), $`q\le4`$ and Cauchy–Schwarz with the same weights, integrating $`R^{-A}d\omega`$ above the lower radius. In the actual sectors $`y_i\le1/2`$, so $`L_i\ge L(1/2)>1.5`$, $`R^2\ge1.5s`$.
 
-Here are explicit formulas for these bounds. Put $`\mathcal B=\sum_{ij}z_i(\eta_i/L_i)\bar M_{ij}\eta_j`$, where $`\eta_i/L_i=(1-y_i)/\lambda+y_i\eta_i`$. From F20 (7)–(8)
+Here are explicit formulas for these bounds. Put $`\mathcal B=\sum_{ij}z_i(\eta_i/L_i)\bar M_{ij}\eta_j`$, where $`\eta_i/L_i=(1-y_i)/\lambda+y_i\eta_i`$. From [F20](F20-AxisEnd.md) (7)–(8)
 $$
  \begin{split}
  f&=U^{-3/2}D_0^{7/5}\mathfrak D^{1/5}
@@ -115,7 +115,7 @@ $$
     &=U^{-5/2}D_0^5\mathcal B/(\bar a^2\mathcal L).
  \end{split}
 $$
-Indeed the $`i`$-th component of $`G\theta`$ for the matrix $`G`$ in F20 (7) is
+Indeed the $`i`$-th component of $`G\theta`$ for the matrix $`G`$ in [F20](F20-AxisEnd.md) (7) is
 $`D_0^2 n_i\eta_i/(\bar a\sqrt{\mathcal L})`$. Thus the square of the quantity under the supremum in (5) equals
 $$
  \frac{(1-P)^{91/20}\lambda^{6/5}(\prod_i(1-y_i))^{1/2}
@@ -145,7 +145,7 @@ The calculation gives $`K_*\le3.021,\ \sqrt{\sum W_j}<7.17\cdot10^{-13}`$. Subst
 
 ## 4. End matrix and weighted pressure
 
-On $`s\le1/256`$, $`1.49<U<1.51`$ by the integral for $`L_i`$, and $`\det J\le3.6`$ by F20 (7), since $`\eta_i\le1.01,\ F_i'\le1.5`$ and $`1-P> .99999`$. For the derivative bound on $`F_i`$ use $`L_i\ge\lambda(1-y_i)^{5/4}`$. This domain contains $`R\le.08`$, by the radial increase of $`s`$ in F20 §2. Use F20 when $`s\le S`$. On the first eight panels test
+On $`s\le1/256`$, $`1.49<U<1.51`$ by the integral for $`L_i`$, and $`\det J\le3.6`$ by [F20](F20-AxisEnd.md) (7), since $`\eta_i\le1.01,\ F_i'\le1.5`$ and $`1-P> .99999`$. For the derivative bound on $`F_i`$ use $`L_i\ge\lambda(1-y_i)^{5/4}`$. This domain contains $`R\le.08`$, by the radial increase of $`s`$ in [F20](F20-AxisEnd.md) §2. Use F20 when $`s\le S`$. On the first eight panels test
 $$
   (1-\delta)\widehat H_0\ \le\ \widehat H\ \le\
     (1+\delta)\widehat H_0,\qquad
@@ -155,7 +155,7 @@ $$
 $$
 where $`s_c`$ is the panel midpoint and the lower bound is computed in steps of $`10^{-18}`$. In particular $`\delta\le.75R^{3/2}`$. These inequalities imply the F19 bound on $`B_{\rm end}-I`$ by congruence, and $`0\le q-1\le.1R^A`$ by radial integration from zero.
 
-For clarity we give the precise finite matrix test. Pull back $`H_0=R^{A-2}\widehat H_0`$ by $`D_0 J^t H_0 J/s^{5/4}`$, use the same row and similarity factors as in (3), and call the result $`\bar M_0`$. Write $`m_0=A(V_0+1/2)=a\lambda^{9/4}`$ as in F20 (6). At the pole only the polynomial rows contribute to $`V_0`$, giving
+For clarity we give the precise finite matrix test. Pull back $`H_0=R^{A-2}\widehat H_0`$ by $`D_0 J^t H_0 J/s^{5/4}`$, use the same row and similarity factors as in (3), and call the result $`\bar M_0`$. Write $`m_0=A(V_0+1/2)=a\lambda^{9/4}`$ as in [F20](F20-AxisEnd.md) (6). At the pole only the polynomial rows contribute to $`V_0`$, giving
 $$
  V_0=3^\lambda\frac3D\sum_{(i,j,n,v)\ {\rm in\ jac}}
                 v(\mathbf1_{j=0}+(-1)^n\mathbf1_{i=0}).
@@ -177,7 +177,7 @@ $$
 $$
 by the Bernstein bounds of §6, bisecting each variable twice. Each minor is $`>.06`$. Multiplication by a positive diagonal on the left preserves signs of these minors, and the similarity preserves each minor, including by continuity on faces. Thus the original symmetric matrices pass Sylvester's criterion, proving (11).
 
-Now $`b(q,B_{\rm end})\le1.03`$, by (11), the bound in F20 and $`q\ge1`$. Use $`R^A r_q=U^A Z`$ and the measure change of §3. The squared contribution from one of the first eight panels to the weighted end norm in F19 (2) at one pole is at most
+Now $`b(q,B_{\rm end})\le1.03`$, by (11), the bound in F20 and $`q\ge1`$. Use $`R^A r_q=U^A Z`$ and the measure change of §3. The squared contribution from one of the first eight panels to the weighted end norm in [F19](F19-TrialTolerances.md) (2) at one pole is at most
 $$
  .08\,(3.6)(1.51)^5(1.03)^2\,4\pi
         \left(s_-^{-1/2}-s_+^{-1/2}\right)\sup |Z|^2 .                   \tag{13}
@@ -207,7 +207,7 @@ $$
  E_{ii}^2=\eta_i\big((1-y_i)/\lambda+y_i\eta_i\big).
  \end{split}                                                             \tag{14}
 $$
-The first formula follows by differentiating $`q=g/D_0`$ using $`J^{-1}`$, and the rest by F20 (7)–(8). For example put $`d_i=b_i f_{(i)},\ Q_{ij}=4(g_{ij}+c_2G_0),\
+The first formula follows by differentiating $`q=g/D_0`$ using $`J^{-1}`$, and the rest by [F20](F20-AxisEnd.md) (7)–(8). For example put $`d_i=b_i f_{(i)},\ Q_{ij}=4(g_{ij}+c_2G_0),\
  m_i=d_i\eta_i+\sum_j Q_{ij}z_j\eta_j`$. Then
 $$
    T^{(2)}_{ij}=\delta_{ij}d_i+n_i n_j
@@ -233,7 +233,7 @@ $$
   A_j=\lambda^{2-j}
       \left\langle T^{(j)}/\lambda,\ C_2^{\otimes j} T^{(j)}/\lambda\right\rangle .
 $$
-Compute by contracting one index at a time, retaining symmetry among already contracted and uncontracted indices separately. The square of the normalized derivative in F19 (4) is
+Compute by contracting one index at a time, retaining symmetry among already contracted and uncontracted indices separately. The square of the normalized derivative in [F19](F19-TrialTolerances.md) (4) is
 $$
                    (\mathcal L\Lambda)^{j-2}A_j/D_2^j.                   \tag{16}
 $$
@@ -248,13 +248,13 @@ $$
  e_1-3h\Lambda,\quad e_2-2h\Lambda e_1+3(h\Lambda)^2,\quad
  e_3-h\Lambda e_2+(h\Lambda)^2 e_1-(h\Lambda)^3 .
 $$
-These imply $`\widehat H>hI_3`$, since the determinant polynomial of the shifted matrix plus $`tI_3`$ is then positive for all $`t\ge0`$. Test the determinant and area inequalities of F19 (3) by $`\det\widehat H=e_3/\Lambda^3`$ and $`(q^{10}e_3)^3\le V_*^{20}\Lambda^9`$.
+These imply $`\widehat H>hI_3`$, since the determinant polynomial of the shifted matrix plus $`tI_3`$ is then positive for all $`t\ge0`$. Test the determinant and area inequalities of [F19](F19-TrialTolerances.md) (3) by $`\det\widehat H=e_3/\Lambda^3`$ and $`(q^{10}e_3)^3\le V_*^{20}\Lambda^9`$.
 
 Test each center row on all possibly intersecting cells, including row endpoints. After the center bounds, points of the prescribed balls have $`|X_i|\le1+\ell r_+/\sqrt h\le1.007`$ and
 $$
       (1-\ell/\sqrt h)r_-\le R\le (1+\ell/\sqrt h)r_+,
 $$
-by F19's formula for the ball map. Use the inequalities of F19 (4) for each row on this enlarged range with the enlarged $`y_i`$ bounds of §2. For $`s\le S`$, only row one is possible. Its pointwise bounds follow throughout that region by F20 §§5–6, which also give the center tests there. For $`s\ge S`$ the computation uses the polynomial bounds in §6 and bisects when needed. A subpanel can be discarded if $`u>(1-u)v`$ or $`s(1+(1-u)(1-v))>1+1/64`$ throughout. The center tests use cutoff 1 in place of $`1+1/64`$. All discarded cells have a strict separating inequality, and all other leaves pass the required tests. This proves F3.
+by F19's formula for the ball map. Use the inequalities of [F19](F19-TrialTolerances.md) (4) for each row on this enlarged range with the enlarged $`y_i`$ bounds of §2. For $`s\le S`$, only row one is possible. Its pointwise bounds follow throughout that region by [F20](F20-AxisEnd.md) §§5–6, which also give the center tests there. For $`s\ge S`$ the computation uses the polynomial bounds in §6 and bisects when needed. A subpanel can be discarded if $`u>(1-u)v`$ or $`s(1+(1-u)(1-v))>1+1/64`$ throughout. The center tests use cutoff 1 in place of $`1+1/64`$. All discarded cells have a strict separating inequality, and all other leaves pass the required tests. This proves F3.
 
 ## 6. Finite enclosures and arithmetic details
 
@@ -274,7 +274,7 @@ For a reciprocal, Newton iteration supplies a candidate polynomial $`Y`$ with st
 
 ### Construction from the trial
 
-The polynomial part of F20 §2 is converted by binomial expansion in $`y_1,y_2,y_3`$ with $`y_0=1-s`$. The two orders in a partition use the identity for $`J_{ijn}(1-t)`$ proved there. The coefficients of $`L_i^*`$ are integers, since with $`m=2i>0`$ the binomial factor times $`m/(m+j)`$ equals $`\{\binom{m+j}{2j}+\binom{m+j-1}{2j}\}/2`$ and is multiplied by $`(-4)^j`$. For fixed total degree $`m`$ and monomial $`y_1^i y_2^j y_3^{m-i-j}`$, convert the factors
+The polynomial part of [F20](F20-AxisEnd.md) §2 is converted by binomial expansion in $`y_1,y_2,y_3`$ with $`y_0=1-s`$. The two orders in a partition use the identity for $`J_{ijn}(1-t)`$ proved there. The coefficients of $`L_i^*`$ are integers, since with $`m=2i>0`$ the binomial factor times $`m/(m+j)`$ equals $`\{\binom{m+j}{2j}+\binom{m+j-1}{2j}\}/2`$ and is multiplied by $`(-4)^j`$. For fixed total degree $`m`$ and monomial $`y_1^i y_2^j y_3^{m-i-j}`$, convert the factors
 $$
     s^m,\qquad u^i(1-u)^{m-i},\qquad v^j(1-v)^{m-i-j}
 $$
@@ -283,7 +283,7 @@ $$
  x^b (1-x)^{m/D}(1-cx)^{-r},\qquad
  (b,c)=(0,D s_c/(w+D s_c))\ \text{or}\ (p,D/(w+D)).
 $$
-Combine the angular coefficients and, for $`i\ne0`$, divide by $`(1-x)^{2k+3l}`$ by repeated prefix sums for the monomial $`E^k T^l`$ of F20 §2. Then evaluate those angular polynomials on the three other unnormalized coordinates in this latter case. At the distinguished pole use $`z`$ directly. These are precisely the four terms in the polar sum.
+Combine the angular coefficients and, for $`i\ne0`$, divide by $`(1-x)^{2k+3l}`$ by repeated prefix sums for the monomial $`E^k T^l`$ of [F20](F20-AxisEnd.md) §2. Then evaluate those angular polynomials on the three other unnormalized coordinates in this latter case. At the distinguished pole use $`z`$ directly. These are precisely the four terms in the polar sum.
 
 For the coefficients $`a_n`$ before shifting by $`b`$, use $`a_{-1}=0`$ and
 $$
@@ -328,15 +328,15 @@ For bisections use the Bernstein subdivision formula. The left coefficient at in
 
 The following three inputs concern this same fixed four-cube and the same zero volume coefficient. The estimates here use no numerical fit as evidence.
 
-* Note F16, TrialContinuation, §§1–3, gauge, pressure, energy, scaling and point mass conventions.
-* Note F19, TrialTolerances, §1 (2)–(4) and all five rows.
-* Note F20, AxisEnd, §§1–3,5–6,8, the exact trial, coordinate and pressure formulas, and bounds on the remaining end $`0<s\le S`$.
+* Note [F16](F16-TrialContinuation.md), TrialContinuation, §§1–3, gauge, pressure, energy, scaling and point mass conventions.
+* Note [F19](F19-TrialTolerances.md), TrialTolerances, §1 (2)–(4) and all five rows.
+* Note [F20](F20-AxisEnd.md), AxisEnd, §§1–3,5–6,8, the exact trial, coordinate and pressure formulas, and bounds on the remaining end $`0<s\le S`$.
 
 The trial checks do not certify energy coercivity or the comparison against all rivals. In particular no uniqueness, multiplicity or exact stationarity follows here.
 
 ## 8. Running the computation
 
-Use the single line of JSON in F20 §8 without its terminating line feed (82008 bytes). Save as **axis48-v1.json** beside the two files below. The computation uses the little-endian Linux convention for the limb arrays, C++17 with unsigned 128-bit integers, Python 3.12 and NumPy. Keep assertions enabled. Use a fresh directory, compile **cert.cc** to **cert.so** with g++ -std=c++17 -O3 -march=native -fPIC -shared cert.cc -o cert.so and run Python on the absolute path of **cert.py**. No previously computed series, panels or intervals are inputs.
+Use the single line of JSON in [F20](F20-AxisEnd.md) §8 without its terminating line feed (82008 bytes). Save as **axis48-v1.json** beside the two files below. The computation uses the little-endian Linux convention for the limb arrays, C++17 with unsigned 128-bit integers, Python 3.12 and NumPy. Keep assertions enabled. Use a fresh directory, compile **cert.cc** to **cert.so** with g++ -std=c++17 -O3 -march=native -fPIC -shared cert.cc -o cert.so and run Python on the absolute path of **cert.py**. No previously computed series, panels or intervals are inputs.
 
 Each output row contains the zero-based panel number and number of accepted leaves (including exclusions) in §5, then the upper bounds for the local quantity in (5) defining $`K_*`$, $`U^A |Z|`$, $`W_j`$, and the panel term in (7), rounded up after multiplication by $`10^4,10^{15},10^{28},10^{14}`$, respectively. The last row gives the bounds on the weighted one-pole pressure, $`\sqrt{\sum W_j}`$, weak error and scalar error, rounded up after multiplication by $`10^{16}`$. All comparisons in the code precede any display rounding.
 

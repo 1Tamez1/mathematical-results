@@ -2,11 +2,11 @@
 
 ## 1. Statements
 
-Put $`m=d-1\ge2,\ \beta=1/(m+2),\ b=m\beta,\ k=(m+1)b,\ F(A)=(\det A)^\beta`$. Use ordinary spherical area $`d\omega`$, generalized affine area $`\Omega`$, homogeneous gauges and the stationarity condition of Note C2 §1. All walls and bodies are compact convex with interior. Suppose $`M\subseteq H`$ is stationary in $`H`$, including the case of global maximality. Fix $`r_*\mathbb B\subseteq M\subseteq R_*\mathbb B`$, $`0<r_*<R_*`$. Let $`P`$ be the gauge of $`M`$, $`p=P|_{\mathbb S^m}`$, and write
+Put $`m=d-1\ge2,\ \beta=1/(m+2),\ b=m\beta,\ k=(m+1)b,\ F(A)=(\det A)^\beta`$. Use ordinary spherical area $`d\omega`$, generalized affine area $`\Omega`$, homogeneous gauges and the stationarity condition of Note [C2](C2-PressureAtoms.md) §1. All walls and bodies are compact convex with interior. Suppose $`M\subseteq H`$ is stationary in $`H`$, including the case of global maximality. Fix $`r_*\mathbb B\subseteq M\subseteq R_*\mathbb B`$, $`0<r_*<R_*`$. Let $`P`$ be the gauge of $`M`$, $`p=P|_{\mathbb S^m}`$, and write
 $$
   B(\phi)=\nabla^2_S\phi+\phi I,\qquad A=B(p)_{\rm ac},\qquad f=F(A).
 $$
-Use the a.e. density before taking determinants. Write $`h_M,\lambda_M`$ for support and support pressure, with the lift of Note AF3 F8 denoted by $`\gamma`$. Scalar functions on the sphere appearing in ambient expressions are extended positively homogeneously of degree one.
+Use the a.e. density before taking determinants. Write $`h_M,\lambda_M`$ for support and support pressure, with the lift of Note [AF3](AF3-FlowStationarity.md) F8 denoted by $`\gamma`$. Scalar functions on the sphere appearing in ambient expressions are extended positively homogeneously of degree one.
 
 **C1.** At differentiability points of $`P`$ put
 $$
@@ -43,7 +43,7 @@ $$
 $$
 suffice for stationarity. Here define the distribution by the first line of (2) and evaluate it on $`p`$ as a measure once nonnegativity is known. The scalar normalization cannot be dropped for this class, even with $`A=I`$ a.e. and $`M=H`$. This is a stationarity test, without global sufficiency.
 
-**C3.** In the whole-space graph setting of Note C3, $`m\ge3`$, write $`A=D^2_{\rm ae}U,\ f=F(A)`$, and let $`\mu`$ be the positional pressure of Note W6. The bound (1) holds on each fixed ball with ordinary Lebesgue measure and
+**C3.** In the whole-space graph setting of Note [C3](C3-DiffuseContacts.md), $`m\ge3`$, write $`A=D^2_{\rm ae}U,\ f=F(A)`$, and let $`\mu`$ be the positional pressure of Note [W6](W6-GraphPressure.md). The bound (1) holds on each fixed ball with ordinary Lebesgue measure and
 $$
  r_U(x)=\min\left(1,\inf_{y\in\mathbb R^m,\ y\ne x}
           \frac{U(y)-U(x)-\nabla U(x)\cdot(y-x)}{|y-x|^2}\right).
@@ -57,11 +57,11 @@ $$
                      &=t\int\phi\,d\mu+O(|t|^{1+\sigma}) .                 \tag{5}
  \end{split}
 $$
-Here the constants including $`\sigma>0`$ may depend on $`m`$, the common model and obstacle bounds of Note C3 and the fixed balls for observation or support, uniformly for $`\|\phi\|_{C^2}\le1`$.
+Here the constants including $`\sigma>0`$ may depend on $`m`$, the common model and obstacle bounds of Note [C3](C3-DiffuseContacts.md) and the fixed balls for observation or support, uniformly for $`\|\phi\|_{C^2}\le1`$.
 
 ## 2. Rolling in primal coordinates
 
-Use first the Euclidean chart functions $`u`$ of Note C3 §§2–5, on a fixed bounded observation ball. Thus $`u(y)=P(e+y)`$ in a body chart, or $`u=U`$ in the graph problem, and in this section $`A=D^2_{\rm ae}u,\ f=F(A),\ T=f\operatorname{tr}(A^{-1})`$. For $`0<s\ll1`$ consider the differentiability points $`x`$ in the ball at which some distinct $`y`$ in the ball satisfies
+Use first the Euclidean chart functions $`u`$ of Note [C3](C3-DiffuseContacts.md) §§2–5, on a fixed bounded observation ball. Thus $`u(y)=P(e+y)`$ in a body chart, or $`u=U`$ in the graph problem, and in this section $`A=D^2_{\rm ae}u,\ f=F(A),\ T=f\operatorname{tr}(A^{-1})`$. For $`0<s\ll1`$ consider the differentiability points $`x`$ in the ball at which some distinct $`y`$ in the ball satisfies
 $$
              u(y)-u(x)-\nabla u(x)\cdot(y-x)<s|y-x|^2 .                    \tag{6}
 $$
@@ -70,9 +70,9 @@ $$
                      \int_{E_s} f\le C s^{1+\delta},
                                \qquad \delta=(1-b)\eta>0                  \tag{7}
 $$
-using Note C3 (1) on sufficiently large bounded regions.
+using Note [C3](C3-DiffuseContacts.md) (1) on sufficiently large bounded regions.
 
-For each such pair put $`z=(1-\tau)x+\tau y`$ with the fixed small $`\tau`$ of Note C3 §5. Choose the centered section at $`z`$ of height $`h=8s|x-y|^2`$. Apply that paper's §2 selection in decreasing dyadic height bins with disjoint $`\rho`$-copies. In case multiple pairs give the same center, include all their sections. The proof only uses the comparison between individual sections, so this is allowed. Each listed center $`z`$ is covered by a selected $`\tfrac12 S_i`$ with $`h_i\ge h/2`$. For clarity about this factor of two, we take $`\tau`$ small enough that $`C_m\tau\le1/8`$ in Note C3 (4). With $`g_i=\ell_i-u`$ as there, we have
+For each such pair put $`z=(1-\tau)x+\tau y`$ with the fixed small $`\tau`$ of Note [C3](C3-DiffuseContacts.md) §5. Choose the centered section at $`z`$ of height $`h=8s|x-y|^2`$. Apply that paper's §2 selection in decreasing dyadic height bins with disjoint $`\rho`$-copies. In case multiple pairs give the same center, include all their sections. The proof only uses the comparison between individual sections, so this is allowed. Each listed center $`z`$ is covered by a selected $`\tfrac12 S_i`$ with $`h_i\ge h/2`$. For clarity about this factor of two, we take $`\tau`$ small enough that $`C_m\tau\le1/8`$ in Note [C3](C3-DiffuseContacts.md) (4). With $`g_i=\ell_i-u`$ as there, we have
 $$
        g_i(z)\ge h_i/2,\qquad
          0\le g_i(z)-(1-\tau)g_i(x)-\tau g_i(y)\le h/8\le h_i/4.
@@ -84,7 +84,7 @@ $$
                                       \ge c' s^{-(1-b)},
          \qquad \zeta_i=h_i^b |S_i|^{-2\beta}.
 $$
-The middle bound uses $`|S_i|\le C R_i^m`$. By Note C3 (6)–(7) the affine area on each $`S_i`$ is at most $`C\zeta_i |S_i|`$ and on a fixed fraction of its disjoint small copy $`T\ge c K_{T,i}`$. Consequently
+The middle bound uses $`|S_i|\le C R_i^m`$. By Note [C3](C3-DiffuseContacts.md) (6)–(7) the affine area on each $`S_i`$ is at most $`C\zeta_i |S_i|`$ and on a fixed fraction of its disjoint small copy $`T\ge c K_{T,i}`$. Consequently
 $$
         \int_{E_s} f\le C\sum_i\zeta_i|S_i|
            \le C s\sum_i K_{T,i}|S_i|
@@ -94,7 +94,7 @@ The last integration is on a fixed bounded region containing the sections. This 
 
 For graphs and bounded $`x`$, all witnesses to (6) for the full-space infimum are uniformly bounded, since the growth at infinity is uniformly of order $`|y|^{m^2/2}`$ with positive leading coefficient, and gradients at bounded $`x`$ are bounded. For bodies a witnessing pair on the sphere obeys
 $`\nabla P(x)\cdot x\ge 1/R_*,\ \nabla P(x)\cdot y\ge1/R_*-4s`$
-and $`|\nabla P(x)|\le1/r_*`$. Thus one of finitely many chart axes $`e`$ has both $`e\cdot x,e\cdot y`$ uniformly positive. Pass to $`x/(e\cdot x)-e,\ y/(e\cdot y)-e`$. These charts are uniformly bi-Lipschitz there, and the supporting-plane gap divides by $`e\cdot y`$. Therefore the chart estimate with $`C s`$ in place of $`s`$ gives the same order on the sphere, using the comparability of determinants and measures in Note C3 §2. Summation over dyadic thresholds gives (1) and its graph counterpart for any $`0<\sigma<\delta`$. In either setting the norm of the inverse matrix is at most $`C/r_P`$ or $`C/r_U`$ a.e. by testing short chords in the quadratic expansion.
+and $`|\nabla P(x)|\le1/r_*`$. Thus one of finitely many chart axes $`e`$ has both $`e\cdot x,e\cdot y`$ uniformly positive. Pass to $`x/(e\cdot x)-e,\ y/(e\cdot y)-e`$. These charts are uniformly bi-Lipschitz there, and the supporting-plane gap divides by $`e\cdot y`$. Therefore the chart estimate with $`C s`$ in place of $`s`$ gives the same order on the sphere, using the comparability of determinants and measures in Note [C3](C3-DiffuseContacts.md) §2. Summation over dyadic thresholds gives (1) and its graph counterpart for any $`0<\sigma<\delta`$. In either setting the norm of the inverse matrix is at most $`C/r_P`$ or $`C/r_U`$ a.e. by testing short chords in the quadratic expansion.
 
 ## 3. Convexification away from the exceptional sets
 
@@ -108,7 +108,7 @@ $$
 $$
 Indeed the homogeneous tangent linear form on the right supports the perturbed data globally. The tangent error of $`\phi`$ is bounded by $`C|y-x|^2`$ on the sphere, using the $`C^2`$ bound near $`x`$ and bounded values and derivatives elsewhere. Equality gives equality also of the a.e. Hessian matrices on this good set, since two functions having quadratic expansions and agreeing on a set have equal jets at density points of that set.
 
-Exactly the same argument applies to the graph envelope when $`r_U(x)>L|t|`$, using ordinary affine supports. We have $`|U_t-U|\le |t|`$. Moreover the change is supported in a fixed bounded set. At any sufficiently large $`x`$, every affine support to $`U`$ there lies uniformly below $`U-1`$ on the ball of the test support. Otherwise a supporting slope would be bounded by testing on a slightly larger ball, impossible by the uniform superlinear growth and the bound at zero. Thus such supports still give equality for the envelope outside the large ball. The graph cost change is the negative change of graph area by Note W2 §2.
+Exactly the same argument applies to the graph envelope when $`r_U(x)>L|t|`$, using ordinary affine supports. We have $`|U_t-U|\le |t|`$. Moreover the change is supported in a fixed bounded set. At any sufficiently large $`x`$, every affine support to $`U`$ there lies uniformly below $`U-1`$ on the ball of the test support. Otherwise a supporting slope would be bounded by testing on a slightly larger ball, impossible by the uniform superlinear growth and the bound at zero. Thus such supports still give equality for the envelope outside the large ball. The graph cost change is the negative change of graph area by Note [W2](W2-Obstacle.md) §2.
 
 On a good set the relative Hessian change has norm at most $`C|t|/r_P`$ or $`C|t|/r_U`$, at most $`1/2`$ by choice of $`L`$. The error in the first-order expansion of the area integrand is bounded by
 $$
@@ -130,7 +130,7 @@ The graph line only integrates the compact change. In particular these bounds re
 
 ## 4. Recovering test values at pressure contacts
 
-For a body take an incident pair $`(\xi,Y)`$ with $`Y\in F_M(\xi)`$. Set $`s=|t|`$, $`D_\xi=\operatorname{diam}C_{L_1 s}(\xi)`$ for the closed cap of Note C3, with $`L_1`$ sufficiently large compared with the ball bounds. Then
+For a body take an incident pair $`(\xi,Y)`$ with $`Y\in F_M(\xi)`$. Set $`s=|t|`$, $`D_\xi=\operatorname{diam}C_{L_1 s}(\xi)`$ for the closed cap of Note [C3](C3-DiffuseContacts.md), with $`L_1`$ sufficiently large compared with the ball bounds. Then
 $$
         0\le 1+t\phi(Y)-P_t(Y)\le C s D_\xi .                               \tag{9}
 $$
@@ -144,7 +144,7 @@ $$
 $$
 Outside the cap the first term dominates the possible negative term for large $`L_1`$. Inside the cap use the uniform Lipschitz bound on $`\partial M`$ of the homogeneous extension of $`\phi`$. This proves (9).
 
-Note C3 (2) and bounded pressure mass give $`\int D_\xi\,d\lambda_M\le C s^\epsilon`$ for some $`\epsilon>0`$. By Note AF3 F8 (5), using $`d_H(M_t,M)=O(s)`$ and $`|M_t\triangle M|=O(s)`$,
+Note [C3](C3-DiffuseContacts.md) (2) and bounded pressure mass give $`\int D_\xi\,d\lambda_M\le C s^\epsilon`$ for some $`\epsilon>0`$. By Note [AF3](AF3-FlowStationarity.md) F8 (5), using $`d_H(M_t,M)=O(s)`$ and $`|M_t\triangle M|=O(s)`$,
 $$
        \Omega(M_t)-\Omega(M)
                   \le -t\int h_M(\xi)\phi(Y)\,d\gamma+O(s^{1+\epsilon})
@@ -158,7 +158,7 @@ $$
  y\longmapsto U(x)+v\cdot(y-x)+t\phi(x)
                     -s\,\operatorname{diam} C_{2s}(v)
 $$
-lies below $`U+t\phi`$. This uses the Lipschitz bound one on the cap and the bound one on absolute values off it. Hence $`U_t(x)\ge U(x)+t\phi(x)-s\operatorname{diam}C_{2s}(v)`$. Use Note W6 (1) together with the slope projection and Note C3 (2). We obtain
+lies below $`U+t\phi`$. This uses the Lipschitz bound one on the cap and the bound one on absolute values off it. Hence $`U_t(x)\ge U(x)+t\phi(x)-s\operatorname{diam}C_{2s}(v)`$. Use Note [W6](W6-GraphPressure.md) (1) together with the slope projection and Note [C3](C3-DiffuseContacts.md) (2). We obtain
 $$
           \mathcal E(U_t)-\mathcal E(U)\ge t\int\phi\,d\mu-O(s^{1+\epsilon})
 $$
@@ -173,12 +173,12 @@ $$
 $$
 Indeed take smooth spherical gauges $`q_j`$ by averaging rotations of $`q`$ with a smooth nonnegative approximate identity. The functions converge uniformly. The positive matrix measures $`B(q_j)`$ are rotational convolutions of $`B(q)`$, and their densities tend to $`A_q`$ a.e. For example take kernels in rotation balls of radius $`1/j`$, bounded by the reciprocal volume times a fixed constant. Projection by the rotation action gives kernels in spherical balls of radius $`1/j`$ bounded by $`Cj^m`$ in local frames, by the smooth submersion onto the sphere. The transported frame errors are $`O(1/j)`$ times the convolution of the trace measure. Differentiation of measures gives the stated convergence. Apply the test identity defining $`\chi_P`$ on each $`q_j`$, then use Fatou and positivity on the left. This proves (10).
 
-Concavity on the positive semidefinite cone gives $`F(A_q)-f\le \beta f A^{-1}:(A_q-A)`$. Thus the gauge comparison functional of Note AF3 (3) satisfies
+Concavity on the positive semidefinite cone gives $`F(A_q)-f\le \beta f A^{-1}:(A_q-A)`$. Thus the gauge comparison functional of Note [AF3](AF3-FlowStationarity.md) (3) satisfies
 $$
       \mathcal I_M(Q)\le (m-b)\Omega(M)-\chi_P(q)
                           =\chi_P(p-q),
 $$
-since $`m-b=k`$. For an enclosed rival, $`q\ge p_H=p`$ on the support of $`\chi_P`$, giving $`\mathcal I_M(Q)\le0`$. Note AF3 F7 yields stationarity. This implication does not use (1) or the pressure conclusion for stationary bodies.
+since $`m-b=k`$. For an enclosed rival, $`q\ge p_H=p`$ on the support of $`\chi_P`$, giving $`\mathcal I_M(Q)\le0`$. Note [AF3](AF3-FlowStationarity.md) F7 yields stationarity. This implication does not use (1) or the pressure conclusion for stationary bodies.
 
 Here is a test of the scalar condition in (4). Take $`P(x)=|x|+\tau|x_1|`$, with $`\tau>0`$ small, and $`H=M=\{P\le1\}`$. Then $`A=I`$ a.e. Put $`w=p^{-m}`$ and write $`\sigma_0`$ for area measure on the equator $`x_1=0`$. As measures,
 $$
@@ -195,7 +195,7 @@ In particular this body is not stationary. The example uses a singular part in t
 
 ## 6. Inputs and limits
 
-* Note C3, (1)–(2) and §§2–5, including the variable-height covering and the sets in (7).
-* Note AF3, F7–8 at an interior origin with the simultaneous lift, and §2 for the chart integral on the sphere.
-* Note W6, §§1–4, pressure and slope projection. Note W2, §2 for the compact change formula. Note W5, §2 uniform growth.
-* Note SC1, (S1) for the smooth precedent. Its sufficient conditions for a global maximum use other hypotheses. Note RL1, (R1) concerns physical rolling. The polar bound (1) here is obtained separately.
+* Note [C3](C3-DiffuseContacts.md), (1)–(2) and §§2–5, including the variable-height covering and the sets in (7).
+* Note [AF3](AF3-FlowStationarity.md), F7–8 at an interior origin with the simultaneous lift, and §2 for the chart integral on the sphere.
+* Note [W6](W6-GraphPressure.md), §§1–4, pressure and slope projection. Note [W2](W2-Obstacle.md), §2 for the compact change formula. Note [W5](W5-GraphHessian.md), §2 uniform growth.
+* Note [SC1](SC1-Stationary.md), (S1) for the smooth precedent. Its sufficient conditions for a global maximum use other hypotheses. Note [RL1](RL1-RollingRadius.md), (R1) concerns physical rolling. The polar bound (1) here is obtained separately.

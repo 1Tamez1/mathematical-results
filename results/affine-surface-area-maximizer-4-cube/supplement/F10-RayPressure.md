@@ -9,7 +9,7 @@ $$
 $$
 Use the open probability simplex of weights $`w`$. Use ordinary Lebesgue measure $`du`$ in the three coordinates $`u=(w_1,w_2,w_3)`$. Put $`e=(1,1,1)^t,\ c=e/4,\ x=u-c`$. Write $`v_i`$ for the vertices in **centered** coordinates, so $`v_4=-c`$. Functions below use $`x`$ as argument, with $`u`$ and $`w`$ understood.
 
-Use the log support and the area law of Note Lat-L1 and Note Q4,
+Use the log support and the area law of Note [Lat-L1](Lat-L1-LogBlocks.md) and Note [Q4](Q4-SimplexEntropy.md),
 $$
  \begin{split}
  F=F_M&=\max_{X\in M,\ X_i>0}\sum_i w_i\log X_i,\quad
@@ -72,27 +72,27 @@ These obstructions concern extending a proof to small feasible perturbations. Th
 
 ## 2. Area, vertex regularity and pressure
 
-Use Note J1 J1–2 and Note J2 §§5–6. Our global maximizers are invariant under all signed permutations and touch the wall only at the eight axial poles. They are analytic with positive curvature away from those poles. In the positive orthant write $`X=X_M(w)`$ for the maximizing point of the logarithmic expression defining $`F`$. By Note Q4 §§2–4 and Note Lat-L1 §1, $`T=G^{-1/2} U G^{-1/2}`$ has spectrum in a compact subinterval of $`(0,1)`$, and
+Use Note [J1](J1-Stationary.md) J1–2 and Note [J2](J2-Critical.md) §§5–6. Our global maximizers are invariant under all signed permutations and touch the wall only at the eight axial poles. They are analytic with positive curvature away from those poles. In the positive orthant write $`X=X_M(w)`$ for the maximizing point of the logarithmic expression defining $`F`$. By Note [Q4](Q4-SimplexEntropy.md) §§2–4 and Note [Lat-L1](Lat-L1-LogBlocks.md) §1, $`T=G^{-1/2} U G^{-1/2}`$ has spectrum in a compact subinterval of $`(0,1)`$, and
 $$
  \rho=\frac{16}{\Omega(M)}
       \prod_i w_i^{-4/5} X_i^{3/5}\,
         (\det T)^\alpha\det(I-T)^\beta,\qquad
  \frac{\Omega(N)}{\Omega(M)}=\int \rho e^{k j}\Delta_x(D)\,du .            \tag{7}
 $$
-Indeed $`\sum_i\log X_i=4(F-x\cdot dF)`$. The same convexity argument as in Note Q4 §4 gives
+Indeed $`\sum_i\log X_i=4(F-x\cdot dF)`$. The same convexity argument as in Note [Q4](Q4-SimplexEntropy.md) §4 gives
 $$
       \int \rho\{R:\phi''+k(\phi-x\cdot d\phi)\}\,du=b\sum_i\phi(v_i)      \tag{8}
 $$
-for a Lipschitz $`\phi`$ on the closed simplex, smooth inside, with bounded $`G^{-1/2}\phi''G^{-1/2}`$. Subtract its affine vertex interpolant. Both signs of small multiples can be added to $`F`$ since the two required convexities are preserved by the spectrum bound. The log support and the complementary log support determine a feasible unconditional body by Note Lat-L1 §1, with unit axial intercepts. Differentiate (7) by bounded domination under $`\rho\,du`$ and use maximality. The interpolant gives exactly the right side. This also proves feasibility for the stated smooth tests.
+for a Lipschitz $`\phi`$ on the closed simplex, smooth inside, with bounded $`G^{-1/2}\phi''G^{-1/2}`$. Subtract its affine vertex interpolant. Both signs of small multiples can be added to $`F`$ since the two required convexities are preserved by the spectrum bound. The log support and the complementary log support determine a feasible unconditional body by Note [Lat-L1](Lat-L1-LogBlocks.md) §1, with unit axial intercepts. Differentiate (7) by bounded domination under $`\rho\,du`$ and use maximality. The interpolant gives exactly the right side. This also proves feasibility for the stated smooth tests.
 
 For the determinant majorant conjugate $`I+A D,I-B D`$ simultaneously to $`T^{-1}(T+D_*),(I-T)^{-1}(I-T-D_*)`$ with $`D_*=G^{-1/2}D G^{-1/2}`$. The first matrix times the inverse of the second has positive eigenvalues and is diagonalizable. Indeed it is similar to the product of $`(I-T)T^{-1}`$ and $`(T+D_*)(I-T-D_*)^{-1}`$, both positive definite. Apply weighted arithmetic-geometric mean to each eigenvalue and one. Equality forces the two matrices equal, hence $`D=0`$.
 
-For clarity we give details on estimates uniform in direction up to the open edges near a vertex. Work at $`v_4`$, put $`s=e\cdot u,\ y=u/s,\ a=9/2,\ S=\operatorname{diag}(\sqrt{u_i})_{i\le3}`$. By Note J1 (4) and the inversion in Note Q3 §§2–3,
+For clarity we give details on estimates uniform in direction up to the open edges near a vertex. Work at $`v_4`$, put $`s=e\cdot u,\ y=u/s,\ a=9/2,\ S=\operatorname{diag}(\sqrt{u_i})_{i\le3}`$. By Note [J1](J1-Stationary.md) (4) and the inversion in Note [Q3](Q3-PlaneProjections.md) §§2–3,
 $$
  X_i=(s/(a C_M))^{1/a}\sqrt{y_i}\,(1+O_*(s^{1/a}))\ (i\le3),
  \qquad X_4=1+O_*(s).                                                     \tag{9}
 $$
-Here $`C_M`$ is the inward graph coefficient there. Stars allow any fixed number of $`s\partial_s`$ and angular simplex derivatives. In detail the signed angular variable of Note Q3 is $`\zeta`$ with $`\zeta_i^2=y_i`$. The transverse graph position divided by $`(s/(a C_M))^{1/a}`$ is $`\zeta+O_*(s^{1/a})`$ first in smooth sphere charts. Each component is odd in its own coordinate, so divide by that coordinate using one more derivative. The quotient is even in all the vanishing coordinates. On a chart with one coordinate bounded away from zero, differentiation in the squares of the remaining coordinates uses $`(2\zeta_l)^{-1}\partial_{\zeta_l}`$. Each iteration on even functions costs at most two derivatives by integrating the odd derivative from zero. This proves the asserted estimates up to the sides. The same parity argument on the free charts gives positive analytic extensions of $`X_i/\sqrt{w_i}`$ across free mirrors where the $`i`$-th coordinate vanishes.
+Here $`C_M`$ is the inward graph coefficient there. Stars allow any fixed number of $`s\partial_s`$ and angular simplex derivatives. In detail the signed angular variable of Note [Q3](Q3-PlaneProjections.md) is $`\zeta`$ with $`\zeta_i^2=y_i`$. The transverse graph position divided by $`(s/(a C_M))^{1/a}`$ is $`\zeta+O_*(s^{1/a})`$ first in smooth sphere charts. Each component is odd in its own coordinate, so divide by that coordinate using one more derivative. The quotient is even in all the vanishing coordinates. On a chart with one coordinate bounded away from zero, differentiation in the squares of the remaining coordinates uses $`(2\zeta_l)^{-1}\partial_{\zeta_l}`$. Each iteration on even functions costs at most two derivatives by integrating the odd derivative from zero. This proves the asserted estimates up to the sides. The same parity argument on the free charts gives positive analytic extensions of $`X_i/\sqrt{w_i}`$ across free mirrors where the $`i`$-th coordinate vanishes.
 
 Since $`\partial_i F=\log(X_i/X_4)`$, the singular logarithms cancel in $`df`$. Hence $`df=O(1)`$, $`D=O(s^{-7/9})`$ near each vertex and both are bounded on the remaining closed region. Also, writing $`p=(\sqrt{y_i})_{i\le3}`$,
 $$
@@ -103,11 +103,11 @@ $$
  \rho&=\frac{7}{36\pi}\frac{s^{-2}}{\sqrt{y_1 y_2 y_3}}(1+O(s^{2/9})).
  \end{split}                                                            \tag{10}
 $$
-The Hessian line follows by differentiating (9), and the next line by inversion. For the last line Note Q3 §3 has normalized density $`7/(144\pi)+O(s^{2/9})`$ in $`ds\,d\zeta`$ at each signed pole. Sum the sixteen orthants and use $`d\zeta=dy_1dy_2/(4\sqrt{y_1y_2y_3})`$ on the positive octant and $`du=s^2ds\,dy_1dy_2`$. In particular $`|R|=O(s)`$ and $`G\ge I/s`$ here.
+The Hessian line follows by differentiating (9), and the next line by inversion. For the last line Note [Q3](Q3-PlaneProjections.md) §3 has normalized density $`7/(144\pi)+O(s^{2/9})`$ in $`ds\,d\zeta`$ at each signed pole. Sum the sixteen orthants and use $`d\zeta=dy_1dy_2/(4\sqrt{y_1y_2y_3})`$ on the positive octant and $`du=s^2ds\,dy_1dy_2`$. In particular $`|R|=O(s)`$ and $`G\ge I/s`$ here.
 
 ## 3. Radial integration
 
-Use the radial inversion of Note Lat-L1 §2, specifically the operation behind (68), with the exponential of the support **difference** in (7). Define
+Use the radial inversion of Note [Lat-L1](Lat-L1-LogBlocks.md) §2, specifically the operation behind (68), with the exponential of the support **difference** in (7). Define
 $$
        \phi(x)=L(f_0)-\int_0^1[L(j(tx))-L(f_0)]\,\frac{dt}{t^2}.
 $$
@@ -262,10 +262,10 @@ $`-(\psi^2)'/(a|y|^2)`$ and its opposite, up to $`O(1/(a^2|y|^2))`$. The first l
 
 ## 7. Inputs and scope
 
-* Note J1, J1–2 and (4). Global maximizers are among the stationary bodies.
-* Note J2, §§5–6. Stationary coverage on the fixed wall.
-* Note Lat-L1, §§1–2 (66)–(68). Log supports, Jacobians and radial inversion method. We do not assume rank restriction (64).
-* Note Q3, §§2–3. Signed reciprocal square roots and density at a pole.
-* Note Q4, §§2–4 (2). Area ratio, spectrum bounds and pressure.
+* Note [J1](J1-Stationary.md), J1–2 and (4). Global maximizers are among the stationary bodies.
+* Note [J2](J2-Critical.md), §§5–6. Stationary coverage on the fixed wall.
+* Note [Lat-L1](Lat-L1-LogBlocks.md), §§1–2 (66)–(68). Log supports, Jacobians and radial inversion method. We do not assume rank restriction (64).
+* Note [Q3](Q3-PlaneProjections.md), §§2–3. Signed reciprocal square roots and density at a pole.
+* Note [Q4](Q4-SimplexEntropy.md), §§2–4 (2). Area ratio, spectrum bounds and pressure.
 
 All computations use $`du`$, including (6). In particular (4) uses pointwise domination on the entire admissible matrix interval, even though its integrated premise is tested only on small changes. Neither obstruction asserts an area increase by a feasible competitor.

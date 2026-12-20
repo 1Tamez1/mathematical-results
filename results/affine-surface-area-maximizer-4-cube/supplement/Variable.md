@@ -171,4 +171,4 @@ The essential asymmetry is one exact extremizer supplying the one-sided tangent 
 
 For reproduction, check the sign of $`{\cal B}`$ from concavity, compare the nonpositive first variation at the plus body to the exact area difference before dividing by t, and retain entire lines until the integrations by parts in (V8). Check (V10) by twice differentiating the scalar perspective $`x^2/y`$; contract R with a unit vector before using Young's inequality. Track separately the height error $`o_w(t^2)`$ and determinant change of the final term of (V9). Finally use (S1) for the body protruding in the support direction, even if it is the competitor. These are analytic proofs.  The result gives no all-wall conclusion in $`d\ge4`$, and probability, counting and empirical convergence require their separate arguments.
 
-Inputs: Note Origins, Note Lines, Note FourWall, Note Compactness, Note Rigidity, Note Hessian, Note Sections.
+Inputs: Note [Origins](Origins.md), Note [Lines](Lines.md), Note [FourWall](FourWall.md), Note [Compactness](Compactness.md), Note [Rigidity](Rigidity.md), Note [Hessian](Hessian.md), Note [Sections](Sections.md).

@@ -73,4 +73,4 @@ In (C13) the two powers $`m\beta`$ and $`1-2\beta`$ both equal b. Therefore (C14
 
 **Reproduction and dependencies.** Check the simultaneous transversality over the minimum-dimensional face before applying [Lemma 3.2](https://maths-people.anu.edu.au/~wang/publications/3-MathZ2006.pdf#page=8). Then verify (C13) on the shrunk section and the relative variation test in (C14) on its full transverse projection. Replacing the little-o in (C15) by big-O leaves an exponent tie in dimension five. Above five the two section inequalities are compatible, so this test alone cannot give the same conclusion. The affine graph estimate from the literature and the internal analytic steps are distinguished above. None of these claims has been Lean-checked.
 
-Inputs: Note Rigidity, Note Hessian, Note Projection.
+Inputs: Note [Rigidity](Rigidity.md), Note [Hessian](Hessian.md), Note [Projection](Projection.md).

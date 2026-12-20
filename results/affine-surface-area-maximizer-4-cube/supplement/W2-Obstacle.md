@@ -55,7 +55,7 @@ $$
  S=Lr^{2-m}\big(\omega\otimes\omega+(a-1)(I-\omega\otimes\omega)\big),
                \qquad \operatorname{div}\operatorname{div}S=-c\delta_0 .   \tag{6}
 $$
-This is the radial stress calculation of Note M1 §4. Indeed test on the spherical mean $`\bar v(r)`$ of a smooth compactly supported function. The integral divided by $`\sigma L`$ is
+This is the radial stress calculation of Note [M1](M1-Moving.md) §4. Indeed test on the spherical mean $`\bar v(r)`$ of a smooth compactly supported function. The integral divided by $`\sigma L`$ is
 $`\int_0^\infty(r\bar v''+(m-1)(a-1)\bar v')\,dr=(1-(m-1)(a-1))v(0)`$.
 The test identity extends to differences of finite convex functions with compactly supported difference. For each such convex function the Hessian mass on $`B_\rho`$ is $`O(\rho^{m-1})`$ at small radii by local Lipschitz continuity, testing the trace with a scaled cutoff. Thus its $`S`$-weighted mass there is $`O(\rho)`$ by summing on dyadic annuli. This holds uniformly on mollification, so use weak convergence off zero and the small-ball bound. In particular compact changes of $`U`$ of finite cost have energy change exactly the negative of the change in ordinary graph area on a ball containing the modification in its interior. Local graph area is finite since $`F(B)\le C_1|B|^{m\beta}`$ and $`m\beta<1`$. This proves (4).
 
@@ -89,7 +89,7 @@ $$
 $$
 where the second assertion is for each fixed function. If $`D=0`$, (8) and $`w(0)=0`$ give a linear difference. The inequality $`P+w\ge0`$ at zero forces that linear form to vanish. Assume $`D>0`$.
 
-Use $`R_j=2^j`$ for all integers $`j`$, and the means $`u_j,v_j`$ of $`w,\nabla w`$ on $`\mathcal A_{R_j}`$. Let $`e_j`$ be the square root of the first integral of (8) there and $`d_j`$ the second integral there. Thus $`\sum(e_j^2+d_j)\le C_4 D`$. As in Note U1 §3, two rescaled $`L^1`$ Poincaré estimates, the first on the gradient of bounded variation, give
+Use $`R_j=2^j`$ for all integers $`j`$, and the means $`u_j,v_j`$ of $`w,\nabla w`$ on $`\mathcal A_{R_j}`$. Let $`e_j`$ be the square root of the first integral of (8) there and $`d_j`$ the second integral there. Thus $`\sum(e_j^2+d_j)\le C_4 D`$. As in Note [U1](U1-StabilityAll.md) §3, two rescaled $`L^1`$ Poincaré estimates, the first on the gradient of bounded variation, give
 $$
  \fint_{\mathcal A_{R_j}}|w-u_j-v_j\cdot x|
    \le C_5(R_j^h e_j+d_j).
@@ -182,7 +182,7 @@ Adding a linear form affects neither the Hessian measure nor the value at zero. 
 
 ## 8. Inputs and limits
 
-* Note M1, §4 radial stress computation with $`R=C^{1/a}I`$ and unit intercept. Section 2 gives the direct verification.
-* Note U1, §3 annular affine subtraction and estimate (11), with the whole-space telescoping given in §3 above.
+* Note [M1](M1-Moving.md), §4 radial stress computation with $`R=C^{1/a}I`$ and unit intercept. Section 2 gives the direct verification.
+* Note [U1](U1-StabilityAll.md), §3 annular affine subtraction and estimate (11), with the whole-space telescoping given in §3 above.
 
 The source versions in §5 are Trudinger and Wang arXiv:math/0405541v1, Sheng, Trudinger and Wang author-hosted PDF, and Mooney arXiv:1806.09945v1. This is an analytic argument with literature inputs.

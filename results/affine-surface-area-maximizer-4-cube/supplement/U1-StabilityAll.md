@@ -25,7 +25,7 @@ $$
 $$
 The same examples can keep all the invariant gauge moments in U2 equal to those of $`M`$.
 
-**U2.** Fix any $`M\in\mathcal M`$ with gauge $`p`$. Use the invariant moments $`\ell`$, full energy kernel and comparison family $`p(k)`$ of Note B1 at $`p`$. For any feasible $`L`$ sufficiently close to $`M`$ put $`q=p_L,\ k=\ell(q-p)`$, $`P=p(k),\ w=q-P`$ and $`D=J(P)-J(q)`$, where $`J(q)=\Omega(L)`$. Then
+**U2.** Fix any $`M\in\mathcal M`$ with gauge $`p`$. Use the invariant moments $`\ell`$, full energy kernel and comparison family $`p(k)`$ of Note [B1](B1-AnalyticAll.md) at $`p`$. For any feasible $`L`$ sufficiently close to $`M`$ put $`q=p_L,\ k=\ell(q-p)`$, $`P=p(k),\ w=q-P`$ and $`D=J(P)-J(q)`$, where $`J(q)=\Omega(L)`$. Then
 $$
  D \ \ge\ c_M\left\{\Phi_m(\|w\|_\infty)+\|w\|_{H^1}^2
                                    +\sum_{n\in E} w(n)\right\}.          \tag{2}
@@ -37,17 +37,17 @@ $$
 $$
 The function $`r`$ is the distance to the nearest member of $`E`$ on small caps and is taken comparable to one on the remaining core. In particular at fixed nearby moments $`k`$, the reference $`p(k)`$ uniquely maximizes area in this neighborhood among **all** competitors with those moments, including nonsymmetric and nonsmooth ones.
 
-**U3.** Locally the maximizing family is exactly the image under $`k\mapsto p(k)`$ of the zero set of the nonnegative real analytic function $`A-J(p(k))`$, with a Lipschitz inverse on its image. The compact family is locally connected with finitely many connected components. Either it is finite or it contains a nonconstant real analytic arc of global maximizers in the gauge spaces of Note B1. For some finite exponent $`\nu`$ and $`c'>0`$, globally
+**U3.** Locally the maximizing family is exactly the image under $`k\mapsto p(k)`$ of the zero set of the nonnegative real analytic function $`A-J(p(k))`$, with a Lipschitz inverse on its image. The compact family is locally connected with finitely many connected components. Either it is finite or it contains a nonconstant real analytic arc of global maximizers in the gauge spaces of Note [B1](B1-AnalyticAll.md). For some finite exponent $`\nu`$ and $`c'>0`$, globally
 $$
                          \Delta(L)\ge c'\,d_H(L,\mathcal M)^\nu.           \tag{4}
 $$
 If all the energy kernels vanish, $`\mathcal M`$ is finite and one may use $`c'\Phi_m(d_H(L,\mathcal M))`$ on the right. No kernel-vanishing or uniqueness conclusion is asserted.
 
-This extends the four-dimensional cube comparison in Note S1. The proof uses an unweighted $`L^2`$ normalization in all dimensions and a weighted estimate to exclude affine traces at each flat pole. After this step the Green estimate and free bumps of Note SC1 §6 give the Hausdorff orders, and paired perturbations preserve all invariant moments. The smooth uniformly elliptic reference assumption of Note SC1 and Note QT1 is unavailable at the poles here.
+This extends the four-dimensional cube comparison in Note [S1](S1-Stability.md). The proof uses an unweighted $`L^2`$ normalization in all dimensions and a weighted estimate to exclude affine traces at each flat pole. After this step the Green estimate and free bumps of Note [SC1](SC1-Stationary.md) §6 give the Hausdorff orders, and paired perturbations preserve all invariant moments. The smooth uniformly elliptic reference assumption of Note [SC1](SC1-Stationary.md) and Note [QT1](QT1-SharpTails.md) is unavailable at the poles here.
 
 ## 2. Uniform comparison near a chosen maximizer
 
-Write $`F(B)=(\det B)^\beta`$ and $`J(q)=\int q^{-m}F(A_q)\,d\omega`$. We use Note B1 with its full, unrestricted kernel $`L_0`$ of $`Q=J''(p)`$ and energy space $`\mathcal E`$ requiring $`r^{-h}v_c\in H^2(dt\,d\theta)`$ on each end, where $`v_c=v(n+x),\ t=-\log |x|,\ \theta=x/|x|`$ in degree-one chart coordinates. On compact charts the Euclidean Hessian of $`v_c`$ and $`A_v`$ differ by an invertible linear pullback and a positive scalar with bounded inverses. We use $`|x|`$ in place of $`r`$ on an end since they are comparable.
+Write $`F(B)=(\det B)^\beta`$ and $`J(q)=\int q^{-m}F(A_q)\,d\omega`$. We use Note [B1](B1-AnalyticAll.md) with its full, unrestricted kernel $`L_0`$ of $`Q=J''(p)`$ and energy space $`\mathcal E`$ requiring $`r^{-h}v_c\in H^2(dt\,d\theta)`$ on each end, where $`v_c=v(n+x),\ t=-\log |x|,\ \theta=x/|x|`$ in degree-one chart coordinates. On compact charts the Euclidean Hessian of $`v_c`$ and $`A_v`$ differ by an invertible linear pullback and a positive scalar with bounded inverses. We use $`|x|`$ in place of $`r`$ on an end since they are comparable.
 
 All nearby bodies contain a fixed inner ball and have a fixed outer bound. In particular the gauges are uniformly Lipschitz on the sphere and bounded above and away from zero. Gauge sup distance and Hausdorff distance are uniformly comparable there, by comparing inclusions up to an additive ball with inclusions up to dilation using the two ball bounds. By B1, for $`k`$ near zero, $`P=p(k)`$ is uniformly $`C^2`$, tends to $`p`$ there as $`k\to0`$, and
 $$
@@ -146,7 +146,7 @@ The moments and reference gauges converge, so $`\limsup D_\epsilon\le D`$. Unifo
 
 ## 6. Hausdorff orders and global comparison
 
-We include the Green estimate of Note SC1 §6 applied after (3) and (13). On each great circle $`w''\ge-C`$ in distributions by convexity of $`q`$, boundedness and the $`C^2`$ bound on the reference. Comparing values at distances $`\sqrt\eta`$ in both directions gives $`\operatorname{Lip}(w)\le C\sqrt\eta`$ for small $`\eta>0`$. At a point of absolute maximum a ball of radius $`\rho=c_2\sqrt\eta`$, with $`c_2`$ sufficiently small, has one sign and $`|w|\ge\eta/2`$. The distribution $`\Delta_S w`$ splits by (3) and the $`L^2`$ bound into a function of $`L^2`$ norm $`O(\sqrt D)`$ and a measure of variation $`O(D)`$.
+We include the Green estimate of Note [SC1](SC1-Stationary.md) §6 applied after (3) and (13). On each great circle $`w''\ge-C`$ in distributions by convexity of $`q`$, boundedness and the $`C^2`$ bound on the reference. Comparing values at distances $`\sqrt\eta`$ in both directions gives $`\operatorname{Lip}(w)\le C\sqrt\eta`$ for small $`\eta>0`$. At a point of absolute maximum a ball of radius $`\rho=c_2\sqrt\eta`$, with $`c_2`$ sufficiently small, has one sign and $`|w|\ge\eta/2`$. The distribution $`\Delta_S w`$ splits by (3) and the $`L^2`$ bound into a function of $`L^2`$ norm $`O(\sqrt D)`$ and a measure of variation $`O(D)`$.
 
 For clarity the zero-mean Green kernel of $`-\Delta_S`$ at distance $`R`$ satisfies
 $$
@@ -189,7 +189,7 @@ $$
                          0\le \Delta(L_t)\le C\|b_t\|_{H^2}^2 .
 $$
 
-Use the free bumps of Note SC1 §6. For $`m=3`$ take $`t`$ times a fixed smooth bump. For $`m>4`$ rescale a fixed bump to height $`t`$ and radius $`C_7\sqrt t`$, with $`C_7`$ sufficiently large for the $`C^2`$ smallness. The squared $`H^2`$ norm is $`O(t^{m/2})`$. For $`m=4`$ take normal coordinates centered at $`z`$, fixed small $`R>0`$, and a cutoff $`0\le\chi\le1`$ supported in $`|y|<R/2`$, identically one near zero. Use
+Use the free bumps of Note [SC1](SC1-Stationary.md) §6. For $`m=3`$ take $`t`$ times a fixed smooth bump. For $`m>4`$ rescale a fixed bump to height $`t`$ and radius $`C_7\sqrt t`$, with $`C_7`$ sufficiently large for the $`C^2`$ smallness. The squared $`H^2`$ norm is $`O(t^{m/2})`$. For $`m=4`$ take normal coordinates centered at $`z`$, fixed small $`R>0`$, and a cutoff $`0\le\chi\le1`$ supported in $`|y|<R/2`$, identically one near zero. Use
 $$
                  b_t(y)=t\,\chi(y)
                          \frac{\log(R^2/(|y|^2+t))}{\log(R^2/t)} .
@@ -198,10 +198,10 @@ The maximum is $`t`$ for small $`t`$, and second derivatives are bounded by $`C 
 
 ## 8. Input record and checks
 
-* Note B1, B1–3 for every global maximizer in the stated normalized wall class. In particular all moments separate the full kernel collectively and each is invariant. The references for $`k\ne0`$ need only be feasible.
-* Note C1, and Note Compactness, §1 upper semicontinuity and attainment in a fixed compact wall, with weight one.
-* Note S1, four-dimensional cube antecedent, and Note Variable, §§1–2, gauge smoothing and concave tangent gap. The latter's near-ellipsoid theorem is not applied here.
-* Note SC1, §6, Green argument and sharp free bumps used in §§6–7. Note QT1, §§1–3, related fixed-tolerance costs. These earlier smooth elliptic results do not directly cover the present flat contacts. The needed weighted comparison and $`L^2`$ normalization are given in §§2–5.
+* Note [B1](B1-AnalyticAll.md), B1–3 for every global maximizer in the stated normalized wall class. In particular all moments separate the full kernel collectively and each is invariant. The references for $`k\ne0`$ need only be feasible.
+* Note [C1](C1-Contacts.md), and Note [Compactness](Compactness.md), §1 upper semicontinuity and attainment in a fixed compact wall, with weight one.
+* Note [S1](S1-Stability.md), four-dimensional cube antecedent, and Note [Variable](Variable.md), §§1–2, gauge smoothing and concave tangent gap. The latter's near-ellipsoid theorem is not applied here.
+* Note [SC1](SC1-Stationary.md), §6, Green argument and sharp free bumps used in §§6–7. Note [QT1](QT1-SharpTails.md), §§1–3, related fixed-tolerance costs. These earlier smooth elliptic results do not directly cover the present flat contacts. The needed weighted comparison and $`L^2`$ normalization are given in §§2–5.
 * [Bierstone and Milman, Semianalytic and subanalytic sets, Publ. Math. IHÉS 67 (1988)](https://www.numdam.org/item/10.1007/BF02699126.pdf), Corollaries 2.7 and 2.11, Theorem 6.4 and Remark 6.5. We use only finite-dimensional conclusions after the local comparison for arbitrary competitors.
 
 For a check on the role of (12), a linear function through a pole has vanishing Euclidean chart Hessian and nonzero slope. It obeys a local weighted Hessian bound without being in the energy space. At positive radii that slope violates the normalized lower obstacle used on the annulus of radius comparable to $`\sqrt s`$. This is separate from the vanishing constant trace.

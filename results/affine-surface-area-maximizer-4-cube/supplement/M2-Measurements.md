@@ -19,14 +19,14 @@ In particular a fixed finite set of measurements in any rotated copy of that pat
 
 One may also allow erasures. Take finite sampling sets $`F_j`$ in the patch whose uniform probability measures converge weakly to a probability measure absolutely continuous with respect to surface area on $`\mathbb S^{m-1}`$. For each fixed $`0<\theta\le1`$, (1) holds with common constants for all sufficiently large $`j`$ and **every** subset of $`F_j`$ retaining at least $`\theta |F_j|`$ points.
 
-One can instead use the **one-sided** maximum $`\max_{u\in U}(h_L(u)-h_M(u))_+`$ with the fixed list $`U`$ of Note V1 in a single chamber of the original wall. Thus distinct maximizers of any one such perturbed wall are never nested. Adding the supporting planes of any one of them at these sites makes it the unique global optimizer, with the same lower order $`\Phi`$ in the deficit bound, including in every intermediate wall between that body and the resulting cut polytope. The offsets are existential.
+One can instead use the **one-sided** maximum $`\max_{u\in U}(h_L(u)-h_M(u))_+`$ with the fixed list $`U`$ of Note [V1](V1-SelectionAll.md) in a single chamber of the original wall. Thus distinct maximizers of any one such perturbed wall are never nested. Adding the supporting planes of any one of them at these sites makes it the unique global optimizer, with the same lower order $`\Phi`$ in the deficit bound, including in every intermediate wall between that body and the resulting cut polytope. The offsets are existential.
 
 **T2.** In any prescribed nonempty open patch of the ambient $`\mathbb S^m`$, finitely many gauge evaluations $`\eta`$ from a dense list can be chosen so that
 $$
   (z,M)\longmapsto (z,\eta(p_M)),\qquad
      |z|\le\epsilon,\quad M\in\mathcal M(z)                                \tag{2}
 $$
-is bi-Lipschitz onto a compact subanalytic set. The source metric is $`|z-z'|+d_H(M,M')`$. The value $`A(z)`$ is also subanalytic here. The number of connected components of each $`\mathcal M(z)`$ is uniformly bounded. Each fiber is either finite or contains a nonconstant arc of maximizing parameters analytic in a moving-coordinate chart of Note M1. The sets of $`z`$ giving each finite cardinality and giving an infinite family are subanalytic. For some finite $`\nu>0,\ c>0`$, uniformly for all nonempty compact convex $`L\subseteq K(z)`$ with $`|z|\le\epsilon`$,
+is bi-Lipschitz onto a compact subanalytic set. The source metric is $`|z-z'|+d_H(M,M')`$. The value $`A(z)`$ is also subanalytic here. The number of connected components of each $`\mathcal M(z)`$ is uniformly bounded. Each fiber is either finite or contains a nonconstant arc of maximizing parameters analytic in a moving-coordinate chart of Note [M1](M1-Moving.md). The sets of $`z`$ giving each finite cardinality and giving an infinite family are subanalytic. For some finite $`\nu>0,\ c>0`$, uniformly for all nonempty compact convex $`L\subseteq K(z)`$ with $`|z|\le\epsilon`$,
 $$
  \Delta_z(L)\ \ge\
  c\left(\inf_{|z'|\le\epsilon,\,M'\in\mathcal M(z')}
@@ -36,15 +36,15 @@ This is distance to the full graph, allowing the wall to vary.
 
 **T3.** Along every real analytic path $`z(t)`$ with $`z(0)=0`$, for all sufficiently small $`t>0`$ the number of maximizers is constant, allowing infinity. In the finite case they can all be enumerated by analytic parameter branches after $`t=s^q`$ for some positive integer $`q`$. In the infinite case the same holds for any prescribed finite number of distinct branches, with $`q`$ allowed to depend on that number. The value also admits such a convergent expansion. For each pair of distinct chosen branches their Hausdorff separation is comparable to $`t^\gamma`$ for a nonnegative rational $`\gamma`$, possibly zero. The same holds for the maximum absolute discrepancy of the projected support probes in (1), uniformly over frames.
 
-There is no assertion of a tie or uniqueness for the starting wall, no computation of the list lengths, and no uniform fiberwise exponent in (3) asserted across a possible change of maximizers. Analytic dependence of the gauges in T3 uses the coordinates of Note M1.
+There is no assertion of a tie or uniqueness for the starting wall, no computation of the list lengths, and no uniform fiberwise exponent in (3) asserted across a possible change of maximizers. Analytic dependence of the gauges in T3 uses the coordinates of Note [M1](M1-Moving.md).
 
 ## 2. A projection detects every infinitesimal kernel direction
 
-Let $`M\in\mathcal M(0)`$, $`p=p_M`$. The energy kernel of $`Q=J''(p)`$ in Note B1 is invariant under the full original reflection group. For every kernel member $`v`$, the corresponding infinitesimal support variation
+Let $`M\in\mathcal M(0)`$, $`p=p_M`$. The energy kernel of $`Q=J''(p)`$ in Note [B1](B1-AnalyticAll.md) is invariant under the full original reflection group. For every kernel member $`v`$, the corresponding infinitesimal support variation
 $$
                   g(u)=-h_M(u)v(X(u))
 $$
-is analytic off $`E`$, by Note V1 §2. Here $`X(u)`$ is the support point at $`u`$. We show that vanishing of $`g`$ on a relatively open patch in the sphere of **any** linear hyperplane implies $`v=0`$. This uses a projection argument adapted from Note B1 §3. The direction need not generate a symmetry.
+is analytic off $`E`$, by Note [V1](V1-SelectionAll.md) §2. Here $`X(u)`$ is the support point at $`u`$. We show that vanishing of $`g`$ on a relatively open patch in the sphere of **any** linear hyperplane implies $`v=0`$. This uses a projection argument adapted from Note [B1](B1-AnalyticAll.md) §3. The direction need not generate a symmetry.
 
 Let $`e`$ be a unit normal to the hyperplane. If $`g`$ vanishes on such a patch it vanishes on all free normals perpendicular to $`e`$ by connectedness and analytic continuation, since the sphere dimension is $`m-1\ge2`$ and the excluded set is finite. Project $`M`$ along $`e`$ onto $`P\subset e^\perp`$. The endpoint graphs are $`X_\pm(y)=y+f_\pm(y)e`$ over the interior, where $`f_+`$ is concave and $`f_-`$ convex. Each edge fiber is a singleton by strict convexity. At both types of fibers the endpoint maps are continuous, with the two agreeing at the edge. For the edge this follows by compactness and uniqueness. Interior endpoints have $`\partial_e p\ne0`$, since a supporting plane with normal perpendicular to the fiber would put $`y`$ on the edge.
 
@@ -60,7 +60,7 @@ The moved endpoints are exactly $`f_\pm+\tau w_j(X_\pm)`$ in fiber coordinates. 
 $$
           (\det(\mp D^2(f_\pm+\tau w_j(X_\pm))))^{1/(m+2)} .
 $$
-This is the graph area formula used in Note B1, with derivatives in $`y`$. The free edge has surface measure zero since it is locally the regular zero set above, and the remaining edge points are among finitely many contacts. The same holds for its smooth ambient motion. Off the finitely many projected contacts both endpoint graphs are smooth with positive signed Hessians. Concavity of determinant to this power gives nonpositive centered second differences of the integrands. On any compact subdomain $`P'`$ of the open projection missing projected contacts, retain just that subdomain's second differences and take their limit. Strict quadratic negativity at the positive matrices gives
+This is the graph area formula used in Note [B1](B1-AnalyticAll.md), with derivatives in $`y`$. The free edge has surface measure zero since it is locally the regular zero set above, and the remaining edge points are among finitely many contacts. The same holds for its smooth ambient motion. Off the finitely many projected contacts both endpoint graphs are smooth with positive signed Hessians. Concavity of determinant to this power gives nonpositive centered second differences of the integrands. On any compact subdomain $`P'`$ of the open projection missing projected contacts, retain just that subdomain's second differences and take their limit. Strict quadratic negativity at the positive matrices gives
 $$
               -Q(v_j,v_j)\ge c_{P'}\int_{P'}\sum_\pm
                                          |D^2(w_j(X_\pm))|^2
@@ -76,9 +76,9 @@ $$
   \Delta_{z'_j}(L_j)=o(\Phi(D_j)),\qquad |z_j-z'_j|=o(D_j),\qquad
  \max_{\text{first }j}|h_{L_j}(\iota_j u)-h_{M_j}(\iota_j u)|=o(D_j).
 $$
-Here $`\Phi`$ is increasing and comparable under any fixed positive rescaling on bounded arguments. Pass to limits of the frames and bodies by compactness. By Note M1 §6 and upper semicontinuity the two limiting bodies are old maximizers. If distinct, their supports agree on the entire indicated open patch in the limiting frame by density and continuity. This violates Note G1 G3. Thus $`D_j\to0`$, with common limit $`M`$.
+Here $`\Phi`$ is increasing and comparable under any fixed positive rescaling on bounded arguments. Pass to limits of the frames and bodies by compactness. By Note [M1](M1-Moving.md) §6 and upper semicontinuity the two limiting bodies are old maximizers. If distinct, their supports agree on the entire indicated open patch in the limiting frame by density and continuity. This violates Note [G1](G1-FreeRegularity.md) G3. Thus $`D_j\to0`$, with common limit $`M`$.
 
-Use the single chart $`P(k,z)`$ of Note M1 based at $`M`$. By its (3), writing $`k_j=\ell(p_{M_j}-p_M)`$, $`k'_j=\ell(p_{L_j}-p_M)`$, one has
+Use the single chart $`P(k,z)`$ of Note [M1](M1-Moving.md) based at $`M`$. By its (3), writing $`k_j=\ell(p_{M_j}-p_M)`$, $`k'_j=\ell(p_{L_j}-p_M)`$, one has
 $$
     p_{M_j}=P(k_j,z_j),\qquad
     p_{L_j}=P(k'_j,z'_j)+o(D_j)
@@ -94,9 +94,9 @@ The normalized support differences then converge uniformly on the sphere to $`g(
 
 For the erasure assertion suppose the estimate fails along a subsequence of sample sets, with $`C\to\infty`$ and $`\epsilon\downarrow0`$ as before. On the fixed frame sphere the normalized differences then converge uniformly on a subsequence to either the nonzero normalized support difference of two old maximizers restricted to the limiting frame, or the restriction of $`g`$ from §2. Both limits vanish on sets of surface measure zero. Indeed for the latter the analytic function is nonzero on the connected projected sphere off the finitely many old contacts. In a countable analytic atlas its zeros are covered by countably many smooth hypersurface pieces, by choosing at each zero a derivative vanishing there with nonzero gradient, using finite vanishing order and the implicit function theorem. For the former use G3. The retained measurements have normalized absolute discrepancies tending uniformly to zero. Thus every closed sublevel set of the absolute limit function at a strictly positive level eventually contains at least a fraction $`\theta`$ of each sample set. Its limiting probability is at least $`\theta`$ by weak convergence on closed sets. Sending the level to zero contradicts absolute continuity.
 
-For the one-sided estimate use the very same contradiction with the fixed $`U`$. In the distinct-limit case the old one-sided estimate Note V1 (1) applies to the two global maximizers, and in the coalescing case $`U`$ detects a strictly positive value of $`g`$ by V1's kernel test. Thus that estimate persists, including when $`z=z'`$. Applying it in both orders proves noncontainment. A competitor inside the added supporting planes has zero one-sided excess, giving the asserted selection and the same comparison on every intermediate wall.
+For the one-sided estimate use the very same contradiction with the fixed $`U`$. In the distinct-limit case the old one-sided estimate Note [V1](V1-SelectionAll.md) (1) applies to the two global maximizers, and in the coalescing case $`U`$ detects a strictly positive value of $`g`$ by V1's kernel test. Thus that estimate persists, including when $`z=z'`$. Applying it in both orders proves noncontainment. A competitor inside the added supporting planes has zero one-sided excess, giving the asserted selection and the same comparison on every intermediate wall.
 
-There is also an ambient gauge test. Fix a relatively compact nonempty open subpatch of the prescribed ambient patch with closure missing $`E`$. In the same contradiction argument use gauges evaluated at a dense list there, restricting for now to pairs of maximizers. Distinct limiting gauges are analytic off $`E`$ by Note G1 and radial transversality. They cannot agree on the patch by analytic continuation. A nonzero kernel limit cannot vanish there either, by analyticity off $`E`$ as in Note V1 §2. This gives
+There is also an ambient gauge test. Fix a relatively compact nonempty open subpatch of the prescribed ambient patch with closure missing $`E`$. In the same contradiction argument use gauges evaluated at a dense list there, restricting for now to pairs of maximizers. Distinct limiting gauges are analytic off $`E`$ by Note [G1](G1-FreeRegularity.md) and radial transversality. They cannot agree on the patch by analytic continuation. A nonzero kernel limit cannot vanish there either, by analyticity off $`E`$ as in Note [V1](V1-SelectionAll.md) §2. This gives
 $$
        d_H(M,M')\le C'\big(|z-z'|+|\eta(p_M)-\eta(p_{M'})|\big)             \tag{4}
 $$
@@ -104,7 +104,7 @@ for a finite list, with the reverse Lipschitz bound on the measurements from the
 
 ## 4. Finite-dimensional sets and stability of their graph
 
-Choose the disjoint coordinate cutoffs in Note M1 §3 to avoid the closed ambient gauge subpatch, reducing the neighborhoods as needed. Its construction allows this since the subpatch stays off $`E`$. Thus all the gauges in the finite family of M1 §6 are analytic in $`(k,z)`$ into $`H^s`$ on this fixed subpatch. In particular each component of $`\eta(P_j(k,z))`$ is real analytic in the parameters, since evaluation there is continuous linear in this Sobolev space. We make no analytic assertion about evaluation at a moving singular point in fixed coordinates.
+Choose the disjoint coordinate cutoffs in Note [M1](M1-Moving.md) §3 to avoid the closed ambient gauge subpatch, reducing the neighborhoods as needed. Its construction allows this since the subpatch stays off $`E`$. Thus all the gauges in the finite family of M1 §6 are analytic in $`(k,z)`$ into $`H^s`$ on this fixed subpatch. In particular each component of $`\eta(P_j(k,z))`$ is real analytic in the parameters, since evaluation there is continuous linear in this Sobolev space. We make no analytic assertion about evaluation at a moving singular point in fixed coordinates.
 
 Use the small closed parameter balls of M1, on each of which $`J_j(k,z)=J(P_j(k,z))`$ is analytic on a neighborhood. By M1 (4), $`A`$ is a continuous maximum over this finite collection of compact domains. Its graph is compact subanalytic. Indeed achievable value pairs $`(z,a')`$ with $`a'=J_j(k,z)`$ are projections of compact semianalytic sets. Exclude pairs for which a strictly larger value is achieved in any chart by projection and the complement theorem. All domains here are bounded with compact closure within the neighborhoods of analyticity. We use Bierstone–Milman §§3 and 6 as specified below. In each chart the set
 $$
@@ -118,7 +118,7 @@ To prove (3), in each ball with nonempty $`S_j`$ use the subanalytic Łojasiewic
 $$
           A(z)-J_j(k,z)\ge c_j\,\operatorname{dist}((k,z),S_j)^{\nu_j}.
 $$
-It applies to the nonnegative continuous functions on the compact domains with compact subanalytic graphs, by Bierstone–Milman Theorem 6.4 and Remark 6.5. Empty zero sets can instead be handled by a positive lower bound. Let the distance inside parentheses on the right of (3) be $`\delta(z,L)`$. Whenever a competitor lies in the comparison neighborhood of chart $`j`$, with moments $`k`$ in its chosen closed ball, Note M1 (3) and Lipschitz dependence of the chart give
+It applies to the nonnegative continuous functions on the compact domains with compact subanalytic graphs, by Bierstone–Milman Theorem 6.4 and Remark 6.5. Empty zero sets can instead be handled by a positive lower bound. Let the distance inside parentheses on the right of (3) be $`\delta(z,L)`$. Whenever a competitor lies in the comparison neighborhood of chart $`j`$, with moments $`k`$ in its chosen closed ball, Note [M1](M1-Moving.md) (3) and Lipschitz dependence of the chart give
 $$
  \begin{split}
  \Delta_z(L)&\ge A(z)-J_j(k,z)+c'_j\Phi(\|p_L-P_j(k,z)\|_\infty),\\
@@ -147,8 +147,8 @@ By the uniformization theorem of Bierstone–Milman, Theorem 0.1, there is a pro
 
 ## 6. Scope and inputs
 
-* Note M1, M1–3. The measurements of the gauges for (2) are taken in fixed coordinates off all the localized chart motions. Upper semicontinuity on a containing ball and the variable-wall limit argument are used as in M1 §6.
-* Note G1, G2 via §2A and G3 on the original walls. Note B1, B1 and the proof in §3. Note V1, V1 and §2 for kernel analytic support variation and the signed chamber list.
+* Note [M1](M1-Moving.md), M1–3. The measurements of the gauges for (2) are taken in fixed coordinates off all the localized chart motions. Upper semicontinuity on a containing ball and the variable-wall limit argument are used as in M1 §6.
+* Note [G1](G1-FreeRegularity.md), G2 via §2A and G3 on the original walls. Note [B1](B1-AnalyticAll.md), B1 and the proof in §3. Note [V1](V1-SelectionAll.md), V1 and §2 for kernel analytic support variation and the signed chamber list.
 * For graph combinations with equal projections compare [Hoehner and Xing, New fiber and graph combinations of convex bodies, arXiv:2503.05392v3](https://arxiv.org/pdf/2503.05392v3#page=13), Definition 3.1 and Theorem 3.5. We prove the infinitesimal test directly at the old optimizer. Arbitrary competitors in (1) need not have equal projections.
 * [Bierstone and Milman, Semianalytic and subanalytic sets, Publ. Math. IHÉS 67 (1988)](https://www.numdam.org/item/10.1007/BF02699126.pdf). Theorem 0.1 for uniformization of closed subanalytic sets, Corollary 2.11 on semianalytic stratifications, Definitions 3.1–2 and accompanying properties, Theorems 3.10 and 3.14 on complements and uniform fiber component bounds, and Theorem 6.4 and Remark 6.5 for (3).
 

@@ -6,7 +6,7 @@ Use the compact convex wall
 $$
  Q=\bigcap_{n\in E}\{X:(n+z_n)\cdot X\le1\}
 $$
-of Note J5, in dimension $`d\ge4`$, where $`E`$ consists of the unit facet normals of the centered unit-inradius cube or regular simplex and $`z`$ is sufficiently small. Put $`\kappa=d(d-1)/(d+1)`$. Use the Hausdorff space $`\mathcal X`$ of all nonempty compact convex subsets of $`Q`$, with generalized affine area $`J=\Omega`$ given by a.e. curvature, zero on thin sets. Use the maximum $`A`$, maximizing family $`\mathcal M`$, superlevels $`X_c=\{J\ge c\}`$, and stationary bodies $`S_c`$ at level $`c>0`$. Stationarity requires interior and nonpositive limsup of the ratio of area gain to Hausdorff displacement along distinct converging competitors. For the analytic moment function $`V=V(\cdot,z)`$ in Note J3 J1, let $`i(M)`$ and $`j(M)`$ count the positive and zero eigenvalues of its Hessian at the moment of $`M`$, with multiplicity. At $`z=0`$ these numbers agree with the corresponding indices of the full energy form. Use ordinary mod-two singular homology. Write $`b_r`$ for its Betti numbers.
+of Note [J5](J5-Morse.md), in dimension $`d\ge4`$, where $`E`$ consists of the unit facet normals of the centered unit-inradius cube or regular simplex and $`z`$ is sufficiently small. Put $`\kappa=d(d-1)/(d+1)`$. Use the Hausdorff space $`\mathcal X`$ of all nonempty compact convex subsets of $`Q`$, with generalized affine area $`J=\Omega`$ given by a.e. curvature, zero on thin sets. Use the maximum $`A`$, maximizing family $`\mathcal M`$, superlevels $`X_c=\{J\ge c\}`$, and stationary bodies $`S_c`$ at level $`c>0`$. Stationarity requires interior and nonpositive limsup of the ratio of area gain to Hausdorff displacement along distinct converging competitors. For the analytic moment function $`V=V(\cdot,z)`$ in Note [J3](J3-Saddles.md) J1, let $`i(M)`$ and $`j(M)`$ count the positive and zero eigenvalues of its Hessian at the moment of $`M`$, with multiplicity. At $`z=0`$ these numbers agree with the corresponding indices of the full energy form. Use ordinary mod-two singular homology. Write $`b_r`$ for its Betti numbers.
 
 **J1.** If $`T\subset S_c`$ is **any compact subset** and $`n\ge0`$, then
 $$
@@ -16,7 +16,7 @@ $$
 $$
 No isolation hypothesis on $`T`$ in the critical level is needed.
 
-**J2.** For each connected component $`F`$ of $`S_c`$, use $`C_n(F)=H_n(X_c,X_c\setminus F)`$, isomorphic to Note J5 (1). Let $`\mathcal D_n(c)`$ consist of those components $`F`$ that contain a point $`M`$ which is **not a local maximum** and satisfies $`i(M)\le n\le i(M)+j(M)`$. Then for all $`0<a\le A,\ r\ge0`$,
+**J2.** For each connected component $`F`$ of $`S_c`$, use $`C_n(F)=H_n(X_c,X_c\setminus F)`$, isomorphic to Note [J5](J5-Morse.md) (1). Let $`\mathcal D_n(c)`$ consist of those components $`F`$ that contain a point $`M`$ which is **not a local maximum** and satisfies $`i(M)\le n\le i(M)+j(M)`$. Then for all $`0<a\le A,\ r\ge0`$,
 $$
  \sum_{\substack{c\ge a,\ F\subset S_c\\
                   \text{every member of }F\text{ is a local maximum}}}
@@ -89,11 +89,11 @@ $$
 $$
 In coordinates at each Morse point the gradient is bounded below by a positive constant times distance, and $`|v-h|`$ is at most quadratic there. Elsewhere use compactness. Integration gives remaining length at most $`2C\sqrt{v-h}`$, so using a fraction of the required time gives a continuous deformation even at the terminal fraction and at the initial level $`h=v`$.
 
-The exact sequences of pairs now identify the band homology with $`H_n(H_v,H_v\setminus P)`$. By excision the latter splits into the point contributions, each supported in degree equal to its positive index. In the Morse coordinates $`h=v+|x|^2-|y|^2`$ contract $`y`$ to zero within the superlevel in a product of small balls. This preserves the punctured superlevel since $`x=0`$ there is impossible. The resulting ball pair gives the claim, including index zero. The smooth splitting follows also by writing the Taylor integral remainder as the variable quadratic matrix near its invertible value and using the smooth square root near the identity as in Note J3 §4. Subdivide the entire band at regular values. Exactness for triples shows that vanishing in degree $`n`$ on all pieces implies vanishing in that degree on the whole band. This proves the fact.
+The exact sequences of pairs now identify the band homology with $`H_n(H_v,H_v\setminus P)`$. By excision the latter splits into the point contributions, each supported in degree equal to its positive index. In the Morse coordinates $`h=v+|x|^2-|y|^2`$ contract $`y`$ to zero within the superlevel in a product of small balls. This preserves the punctured superlevel since $`x=0`$ there is impossible. The resulting ball pair gives the claim, including index zero. The smooth splitting follows also by writing the Taylor integral remainder as the variable quadratic matrix near its invertible value and using the smooth square root near the identity as in Note [J3](J3-Saddles.md) §4. Subdivide the entire band at regular values. Exactness for triples shows that vanishing in degree $`n`$ on all pieces implies vanishing in that degree on the whole band. This proves the fact.
 
 ## 4. Localizing the connecting image
 
-Use the analytic moment domain $`B`$, moment list $`\ell`$, gauge family $`P(k,z)`$, and $`Y_c=\{k\in B:V(k,z)\ge c\}`$ of Note J3 and Note J5. For compact $`T\subset S_c`$, $`Z_T`$ denotes its image under the moment map on gauges. Excision and the gauge homotopy in Note J5 §4 give
+Use the analytic moment domain $`B`$, moment list $`\ell`$, gauge family $`P(k,z)`$, and $`Y_c=\{k\in B:V(k,z)\ge c\}`$ of Note [J3](J3-Saddles.md) and Note [J5](J5-Morse.md). For compact $`T\subset S_c`$, $`Z_T`$ denotes its image under the moment map on gauges. Excision and the gauge homotopy in Note [J5](J5-Morse.md) §4 give
 $$
                H_n(X_c,X_c\setminus T)\simeq H_n(Y_c,Y_c\setminus Z_T).     \tag{8}
 $$
@@ -117,12 +117,12 @@ $$
                 \operatorname{rank}\partial\le
                         \sum_{F\in\mathcal D_n(c)}\dim C_n(F).              \tag{9}
 $$
-In the notation of Note J5 (11), $`\operatorname{rank}\partial=D_{n-1}(c)`$ by exactness and its isomorphism (6). Inserting (9) in the telescoping argument of Note J5 §5 proves (2). In detail the left side of (2) is at most $`\sum_{c\ge a} D_r(c)+\widetilde b_r(X_a)`$. The strict contraction Note J5 (10) kills the reduced homology of $`X_a`$ at some regular $`b>2^{1-\kappa}a`$ below $`a`$, so $`\widetilde b_r(X_a)\le\sum_{b<c<a}D_r(c)`$. Finally $`D_r(A)=0`$. At $`a=A`$, the left side is $`\widetilde b_r(\mathcal M)`$, positive for the top dimension of a nonsingleton by Note J4 §2. This gives (3). A compact zero-dimensional triangulated family here is finite.
+In the notation of Note [J5](J5-Morse.md) (11), $`\operatorname{rank}\partial=D_{n-1}(c)`$ by exactness and its isomorphism (6). Inserting (9) in the telescoping argument of Note [J5](J5-Morse.md) §5 proves (2). In detail the left side of (2) is at most $`\sum_{c\ge a} D_r(c)+\widetilde b_r(X_a)`$. The strict contraction Note [J5](J5-Morse.md) (10) kills the reduced homology of $`X_a`$ at some regular $`b>2^{1-\kappa}a`$ below $`a`$, so $`\widetilde b_r(X_a)\le\sum_{b<c<a}D_r(c)`$. Finally $`D_r(A)=0`$. At $`a=A`$, the left side is $`\widetilde b_r(\mathcal M)`$, positive for the top dimension of a nonsingleton by Note [J4](J4-ConePass.md) §2. This gives (3). A compact zero-dimensional triangulated family here is finite.
 
 ## 5. Inputs and limits
 
-* Note J5, J1–3, §§2–5, positive superlevels, ordinary mod-two homology, zero volume term.
-* Note J3, J1 and §4 for analytic moments, strict comparison and index conventions.
-* Note J4, §2, homology of the compact maximizing family.
+* Note [J5](J5-Morse.md), J1–3, §§2–5, positive superlevels, ordinary mod-two homology, zero volume term.
+* Note [J3](J3-Saddles.md), J1 and §4 for analytic moments, strict comparison and index conventions.
+* Note [J4](J4-ConePass.md), §2, homology of the compact maximizing family.
 
 Łojasiewicz, 1964 article cited in §2, PDF. The comparison to Ekeland and Ghoussoub, *Bull. Amer. Math. Soc.* 39 (2002), PDF, is context only.  The auxiliary Morse perturbation is not a deformation of the enclosing wall. All wall applications here use only small changes of the original planes. There is no calculation of the unknown indices, no instance of separated optima and no uniqueness conclusion.

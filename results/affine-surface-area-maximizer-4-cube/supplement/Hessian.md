@@ -147,4 +147,4 @@ Integrate the mixed bound from zero to $`\epsilon`$, using $`A\in L^1_{\rm loc}`
 
 **Reproduction.** Apply (H4) to the uniform and two-atom shifts. Check (N2) on one hinge, then (N3) on the normalized first diagonal entry including the singular fraction. Symmetrize before estimating either term of (N6), sum (N7) before taking a limit, and use a mass-one kernel only in the last approximation step. These are analytic arguments without a machine-verification claim.
 
-Inputs: Note Rigidity.
+Inputs: Note [Rigidity](Rigidity.md).

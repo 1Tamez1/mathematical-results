@@ -9,19 +9,19 @@ $$
 $$
 We take $`|z|`$ sufficiently small. A change of both normal and offset is allowed. No additional planes are present. Write $`A(z)`$ for maximum generalized affine surface area among nonempty compact convex subsets of $`K(z)`$, and $`\mathcal M(z)`$ for the full set of maximizers.
 
-For a positive gauge $`q`$ use the degree-one extension, $`A_q=\nabla^2_S q+q I`$, $`F(B)=(\det B)^\beta`$, $`J(q)=\int_{\mathbb S^m}q^{-m}F(A_q)`$, with the absolutely continuous density of the Hessian for rough gauges. The constraint is $`q(X)\ge\lambda_n\cdot X`$ for all $`X,n`$. We write $`DJ(q)[v]`$ for the integral of the first variation in Note B1 (2), whether or not a two-sided variation is feasible.
+For a positive gauge $`q`$ use the degree-one extension, $`A_q=\nabla^2_S q+q I`$, $`F(B)=(\det B)^\beta`$, $`J(q)=\int_{\mathbb S^m}q^{-m}F(A_q)`$, with the absolutely continuous density of the Hessian for rough gauges. The constraint is $`q(X)\ge\lambda_n\cdot X`$ for all $`X,n`$. We write $`DJ(q)[v]`$ for the integral of the first variation in Note [B1](B1-AnalyticAll.md) (2), whether or not a two-sided variation is feasible.
 
-**M1.** At every $`M\in\mathcal M(0)`$ with gauge $`p`$, use the full kernel and any invariant moment coordinates $`\ell`$ of Note B1. There is a family $`P(k,z)`$, for $`(k,z)`$ near zero, of gauges feasible in $`K(z)`$, with
+**M1.** At every $`M\in\mathcal M(0)`$ with gauge $`p`$, use the full kernel and any invariant moment coordinates $`\ell`$ of Note [B1](B1-AnalyticAll.md). There is a family $`P(k,z)`$, for $`(k,z)`$ near zero, of gauges feasible in $`K(z)`$, with
 $$
  P(0,0)=p,\qquad\ell(P(k,z)-p)=k,\qquad
                    D_kP(0,0)\mathbb R^l=\ker J''(p),\quad l=\dim\ker J''(p).
 $$
-Here the kernel is in the full energy space of Note B1. For each $`n`$, there is a moving point $`Z_n=n+y_n`$, $`y_n\in n^\perp`$, and a symmetric positive definite matrix $`R_n`$ on $`n^\perp`$ such that in the local chart centered there, $`x\perp n,\ r=|x|`$,
+Here the kernel is in the full energy space of Note [B1](B1-AnalyticAll.md). For each $`n`$, there is a moving point $`Z_n=n+y_n`$, $`y_n\in n^\perp`$, and a symmetric positive definite matrix $`R_n`$ on $`n^\perp`$ such that in the local chart centered there, $`x\perp n,\ r=|x|`$,
 $$
    P(Z_n+x)=\lambda_n\cdot(Z_n+x)+|R_n x|^a+
                    r^b V_n(-\log r,x/r).                                 \tag{1}
 $$
-The gauge is $`C^2`$, with $`A_P>0`$ off the displayed rays. Each facet has a unique contact $`Z_n/\rho_n`$, $`\rho_n=\lambda_n\cdot Z_n>0`$. The $`y_n,R_n`$ and $`V_n`$ are analytic in $`(k,z)`$, the last in cylinder $`H^s`$ for any sufficiently large fixed integer $`s`$ chosen for the construction. On the core the gauge is analytic in the parameters in $`H^s`$ after pulling back by the moving coordinates of §3. In fixed coordinates it is continuously differentiable in the parameters into $`C^2`$. At $`z=0`$ it agrees with the invariant family of Note B1.
+The gauge is $`C^2`$, with $`A_P>0`$ off the displayed rays. Each facet has a unique contact $`Z_n/\rho_n`$, $`\rho_n=\lambda_n\cdot Z_n>0`$. The $`y_n,R_n`$ and $`V_n`$ are analytic in $`(k,z)`$, the last in cylinder $`H^s`$ for any sufficiently large fixed integer $`s`$ chosen for the construction. On the core the gauge is analytic in the parameters in $`H^s`$ after pulling back by the moving coordinates of §3. In fixed coordinates it is continuously differentiable in the parameters into $`C^2`$. At $`z=0`$ it agrees with the invariant family of Note [B1](B1-AnalyticAll.md).
 
 With $`\sigma=|\mathbb S^{m-1}|`$, put
 $$
@@ -48,7 +48,7 @@ where $`\Phi_m(t)=t^2`$ for $`m=3`$, $`t^2/(1+\log^+(1/t))`$ for $`m=4`$, $`t^{m
 $$
                   A(z)=\max_{j,k} J(P_j(k,z)) .                          \tag{4}
 $$
-This is a finite collection of maxima over compact balls of real analytic functions of $`(k,z)`$. The right directional derivative in any direction $`\dot z`$ is the maximum of the second line of (2) over the global maximizers at $`z`$. Write $`C`$ for the original common gauge coefficient in Note B1 §2 and $`c_0=m(1-\beta)A(0)/N`$. For all the global maximizers in the moving walls, uniformly,
+This is a finite collection of maxima over compact balls of real analytic functions of $`(k,z)`$. The right directional derivative in any direction $`\dot z`$ is the maximum of the second line of (2) over the global maximizers at $`z`$. Write $`C`$ for the original common gauge coefficient in Note [B1](B1-AnalyticAll.md) §2 and $`c_0=m(1-\beta)A(0)/N`$. For all the global maximizers in the moving walls, uniformly,
 $$
  \begin{split}
  |y_n|+\|R_n-C^{1/a}I\|+|c_n-c_0|&=O(|z|),\\
@@ -61,7 +61,7 @@ The principal issue is the unrestricted degree-one mode at rate $`h-1`$ and the 
 
 ## 2. Unrestricted weighted inverse
 
-Fix $`p`$ as in M1. We recall the spaces to identify precisely the extension of Note B1. At each old pole $`n`$, write $`v_c(x)=v(n+x)`$, $`x\in n^\perp,\ t=-\log r,\ \theta=x/r`$. The Hilbert space $`\mathcal E`$ has $`H^2`$ on a compact core and $`r^{-h}v_c\in H^2(dt\,d\theta)`$ on each end. Use fixed cutoffs and overlapping charts. Note B1, using Note K1, gives
+Fix $`p`$ as in M1. We recall the spaces to identify precisely the extension of Note [B1](B1-AnalyticAll.md). At each old pole $`n`$, write $`v_c(x)=v(n+x)`$, $`x\in n^\perp,\ t=-\log r,\ \theta=x/r`$. The Hilbert space $`\mathcal E`$ has $`H^2`$ on a compact core and $`r^{-h}v_c\in H^2(dt\,d\theta)`$ on each end. Use fixed cutoffs and overlapping charts. Note [B1](B1-AnalyticAll.md), using Note [K1](K1-Coefficients.md), gives
 $$
            p_c(x)=1+C r^a+O_*(r^{a+1}),\qquad C>0,                      \tag{6}
 $$
@@ -89,7 +89,7 @@ $$
 $$
 The braces contain no explicit $`x`$, and vanish for $`p_c`$ away from zero. Differentiate that equation locally. This gives the claim, including the factor $`r^m`$ after differentiation of the braces. Cutoff errors on the core are smooth. In particular removing this mode does not produce a forcing at the next rate.
 
-For the other terms and surjectivity use Note B1 §4's cylinder representation. On an end write $`v_c=r^h V_0`$ and test with $`r^h`$ times a cylinder function. The operator on $`V_0`$ is $`-c P_0+\mathcal P_1`$, with $`c>0`$, $`P_0`$ as in B1 (7) and smooth coefficients of $`\mathcal P_1`$ of order $`O_*(r)`$ through the required derivatives, by (6). The calculation of the form and operator uses no symmetry. The right side in these coordinates has weight $`r^{h+1/2}`$ in $`H^{s-4}`$. In degree $`j`$ the homogeneous solutions of $`P_0`$ have rates
+For the other terms and surjectivity use Note [B1](B1-AnalyticAll.md) §4's cylinder representation. On an end write $`v_c=r^h V_0`$ and test with $`r^h`$ times a cylinder function. The operator on $`V_0`$ is $`-c P_0+\mathcal P_1`$, with $`c>0`$, $`P_0`$ as in B1 (7) and smooth coefficients of $`\mathcal P_1`$ of order $`O_*(r)`$ through the required derivatives, by (6). The calculation of the form and operator uses no symmetry. The right side in these coordinates has weight $`r^{h+1/2}`$ in $`H^{s-4}`$. In degree $`j`$ the homogeneous solutions of $`P_0`$ have rates
 $$
             \pm\sqrt{S_j},\quad\pm\sqrt{S_{j+m}},\qquad
                    S_i=h^2+(a-1)i(i-2)
@@ -156,7 +156,7 @@ The derivative of the area along the family is this same first variation applied
 
 ## 5. Rough comparison with moving contact points
 
-We supply details of the uniform version of Note U1 §§2–6 that gives (3). All gauges close to $`p`$ correspond to bodies between fixed concentric inner and outer balls. Write $`r`$ for the spherical distance to the finite set of directions $`Z_n/|Z_n|`$ on small disjoint contact caps and comparable to one on the rest. In the respective centered chart this distance is uniformly comparable to $`|x|`$. By (1),
+We supply details of the uniform version of Note [U1](U1-StabilityAll.md) §§2–6 that gives (3). All gauges close to $`p`$ correspond to bodies between fixed concentric inner and outer balls. Write $`r`$ for the spherical distance to the finite set of directions $`Z_n/|Z_n|`$ on small disjoint contact caps and comparable to one on the rest. In the respective centered chart this distance is uniformly comparable to $`|x|`$. By (1),
 $$
  \begin{split}
  A_P&\asymp r^{a-2} I,\qquad f=F(A_P)\asymp r^{a-m},\\
@@ -229,8 +229,8 @@ Thus $`c_n=c_0+O(|z|)`$, and its formula determines $`\det R_n`$ to $`O(|z|)`$ o
 
 ## 7. Inputs and normalization tests
 
-* Note B1, B1–3 and §§2–5. In particular full weak kernel invariance and coercivity at the original wall, cylinder coefficients, gauge chart integrals and radial stress. Note K1, §2 for the model and all angular degrees of the indicial polynomial. The common coefficient and free curvature at the base are as used in B1, from Note H1, H1, and Note G1, G2 via §2A.
-* Note U1, U2 proof §§2–6, including the small and large Hessian splitting, dyadic exclusion of affine traces, smooth approximation and Green estimate. Its fixed-wall conclusion is not assumed for the moving problem. Note Compactness, §1 upper semicontinuity and attainment in a fixed compact wall, weight one.
+* Note [B1](B1-AnalyticAll.md), B1–3 and §§2–5. In particular full weak kernel invariance and coercivity at the original wall, cylinder coefficients, gauge chart integrals and radial stress. Note [K1](K1-Coefficients.md), §2 for the model and all angular degrees of the indicial polynomial. The common coefficient and free curvature at the base are as used in B1, from Note [H1](H1-ContactAll.md), H1, and Note [G1](G1-FreeRegularity.md), G2 via §2A.
+* Note [U1](U1-StabilityAll.md), U2 proof §§2–6, including the small and large Hessian splitting, dyadic exclusion of affine traces, smooth approximation and Green estimate. Its fixed-wall conclusion is not assumed for the moving problem. Note [Compactness](Compactness.md), §1 upper semicontinuity and attainment in a fixed compact wall, weight one.
 * To check the anisotropic normalization, take an invertible linear map $`B`$ close to the identity and $`K(z)=BK`$ with $`\lambda_n=B^{-T}n`$. The body $`BM`$ is optimal by affine scaling. Here $`\rho_n=1/(n\cdot Bn)`$, $`Z_n=\rho_n Bn`$. From $`p(B^{-1}X)`$, the leading term in (1) at $`Z_n`$ is $`C\rho_n^{1-a}|\pi_{n^\perp}B^{-1}x|^a`$. The determinant of the restricted projected map on $`n^\perp`$ is $`1/(\rho_n\det B)`$ by the cofactor formula. Inserting this into (2) gives $`c_n\rho_n=c_0(\det B)^{1-2\beta}`$, consistent with the area scaling. For a translation by $`t`$, $`\rho_n=1/(1+n\cdot t)`$, $`Z_n=\rho_n(n+t)`$. The gauge satisfies $`q(X)=p(X-q(X)t)`$. Expanding at $`Z_n+x`$ gives the leading term $`C\rho_n^{2-a}|x|^a`$, hence $`c_n=c_0\rho_n^{-2}`$ and $`\sum c_n\rho_n=Nc_0`$. These checks use the degree-one chart normalization rather than unit directions at the displaced contacts.
 
 No uniqueness or vanishing of the kernel at the original wall is proved. In particular the finite-dimensional reduction (4) retains all global maximizers. Analyticity of the moving-coordinate gauges does not assert such analyticity across motion of a contact in fixed spatial coordinates.

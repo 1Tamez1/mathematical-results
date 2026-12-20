@@ -26,9 +26,9 @@ $$
       c\,s^b D \ \le\ \max_{1\le i\le m}
                |h_M(n+s w_i)-h_N(n+s w_i)|\ \le\ C\,s^\alpha D .            \tag{3}
 $$
-In particular the possible leading exponents of disagreement from Note D1 range over a finite set for this wall. No bound on $`m`$, on the largest exponent, or on $`|J|`$ is given. The assertion in (3) uses a common finite list at **all** sufficiently small scales. It does not assert a lower bound at an arbitrary prescribed point of the plane.
+In particular the possible leading exponents of disagreement from Note [D1](D1-Difference.md) range over a finite set for this wall. No bound on $`m`$, on the largest exponent, or on $`|J|`$ is given. The assertion in (3) uses a common finite list at **all** sufficiently small scales. It does not assert a lower bound at an arbitrary prescribed point of the plane.
 
-Here and below the case of no distinct pairs is immediate. The proof uses the Note C1, W1, T1 and D1 calculations. A compact family with pairwise profile asymptotics need not have uniform asymptotics without further control. We first prove the required uniformity.
+Here and below the case of no distinct pairs is immediate. The proof uses the Note [C1](C1-Contacts.md), W1, T1 and D1 calculations. A compact family with pairwise profile asymptotics need not have uniform asymptotics without further control. We first prove the required uniformity.
 
 ## 2. Uniform leading profile
 
@@ -155,9 +155,9 @@ Fix a countable dense sequence in $`U`$. There must be a finite initial list, po
 
 The following sources are used within their scope for all global 4D cube maximizers.
 
-* Note C1, for common graph neighborhoods, compactness and uniform two-sided estimates.
-* Note W1, for free analytic regularity and positive curvature, using its C11 clarification concerning distinct planes with possibly coincident faces. The analytic regularity invoked for the linearization uses the same [Morrey §6.7 Theorem 6.7.6](https://www.math.sci.hokudai.ac.jp/~jimbo/morrey.pdf#page=141), scan.
-* Note T1, especially (T6), (T8) and §§5–6, with the adaptation from the OpenAI affine Bernstein preprint §§4.1–4.3 credited there.
-* Note D1, §§2–7 including the annular estimates, frozen polynomial, extraction, midpoint equation, coupled energy, and harmonic restriction. Its [Trudinger–Wang, The affine Plateau problem, Theorem 4.2](https://arxiv.org/pdf/math/0405541#page=17) input, is used with the same common modulus on buffered balls.
+* Note [C1](C1-Contacts.md), for common graph neighborhoods, compactness and uniform two-sided estimates.
+* Note [W1](W1-Separation.md), for free analytic regularity and positive curvature, using its C11 clarification concerning distinct planes with possibly coincident faces. The analytic regularity invoked for the linearization uses the same [Morrey §6.7 Theorem 6.7.6](https://www.math.sci.hokudai.ac.jp/~jimbo/morrey.pdf#page=141), scan.
+* Note [T1](T1-Tangent.md), especially (T6), (T8) and §§5–6, with the adaptation from the OpenAI affine Bernstein preprint §§4.1–4.3 credited there.
+* Note [D1](D1-Difference.md), §§2–7 including the annular estimates, frozen polynomial, extraction, midpoint equation, coupled energy, and harmonic restriction. Its [Trudinger–Wang, The affine Plateau problem, Theorem 4.2](https://arxiv.org/pdf/math/0405541#page=17) input, is used with the same common modulus on buffered balls.
 
 Checks include monotonicity of the flux at fixed physical height, bounds for the secants even when $`D\to0`$, and conversion of a cylinder rate to a support power using $`s=r^{a-1}`$. Removing the compactification by normalized differences from the finite-cover argument would leave a gap for nearby pairs. Allowing an arbitrary normal in place of a finite list also lacks the harmonic restriction argument.

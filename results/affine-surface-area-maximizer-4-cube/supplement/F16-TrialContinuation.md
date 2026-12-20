@@ -2,9 +2,9 @@
 
 ## 1. Scope and criterion
 
-Take exactly $`K=[-1,1]^4`$, generalized affine area and zero volume term. Allow all nonempty compact convex subsets in the maximization, with zero area on thin sets. We address two unknowns in Note F15 (6), the strong inverse norm and the nonlinear Lipschitz bound in that test. Here is a different criterion which uses neither number. It tests a trial by a weak energy bound, a comparison on the ends and a scalar iteration on ordinary balls. All constants in the iteration and the conversion from the weak estimate at the ends are given below. The sufficient inequalities still have to be verified for an actual trial, including the comparison with rival data. This paper does not assert uniqueness unconditionally.
+Take exactly $`K=[-1,1]^4`$, generalized affine area and zero volume term. Allow all nonempty compact convex subsets in the maximization, with zero area on thin sets. We address two unknowns in Note [F15](F15-TrialInverse.md) (6), the strong inverse norm and the nonlinear Lipschitz bound in that test. Here is a different criterion which uses neither number. It tests a trial by a weak energy bound, a comparison on the ends and a scalar iteration on ordinary balls. All constants in the iteration and the conversion from the weak estimate at the ends are given below. The sufficient inequalities still have to be verified for an actual trial, including the comparison with rival data. This paper does not assert uniqueness unconditionally.
 
-Use a trial $`q`$ as in Note F15 §1. It is an invariant degree-one gauge, invariant meaning under all signed permutations. Its physical charts use $`q_c(X)=q(n+X)`$, $`n\in E=\{\pm e_i\}`$, $`X\perp n`$. It is smooth with positive gauge Hessian off the eight poles and
+Use a trial $`q`$ as in Note [F15](F15-TrialInverse.md) §1. It is an invariant degree-one gauge, invariant meaning under all signed permutations. Its physical charts use $`q_c(X)=q(n+X)`$, $`n\in E=\{\pm e_i\}`$, $`X\perp n`$. It is smooth with positive gauge Hessian off the eight poles and
 $$
  q_c=1+C R^A+O_*(R^{A+1}),\qquad R=|X|,\quad A=9/2,\quad C>0 .
 $$
@@ -19,9 +19,9 @@ $$
  \mathscr R(q)=\beta\operatorname{div}\operatorname{div}S(q,H)-3b(q,H),
  \qquad r_q=-\mathscr R(q)/b(q,H).                                       \tag{1}
 $$
-The free density acts on chart variations with $`dX`$. These conventions agree with F15 (13). Integrate globally by covering the sphere once, for instance on the eight sectors $`\max_i |X_i|\le1`$ in the respective charts, ignoring overlap of measure zero. All ball tests below use full free charts across sector boundaries.
+The free density acts on chart variations with $`dX`$. These conventions agree with [F15](F15-TrialInverse.md) (13). Integrate globally by covering the sphere once, for instance on the eight sectors $`\max_i |X_i|\le1`$ in the respective charts, ignoring overlap of measure zero. All ball tests below use full free charts across sector boundaries.
 
-Use the invariant energy space $`\mathcal E`$ of F15 §3. Measure variations $`u`$ by
+Use the invariant energy space $`\mathcal E`$ of [F15](F15-TrialInverse.md) §3. Measure variations $`u`$ by
 $$
       D_q u=H^{-1/2}D^2u H^{-1/2},\qquad
       N(u)^2=\int |D_q u|^2d\mu,\qquad \|u\|_*=\sup |D_q u| .              \tag{2}
@@ -30,7 +30,7 @@ Matrix norms without subscripts are Frobenius. The norms in (2) are independent 
 $$
   p=q+u,\quad u\in\mathcal X_8,\quad \|u\|_*\le d,\qquad 0<d<1,            \tag{3}
 $$
-where $`\mathcal X_8`$ is F15 (5) with $`H^8`$ in place of $`H^4`$, always invariant. In particular $`u=\lambda R^A+R^5 V`$ with $`V\in H^8(dt\,d\theta)`$ on each end, $`\theta=X/R,\ t=\log(R_0/R)`$, using any fixed $`0<R_0<1`$. The coefficient $`\lambda`$ is common to all ends. On every chart, integrating from the pole gives
+where $`\mathcal X_8`$ is [F15](F15-TrialInverse.md) (5) with $`H^8`$ in place of $`H^4`$, always invariant. In particular $`u=\lambda R^A+R^5 V`$ with $`V\in H^8(dt\,d\theta)`$ on each end, $`\theta=X/R,\ t=\log(R_0/R)`$, using any fixed $`0<R_0<1`$. The coefficient $`\lambda`$ is common to all ends. On every chart, integrating from the pole gives
 $$
  |\lambda|\le d C,\quad |u(X)|\le d(q(X)-1),\qquad
  |Du(X)|\le d\int_0^1\|H(sX)\|_{\rm op}|X|\,ds .                          \tag{4}
@@ -46,9 +46,9 @@ $$
 $$
 Section 2 gives ways to test these inequalities using the trial alone.
 2. Require the end bound of §3 with a finite $`L`$ and the local bounds of §5 with strict conclusion (18). All tests of coefficients can use the enclosures in (3)–(4).
-3. Require Note F14 (2) with a positive margin for the data of (3) as in F15 §5. It suffices to do so on all possible jets of stationary members in the enclosure, including the correct leading coefficient. Use paired rival weights or the full constraints in F14 (2), and the full rival matrix interval. F14 F2 is available for caps of the stationary class.
+3. Require Note [F14](F14-PressureError.md) (2) with a positive margin for the data of (3) as in [F15](F15-TrialInverse.md) §5. It suffices to do so on all possible jets of stationary members in the enclosure, including the correct leading coefficient. Use paired rival weights or the full constraints in [F14](F14-PressureError.md) (2), and the full rival matrix interval. [F14](F14-PressureError.md) F2 is available for caps of the stationary class.
 
-Then the original cube has exactly one maximizer. In fact (1)–(5) and the end and local tests alone give a stationary gauge in (3). The last comparison forces every global maximizer to equal this body. The stationary body so obtained then has zero positive index and nullity by F15 F1. No uniqueness of all stationary bodies is required.
+Then the original cube has exactly one maximizer. In fact (1)–(5) and the end and local tests alone give a stationary gauge in (3). The last comparison forces every global maximizer to equal this body. The stationary body so obtained then has zero positive index and nullity by [F15](F15-TrialInverse.md) F1. No uniqueness of all stationary bodies is required.
 
 ## 2. Weak bounds and the leading coefficient
 
@@ -58,11 +58,11 @@ $$
 $$
 on $`v=Du,\ h=A/2-1`$, then take $`v=u,\ h=A/2`$. Integration by parts gives this for tests zero near zero, since the outer endpoint term has favorable sign. Density and the usual polar change of derivatives give the assertion. This argument also bounds $`\int (u/q)^2d\mu`$ by a trial constant times $`N^2`$.
 
-For (5), F15 F1 with (11)–(12) there gives a lower bound at $`q`$ when the local condition there and $`\xi>0`$ hold. One can use the following more direct calculation. At the trial let $`h=-\psi/q`$, regarded as a function of simplex weights as in F15 (8). With $`\mathcal W`$ from F15 (2), use any bound
+For (5), [F15](F15-TrialInverse.md) F1 with (11)–(12) there gives a lower bound at $`q`$ when the local condition there and $`\xi>0`$ hold. One can use the following more direct calculation. At the trial let $`h=-\psi/q`$, regarded as a function of simplex weights as in [F15](F15-TrialInverse.md) (8). With $`\mathcal W`$ from [F15](F15-TrialInverse.md) (2), use any bound
 $$
            |D_q\psi+h I|\le C_0\sqrt{\mathcal W}.
 $$
-It is a linear map norm at a point using F15 (7)–(8) and differentiation in the physical chart. It is bounded by the proof of F15 (11)–(12), since $`D_q\psi+hI`$ involves only first and second derivatives of $`h`$ after composition. Thus $`N(\psi)\le(C_0+\sqrt{3K_\rho K_V})(\int\mathcal W d\mu)^{1/2}`$ by F15 §2. To transfer a bound to (3) compare the following two quadratic forms at $`p`$ and $`q`$, with $`z=\psi/p,\ D=D_p\psi`$,
+It is a linear map norm at a point using [F15](F15-TrialInverse.md) (7)–(8) and differentiation in the physical chart. It is bounded by the proof of [F15](F15-TrialInverse.md) (11)–(12), since $`D_q\psi+hI`$ involves only first and second derivatives of $`h`$ after composition. Thus $`N(\psi)\le(C_0+\sqrt{3K_\rho K_V})(\int\mathcal W d\mu)^{1/2}`$ by [F15](F15-TrialInverse.md) §2. To transfer a bound to (3) compare the following two quadratic forms at $`p`$ and $`q`$, with $`z=\psi/p,\ D=D_p\psi`$,
 $$
              \int \{\beta |D|^2-\beta^2(\operatorname{tr}D)^2+
                       6\beta z\operatorname{tr}D-12z^2\}\,d\mu_p .         \tag{6}
@@ -71,7 +71,7 @@ This is $`-J''(p)[\psi,\psi]`$ by twice differentiating the area. Its difference
 $$
  P(R,\theta)=\int_R^{b_*} t^2(t-R)\mathscr R(q)(t\theta)\,dt .
 $$
-One may take $`e^2`$ to be the sum over sectors of $`\int P^2(\theta^t H\theta)^2/(R^2 q^{-3}F(H))\,dR\,d\theta`$, by Cauchy–Schwarz. Indeed the test has zero value and first derivatives at the pole. Formula (1) and the leading model give $`R^3\mathscr R(q)=O_*(R)`$, as in F15 §4.
+One may take $`e^2`$ to be the sum over sectors of $`\int P^2(\theta^t H\theta)^2/(R^2 q^{-3}F(H))\,dR\,d\theta`$, by Cauchy–Schwarz. Indeed the test has zero value and first derivatives at the pole. Formula (1) and the leading model give $`R^3\mathscr R(q)=O_*(R)`$, as in [F15](F15-TrialInverse.md) §4.
 
 Consider the free equation
 $$
@@ -89,7 +89,7 @@ Put $`c=1/(A-1)=2/7`$ and
 $$
  M(C)=4\pi\beta(2-c)(AC)^{-2/5}(A-1)^{1/5}.
 $$
-Here $`J'(q)`$ on arbitrary $`C^2`$ tests means the formal stress pairing as in Note C4 (2) with the opposite sign. It consists of the free density minus $`M(C)`$ at each pole. Indeed the leading stress $`S`$ has radial and tangential entries $`c,1,1`$ times $`(AC)^{-2/5}(A-1)^{1/5}/R`$. Its divergence is that constant times $`(c-2)\theta/R^2`$, with the corresponding point mass after a second divergence. The remainder is $`O_*(1)`$ with vanishing boundary terms. For $`p`$ the same argument applies with $`C+\lambda`$, since the stress remainder is $`O(R^{-1/2})`$ with one cylinder derivative by (3). Consequently scaling and (7) give
+Here $`J'(q)`$ on arbitrary $`C^2`$ tests means the formal stress pairing as in Note [C4](C4-GaugeEquation.md) (2) with the opposite sign. It consists of the free density minus $`M(C)`$ at each pole. Indeed the leading stress $`S`$ has radial and tangential entries $`c,1,1`$ times $`(AC)^{-2/5}(A-1)^{1/5}/R`$. Its divergence is that constant times $`(c-2)\theta/R^2`$, with the corresponding point mass after a second divergence. The remainder is $`O_*(1)`$ with vanishing boundary terms. For $`p`$ the same argument applies with $`C+\lambda`$, since the stress remainder is $`O(R^{-1/2})`$ with one cylinder derivative by (3). Consequently scaling and (7) give
 $$
  \begin{split}
    8M(C)&=kJ(q)+\int \mathscr R(q)q,\\
@@ -167,7 +167,7 @@ $$
  h_j=c^2(v+j^2)(v+(j-1)^2)+2c(v+(j-1)^2)P+
                    P(P-1)-2jP+2(v+j^2).
 $$
-Indeed use Note D1 (8) at exponent $`j-i\omega`$ with the two factors $`D_0`$. Images of orthogonal harmonics are orthogonal by the same integration by parts. By D1 (9) the squared modulus of the scalar symbol on the left is
+Indeed use Note [D1](D1-Difference.md) (8) at exponent $`j-i\omega`$ with the two factors $`D_0`$. Images of orthogonal harmonics are orthogonal by the same integration by parts. By D1 (9) the squared modulus of the scalar symbol on the left is
 $$
    D=\alpha^2 c^4\prod_{i=l,l+3}
       \{(m_i+v-b_0^2)^2+4v b_0^2\},\qquad
@@ -268,7 +268,7 @@ for a fixed $`\epsilon_0>0`$. In addition (17) gives decay $`E_j\le C r_j^\gamma
 
 ## 6. Existence by continuation
 
-Take $`\mathcal Y_4`$ to be the free density space of F15 F2 with $`H^4`$ in place of $`L^2`$. Thus a density in the pairing with $`\phi\,dt\,d\theta`$ has the form $`R^{1/2} B_1,\ B_1\in H^4`$ on the ends. For (3), the free mapping $`u\mapsto\mathscr R(q+u)`$ is analytic from an open neighborhood in $`\mathcal X_8`$ to $`\mathcal Y_4`$. This follows by the argument of F15 §4 and Note A1 §6. On the ends, $`R^{2-A}D^2(q+u)`$ consists of the homogeneous leading matrix of coefficient $`C+\lambda`$ plus $`R^{1/2}H^6`$, using (3). The dimensionless stress has the same decomposition by the Sobolev multiplication algebra and the matrix power series on sufficiently far tails. Its leading stress has zero free double divergence. Applying the two derivatives in scaled coordinates leaves the stated density weight. The scalar term has overall factor $`R^A`$. On compact regions use the matrix power series locally near each uniformly positive Hessian in the $`H^6`$ algebra. Thus (7) is an analytic equation, with no mass in the range space.
+Take $`\mathcal Y_4`$ to be the free density space of [F15](F15-TrialInverse.md) F2 with $`H^4`$ in place of $`L^2`$. Thus a density in the pairing with $`\phi\,dt\,d\theta`$ has the form $`R^{1/2} B_1,\ B_1\in H^4`$ on the ends. For (3), the free mapping $`u\mapsto\mathscr R(q+u)`$ is analytic from an open neighborhood in $`\mathcal X_8`$ to $`\mathcal Y_4`$. This follows by the argument of [F15](F15-TrialInverse.md) §4 and Note [A1](A1-Analytic.md) §6. On the ends, $`R^{2-A}D^2(q+u)`$ consists of the homogeneous leading matrix of coefficient $`C+\lambda`$ plus $`R^{1/2}H^6`$, using (3). The dimensionless stress has the same decomposition by the Sobolev multiplication algebra and the matrix power series on sufficiently far tails. Its leading stress has zero free double divergence. Applying the two derivatives in scaled coordinates leaves the stated density weight. The scalar term has overall factor $`R^A`$. On compact regions use the matrix power series locally near each uniformly positive Hessian in the $`H^6`$ algebra. Thus (7) is an analytic equation, with no mass in the range space.
 
 We give the compactness details needed for continuing it. The conclusion of (17) controls mean square oscillations of $`D^2 u`$ on every compact free region, and of $`r^{2-A}D^2u(n+r y)`$ on fixed annuli $`1/2\le |y|\le 2`$ for small $`r`$. The root mean square oscillations are bounded by a constant times the radius to a common positive power in the respective coordinates. Indeed the balls of §5 are ellipsoids in the original coordinates with bounded eccentricity, their outer sizes comparable to $`|X_*|`$. For the claim on annuli restrict to sizes at most a fixed small fraction of $`|X_*|`$. Any sufficiently small round ball is covered by a concentric one of the tested ellipsoids with at most a fixed volume ratio. The constant linear changes from $`J_0`$ to the indicated Hessians are uniformly bounded by the trial bounds. Across sector seams in a compact free region one can change charts. The change on the Hessian is a smooth congruence with smooth scalar factor, uniformly bounded with derivatives on small overlap sets, by homogeneity. The Hessians themselves are bounded in these coordinates by (3). This proves the claimed oscillation estimates. They give a uniform Hölder bound, with exponent decreased into $`(0,1)`$ if needed. Indeed dyadic means differ by at most a geometric sequence of such bounds, and means at two centers can be compared on a ball of a fixed multiple of their separation.
 
@@ -283,21 +283,21 @@ This follows from the divergence-free cofactor of a Hessian. The trial term is $
 
 The bound (13) gives uniform $`H^2`$ bounds for $`e^{t/2}W`$ in §3 on $`t\ge1`$. Indeed the annular Hessian bound is exactly the weighted $`L^2`$ estimate on $`\mathcal H_A W`$. The lower derivatives can be bounded by radial Hardy as in §2 applied to $`u-\lambda R^A`$, now with weight $`h=5`$ for its value and $`h=4`$ for its first derivatives. This is legitimate by (3), which gives the corresponding integrability before the estimate. The same $`H^2`$ bounds hold on a finite initial strip by (3)–(4) and (8)–(9), with the pointwise Hessian bound in (3).
 
-In fact $`e^{t/2}W`$ is bounded in $`H^j`$ for each fixed $`j`$. On each enlarged annulus in (21) subtract the model $`P_0=(C+\lambda)|y|^A`$. Its equation, using $`Q_0=1+r^A P_0`$, has error $`O(r^A)`$ in every fixed derivative since the model with $`Q_0=1`$ has zero free double divergence. The difference has a linear fourth-order equation given by integrating the linearization on the segment. It has smooth uniformly bounded coefficients with all fixed derivatives by the preceding estimates, and is uniformly elliptic up to sign by the positive definite form in F15 §4, with both endpoint Hessians uniformly positive. The forcing is $`O(r)`$ with all fixed derivatives. Interior Sobolev estimates as in Note A1 §5 on a smaller annulus bound each $`H^j`$ norm by a constant times the enlarged $`L^2`$ norm plus $`O(r)`$. Multiply by $`r^{-1/2}`$, square and sum over dyadic annuli, using bounded overlap. This proves the assertion. It gives uniform bounds in $`\mathcal X_8`$, as well as an $`O_*(R^{1/2})`$ error in the dimensionless Hessian of $`p`$.
+In fact $`e^{t/2}W`$ is bounded in $`H^j`$ for each fixed $`j`$. On each enlarged annulus in (21) subtract the model $`P_0=(C+\lambda)|y|^A`$. Its equation, using $`Q_0=1+r^A P_0`$, has error $`O(r^A)`$ in every fixed derivative since the model with $`Q_0=1`$ has zero free double divergence. The difference has a linear fourth-order equation given by integrating the linearization on the segment. It has smooth uniformly bounded coefficients with all fixed derivatives by the preceding estimates, and is uniformly elliptic up to sign by the positive definite form in [F15](F15-TrialInverse.md) §4, with both endpoint Hessians uniformly positive. The forcing is $`O(r)`$ with all fixed derivatives. Interior Sobolev estimates as in Note [A1](A1-Analytic.md) §5 on a smaller annulus bound each $`H^j`$ norm by a constant times the enlarged $`L^2`$ norm plus $`O(r)`$. Multiply by $`r^{-1/2}`$, square and sum over dyadic annuli, using bounded overlap. This proves the assertion. It gives uniform bounds in $`\mathcal X_8`$, as well as an $`O_*(R^{1/2})`$ error in the dimensionless Hessian of $`p`$.
 
 It follows that the set of parameters $`\tau\in[0,1]`$ admitting a solution in (3) is closed. Take a weakly convergent subsequence in $`\mathcal X_8`$ and use compact convergence of free derivatives on each compact free set to pass to (7), with the bound in (3).
 
-For openness the derivative at each such solution is an isomorphism $`\mathcal X_8\to\mathcal Y_4`$. For clarity, (5) gives existence and uniqueness in $`\mathcal E`$ for any right side in $`\mathcal Y_4`$ by Hilbert space representation. The free pairing on compact tests is $`J''(p)`$. The right sides act continuously by the end weights, and the quadratic forms are continuous on $`\mathcal E`$ by (6). Invariance allows general compact tests by averaging. Interior regularity gives $`H^8`$ on the core and in the unweighted energy normalization on the tails by summing interior estimates on enlarged strips, exactly as in Note A1 §5. In that normalization the weak unknown has factor $`R^{A/2}`$. The cylinder operator is a nonzero constant times the polynomial operator in F15 §4 plus coefficients $`O_*(R^{1/2})`$, since the trial and the solution have the indicated expansions. The right density carries weight $`11/4`$. Cut the unknown off at the start of the end. Use successively the full-cylinder inverses at weights $`0,1/2,1,3/2,2,5/2,11/4`$. At each step the image under the polynomial operator is in the old and new weighted $`H^4`$ spaces by the coefficient gain and compact commutators. As in F15 §4 the only crossed mode is the simple invariant root $`9/4`$, giving the arbitrary common $`R^A`$ coefficient. For the final step this term contributes $`O(R^{9/4+1/2})`$ in the energy normalization **with the needed square integrability** because the coefficient error in the dimensionless Hessian is $`R^{1/2}H^j`$ for every fixed $`j`$, as proved above. Thus the remainder has the required $`R^5 H^8`$ form. This proves surjectivity. Injectivity follows from (5) by density, and the bounded inverse theorem applies. By the implicit function theorem and (20) the parameter set is relatively open. Here $`\|\cdot\|_*`$ is continuous on $`\mathcal X_8`$ by Sobolev embedding on core and strips.
+For openness the derivative at each such solution is an isomorphism $`\mathcal X_8\to\mathcal Y_4`$. For clarity, (5) gives existence and uniqueness in $`\mathcal E`$ for any right side in $`\mathcal Y_4`$ by Hilbert space representation. The free pairing on compact tests is $`J''(p)`$. The right sides act continuously by the end weights, and the quadratic forms are continuous on $`\mathcal E`$ by (6). Invariance allows general compact tests by averaging. Interior regularity gives $`H^8`$ on the core and in the unweighted energy normalization on the tails by summing interior estimates on enlarged strips, exactly as in Note [A1](A1-Analytic.md) §5. In that normalization the weak unknown has factor $`R^{A/2}`$. The cylinder operator is a nonzero constant times the polynomial operator in [F15](F15-TrialInverse.md) §4 plus coefficients $`O_*(R^{1/2})`$, since the trial and the solution have the indicated expansions. The right density carries weight $`11/4`$. Cut the unknown off at the start of the end. Use successively the full-cylinder inverses at weights $`0,1/2,1,3/2,2,5/2,11/4`$. At each step the image under the polynomial operator is in the old and new weighted $`H^4`$ spaces by the coefficient gain and compact commutators. As in [F15](F15-TrialInverse.md) §4 the only crossed mode is the simple invariant root $`9/4`$, giving the arbitrary common $`R^A`$ coefficient. For the final step this term contributes $`O(R^{9/4+1/2})`$ in the energy normalization **with the needed square integrability** because the coefficient error in the dimensionless Hessian is $`R^{1/2}H^j`$ for every fixed $`j`$, as proved above. Thus the remainder has the required $`R^5 H^8`$ form. This proves surjectivity. Injectivity follows from (5) by density, and the bounded inverse theorem applies. By the implicit function theorem and (20) the parameter set is relatively open. Here $`\|\cdot\|_*`$ is continuous on $`\mathcal X_8`$ by Sobolev embedding on core and strips.
 
-The set contains zero, hence contains one. For the solution at one the pressure distribution $`-J'(p)`$ is supported on the eight poles with equal positive masses by §2 and (9) applied to $`p`$ itself. The free stress is integrable since it is of order $`1/R`$ near each pole. The stationarity argument of F15 §5 therefore applies, using Note C4 C2 with its scalar normalization. The last part of the criterion follows from F14 F3 and F15 F1. This proves the asserted implication for arbitrary global maximizing pairs.
+The set contains zero, hence contains one. For the solution at one the pressure distribution $`-J'(p)`$ is supported on the eight poles with equal positive masses by §2 and (9) applied to $`p`$ itself. The free stress is integrable since it is of order $`1/R`$ near each pole. The stationarity argument of [F15](F15-TrialInverse.md) §5 therefore applies, using Note [C4](C4-GaugeEquation.md) C2 with its scalar normalization. The last part of the criterion follows from [F14](F14-PressureError.md) F3 and [F15](F15-TrialInverse.md) F1. This proves the asserted implication for arbitrary global maximizing pairs.
 
 ## 7. Inputs and remaining obligations
 
-* Note F15, §§1–5. Trial gauges, energy test, analytic free mapping, linear inversion and transfer at a root. The small-error criterion (6) there is **not** assumed here.
-* Note F14, F1–3 and §§2–6. Full comparison with target weights, end scope and error estimate.
-* Note D1, (4), (6)–(9). Frozen radial stress and cylinder polynomial.
-* Note A1, §§2,5–6. Area charts and weighted spaces, regularity and inversion on the ends.
-* Note C4, C2 (2), (4) and §5. Pressure converse at the exact root.
+* Note [F15](F15-TrialInverse.md), §§1–5. Trial gauges, energy test, analytic free mapping, linear inversion and transfer at a root. The small-error criterion (6) there is **not** assumed here.
+* Note [F14](F14-PressureError.md), F1–3 and §§2–6. Full comparison with target weights, end scope and error estimate.
+* Note [D1](D1-Difference.md), (4), (6)–(9). Frozen radial stress and cylinder polynomial.
+* Note [A1](A1-Analytic.md), §§2,5–6. Area charts and weighted spaces, regularity and inversion on the ends.
+* Note [C4](C4-GaugeEquation.md), C2 (2), (4) and §5. Pressure converse at the exact root.
 * Robert Haslhofer, [PDE II — Schauder estimates](https://www.math.toronto.edu/roberth/pde2/schauder_estimates.pdf), Theorem 0.1, p. 1, retrieved PDF. Classical interior estimates on uniformly elliptic balls with uniformly Hölder coefficients in (21).
 
 The inequalities (5), (13), (16)–(18) and the neighborhood comparison still require certified bounds on one trial. Sampling a finite set of centers, target weights or directions without covering the remaining data does not suffice. The procedure only needs qualitative constants in the final compactness and openness arguments. It supplies no pair of distinct maximizers and no verified trial meeting all the tests.

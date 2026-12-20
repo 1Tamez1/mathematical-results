@@ -16,7 +16,7 @@ $$
 $$
 Also the affine area of the cap surface $`0\le z\le t`$, divided by $`t`$, tends to $`7\Omega/8`$. Thus any two global maximizers agree to leading order in every one of these charts. No uniqueness, numerical value of $`\Omega`$, estimate for the remainder or global rotational symmetry is asserted.
 
-Inputs are Note C1 for $`u\asymp |x|^{9/2}`$ and symmetries, Note W1 for the smooth positively curved free part and the weak equation, and a standard whole-space Monge–Ampère theorem. References are at the end. The section calculation is motivated by [OpenAI, The affine Bernstein theorem in dimensions three through nine, §§3–4](https://github.com/openai/math/blob/main/preprints/The-affine-Bernstein-theorem-in-dimensions-three-through-nine-September-24-2026/main.pdf#page=10). We derive the needed one-base-variable identity below. The cited tube inequality requires at least two base variables, and its complete-graph theorem does not apply at a singular contact.
+Inputs are Note [C1](C1-Contacts.md) for $`u\asymp |x|^{9/2}`$ and symmetries, Note [W1](W1-Separation.md) for the smooth positively curved free part and the weak equation, and a standard whole-space Monge–Ampère theorem. References are at the end. The section calculation is motivated by [OpenAI, The affine Bernstein theorem in dimensions three through nine, §§3–4](https://github.com/openai/math/blob/main/preprints/The-affine-Bernstein-theorem-in-dimensions-three-through-nine-September-24-2026/main.pdf#page=10). We derive the needed one-base-variable identity below. The cited tube inequality requires at least two base variables, and its complete-graph theorem does not apply at a singular contact.
 
 ## 2. Level support variables
 
@@ -182,7 +182,7 @@ On each fixed compact set of slopes for large $`j`$, $`g_j`$ is the Legendre tra
 $$
              T_j=(\det B_j)^{-1/5}\operatorname{cof}B_j.
 $$
-By Note W1, for test functions compactly supported in the chart,
+By Note [W1](W1-Separation.md), for test functions compactly supported in the chart,
 $$
                  \int T_j:D^2\psi\,dp=\frac{3\Omega}{8}\psi(0).             \tag{T12}
 $$
@@ -212,7 +212,7 @@ This completes the proof.
 
 ## 8. Provenance and checks
 
-* Note C1, (1)–(2), and Note W1, statements 1 and 3. Use their scopes for the 4D cube. The C11 interpretation is that the two supporting planes are distinct and the corresponding faces may coincide.
+* Note [C1](C1-Contacts.md), (1)–(2), and Note [W1](W1-Separation.md), statements 1 and 3. Use their scopes for the 4D cube. The C11 interpretation is that the two supporting planes are distinct and the corresponding faces may coincide.
 * [OpenAI affine Bernstein preprint](https://github.com/openai/math/blob/main/preprints/The-affine-Bernstein-theorem-in-dimensions-three-through-nine-September-24-2026/main.pdf#page=10). The level coordinates, invariant measure, stationarity and weighted integration in (T3)–(T5) adapt §§4.1–4.3. We use a single base direction, weight by $`e^{(9/22)\widehat f}`$, and also integrate the log-height equation to obtain (T6). The source is important prior work for attribution.
 * [Sheng–Trudinger–Wang, Lemma 2.2](https://maths-people.anu.edu.au/~wang/publications/3-MathZ2006.pdf#page=5), and [Trudinger–Wang, Lemma 2.3](https://arxiv.org/pdf/2610.09385#page=12), motivate the smooth estimate. Its required form is proved in §6. The external entire-solution theorem is [Caffarelli–Li, p. 550](https://sites.math.rutgers.edu/~yyli/2001d.pdf#page=2). The conventional weak continuity, density and comparison facts for Alexandrov measures use ordinary Lebesgue measure of subgradient images.
-* Reproduction checks include substituting $`h=\text{constant}\cdot t^{2/9}`$ in (T6), factoring the quadratic form, splitting the two ranges $`F\le1,F\ge1`$ in (T7), and checking the flux on a compactly supported test constant near the pole. Merely knowing the two powers from Note C1 gives neither homogeneity of tangent limits nor convergence of cofactor stresses. This is a written argument with no claim of formal certification.
+* Reproduction checks include substituting $`h=\text{constant}\cdot t^{2/9}`$ in (T6), factoring the quadratic form, splitting the two ranges $`F\le1,F\ge1`$ in (T7), and checking the flux on a compactly supported test constant near the pole. Merely knowing the two powers from Note [C1](C1-Contacts.md) gives neither homogeneity of tangent limits nor convergence of cofactor stresses. This is a written argument with no claim of formal certification.

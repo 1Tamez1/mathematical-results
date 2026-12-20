@@ -122,4 +122,4 @@ by testing K at the arithmetic midpoint of the two pairs for that s. On $`I=[s_*
 
 **Reproduce and test.** Check the two one-sided slope formulas, the ellipsoid beta integral, the minus sign for negative z in (B5), the normalization at the zero of the coefficient of $`\rho`$ in (B3), and the arithmetic-pair test (B11). Applying pointwise Jensen to $`\psi`$ alone while interpolating h directly drops the varying u factor. Interpolating u without normalizing at $`s_*`$ need not preserve (B5). The argument is one-dimensional in the logarithmic support variable. It does not settle general unconditional walls in higher dimensions. All new steps are analytic. For a uniform-wall limit variational theory, application to full site sets still uses density of extreme points from [Rigidity](Rigidity.md) and a separate admissibility constraint.
 
-Inputs: Note Compactness, Note Projection, Note Rigidity, Note Uniqueness, Note Revolution.
+Inputs: Note [Compactness](Compactness.md), Note [Projection](Projection.md), Note [Rigidity](Rigidity.md), Note [Uniqueness](Uniqueness.md), Note [Revolution](Revolution.md).

@@ -8,13 +8,13 @@ $$
 $$
 using its generalized a.e. curvature, and zero on sets without interior. There is no volume term. We work with this fixed cube and the fixed axes throughout.
 
-**F1.** For the stationary body $`M`$ of Note F22 F2, one has
+**F1.** For the stationary body $`M`$ of Note [F22](F22-FixedRoot.md) F2, one has
 $$
  \Omega(N)\le\Omega(M)
     \quad\text{for every compact convex }N\subseteq K,\qquad
              \Omega(N)=\Omega(M)\ \Longrightarrow\ N=M.
 $$
-Thus any two global maximizers coincide. In particular the trial $`q`$ and the mass formula of F22 (2),(2a) enclose the global optimum, including $`0\le\Omega(M)-J(q)\le5\cdot10^{-23}`$. In this normalization,
+Thus any two global maximizers coincide. In particular the trial $`q`$ and the mass formula of [F22](F22-FixedRoot.md) (2),(2a) enclose the global optimum, including $`0\le\Omega(M)-J(q)\le5\cdot10^{-23}`$. In this normalization,
 $$
                  27.74524626463<\Omega(M)<27.74524626505 .
 $$
@@ -25,14 +25,14 @@ $$
 $$
 The power is sharp. The constant here is existential. No classification of all stationary bodies is asserted.
 
-**Evaluation of the mass enclosure.** The following computation only uses the stationary reference. At a vertex of the simplex in F20 §2 all the terms of its poles list vanish, since each $`m>0,\ p\ge3`$ in the 353 rows. For the polynomial list, one pair must have sum zero and the other sum one. The index belonging to the former must be zero. In the notation of F20,
+**Evaluation of the mass enclosure.** The following computation only uses the stationary reference. At a vertex of the simplex in [F20](F20-AxisEnd.md) §2 all the terms of its poles list vanish, since each $`m>0,\ p\ge3`$ in the 353 rows. For the polynomial list, one pair must have sum zero and the other sum one. The index belonging to the former must be zero. In the notation of F20,
 $$
  \mathcal P(1,0,0,0)=
   2^{-114}\sum_{(i,j,n,v)\ \mathrm{in\ jac}}
                 3v\left(\mathbf1_{j=0}+(-1)^n\mathbf1_{i=0}\right)
               =-5443269490638072838341812714235\cdot2^{-114}.
 $$
-Indeed $`L_i^*(0)=L_i^*(1)=1,\ J_{ij n}(0)=1`$ for $`j=0`$ and $`J_{ij n}(1)=(-1)^n`$ for $`i=0`$. With $`a_q=(9/2)C`$, F20 (6) and this vertex value give
+Indeed $`L_i^*(0)=L_i^*(1)=1,\ J_{ij n}(0)=1`$ for $`j=0`$ and $`J_{ij n}(1)=(-1)^n`$ for $`i=0`$. With $`a_q=(9/2)C`$, [F20](F20-AxisEnd.md) (6) and this vertex value give
 $$
  \begin{split}
  .36063434953565731370
@@ -43,46 +43,46 @@ $$
        <27.745246264839507 .
  \end{split}
 $$
-To reproduce, bound each positive radical by consecutive multiples of $`10^{-38}`$ by integer powering, reversing the bounds on the fourth root when multiplied by the negative vertex value. For $`\pi=16\arctan(1/5)-4\arctan(1/239)`$ use the alternating series through 40 and 41 terms. The identity follows by the tangent addition formulas with the angles in the first quadrant. Now use $`|\Omega(M)-J_0^{\rm mass}|<2.03\cdot10^{-10}`$ from F22 (2a).
+To reproduce, bound each positive radical by consecutive multiples of $`10^{-38}`$ by integer powering, reversing the bounds on the fourth root when multiplied by the negative vertex value. For $`\pi=16\arctan(1/5)-4\arctan(1/239)`$ use the alternating series through 40 and 41 terms. The identity follows by the tangent addition formulas with the angles in the first quadrant. Now use $`|\Omega(M)-J_0^{\rm mass}|<2.03\cdot10^{-10}`$ from [F22](F22-FixedRoot.md) (2a).
 
 **Proof outline.** We compare an arbitrary global maximizer with one stationary body whose gauge is sharply enclosed. Pair the two bodies by a common dual variable. The area difference can be written as an integral, and the pressure equation removes the error term for this reference. A strict defect near equal weights forces any other maximizing body to violate a pointwise inequality somewhere away from equal weights. We exclude that violation by exact inequalities and a finite covering check.
 
 The variables left in the inequality are three reference coordinates, three transverse weight ratios, and a symmetric matrix between zero and the identity. Part A bounds the minimization over the matrix and controls cancellation at nearby weights. Part B uses the determinant on a two-dimensional subspace when the transverse ratios have very different sizes. Part C encloses the data of the stationary reference by those of the explicit trial. Part D verifies whole boxes in the six scalar variables by the preceding estimates. The checks test a continuum of targets for each reference box.
 
-**Why the local reference suffices.** F22 F2 supplies a genuine stationary body $`M`$ in its prescribed gauge neighborhood. F25 F2 applies to every global maximizer $`N`$. Such maximizers exist by the upper semicontinuity and compactness input of Note S1 §7. The symmetry, contacts and smoothness used in the paired weight analysis are conclusions about those maximizers, with their transfer included in F14 §§1,6 and F25 §6. The bodies to which the final area bound applies need no symmetry, smoothness, contacts, or normalization.
+**Why the local reference suffices.** [F22](F22-FixedRoot.md) F2 supplies a genuine stationary body $`M`$ in its prescribed gauge neighborhood. [F25](F25-EqualWeights.md) F2 applies to every global maximizer $`N`$. Such maximizers exist by the upper semicontinuity and compactness input of Note [S1](S1-Stability.md) §7. The symmetry, contacts and smoothness used in the paired weight analysis are conclusions about those maximizers, with their transfer included in [F14](F14-PressureError.md) §§1,6 and [F25](F25-EqualWeights.md) §6. The bodies to which the final area bound applies need no symmetry, smoothness, contacts, or normalization.
 
-Specifically, if $`N\ne M`$, there must be a positive-measure set in the strictly ordered dual chambers where the algebraic gap of F14 (5) is **negative**. Indeed the interior pressure error of $`M`$ is zero. Nonnegativity throughout would force vanishing almost everywhere in the exact comparison F14 (8). The strict estimate F25 (1) near equal weights and continuity from the chamber center then force agreement of the two weight maps, which identifies the bodies by F23 §5. This is precisely why a non-strict sign on the remaining region will suffice.
+Specifically, if $`N\ne M`$, there must be a positive-measure set in the strictly ordered dual chambers where the algebraic gap of [F14](F14-PressureError.md) (5) is **negative**. Indeed the interior pressure error of $`M`$ is zero. Nonnegativity throughout would force vanishing almost everywhere in the exact comparison [F14](F14-PressureError.md) (8). The strict estimate [F25](F25-EqualWeights.md) (1) near equal weights and continuity from the chamber center then force agreement of the two weight maps, which identifies the bodies by [F23](F23-CompactTest.md) §5. This is precisely why a non-strict sign on the remaining region will suffice.
 
 Omit the largest label and name it 0. Number the transverse labels in increasing order $`1,2,3`$. Use $`w,\bar w`$ for the reference and target probabilities, $`r_i=\bar w_i/w_i`$, and $`\xi`$ for the normalized exponentials denoted by $`z`$ in F14. For $`0<\xi_i<\xi_j`$ the required constraints are
 $$
        (\xi_i/\xi_j)^{7/2}\ \le\ \bar w_i/\bar w_j\
                           \le\ (\xi_i/\xi_j)^{7/12}.
 $$
-The scalar $`d_0=(1-\bar w_0)/(1-w_0)`$ is positive. F24 F2 and F25 F2 restrict the putative negative set to
+The scalar $`d_0=(1-\bar w_0)/(1-w_0)`$ is positive. [F24](F24-ExtremeRatios.md) F2 and [F25](F25-EqualWeights.md) F2 restrict the putative negative set to
 $$
    \max_{i>0}|r_i-1|>1/64,\qquad \max_i r_i<1024,\qquad d_0>2^{-17}.
 $$
-F26 F2 further removes $`s\le2^{-10}`$ in the **physical** coordinate of F22. The remaining sector is exactly covered by the relevant portions of F21 panels 7 through 15. To avoid a clash of variables, $`s`$ in the comparison below is a free scale, and physical $`s`$ is always identified separately.
+[F26](F26-Harmonic.md) F2 further removes $`s\le2^{-10}`$ in the **physical** coordinate of F22. The remaining sector is exactly covered by the relevant portions of F21 panels 7 through 15. To avoid a clash of variables, $`s`$ in the comparison below is a free scale, and physical $`s`$ is always identified separately.
 
-The computation checks the remaining sign for the true $`M`$, allowing every independent symmetric target $`0\preceq Y\preceq I`$ in F14 (4). It uses the uniform trial-to-root bounds. It thereby rules out the negative set and proves F1, since some global maximizer exists. The comparison does not require the global maximizer to lie in the local gauge neighborhood.
+The computation checks the remaining sign for the true $`M`$, allowing every independent symmetric target $`0\preceq Y\preceq I`$ in [F14](F14-PressureError.md) (4). It uses the uniform trial-to-root bounds. It thereby rules out the negative set and proves F1, since some global maximizer exists. The comparison does not require the global maximizer to lie in the local gauge neighborhood.
 
-To obtain F2, F22 F2 gives index and nullity zero in the full fixed-wall space. Note J2 J2 (2) therefore applies with no moments, $`z=0`$ and $`P=p_M`$. In dimension four $`\Phi(t)=t^2`$, and near $`M`$ the sup distance of gauges controls Hausdorff distance by the uniform inner and outer ball bounds. This gives F2 locally. The complement of a fixed open Hausdorff neighborhood in the nonempty compact convex subsets of the cube is compact. Its area supremum is strictly less than $`\Omega(M)`$ by F1 and upper semicontinuity, and the Hausdorff diameter is bounded. This proves the global bound. For sharpness take a nonzero smooth perturbation of the gauge supported on a compact free patch, extended with degree one. Both signs of sufficiently small multiples remain convex by positivity of the free Hessian and are feasible by the positive margin to the cube obstacles there. Hausdorff displacement is comparable to the parameter in absolute value, and area has a smooth expansion with vanishing linear term by stationarity. This precludes every smaller power.
+To obtain F2, [F22](F22-FixedRoot.md) F2 gives index and nullity zero in the full fixed-wall space. Note [J2](J2-Critical.md) J2 (2) therefore applies with no moments, $`z=0`$ and $`P=p_M`$. In dimension four $`\Phi(t)=t^2`$, and near $`M`$ the sup distance of gauges controls Hausdorff distance by the uniform inner and outer ball bounds. This gives F2 locally. The complement of a fixed open Hausdorff neighborhood in the nonempty compact convex subsets of the cube is compact. Its area supremum is strictly less than $`\Omega(M)`$ by F1 and upper semicontinuity, and the Hausdorff diameter is bounded. This proves the global bound. For sharpness take a nonzero smooth perturbation of the gauge supported on a compact free patch, extended with degree one. Both signs of sufficiently small multiples remain convex by positivity of the free Hessian and are feasible by the positive margin to the cube obstacles there. Hausdorff displacement is comparable to the parameter in absolute value, and area has a smooth expansion with vanishing linear term by stationarity. This precludes every smaller power.
 
 ## A. Matrix comparison tests
 
 ### A1. Target and notation
 
-Keep the original four-cube, zero volume coefficient and the F22 stationary body $`M`$. Use F25 §§1–3 and all its notation, so $`u_j=r_j-1`$ for the transverse labels and $`s`$ is a free scale. It remains sufficient to test $`\mathcal G\ge0`$ whenever the strictly ordered reference and positive target weights obey F14 (2) and
+Keep the original four-cube, zero volume coefficient and the F22 stationary body $`M`$. Use [F25](F25-EqualWeights.md) §§1–3 and all its notation, so $`u_j=r_j-1`$ for the transverse labels and $`s`$ is a free scale. It remains sufficient to test $`\mathcal G\ge0`$ whenever the strictly ordered reference and positive target weights obey [F14](F14-PressureError.md) (2) and
 $$
             \|u\|_\infty>1/64,\quad r_i<1024,\quad d_0>2^{-17}.
 $$
-Here are the formulas used in this test, so the role of the two matrix coefficients is explicit. Write $`P=1-w_0,\ h=\sqrt{w'}`$, with $`w'`$ the transverse triple, $`g=h/\sqrt P,\ J=I-hh^t,\ v_0=-h,\ v_i=J^{1/2}e^{(i)}`$ for $`i>0`$. Put $`D_i=v_i v_i^t/(1-w_i),\ F_i=w_iD_i,\ d_i=(1-\bar w_i)/(1-w_i)`$. Use $`\delta=.08,\ k=2.4,\ \rho=152/875,\ \sigma=2/21,\ K(d)=\rho(d+9.5-10.5d^\sigma)`$, and let $`c_i=A_i/\widehat\Phi`$ be the scalar correction in F14 (5). In F25 §3 and below its column vectors $`A_i`$ are distinguished by a transpose, a component index or the linear expression $`r_i=1+A_i^t u`$. Use
+Here are the formulas used in this test, so the role of the two matrix coefficients is explicit. Write $`P=1-w_0,\ h=\sqrt{w'}`$, with $`w'`$ the transverse triple, $`g=h/\sqrt P,\ J=I-hh^t,\ v_0=-h,\ v_i=J^{1/2}e^{(i)}`$ for $`i>0`$. Put $`D_i=v_i v_i^t/(1-w_i),\ F_i=w_iD_i,\ d_i=(1-\bar w_i)/(1-w_i)`$. Use $`\delta=.08,\ k=2.4,\ \rho=152/875,\ \sigma=2/21,\ K(d)=\rho(d+9.5-10.5d^\sigma)`$, and let $`c_i=A_i/\widehat\Phi`$ be the scalar correction in [F14](F14-PressureError.md) (5). In [F25](F25-EqualWeights.md) §3 and below its column vectors $`A_i`$ are distinguished by a transpose, a component index or the linear expression $`r_i=1+A_i^t u`$. Use
 $$
  b_i^*=((2.32+3/19)\xi_i-2.08)/.7,\quad
  f(x)=x^{.2}(1-x)^{.8},\quad
  \mathfrak f(Y)=(\det Y)^{.2}(\det(I-Y))^{.8}.
 $$
-The two symmetric reference matrices are $`\Pi`$ of F14 (4) and $`S=.2\Pi^{-1}-.8(I-\Pi)^{-1}`$ of F24 (2). The vector $`z`$ and matrix $`N`$ in the following formulas are local notation, independent of the earlier name of the competing body. Write
+The two symmetric reference matrices are $`\Pi`$ of [F14](F14-PressureError.md) (4) and $`S=.2\Pi^{-1}-.8(I-\Pi)^{-1}`$ of [F24](F24-ExtremeRatios.md) (2). The vector $`z`$ and matrix $`N`$ in the following formulas are local notation, independent of the earlier name of the competing body. Write
 $$
  \begin{split}
  z&=\sum_i\sqrt{w_i}r_i v_i,\qquad
@@ -96,14 +96,14 @@ $$
  \mathcal G=L+D:Y-(\textstyle\prod r_i)^\delta\mathfrak f(Y)/\mathfrak f(\Pi).
  \end{split}
 $$
-Here $`B_*`$ is the factor of F14 (4), $`T_-`$ is the nonpositive part and the colon means the trace inner product. The symmetrized matrix has the same trace as $`D`$. The choice of factor merely conjugates $`D`$, so any square factor of $`N`$ gives the same independent-matrix test.
+Here $`B_*`$ is the factor of [F14](F14-PressureError.md) (4), $`T_-`$ is the nonpositive part and the colon means the trace inner product. The symmetrized matrix has the same trace as $`D`$. The choice of factor merely conjugates $`D`$, so any square factor of $`N`$ gives the same independent-matrix test.
 
-The actual comparison has the matrix $`D`$ of F25 (2) as its affine coefficient. By F23 §4, one sufficient alternative is to test all independent $`0\le Y\le I`$ in
+The actual comparison has the matrix $`D`$ of [F25](F25-EqualWeights.md) (2) as its affine coefficient. By [F23](F23-CompactTest.md) §4, one sufficient alternative is to test all independent $`0\le Y\le I`$ in
 $$
       L+T:Y\ge(\textstyle\prod r_i)^\delta
                           \mathfrak f(Y)/\mathfrak f(\Pi),                 \tag{1}
 $$
-with $`T`$ the symmetrized matrix, $`L`$ as in F25 (2). One may instead test the original coefficient $`D`$ on any part of the domain. This is done in A4, A5 and Part B. We write $`\chi(x)=x-1-\log x`$, $`o=\delta\sum_i A_i`$ as in F25 §4 and $`s_i=1-w_i`$ as in F25 §2. Here and below, references with an F number and a section or equation number denote the corresponding input manuscript. Part letters distinguish the internal references.
+with $`T`$ the symmetrized matrix, $`L`$ as in [F25](F25-EqualWeights.md) (2). One may instead test the original coefficient $`D`$ on any part of the domain. This is done in A4, A5 and Part B. We write $`\chi(x)=x-1-\log x`$, $`o=\delta\sum_i A_i`$ as in [F25](F25-EqualWeights.md) §4 and $`s_i=1-w_i`$ as in [F25](F25-EqualWeights.md) §2. Here and below, references with an F number and a section or equation number denote the corresponding input manuscript. Part letters distinguish the internal references.
 
 ### A2. A product test for the affine coefficients
 
@@ -114,7 +114,7 @@ $$
       \left(\frac{f(.2)^3}{\mathfrak f(\Pi)}\right)^{125}
                            (\textstyle\prod r_i)^{10}.                    \tag{2}
 $$
-Indeed diagonalize $`T`$ with eigenvalues $`t_j`$. As in F23 §4 use the determinant bound by products of diagonal entries to reduce to diagonal $`Y`$ with entries $`y_j`$. For $`I\subseteq\{1,2,3\}`$ put $`a_I=L+\sum_{j\in I}t_j`$. All eight numbers are positive by $`m>0`$. The affine function $`L+\sum t_j y_j`$ is exactly the sum of $`a_I\prod_{j\in I}y_j\prod_{j\notin I}(1-y_j)`$. Apply weighted arithmetic-geometric means with weights
+Indeed diagonalize $`T`$ with eigenvalues $`t_j`$. As in [F23](F23-CompactTest.md) §4 use the determinant bound by products of diagonal entries to reduce to diagonal $`Y`$ with entries $`y_j`$. For $`I\subseteq\{1,2,3\}`$ put $`a_I=L+\sum_{j\in I}t_j`$. All eight numbers are positive by $`m>0`$. The affine function $`L+\sum t_j y_j`$ is exactly the sum of $`a_I\prod_{j\in I}y_j\prod_{j\notin I}(1-y_j)`$. Apply weighted arithmetic-geometric means with weights
 $`\pi_I=.2^{|I|}.8^{3-|I|}`$.
 Their marginals are .2. This gives
 $$
@@ -126,7 +126,7 @@ To apply (2) on a box $`u=u_c+v,\ |v_j|\le h_j`$, take a common affine lower sup
 
 ### A3. Perturbing the matrix base
 
-In the spectral calculus of F23 §4 let
+In the spectral calculus of [F23](F23-CompactTest.md) §4 let
 $$
   \mathcal B(S,D)=\operatorname{tr}\{G(S+D)-G(S)-p(S)D\},\qquad
   \mathcal J(S,D)=\operatorname{tr}\{j(S+D)-j(S)-p(S)D\}.
@@ -136,7 +136,7 @@ $$
  \mathcal B(S,D)\ge e^{(5/2)e}\mathcal B(S_0,D),\qquad
  |\mathcal J(S,D)-\mathcal J(S_0,D)|\le .625 e\|D\|_F .                    \tag{3}
 $$
-To prove the first inequality put $`\phi(X)=-\log\mathfrak f(X)`$ and let $`H_X`$ denote its positive Hessian in the trace metric. For $`X=p(S)`$ we have $`-\nabla\phi(X)=S,\ -Dp(S)=H_X^{-1}`$, bounded above by $`.29I`$ by F24 §3. Along a segment $`S(\tau)`$, write $`X(\tau)=p(S(\tau))`$. Then
+To prove the first inequality put $`\phi(X)=-\log\mathfrak f(X)`$ and let $`H_X`$ denote its positive Hessian in the trace metric. For $`X=p(S)`$ we have $`-\nabla\phi(X)=S,\ -Dp(S)=H_X^{-1}`$, bounded above by $`.29I`$ by [F24](F24-ExtremeRatios.md) §3. Along a segment $`S(\tau)`$, write $`X(\tau)=p(S(\tau))`$. Then
 $$
  \|\dot X\|_{H_X}^2=\dot S:H_X^{-1}\dot S\le.29\|\dot S\|_F^2,\qquad
    |\dot H_X[U,U]|\le(2/\sqrt{.2})\|\dot X\|_{H_X} H_X[U,U].
@@ -145,9 +145,9 @@ Indeed in each log determinant use
 $`|\operatorname{tr}(A B^2)|\le\|A\|_F\|B\|_F^2`$
 for $`A,B`$ the congruent images of $`\dot X,U`$ by $`X^{-1/2}`$ or $`(I-X)^{-1/2}`$. The derivative contributes a factor two. Summing with weights .2 and .8 proves the bound. Applying it to $`U=H_X^{-1}V`$ and differentiating the inverse gives the same relative derivative estimate on $`H_X^{-1}`$. Since $`2\sqrt{.29/.2}<2.5`$, integrate on the straight segment from $`S_0+tD`$ to $`S+tD`$ at each $`0\le t\le1`$. Taylor's integral formula for $`-\mathcal B`$ with Hessian $`H_{p(S+tD)}^{-1}`$ proves the first inequality.
 
-For the second, the trace functions of $`j,G`$ have Hessians between $`-.625I`$ and zero, by $`j'',p'`$ and divided differences, or by the scalar second order inequalities and the squared overlaps argument of F25 §2. Their Hessian difference has operator norm at most .625. Differentiating $`\mathcal J`$ in its first argument gives the gradient $`j'(S+D)-j'(S)-Dp(S)D`$. Integrate the difference of the two operators, the first along $`S+tD`$ and the second fixed at $`S`$, to see the bound.
+For the second, the trace functions of $`j,G`$ have Hessians between $`-.625I`$ and zero, by $`j'',p'`$ and divided differences, or by the scalar second order inequalities and the squared overlaps argument of [F25](F25-EqualWeights.md) §2. Their Hessian difference has operator norm at most .625. Differentiating $`\mathcal J`$ in its first argument gives the gradient $`j'(S+D)-j'(S)-Dp(S)D`$. Integrate the difference of the two operators, the first along $`S+tD`$ and the second fixed at $`S`$, to see the bound.
 
-For use in F23 §4 put $`D=T/s-S,\ U=T-sS`$. Before any Taylor bound in F25 (3), the lower estimate of the scaled log ratio is
+For use in [F23](F23-CompactTest.md) §4 put $`D=T/s-S,\ U=T-sS`$. Before any Taylor bound in [F25](F25-EqualWeights.md) (3), the lower estimate of the scaled log ratio is
 $$
   \Psi+.68 d_s^*(1)+\delta\sum_i d_s^*(r_i)
            +s\mathcal B(S,D)-W^2/(2m-\max(0,W)),
@@ -163,11 +163,11 @@ $$
      &\hspace{20mm}+[-.3125\|\Delta\|_F^2/s,0]+[-1,1]\,.625 e\|U\|_F .
  \end{split}                                                             \tag{5}
 $$
-Indeed $`\mathcal B\le0`$, and (3) allows application of the scalar Taylor bounds to $`S_0+D=A+\Delta/s`$, summed by squared overlaps as in F25 §2. This retains cancellation at the common base without solving for the optimal scale.
+Indeed $`\mathcal B\le0`$, and (3) allows application of the scalar Taylor bounds to $`S_0+D=A+\Delta/s`$, summed by squared overlaps as in [F25](F25-EqualWeights.md) §2. This retains cancellation at the common base without solving for the optimal scale.
 
 In the first line one may instead charge
 $`R:\Delta(T+s(S_0-S)+2.5sI)^{-1}\Delta`$
-in the braces, when the inverse argument is positive definite, by the reciprocal tangent in F23 §4. If the scalar base $`a`$ in that tangent satisfies $`a\le-2.5`$, its right side at $`y>-2.5`$ is $`G(a)+p(a)(y-a)(a+2.5)/(y+2.5)\le G(a)\le G(y)`$, so this case works as well. In the second one may replace $`.3125\|\Delta\|^2`$ by $`\operatorname{tr}(J_A\Delta^2)`$ for
+in the braces, when the inverse argument is positive definite, by the reciprocal tangent in [F23](F23-CompactTest.md) §4. If the scalar base $`a`$ in that tangent satisfies $`a\le-2.5`$, its right side at $`y>-2.5`$ is $`G(a)+p(a)(y-a)(a+2.5)/(y+2.5)\le G(a)\le G(y)`$, so this case works as well. In the second one may replace $`.3125\|\Delta\|^2`$ by $`\operatorname{tr}(J_A\Delta^2)`$ for
 $$
        J_A=\tfrac14 R(I-R)((R-.2I)^2+.16I)^{-1}.
 $$
@@ -175,20 +175,20 @@ Use the tangent majorant for the square root in $`j(y)=(1+y-\sqrt{(y+.6)^2+.64})
 
 ### A4. A price retaining the positive transverse plane
 
-For a separate sufficient test use the **original** matrix $`D`$ in F25 (2), and F24 (6). In this section let $`P_\perp=I-gg^t`$ denote orthogonal projection. Suppose we have scalars $`u_0\ge0,\ \Gamma>0`$ such that
+For a separate sufficient test use the **original** matrix $`D`$ in [F25](F25-EqualWeights.md) (2), and [F24](F24-ExtremeRatios.md) (6). In this section let $`P_\perp=I-gg^t`$ denote orthogonal projection. Suppose we have scalars $`u_0\ge0,\ \Gamma>0`$ such that
 $$
  S+(\rho/.24)c_0 F_0+u_0gg^t\succeq \Gamma P_\perp .                     \tag{5a}
 $$
-Apply F24 §4 with $`U=0`$ in the scalar expressions F24 (7) for the $`r_i,C_i`$, taking $`hI\succeq .776S`$, $`h\ge0`$. To the resulting scalar lower bound before subtracting the determinant term add
+Apply [F24](F24-ExtremeRatios.md) §4 with $`U=0`$ in the scalar expressions [F24](F24-ExtremeRatios.md) (7) for the $`r_i,C_i`$, taking $`hI\succeq .776S`$, $`h\ge0`$. To the resulting scalar lower bound before subtracting the determinant term add
 $$
         -u_0 \bar w_0 d_0/w_0 + \Gamma P_\perp:W ,
  \qquad W=B_*YB_*^t,\quad B_*B_*^t=N .
 $$
-This is valid because $`gg^t:W\le gg^t:N=\bar w_0 d_0/w_0`$, by F25 (5) with $`F_0=w_0gg^t`$. No estimate of the symmetrized matrix $`T`$ is used.
+This is valid because $`gg^t:W\le gg^t:N=\bar w_0 d_0/w_0`$, by [F25](F25-EqualWeights.md) (5) with $`F_0=w_0gg^t`$. No estimate of the symmetrized matrix $`T`$ is used.
 
 Choose any $`0<\lambda\le\Gamma\bar w_0`$. The eigenvalues of $`\Gamma B_*^t P_\perp B_*`$, in decreasing order, dominate those of $`\lambda P_\perp\operatorname{diag}(r_j)_{j>0} P_\perp`$. Indeed the former equal those of $`\Gamma P_\perp N P_\perp`$, and on the plane the quadratic form of $`N`$ equals that of
 $`\operatorname{diag}(r_j)-P(g_jr_j)_j(g_jr_j)_j^t`$
-where $`P=1-w_0`$, by F23 §3. Apply Cauchy–Schwarz and $`P\sum g_j^2r_j=1-\bar w_0`$. Hence for some orthogonal conjugate $`Y'`$ of $`Y`$ we have
+where $`P=1-w_0`$, by [F23](F23-CompactTest.md) §3. Apply Cauchy–Schwarz and $`P\sum g_j^2r_j=1-\bar w_0`$. Hence for some orthogonal conjugate $`Y'`$ of $`Y`$ we have
 $$
  \Gamma P_\perp:W\ge \lambda\sum_{j>0} r_j y_j-.2\lambda d_0,\qquad
  y_j=(P_\perp Y'P_\perp+.2gg^t)_{jj},\qquad
@@ -196,7 +196,7 @@ $$
 $$
 For the last bound split off the radial line in an adapted orthonormal basis, and use the determinant bound by products of diagonal blocks on both $`Y'`$ and $`I-Y'`$. Replace the scalar radial factor by the maximum $`f(.2)`$, and use the same determinant bound in the original basis. Singular cases follow by continuity.
 
-After using the scalar estimates of F24 §4 and absorbing the two negative multiples of $`d_0=\sum g_i^2 r_i`$, suppose we have
+After using the scalar estimates of [F24](F24-ExtremeRatios.md) §4 and absorbing the two negative multiples of $`d_0=\sum g_i^2 r_i`$, suppose we have
 $$
         L+D:Y\ge C+\sum_{i=0}^3 a_i r_i+\lambda\sum_{j>0}r_j y_j .
 $$
@@ -206,11 +206,11 @@ $$
        M^{25}\delta^8\prod_{j>0}\max_{0\le y\le1}
                     \frac{(f(y)/f(.2))^{25}}{(b_j+\lambda y)^2}.           \tag{5b}
 $$
-Indeed use the same weighted means as F24 (9) with prices $`b_j+\lambda y_j`$ on the transverse triple. The maxima in (5b) occur at the positive solutions of
+Indeed use the same weighted means as [F24](F24-ExtremeRatios.md) (9) with prices $`b_j+\lambda y_j`$ on the transverse triple. The maxima in (5b) occur at the positive solutions of
 $$
  (.92)\lambda y^2+(b_j-.12\lambda)y-.2 b_j=0.
 $$
-This follows by logarithmic differentiation, with the factor at zero understood by continuity even for $`b_j=0`$. Price proposals require no optimality. The unprojected test F24 (9) can also use $`M`$ in place of $`1.8`$.
+This follows by logarithmic differentiation, with the factor at zero understood by continuity even for $`b_j=0`$. Price proposals require no optimality. The unprojected test [F24](F24-ExtremeRatios.md) (9) can also use $`M`$ in place of $`1.8`$.
 
 ### A5. Direct bounds without symmetrizing the target
 
@@ -222,7 +222,7 @@ $$
   \mathcal B=\operatorname{diag}(1/r_i)_{i>0}
                          +(P/\bar w_0)gg^t .
 $$
-Then the eigenvalues of $`D`$ in F25 (2) are the generalized eigenvalues of $`(\mathcal A,\mathcal B)`$. Indeed the inverse matrix of $`X-P(Xg)(Xg)^t`$, with $`X=\operatorname{diag}(r_i)_{i>0}`$, is exactly $`\mathcal B`$. Use F26 (5) and the displayed expression for $`F_i`$ in F24 §2. We now explain how a few small definiteness tests can give a lower comparison simultaneously for many $`Y`$.
+Then the eigenvalues of $`D`$ in [F25](F25-EqualWeights.md) (2) are the generalized eigenvalues of $`(\mathcal A,\mathcal B)`$. Indeed the inverse matrix of $`X-P(Xg)(Xg)^t`$, with $`X=\operatorname{diag}(r_i)_{i>0}`$, is exactly $`\mathcal B`$. Use [F26](F26-Harmonic.md) (5) and the displayed expression for $`F_i`$ in [F24](F24-ExtremeRatios.md) §2. We now explain how a few small definiteness tests can give a lower comparison simultaneously for many $`Y`$.
 
 In descending order, find three lower bounds $`\lambda_i`$ for the respective eigenvalues as follows. A lower bound $`-a\le0`$ on the last one follows from $`\mathcal A+a\mathcal B\succeq0`$. The same test on any two-coordinate subspace bounds the middle one below by $`-a`$. These follow by min-max. If the restriction of $`\mathcal A`$ to coordinates $`i,j`$ has lower bound $`m I`$ for $`m\ge0`$, use
 $$
@@ -231,7 +231,7 @@ $$
 $$
 by Cauchy–Schwarz. This bounds the two largest eigenvalues below by the ordered pair $`m(r_i,r_j)/(1+(\bar w_i+\bar w_j)/\bar w_0)`$. The corresponding single-coordinate test bounds the largest one. Only existence of each bound is required. They may come from different subspaces. To check the matrix tests, use a matrix lower bound for $`\mathcal A`$ by evaluating $`J^{-1/2}(S_t-.0068 I)J^{-1/2}`$ with the actual $`J`$, trial $`S_t`$, and adding each correction at a lower scalar coefficient on its positive matrix, using monotonicity of $`K'`$. Likewise take the lower diagonal entries and a lower coefficient of the rank-one term for $`\mathcal B`$ in the negative eigenvalue tests.
 
-For the scalar $`L`$ one may use F24 (6), bounding $`Z^t S Z`$ directly with $`Z`$ from F24 or by an upper spectral bound times $`\sum_i w_i(r_i-1)^2`$. Maximum and minimum values of $`K`$ on a closed interval follow from convexity and the minimum at one. Use the monotonicity of $`dK'(d)`$ on $`d\ge.08`$, or its expression $`\rho(d-d^\sigma)`$ elsewhere. Take $`l\le L`$, $`h\ge3\log f(.2)-\log\mathfrak f(\Pi)+\delta\sum_i\log r_i`$. Then
+For the scalar $`L`$ one may use [F24](F24-ExtremeRatios.md) (6), bounding $`Z^t S Z`$ directly with $`Z`$ from F24 or by an upper spectral bound times $`\sum_i w_i(r_i-1)^2`$. Maximum and minimum values of $`K`$ on a closed interval follow from convexity and the minimum at one. Use the monotonicity of $`dK'(d)`$ on $`d\ge.08`$, or its expression $`\rho(d-d^\sigma)`$ elsewhere. Take $`l\le L`$, $`h\ge3\log f(.2)-\log\mathfrak f(\Pi)+\delta\sum_i\log r_i`$. Then
 $$
  m=l+\sum_i\min(\lambda_i,0)>0,\qquad \log m>h
 $$
@@ -240,11 +240,11 @@ $$
   W+s\{\log s-h+\textstyle\sum_i(\log f(.2)-\log f(y_i))\}
                              > W^2/(2m-\max(0,W)).                         \tag{6}
 $$
-Indeed diagonalize the actual $`D`$, retaining $`l`$ and the three lower coefficients in the affine part. The determinant price is bounded by the diagonal inequality. Then apply the free scale estimate of F23 §4 to the smaller diagonal problem. All choices of $`s`$ and proposed spectral constants are allowed. A failed trial carries no implication.
+Indeed diagonalize the actual $`D`$, retaining $`l`$ and the three lower coefficients in the affine part. The determinant price is bounded by the diagonal inequality. Then apply the free scale estimate of [F23](F23-CompactTest.md) §4 to the smaller diagonal problem. All choices of $`s`$ and proposed spectral constants are allowed. A failed trial carries no implication.
 
 ### A6. Refinements to the local Taylor test
 
-Keep (4). In F25 §4 one can sharpen the loss $`.145\|V\|^2/s`$ as follows. Put $`H=\phi''(P_0)`$, $`S_0=\nabla\log\mathfrak f(P_0)`$, and suppose $`e\ge\|S-S_0\|_F,\ 0<s_l\le s,\ z\ge2.5\|V\|_F/s_l,\ z<3`$. For any symmetric $`K`$, (3) and its proof give
+Keep (4). In [F25](F25-EqualWeights.md) §4 one can sharpen the loss $`.145\|V\|^2/s`$ as follows. Put $`H=\phi''(P_0)`$, $`S_0=\nabla\log\mathfrak f(P_0)`$, and suppose $`e\ge\|S-S_0\|_F,\ 0<s_l\le s,\ z\ge2.5\|V\|_F/s_l,\ z<3`$. For any symmetric $`K`$, (3) and its proof give
 $$
   -s\mathcal B(S,V/s)\le
    \frac{\exp(2.5e)}{2s_l(1-z/3)}
@@ -253,7 +253,7 @@ $$
 Here $`V=T-sS`$. In fact the inverse Hessian comparison in (3) bounds the Taylor integral from the constant base by
 $`\int_0^1(1-t)e^{zt}\,dt\le\frac12(1-z/3)^{-1}`$, by the power series. Also $`V:H^{-1}[V]=2V:K-K:H[K]+(V-H[K]):H^{-1}[V-H[K]]`$. Use $`H^{-1}\preceq .29I`$. Take $`K=\sum u_i K_i`$ with freely proposed coefficient matrices so (7) gives a quadratic bound. For $`\exp(2.5e)`$ one may use $`(1-2.5e/16)^{-16}`$ for $`0\le e<.5`$.
 
-One may replace $`C_0=j'(S)-\Pi`$ in F25 (4) by $`\widetilde C=j'(S_0)-P_0`$, adding a symmetric error of radius $`1.8\|\Pi-P_0\|_F\sum |u_i|\,\|G_i-\lambda_i S\|_F`$ when the free scale is $`1+\lambda^t u`$ and $`G_i`$ are the displacement coefficients of F25 (9). Indeed $`j'((\log f)'(p))=.8p^2/((p-.2)^2+.16)`$. Its derivative is $` .32p(1-p)/((p-.2)^2+.16)^2`$. The derivative after subtracting $`p`$ has absolute value at most $`1.8`$ on this interval, using the scalar bound given next and divided differences as in F24 §3.
+One may replace $`C_0=j'(S)-\Pi`$ in [F25](F25-EqualWeights.md) (4) by $`\widetilde C=j'(S_0)-P_0`$, adding a symmetric error of radius $`1.8\|\Pi-P_0\|_F\sum |u_i|\,\|G_i-\lambda_i S\|_F`$ when the free scale is $`1+\lambda^t u`$ and $`G_i`$ are the displacement coefficients of [F25](F25-EqualWeights.md) (9). Indeed $`j'((\log f)'(p))=.8p^2/((p-.2)^2+.16)`$. Its derivative is $` .32p(1-p)/((p-.2)^2+.16)^2`$. The derivative after subtracting $`p`$ has absolute value at most $`1.8`$ on this interval, using the scalar bound given next and divided differences as in [F24](F24-ExtremeRatios.md) §3.
 For $`p\le.32`$, bound $`p(1-p)\le.32\cdot.68`$ and use the denominator at least $`.16^2`$. For $`p\ge.32`$, bound the numerator by $`.08`$ and the denominator by $`.1744^2`$ from below. Both upper bounds are less than 2.8, and the derivative before subtracting $`p`$ is nonnegative.
 
 For Taylor expansions around a center $`u_c`$ with $`u=u_c+v`$, use (6)–(9) of F25 with the following details. In the last term of (6), the sole extra term in the quadratic coefficient (8), compared with a center at zero, is
@@ -270,7 +270,7 @@ $$
                        [(r-(x_c/s_c)\lambda)^tv]^2 ,
                   \quad A=s x_c,\quad B=s_c x.
 $$
-Use F23 §4. The coefficient decreases in $`x_c,x,s`$ with $`s_c`$ fixed, by differentiating the displayed fraction. This uniformly controls the quadratic coefficient even at very small $`x`$. The formula also applies to the constant entropy input $`x=1`$.
+Use [F23](F23-CompactTest.md) §4. The coefficient decreases in $`x_c,x,s`$ with $`s_c`$ fixed, by differentiating the displayed fraction. This uniformly controls the quadratic coefficient even at very small $`x`$. The formula also applies to the constant entropy input $`x=1`$.
 
 ### A7. A lower affine minimum and a local estimate for the scale
 
@@ -294,27 +294,27 @@ $$
 $$
 The case $`L_l\le m_l`$ can always use $`m_l`$ alone.
 
-In fact let $`F(\theta)`$ be the free scale expression of F25 §6, using the symmetrized $`T`$. Then $`F(0)\ge q,\ F'(0)=W`$, and
+In fact let $`F(\theta)`$ be the free scale expression of [F25](F25-EqualWeights.md) §6, using the symmetrized $`T`$. Then $`F(0)\ge q,\ F'(0)=W`$, and
 $$
  F''(\theta)=e^\theta\big[L+T:j'(e^\theta T/s)\big]\ge e^\theta m_l .
 $$
-On $`e^\theta\le u`$ the last lower bound can use $`C(u)`$ in place of $`m_l`$. The eigenvalues of $`T`$ are at least $`m_l-L_h`$, and $`0<j'<1`$ is decreasing. Multiply its upper bound by the sum of the negative eigenvalues and discard the positive contributions. If $`W\ge0`$ the minimizing scale has $`\theta\le0`$, so use $`u=1`$. If $`W<0`$ and $`m_l\le b_-`$, at $`u=1+N/b_-`$ we have $`F'(\log u)\ge -N+C(u)(u-1)>0`$ and the minimum is again within the range of the better bound. With $`C`$ the available constant, integrate to compare with $`F(0)+W\theta+C(e^\theta-1-\theta)`$. Its minimum, since $`W<C`$, loses at most $`W^2/(2C-\max(0,W))`$, as in F23 (11). The two tests in (9) ensure this loss is less than $`q`$ on the respective signs.
+On $`e^\theta\le u`$ the last lower bound can use $`C(u)`$ in place of $`m_l`$. The eigenvalues of $`T`$ are at least $`m_l-L_h`$, and $`0<j'<1`$ is decreasing. Multiply its upper bound by the sum of the negative eigenvalues and discard the positive contributions. If $`W\ge0`$ the minimizing scale has $`\theta\le0`$, so use $`u=1`$. If $`W<0`$ and $`m_l\le b_-`$, at $`u=1+N/b_-`$ we have $`F'(\log u)\ge -N+C(u)(u-1)>0`$ and the minimum is again within the range of the better bound. With $`C`$ the available constant, integrate to compare with $`F(0)+W\theta+C(e^\theta-1-\theta)`$. Its minimum, since $`W<C`$, loses at most $`W^2/(2C-\max(0,W))`$, as in [F23](F23-CompactTest.md) (11). The two tests in (9) ensure this loss is less than $`q`$ on the respective signs.
 
 ## B. The transverse determinant test
 
 ### B1. Removing two eigenvalues by a determinant
 
-Use F24 §§2,4, F25 §§1–3, F26 §§1,3 with $`d=d_0,\ p=\bar w_0,\ P=1-w_0,\ g_i=\sqrt{w_i/P},\ X=\operatorname{diag}(r_i)_{i>0},\ e=\sqrt Xg/\sqrt d`$. Define
+Use [F24](F24-ExtremeRatios.md) §§2,4, [F25](F25-EqualWeights.md) §§1–3, [F26](F26-Harmonic.md) §§1,3 with $`d=d_0,\ p=\bar w_0,\ P=1-w_0,\ g_i=\sqrt{w_i/P},\ X=\operatorname{diag}(r_i)_{i>0},\ e=\sqrt Xg/\sqrt d`$. Define
 $$
   \widehat S=J^{-1/2}S J^{-1/2},\qquad C=(I-Pd\,ee^t)^{1/2}.
 $$
-Thus $`D`$ of F25 (2) before symmetrization is orthogonally congruent to
+Thus $`D`$ of [F25](F25-EqualWeights.md) (2) before symmetrization is orthogonally congruent to
 $$
  C\sqrt X\left(\widehat S+\operatorname{diag}
        \big[c_i w_i K'(d_i)/(.24 s_i)\big]_{i>0}
                        + (c_0/.24)K'(d)gg^t\right)\sqrt X C.
 $$
-Indeed $`v_i=J^{1/2}e^{(i)}`$ for $`i>0`$, $`v_0=-\sqrt P g`$, and the factorization of $`N`$ follows from F26 (5).
+Indeed $`v_i=J^{1/2}e^{(i)}`$ for $`i>0`$, $`v_0=-\sqrt P g`$, and the factorization of $`N`$ follows from [F26](F26-Harmonic.md) (5).
 
 Suppose for some $`a>0,H\in\mathbb R`$,
 $$
@@ -328,7 +328,7 @@ $$
 $$
 Indeed the compression to $`e^\perp`$ dominates the compression of $`aX`$ there. Its determinant is $`a^2\det X\ e^t X^{-1}e=a^2\det X/d`$, giving the first two claims by min-max. Also $`X\succeq d\,ee^t`$ by Cauchy–Schwarz, and $`Ce=\sqrt p e`$. This proves the last assertion without any condition on the sign of $`K'`$.
 
-Write $`L`$ for the scalar part in F24 (6). Suppose $`L-b\ge m>0,\ b\ge b_0\ge0`$. Define for $`0<t<\nu<1`$
+Write $`L`$ for the scalar part in [F24](F24-ExtremeRatios.md) (6). Suppose $`L-b\ge m>0,\ b\ge b_0\ge0`$. Define for $`0<t<\nu<1`$
 $$
  \Phi_\nu(t)=t-\nu\log x-(1-\nu)\log(1-x)-t\log(t/x),
                   \qquad x=(\nu-t)/(1-t),
@@ -341,7 +341,7 @@ $$
 $$
 If $`b_0=0`$, take $`h=0`$ and omit the product with the logarithm.
 
-To prove this claim use the exact log ratio with scale $`\lambda>0`$ as in F26 §3. Since $`D`$ is diagonalizable, the determinant terms can be bounded by products of diagonal entries in its eigenbasis. All scalar diagonal variables $`y`$ then have $`0<y<1`$, endpoints following trivially by positive affine part. The third eigenvalue and constant contribute at least $`m+b(1-y)`$. By (1), we can price the first two variables by
+To prove this claim use the exact log ratio with scale $`\lambda>0`$ as in [F26](F26-Harmonic.md) §3. Since $`D`$ is diagonalizable, the determinant terms can be bounded by products of diagonal entries in its eigenbasis. All scalar diagonal variables $`y`$ then have $`0<y<1`$, endpoints following trivially by positive affine part. The third eigenvalue and constant contribute at least $`m+b(1-y)`$. By (1), we can price the first two variables by
 $$
  u y-\nu\log y-(1-\nu)\log(1-y)
        \ge t\log u+\Phi_\nu(t),\qquad u>0.
@@ -354,9 +354,9 @@ Let $`x=d-1,\ X_\sigma=1+\sigma x-(1+x)^\sigma\ge0,\ \sigma=2/21,\ \rho=152/875`
 $$
                \widehat S+Hgg^t\preceq\operatorname{diag}(b_i)_{i>0}.
 $$
-The term $`-.776 Z^t S Z`$ in F24 (6) is bounded below by
+The term $`-.776 Z^t S Z`$ in [F24](F24-ExtremeRatios.md) (6) is bounded below by
 $`.776 P H x^2-.776\sum_{i>0}b_i w_i(r_i-1)^2`$.
-Consequently a lower bound for $`L-b`$ is the sum of all the transverse correction terms of F24 (6), the three terms
+Consequently a lower bound for $`L-b`$ is the sum of all the transverse correction terms of [F24](F24-ExtremeRatios.md) (6), the three terms
 $$
          (V_i-qg_i^2)r_i-.776 b_i w_i(r_i-1)^2
 $$
@@ -406,7 +406,7 @@ $$
 $$
 Use the Schur complement of the compression of $`B`$ for the first bound. For the second, both compressed eigenvalues are at least $`w`$ and have sum at least $`2t`$. Overestimation of $`m_g`$ preserves the proof.
 
-We give trial transfer details. Write $`v`$ for an upper bound on the reciprocal of $`\sqrt{w_0}`$ at both bodies and $`s`$ for a common upper bound on $`\min(P,w_0)`$ at the trial. By F24 (3),
+We give trial transfer details. Write $`v`$ for an upper bound on the reciprocal of $`\sqrt{w_0}`$ at both bodies and $`s`$ for a common upper bound on $`\min(P,w_0)`$ at the trial. By [F24](F24-ExtremeRatios.md) (3),
 $$
  \|J^{-1/2}-J_t^{-1/2}\|_{\rm op}\le
        D=.00103(v-1)+.00103 s v^3 .
@@ -415,20 +415,20 @@ Use $`J^{-1/2}=I+(1/\sqrt{w_0}-1)gg^t`$, the rank-one projector norm bound by th
 $$
  e=.0068 v^2+1.2D(2.003 v+D)+.00102|H|
 $$
-by F24 (5), since $`\|S_t\|_{\rm op}\le1.2`$.
+by [F24](F24-ExtremeRatios.md) (5), since $`\|S_t\|_{\rm op}\le1.2`$.
 
 For sharp prices use a physical identity. At the reference, with physical coordinates $`X_i`$ and gauge $`p`$,
 $$
      v_i^t A v_i=\frac{X_i p_{ii}}{\partial_i p}.
 $$
-This follows from F24 (2) for transverse $`i`$ by $`v_i=J^{1/2}e^{(i)}`$, since the ratio is $`R_{1,ii}/W_i`$ in F22. For label zero, with $`X_0=1`$, use $`p_{00}=\sum_{i,j>0} X_i X_j p_{ij}`$ by homogeneity, and $`J^{-1/2}v_0=-\sqrt{P/w_0}\,g`$. Consequently the ratio changes from its trial value by a relative amount at most .00201 by the F22 Hessian bound and F24 (3). Since $`j(S)=.2I-(2/15)A`$,
+This follows from [F24](F24-ExtremeRatios.md) (2) for transverse $`i`$ by $`v_i=J^{1/2}e^{(i)}`$, since the ratio is $`R_{1,ii}/W_i`$ in F22. For label zero, with $`X_0=1`$, use $`p_{00}=\sum_{i,j>0} X_i X_j p_{ij}`$ by homogeneity, and $`J^{-1/2}v_0=-\sqrt{P/w_0}\,g`$. Consequently the ratio changes from its trial value by a relative amount at most .00201 by the F22 Hessian bound and [F24](F24-ExtremeRatios.md) (3). Since $`j(S)=.2I-(2/15)A`$,
 $$
  |V_i-V_{i,t}|\le .2\cdot .00202\min(w_{i,t},1-w_{i,t})
        +.00201 |.2(1-w_{i,t})+V_{i,t}-\delta| .                            \tag{4}
 $$
 To transfer $`V_i-qg_i^2`$ with $`q`$ taken from the trial, add $`.00202 |q| g_{i,t}^2`$.
 
-One more estimate for a small transverse label $`i<3`$ follows directly from F14 (2) and F24 §2. Since $`X_i/X_3`$ is positive,
+One more estimate for a small transverse label $`i<3`$ follows directly from [F14](F14-PressureError.md) (2) and [F24](F24-ExtremeRatios.md) §2. Since $`X_i/X_3`$ is positive,
 $$
    \frac{r_i}{r_3}\le\left(\frac{X_i w_3}{X_3 w_i}\right)^{5/6},
    \quad \frac{w_i r_i^{12/5}}{w_3 r_3^{12/5}}
@@ -448,7 +448,7 @@ $$
   O=J^{1/2}\mathcal W^{1/2},\qquad \mathcal M=O^t O,\quad
   \mathcal G=\mathcal M^{-1},\qquad A=O^{-t} R_1 O^{-1}.
 $$
-Thus $`O\mathcal G O^t=I`$ and $`ZO=\sqrt{P_s}\operatorname{diag}(d)`$ for $`Z`$ of F25 §3. These formulas hold throughout the positive sector and extend in the fields used below by continuity. In the trial code let
+Thus $`O\mathcal G O^t=I`$ and $`ZO=\sqrt{P_s}\operatorname{diag}(d)`$ for $`Z`$ of [F25](F25-EqualWeights.md) §3. These formulas hold throughout the positive sector and extend in the fields used below by continuity. In the trial code let
 $$
  \mathcal V=1.2\mathcal G+.2\mathcal G R_1\mathcal G,\quad
  \mathcal B=.2\mathcal G+1.2R_1^{-1},\quad
@@ -459,12 +459,12 @@ Then $`OZ_r O^t=.24 S`$, and
 $$
  O(Q-2.4 Z_r-.08 \mathcal G) O^t=-j(S)-.776S
 $$
-by F24 (2). Also $`L=5(\mathcal M-\mathcal V^{-1})`$ has $`.24 O^{-t} L O^{-1}=\Pi+.2I`$. Indeed $`O\mathcal V O^t=1.2I+.2 A`$ and $`\Pi=A(6I+A)^{-1}`$.
+by [F24](F24-ExtremeRatios.md) (2). Also $`L=5(\mathcal M-\mathcal V^{-1})`$ has $`.24 O^{-t} L O^{-1}=\Pi+.2I`$. Indeed $`O\mathcal V O^t=1.2I+.2 A`$ and $`\Pi=A(6I+A)^{-1}`$.
 
 Keep the first forty Bernstein tables of F24, zero-based indices 0 through 39. In each symmetric matrix use upper triangular order $`11,12,13,22,23,33`$. Store the following further trial fields.
 
 * 40 through 45 give $`H=-Z(j(S)+.776S)Z^t`$ by the displayed congruence, including both factors $`d_i,d_j`$.
-* 46 through 63 give the three $`R_j`$ of F25 (6), using $`M_j=v_j v_j^t-(w_j/w_0)v_0v_0^t`$, $`R_j=\operatorname{sym}(S M_j)`$.
+* 46 through 63 give the three $`R_j`$ of [F25](F25-EqualWeights.md) (6), using $`M_j=v_j v_j^t-(w_j/w_0)v_0v_0^t`$, $`R_j=\operatorname{sym}(S M_j)`$.
 * 64 through 69 give $`T_t=J^{-1/2}S J^{-1/2}+H_0 gg^t`$. Here $`H_0=\tau-g^t J^{-1/2}S J^{-1/2}g`$ and $`\tau=(\operatorname{tr} S-g^t S g)/2`$ are the scalars of the compression argument. Use $`J^{-1/2}SJ^{-1/2}=\mathcal W^{1/2} Z_r\mathcal W^{1/2}/.24`$. Fields 70 and 71 give $`H_0,\tau`$.
 * For labels 0 through 3 store $`V_i=.08-v_i^t j(S)v_i`$ in 72 through 75, with field 72 storing the scaled form $`.08-(.08-V_0)/\omega`$. Restore $`V_0`$ before use. Store $`\ell_i`$ of F24 in 76 through 79. In detail let
 $$
@@ -475,14 +475,14 @@ $$
  V_i=.08-.2(1-w_i)+\tfrac{2}{15}R_{1,ii}/W_i,\qquad
  \ell_i=L_{ii}/(W_i(1-w_i)).
 $$
-These follow by congruence and F24 (2).
+These follow by congruence and [F24](F24-ExtremeRatios.md) (2).
 * Field 80 is $`q=(\sum_{i>0}(.08-V_i)-3w_0j_r)/2`$, and 81 through 83 are $`V_i-qg_i^2`$, $`i>0`$. The choice of $`q`$ merely changes a splitting of a linear term.
 
 In 46 through 69 a factor $`n_i n_j`$ on off-diagonal entries is omitted in storage and restored in the evaluation. The other new fields are even. This is checked by the parity arithmetic of F22.
 
 ### C2. Transfer to the root
 
-Use now unstarred notation at the trial and stars for the true reference at the same physical ray. Use F24 (3)–(5) and keep the original F24 scalar allowances. For transverse labels,
+Use now unstarred notation at the trial and stars for the true reference at the same physical ray. Use [F24](F24-ExtremeRatios.md) (3)–(5) and keep the original F24 scalar allowances. For transverse labels,
 $$
  \|v_i^*-v_i\|\le .00252\sqrt{w_i P}/(1+\sqrt{w_0}),\qquad
  \|v_i^*v_i^{*t}-v_i v_i^t\|_F\le
@@ -495,7 +495,7 @@ $$
 $$
 The bound uses $`\|S_*\|_{\rm op}\le1.2`$. For the projectors $`D_i=v_i v_i^t/(1-w_i)`$ the operator error is bounded by $`(d_i'+.00202w_i)/(1-w_i^*)`$ for $`i>0`$, and by .00102 for $`D_0=gg^t`$. If the bound is $`b_i'`$, use $`|\ell_i^*-\ell_i|\le(.002+.5 b_i')/.24`$, since the projector difference has zero trace and its two possible nonzero eigenvalues are opposite, and $`\|\Pi\|_{\rm op}\le .5`$.
 
-For $`H`$, use $`B,D,\bar e`$ of F24 §3. Then
+For $`H`$, use $`B,D,\bar e`$ of [F24](F24-ExtremeRatios.md) §3. Then
 $$
  Z_*^t=B_z Z^t,\qquad B_z=BJ^{-1/2}D^2J^{1/2}/\sqrt{\bar e}.
 $$
@@ -508,7 +508,7 @@ $$
  \left|x^t(H_*-H)y\right|\le d_H |Z_*^tx|\,|Z_*^ty|,\quad
  d_H=1.0071\{(.00241+.776\cdot.00681)(1+u)^2+b u(2+u)\}.
 $$
-Indeed expand $`B_z^tY_*B_z-Y`$, use F24 (5) and $`(1-u)^{-2}<1.0071`$. With $`b=1.54`$ by F24 F1 and (2) we may use the constant .0193. A direct Frobenius bound can improve the choice of $`b`$. The factors of this estimate are computed at the root by
+Indeed expand $`B_z^tY_*B_z-Y`$, use [F24](F24-ExtremeRatios.md) (5) and $`(1-u)^{-2}<1.0071`$. With $`b=1.54`$ by [F24](F24-ExtremeRatios.md) F1 and (2) we may use the constant .0193. A direct Frobenius bound can improve the choice of $`b`$. The factors of this estimate are computed at the root by
 $$
    |Z^t u|^2=\sum_{i>0}w_i u_i^2+(P^2/w_0)(\sum g_i^2 u_i)^2.
 $$
@@ -519,19 +519,19 @@ For a sharper enclosure of $`x^t H x`$ at the trial retain simultaneous affine c
 
 ### D1. Coverage of the reference and the target
 
-The physical panel coordinates, in order, are $`s,u,v`$ with $`z=(u,(1-u)v,(1-u)(1-v))`$, as in F24 §§5–6. They are separate from the variables in Part A. Use F24's first stage with 84 fields as in Part C and only the nine panels of the remaining domain. On each panel use the whole rectangle before sorting. The only geometric exclusions are
+The physical panel coordinates, in order, are $`s,u,v`$ with $`z=(u,(1-u)v,(1-u)(1-v))`$, as in [F24](F24-ExtremeRatios.md) §§5–6. They are separate from the variables in Part A. Use F24's first stage with 84 fields as in Part C and only the nine panels of the remaining domain. On each panel use the whole rectangle before sorting. The only geometric exclusions are
 $$
   u>(1-u)v,\qquad s(1+(1-u)(1-v))>1.
 $$
 Use the lower endpoints on the left and upper bound on the right in the first exclusion, and the lower bound on the whole left side in the second. The code includes additional slack. An early reference split may immediately discard a child only by these same tests. Shared edges cause no exclusion. The panels with numbers 9, 10 and 11 are each first partitioned into 16 blocks by four successive binary splits, most significant bit first, using the same direction choice at a given parent. Other panels use the entire rectangle as block zero. Thus 54 successful block checks are required.
 
-On each retained reference box keep a list of target boxes. Initially the list consists of $`[0,1024]^3`$ for the transverse ratios. Only positive ratios are required. The target domain needs both ordering bounds of the reduction. Use the probability and ratio bounds from F24 §4, and the following additional trims. For consecutive labels $`i,j`$ in the order $`1,2,3,0`$,
+On each retained reference box keep a list of target boxes. Initially the list consists of $`[0,1024]^3`$ for the transverse ratios. Only positive ratios are required. The target domain needs both ordering bounds of the reduction. Use the probability and ratio bounds from [F24](F24-ExtremeRatios.md) §4, and the following additional trims. For consecutive labels $`i,j`$ in the order $`1,2,3,0`$,
 $$
   r_j\ge a_i r_i,\quad r_i\ge b_i r_j,\qquad
   a_i=\frac{w_i}{w_j}(\xi_j/\xi_i)^{7/12},\quad
   b_i=\frac{w_j}{w_i}(\xi_i/\xi_j)^{7/2}.
 $$
-Indeed these inequalities are just the two target ordering bounds. Both coefficients are at most one by the same bounds for the reference. By F24 §2, $`b_i=(X_i/X_j)^5`$ is unchanged at the same physical ray. Also $`a_i=(w_i X_j/(w_j X_i))^{5/6}`$, so .99832 times a trial lower bound suffices at the root by F24 (3). Use $`\xi_i/\xi_0=s^{19/14}z_i N_i`$ and $`w_i=s^{9/4}z_i W_i`$ on the trial for transverse indices. Lower bounds on $`z_i/z_j`$ are used where required. The computation uses the resulting lower bounds on $`a_i,b_i`$, never division by a vanishing lower bound.
+Indeed these inequalities are just the two target ordering bounds. Both coefficients are at most one by the same bounds for the reference. By [F24](F24-ExtremeRatios.md) §2, $`b_i=(X_i/X_j)^5`$ is unchanged at the same physical ray. Also $`a_i=(w_i X_j/(w_j X_i))^{5/6}`$, so .99832 times a trial lower bound suffices at the root by [F24](F24-ExtremeRatios.md) (3). Use $`\xi_i/\xi_0=s^{19/14}z_i N_i`$ and $`w_i=s^{9/4}z_i W_i`$ on the trial for transverse indices. Lower bounds on $`z_i/z_j`$ are used where required. The computation uses the resulting lower bounds on $`a_i,b_i`$, never division by a vanishing lower bound.
 
 Use $`d_0=\sum_{i>0}g_i^2 r_i`$, $`r_0=1+(P/w_0)(1-d_0)`$, and $`\sum w_i r_i=1`$ to trim further. For $`d_0`$ one may subtract a common scalar from all three ratios and add it back to the result since the coefficients sum to one. The bound $`d_0\ge2^{-17}`$ from the reduction may be imposed. A reversal of lower and upper endpoints proves emptiness. All further tests either apply to a whole box of positive feasible inputs or split again. A target box deferred for more precise reference fields is copied to **both** reference children, with any valid previous trims. Only a successful test or emptiness removes a box. The order and choice of tests and subdivision directions need no analytic estimates of their efficiency.
 
@@ -539,28 +539,28 @@ Use $`d_0=\sum_{i>0}g_i^2 r_i`$, $`r_0=1+(P/w_0)(1-d_0)`$, and $`\sum w_i r_i=1`
 
 Use $`u_i=r_i-1`$ with $`i>0`$ here. On a given reference cell, unless it is split outright, the interval data are available including all transfers of Parts B and C. The following list identifies the positive exit tests. The codes in the output line beginning with “causes” also count intermediate failures that require further subdivision. Those counts are diagnostic only.
 
-* Code 12 uses F25 (1) when $`\max|u_i|\le1/64`$.
-* Code 11 applies the scalar test F24 (7)–(9). Code 13 retains the transverse plane by Part A §4 and uses its positive root formula. In the latter code take $`\lambda=\Gamma p_l`$ rounded down with $`p_l`$ a lower bound for $`\bar w_0`$. Both use the axis tangent of F24 (8), and use a certified upper bound for $`f(.2)^3/\mathfrak f(\Pi)`$.
-* Code 15 is the compression of Part B, with one common lower bound $`E\le0`$ for the transverse diagonal correction by monotonicity of $`K'`$. The lower trial eigenvalue bound after subtracting $`eI`$ and the upper diagonal bound after adding $`eI`$ are both verified by positive definiteness. The proposed diagonal upper bound must itself pass as a matrix inequality, with fallback to a separately verified scalar bound. Use the elementary bounds $`r_0 d\le 1/(4Pw_0)`$ and $`r_0 d=d-(P/w_0)(d-1)d`$, with $`d=d_0`$. For each transverse correction in F24 (6) use its interval value over the box, intersecting $`d_i`$ with $`[1/2,2]`$ by $`w_i,\bar w_i\le1/2`$. The choice of $`h`$ in Part B (2) is a proposal in $`[0,.8)`$.
+* Code 12 uses [F25](F25-EqualWeights.md) (1) when $`\max|u_i|\le1/64`$.
+* Code 11 applies the scalar test [F24](F24-ExtremeRatios.md) (7)–(9). Code 13 retains the transverse plane by Part A §4 and uses its positive root formula. In the latter code take $`\lambda=\Gamma p_l`$ rounded down with $`p_l`$ a lower bound for $`\bar w_0`$. Both use the axis tangent of [F24](F24-ExtremeRatios.md) (8), and use a certified upper bound for $`f(.2)^3/\mathfrak f(\Pi)`$.
+* Code 15 is the compression of Part B, with one common lower bound $`E\le0`$ for the transverse diagonal correction by monotonicity of $`K'`$. The lower trial eigenvalue bound after subtracting $`eI`$ and the upper diagonal bound after adding $`eI`$ are both verified by positive definiteness. The proposed diagonal upper bound must itself pass as a matrix inequality, with fallback to a separately verified scalar bound. Use the elementary bounds $`r_0 d\le 1/(4Pw_0)`$ and $`r_0 d=d-(P/w_0)(d-1)d`$, with $`d=d_0`$. For each transverse correction in [F24](F24-ExtremeRatios.md) (6) use its interval value over the box, intersecting $`d_i`$ with $`[1/2,2]`$ by $`w_i,\bar w_i\le1/2`$. The choice of $`h`$ in Part B (2) is a proposal in $`[0,.8)`$.
 * Code 14 uses Part A §5. Sign checks on $`3\times3`$ and $`2\times2`$ matrices bound the ordered eigenvalues. In the positive two-coordinate test the computation bounds the compressed diagonals from below and the absolute off-diagonal entry from above in the smaller-eigenvalue formula. A single-coordinate bound may improve the largest coefficient separately.
-* Code 9 uses F25 §§3–5 on an origin-centered box containing the target box, including Part A §6 for the sharper loss and the transfer for $`C_0`$. Positive definiteness of the resulting quadratic form suffices, even if some ratios are exactly one.
+* Code 9 uses [F25](F25-EqualWeights.md) §§3–5 on an origin-centered box containing the target box, including Part A §6 for the sharper loss and the transfer for $`C_0`$. Positive definiteness of the resulting quadratic form suffices, even if some ratios are exactly one.
 * Code 10 uses Part A (2) at the eight corners. Its scalar lower support is the direct center value with linear derivative and the minimum of the Taylor quadratic on the box. For $`C=-\Pi`$ the terms involving $`\Pi+C`$ vanish. Code 6 uses only the positivity portion of the corner test, after subtracting the required lower bound on $`m`$. Code 7 checks the affine minimum against the price with factor 1.8 using upper bounds on all ratios.
 * Code 8 uses Parts A §§3,6,7. Code 6 uses the same lower estimate before the last correction. More detail follows.
 
 ### D3. Center estimates and quadratic bounds
 
-Write a displaced target as $`u=u_c+v`$, $`|v_i|\le h_i`$. Use F25 (6) at the center for $`\Psi,T-S`$ with Part C's bounds. Use $`Q_C=\Psi+C:(T-S)`$ for any fixed $`C`$ and its first derivative at the center by direct differentiation. Here “fixed” means independent of the displacement inside the target box, so $`C`$ may include reference data. In F25 (7) the identities $`a_i'=K''-s_i t'`$ and $`b_i'=\bar w_i t'-s_i t`$ are used. For the bounds on the quadratic terms and the secant representation $`T=T_c+\sum G_i v_i`$, use Part A §6. Intersect the interval results for $`L`$ and its first derivative with those using F24 (6). The direct derivative of its $`i`$-th correction in $`x=d_i-1`$, omitting the multiplier $`c_i`$, is
+Write a displaced target as $`u=u_c+v`$, $`|v_i|\le h_i`$. Use [F25](F25-EqualWeights.md) (6) at the center for $`\Psi,T-S`$ with Part C's bounds. Use $`Q_C=\Psi+C:(T-S)`$ for any fixed $`C`$ and its first derivative at the center by direct differentiation. Here “fixed” means independent of the displacement inside the target box, so $`C`$ may include reference data. In [F25](F25-EqualWeights.md) (7) the identities $`a_i'=K''-s_i t'`$ and $`b_i'=\bar w_i t'-s_i t`$ are used. For the bounds on the quadratic terms and the secant representation $`T=T_c+\sum G_i v_i`$, use Part A §6. Intersect the interval results for $`L`$ and its first derivative with those using [F24](F24-ExtremeRatios.md) (6). The direct derivative of its $`i`$-th correction in $`x=d_i-1`$, omitting the multiplier $`c_i`$, is
 $$
   (B_i-2.4 s_i x)K'-2.4 s_i K+
                (\bar w_i/1.2-w_i\ell_i)t'-s_i t/1.2 ,
 $$
 where $`B_i`$ is at the reference. For $`\Psi`$ use the Part C matrix $`H`$ and center $`u_c`$ in its quadratic term. Its gradient there is $`2Hu_c`$, with each entry covered by the bilinear error in Part C.
 
-To bound $`m`$ away from zero one can use (8) in Part A or the following direct adaptation of F25 (10). For $`C=I/2-\Pi`$ the function
+To bound $`m`$ away from zero one can use (8) in Part A or the following direct adaptation of [F25](F25-EqualWeights.md) (10). For $`C=I/2-\Pi`$ the function
 $$
         L+\tfrac12\operatorname{tr} T=1+o^t u+Q_C+C:S
 $$
-is used with its Taylor coefficients. The remaining term $`-\operatorname{tr}|T|/2`$ is $`\sqrt3/2`$-Lipschitz in Frobenius norm. At the center use $`L_c+\operatorname{tr}(T_c)_-`$, or use $`L_c+\operatorname{tr}(T_c)/2`$ with the absolute trace term at the midpoint matrix and its Lipschitz error. For the displacement use $`\sqrt3/2`$ times the norm bound of $`\sum G_i v_i`$ from its Gram matrix. At equality the two independent bounds for the minimum use F25 §5. A Gram factor for the negative spectral trace is always verified as in that section or replaced by the trivial Frobenius estimate.
+is used with its Taylor coefficients. The remaining term $`-\operatorname{tr}|T|/2`$ is $`\sqrt3/2`$-Lipschitz in Frobenius norm. At the center use $`L_c+\operatorname{tr}(T_c)_-`$, or use $`L_c+\operatorname{tr}(T_c)/2`$ with the absolute trace term at the midpoint matrix and its Lipschitz error. For the displacement use $`\sqrt3/2`$ times the norm bound of $`\sum G_i v_i`$ from its Gram matrix. At equality the two independent bounds for the minimum use [F25](F25-EqualWeights.md) §5. A Gram factor for the negative spectral trace is always verified as in that section or replaced by the trivial Frobenius estimate.
 
 For codes 6 and 8 take a proposed scale $`s=s_c+l^t v`$ with verified positive lower bound $`s_l`$. Use Part A (5) with $`P_0`$ the midpoint of the trial $`\Pi`$ interval and $`R`$ a proposed symmetric matrix. Check both bases and their complements positive definite. The quantity $`e`$ bounds $`\|S-S_0\|_F`$ by using the difference between $`S_0`$ and the midpoint of the trial $`S`$ interval plus the Frobenius bound for that midpoint. The scale bound for $`\exp(2.5e)`$ is as in Part A §6. Write
 $$
@@ -569,7 +569,7 @@ $$
 $$
 In each of the two lines of (5), combine the term $`\Psi`$ and any fixed multiple $`C:U`$ before taking the Taylor bounds. This uses exactly $`Q_C`$, with the affine addition $`(1-s)C:S`$. Terms $`\|\Delta\|^2`$ and weighted analogues are quadratic in the displayed secant coordinates, with interval coefficients. Bound a factor $`1/s`$ in an adverse quadratic by $`1/s_l`$. For the reciprocal alternative use a positive diagonal lower bound for $`T+s(S_0-S+2.5I)`$. With interval argument $`B`$ and positive chosen weights $`w_i'`$, take diagonal entries $`B_{ii}-\sum_{j\ne i}|B_{ij}|w'_j/w'_i`$ at their lower bounds. This works by the weighted square inequality. Invert this bound and use positivity in the trace pairing with the positive factor $`R`$. Similarly the $`J_A`$ alternative uses its exact matrix formula. All independent alternatives may be chosen by estimates of their tightness.
 
-Include the entropy terms of (4) using the center Taylor rule of Part A §6. For their constant terms the minimum over a center interval of a scalar ratio occurs at the closest value to $`s_c`$. Use F25 §4 to bound each resulting interval quadratic on the box. In detail the lower bound for $`a+b^t v+v^t Qv`$ uses the constant and for each $`i`$ the minimum on $`[0,1]`$ of
+Include the entropy terms of (4) using the center Taylor rule of Part A §6. For their constant terms the minimum over a center interval of a scalar ratio occurs at the closest value to $`s_c`$. Use [F25](F25-EqualWeights.md) §4 to bound each resulting interval quadratic on the box. In detail the lower bound for $`a+b^t v+v^t Qv`$ uses the constant and for each $`i`$ the minimum on $`[0,1]`$ of
 $$
  h_i\big[(Q_{ii}h_i-\sum_{j\ne i}|Q_{ij}|h_j)t^2-|b_i|t\big]
 $$
@@ -582,9 +582,9 @@ That is just (4), with an extra positive cutoff. Or use Part A (9) with $`P=\max
 
 ### D4. Arithmetic and constants
 
-The first stage uses the F22 §6 and F24 §6 enclosures with the exact normalizations above. Take the same Chebyshev coefficient algebra, rational powers, parity factors and tail rules in those inputs for all new fields. In monomial multi-index storage for the Chebyshev series, after dropping to order zero discard coefficients by the threshold at precision 27, any degree over 18 or total degree over 24, charging their absolute values to the remainder. Convert to tensor Bernstein coefficients at unit $`2^{-31}`$, including the rounding allowance of the conversion. The code checks the parity of all fields and stores one uniform error per field in integer units. Use the same signed-shift de Casteljau bound as F24, adding the degree of the split direction to the parent error. Control values including errors have magnitude less than $`2^{42}`$ in integer units, checked on input and subdivisions. Thus the split additions fit in signed 64 bits. The extra affine-centering allowance in Part C is $`10^{-10}`$. The signed corner sums are exact integers of magnitude less than $`2^{45}`$, all rescaled coefficients and slopes have magnitude below 2048, and there are at most three products by affine coordinates and three subtractions with at most three operations in each coordinate computation. The allowance exceeds the roundoff even summing their absolute error bounds.
+The first stage uses the [F22](F22-FixedRoot.md) §6 and [F24](F24-ExtremeRatios.md) §6 enclosures with the exact normalizations above. Take the same Chebyshev coefficient algebra, rational powers, parity factors and tail rules in those inputs for all new fields. In monomial multi-index storage for the Chebyshev series, after dropping to order zero discard coefficients by the threshold at precision 27, any degree over 18 or total degree over 24, charging their absolute values to the remainder. Convert to tensor Bernstein coefficients at unit $`2^{-31}`$, including the rounding allowance of the conversion. The code checks the parity of all fields and stores one uniform error per field in integer units. Use the same signed-shift de Casteljau bound as F24, adding the degree of the split direction to the parent error. Control values including errors have magnitude less than $`2^{42}`$ in integer units, checked on input and subdivisions. Thus the split additions fit in signed 64 bits. The extra affine-centering allowance in Part C is $`10^{-10}`$. The signed corner sums are exact integers of magnitude less than $`2^{45}`$, all rescaled coefficients and slopes have magnitude below 2048, and there are at most three products by affine coordinates and three subtractions with at most three operations in each coordinate computation. The allowance exceeds the roundoff even summing their absolute error bounds.
 
-The second stage uses the same binary64 center-radius bounds as F24 §6 and F25 §5. In particular use relative padding $`2^{-46}`$ plus absolute padding $`2^{-970}`$ in the scalar operations of the interval class. Round to nearest, without contraction, reassociation or fast-math options. Conversions, extraction of endpoints, products, reciprocal and positive square root bounds use that same padding. Bounds by magnitudes on a single short dot product, norm or absolute-entry quadratic form have at most 32 operations with nonnegative terms before final padding, so the relative error factor is below $`2^{-46}`$. For these sums the absolute term covers underflows. The magnitudes in a quadratic form in box radii use radii below $`2^{12}`$, so even an absolute rounding error in a partial product subsequently multiplied by that bound is covered. For the upper Euclidean norms evaluated by **len**, the return value is also rounded up to at least $`2^{-460}`$. Indeed the sum of at most nine squares has absolute underflow allowance $`20\cdot 2^{-1074}`$ in addition to the relative errors. Taking a square root costs at most $`2^{-534}`$ for that allowance by $`|\sqrt a-\sqrt b|\le\sqrt{|a-b|}`$. Above $`2^{-461}`$ this is already smaller than $`2^{-70}`$ of the norm, and below it the explicit floor suffices. Other square root bounds of the interval class first enclose their arguments. Fixed nonbinary decimal coefficients in tests are enclosed or have slack as in F24–25. Numerical eigenvectors, approximate inverses used for proposals, candidate scales and the split heuristics do not certify inequalities. Only explicit tests with verified bounds do. Where positive rational powers use floating proposals, verify their order by interval integer powers as in F24. No overflow, invalid operation or division by zero is allowed.
+The second stage uses the same binary64 center-radius bounds as [F24](F24-ExtremeRatios.md) §6 and [F25](F25-EqualWeights.md) §5. In particular use relative padding $`2^{-46}`$ plus absolute padding $`2^{-970}`$ in the scalar operations of the interval class. Round to nearest, without contraction, reassociation or fast-math options. Conversions, extraction of endpoints, products, reciprocal and positive square root bounds use that same padding. Bounds by magnitudes on a single short dot product, norm or absolute-entry quadratic form have at most 32 operations with nonnegative terms before final padding, so the relative error factor is below $`2^{-46}`$. For these sums the absolute term covers underflows. The magnitudes in a quadratic form in box radii use radii below $`2^{12}`$, so even an absolute rounding error in a partial product subsequently multiplied by that bound is covered. For the upper Euclidean norms evaluated by **len**, the return value is also rounded up to at least $`2^{-460}`$. Indeed the sum of at most nine squares has absolute underflow allowance $`20\cdot 2^{-1074}`$ in addition to the relative errors. Taking a square root costs at most $`2^{-534}`$ for that allowance by $`|\sqrt a-\sqrt b|\le\sqrt{|a-b|}`$. Above $`2^{-461}`$ this is already smaller than $`2^{-70}`$ of the norm, and below it the explicit floor suffices. Other square root bounds of the interval class first enclose their arguments. Fixed nonbinary decimal coefficients in tests are enclosed or have slack as in F24–25. Numerical eigenvectors, approximate inverses used for proposals, candidate scales and the split heuristics do not certify inequalities. Only explicit tests with verified bounds do. Where positive rational powers use floating proposals, verify their order by interval integer powers as in F24. No overflow, invalid operation or division by zero is allowed.
 
 For logarithms write the positive binary64 input as $`2^n y`$ with $`1\le y<2`$, using exact exponent extraction. Evaluate $`n\log2`$ plus the odd series for $`2\operatorname{arctanh}((y-1)/(y+1))`$ through degree 35. The series remainder is at most $`2(1/3)^{37}/(37(1-1/9))`$, also giving the decimal enclosure for $`\log 2`$ by evaluation at $`1/3`$. The computed argument has absolute error below $`2^{-51}`$. In Horner form the arguments of the polynomial in its square lie below .112, the coefficients are at most one, and all partial polynomials have magnitude below 1.13. Thus even allowing $`10^{-14}`$ per step and accumulating without contraction of the errors gives error below $`3\cdot10^{-13}`$ in this term. The $`\log 2`$ constant error is below $`2^{-51}`$ and $`|n|\le1074`$. With the multiplication and final addition roundoff, $`5\cdot10^{-12}`$ padding on the logarithm suffices. For $`K`$ of a center interval in $`x=d-1`$ use the endpoint values, the possible minimum zero and the upper bound $`xK'(d)`$ by convexity. The code allows another $`10^{-10}`$ in the endpoint bounds. For $`x`$ near $`-1`$ the addition $`1+x`$ at an endpoint is exact by the binary subtraction lemma. Otherwise $`d\ge1/2`$, $`|K'|\le1`$ and $`d\le 2048`$ here, well within that allowance. For $`dK'(d)`$ the monotonicity check in Part A §5 follows from $`(.08)^{19}>(2/21)^{21}`$.
 
@@ -593,18 +593,18 @@ $$
   \|.2P_0^{-1}-.8(I-P_0)^{-1}\|_F\epsilon_\Pi
                           +8.7\epsilon_\Pi^2 ,
 $$
-where $`\epsilon_\Pi`$ bounds $`\|\Pi-P_0\|_F`$. Indeed $`.2/.12^2+.8/.5^2<17.4`$ bounds the Hessian on the segment. When a nonlogarithmic price smaller than 1.8 is proposed, its logarithm is checked against the upper bound. The positive definiteness checks on symmetric matrices use the leading minors and the sign choices of F24 §6. For the determinant lower bounds in the product test, replace the diagonal entries by their lower endpoints. Check positivity and bound the determinant of this lowered matrix by the same leading-minor and determinant formulas. Adding back a nonnegative diagonal preserves positive definiteness and increases the determinant weakly, by congruence with the inverse square root. All interval intersections combine enclosures for the same quantity.
+where $`\epsilon_\Pi`$ bounds $`\|\Pi-P_0\|_F`$. Indeed $`.2/.12^2+.8/.5^2<17.4`$ bounds the Hessian on the segment. When a nonlogarithmic price smaller than 1.8 is proposed, its logarithm is checked against the upper bound. The positive definiteness checks on symmetric matrices use the leading minors and the sign choices of [F24](F24-ExtremeRatios.md) §6. For the determinant lower bounds in the product test, replace the diagonal entries by their lower endpoints. Check positivity and bound the determinant of this lowered matrix by the same leading-minor and determinant formulas. Adding back a nonnegative diagonal preserves positive definiteness and increases the determinant weakly, by congruence with the inverse square root. All interval intersections combine enclosures for the same quantity.
 
-Some details about the rounding margins are useful. The constants .0068 and .002 used as plain radii can also be taken strictly smaller. From the two .00292 bounds of F24 §3, the error on $`S`$ is at most $`.00292(1.2\cdot11/9+(2/15)6)<.00663`$ and on $`\Pi`$ at most $`.29\cdot.00663<.00193`$. The unrounded .0193 in Part C has slack greater than .0005 by its displayed formula. For **Cap** the parameters $`\Gamma,u_0`$ are the exact proposed binary numbers. The scalar sum of the .0068 radius and $`\Gamma`$ in the identity coefficient can thus also absorb roundoff on that sum. The .0033 radius used with the product of $`\Pi_t,S_t`$ exceeds the .0024 operator bound of F24 (5). In **Fit** one can use the .0024 bound itself, as it is evaluated there by an enclosed constant. The same strict slack in F24 §2 covers the plain weight and normalized exponential radii. When taking the mean of the three target ratios after subtracting their minimum or maximum, the extra $`10^{-10}`$ covers rounding of these three differences of numbers in $`[0,1024]`$, since the averaging coefficients are nonnegative with sum one.
+Some details about the rounding margins are useful. The constants .0068 and .002 used as plain radii can also be taken strictly smaller. From the two .00292 bounds of [F24](F24-ExtremeRatios.md) §3, the error on $`S`$ is at most $`.00292(1.2\cdot11/9+(2/15)6)<.00663`$ and on $`\Pi`$ at most $`.29\cdot.00663<.00193`$. The unrounded .0193 in Part C has slack greater than .0005 by its displayed formula. For **Cap** the parameters $`\Gamma,u_0`$ are the exact proposed binary numbers. The scalar sum of the .0068 radius and $`\Gamma`$ in the identity coefficient can thus also absorb roundoff on that sum. The .0033 radius used with the product of $`\Pi_t,S_t`$ exceeds the .0024 operator bound of [F24](F24-ExtremeRatios.md) (5). In **Fit** one can use the .0024 bound itself, as it is evaluated there by an enclosed constant. The same strict slack in [F24](F24-ExtremeRatios.md) §2 covers the plain weight and normalized exponential radii. When taking the mean of the three target ratios after subtracting their minimum or maximum, the extra $`10^{-10}`$ covers rounding of these three differences of numbers in $`[0,1024]`$, since the averaging coefficients are nonnegative with sum one.
 
 ### D5. Reproduction
 
-Use an isolated directory and the F21 §8 platform with assertions enabled. Use little-endian inputs, IEC 60559 binary64 and round-to-nearest. Leave EXTRA unset. The four previous inputs are as follows.
+Use an isolated directory and the [F21](F21-TrialCheck.md) §8 platform with assertions enabled. Use little-endian inputs, IEC 60559 binary64 and round-to-nearest. Leave EXTRA unset. The four previous inputs are as follows.
 
-* F20 §8 **axis48-v1.json**, 82008 bytes without final LF.
-* F21 §8 **cert.cc**.
-* F21 §8 **cert.py** saved unchanged as **trial.py**.
-* F22 §8 **force.py**.
+* [F20](F20-AxisEnd.md) §8 **axis48-v1.json**, 82008 bytes without final LF.
+* [F21](F21-TrialCheck.md) §8 **cert.cc**.
+* [F21](F21-TrialCheck.md) §8 **cert.py** saved unchanged as **trial.py**.
+* [F22](F22-FixedRoot.md) §8 **force.py**.
 
 Take all source blocks of the appendix using their indicated filenames and **including** the final LF in each. The two Python scripts for the block runs and summary are conveniences. One can instead run the same 54 processes sequentially and inspect each exit and output independently. The batch runner uses at most two such processes at a time and requires new output paths.
 
@@ -662,16 +662,16 @@ Another invalid shortcut is to combine two verified diagonal upper bounds for a 
 
 ## Inputs and scope
 
-* Note F14 §§1–3,6, paired coordinates, admissible ratio bounds, exact comparison and symmetry hypotheses.
-* Note F20 §§2,8, the exact dyadic trial and axis data.
-* Note F21 §§2,5,6,8, physical derivatives and verified Chebyshev and Bernstein enclosure operations.
-* Note F22 F2 and §§4,6,8, stationary body, full zero index and nullity, trial fields and enclosures.
-* Note F23 §§2–5, comparison in matrix coordinates, scale minimization and identification by paired weights.
-* Note F24 F1–2 and §§2–6, vertex frame, coefficient transfer, interval arithmetic, extreme ratios and small radial mean.
-* Note F25 F1–2 and §§2–6, local margin, matrix and derivative identities, necessity of strict negativity.
-* Note F26 F2 and §3, effective polar exclusion and covariance identities.
-* Note J2 J2 (2), full-space local area deficit at zero index and nullity for the original cube.
-* Note S1 §§2,7, Hausdorff comparison and fixed-wall compactness and upper semicontinuity.
+* Note [F14](F14-PressureError.md) §§1–3,6, paired coordinates, admissible ratio bounds, exact comparison and symmetry hypotheses.
+* Note [F20](F20-AxisEnd.md) §§2,8, the exact dyadic trial and axis data.
+* Note [F21](F21-TrialCheck.md) §§2,5,6,8, physical derivatives and verified Chebyshev and Bernstein enclosure operations.
+* Note [F22](F22-FixedRoot.md) F2 and §§4,6,8, stationary body, full zero index and nullity, trial fields and enclosures.
+* Note [F23](F23-CompactTest.md) §§2–5, comparison in matrix coordinates, scale minimization and identification by paired weights.
+* Note [F24](F24-ExtremeRatios.md) F1–2 and §§2–6, vertex frame, coefficient transfer, interval arithmetic, extreme ratios and small radial mean.
+* Note [F25](F25-EqualWeights.md) F1–2 and §§2–6, local margin, matrix and derivative identities, necessity of strict negativity.
+* Note [F26](F26-Harmonic.md) F2 and §3, effective polar exclusion and covariance identities.
+* Note [J2](J2-Critical.md) J2 (2), full-space local area deficit at zero index and nullity for the original cube.
+* Note [S1](S1-Stability.md) §§2,7, Hausdorff comparison and fixed-wall compactness and upper semicontinuity.
 
 The comparison is for the original cube with zero volume coefficient. The existence of the stationary reference in its neighborhood, all symmetry and regularity transfers for global maximizers, and the previous comparison results are used as stated in the cited notes. The area claim concerns the full compact convex class. No claim concerns a different functional, a general polytopal container or the classification of nonglobal stationary points.
 

@@ -12,7 +12,7 @@ $$
  \mathcal E(Z)=c Z(0)+\int\{F(A_0)+S:(A_Z-A_0)-F(A_Z)\}\,dx
                            +\int_{x\ne0} S:d\sigma_Z .
 $$
-Let $`\mathcal D`$ consist of all such graphs of finite cost. Denote the ordinary Legendre transform by a star. Call $`U`$ a minimizing graph if for some finite convex $`G\le\theta P+K,\ 0\le\theta<1,\ K\ge0`$, it minimizes $`\mathcal E`$ among $`Z\in\mathcal D`$ above $`G`$. Vertical translations are allowed, since adding a constant $`b`$ adds $`cb`$ to cost. Note W2 and W5 thus apply after subtracting $`G(0)`$.
+Let $`\mathcal D`$ consist of all such graphs of finite cost. Denote the ordinary Legendre transform by a star. Call $`U`$ a minimizing graph if for some finite convex $`G\le\theta P+K,\ 0\le\theta<1,\ K\ge0`$, it minimizes $`\mathcal E`$ among $`Z\in\mathcal D`$ above $`G`$. Vertical translations are allowed, since adding a constant $`b`$ adds $`cb`$ to cost. Note [W2](W2-Obstacle.md) and W5 thus apply after subtracting $`G(0)`$.
 
 All measures below are nonnegative finite Borel measures of compact support on $`\mathbb R^m`$, except for explicitly vector or signed measures. A positional pressure at $`U`$ means a measure $`\mu`$ with
 $$
@@ -26,7 +26,7 @@ $$
           \nu_U=(\nabla U)_\#\mu,\qquad
                     L_U=(\nabla U)_\#(x\mu)                               \tag{2}
 $$
-are independent of the pressure. Call $`\nu_U`$ the slope pressure. In terms of the linear functional in Note W5 (3), for compactly supported $`C^2`$ tests,
+are independent of the pressure. Call $`\nu_U`$ the slope pressure. In terms of the linear functional in Note [W5](W5-GraphHessian.md) (3), for compactly supported $`C^2`$ tests,
 $$
            \int \phi\,d\nu_U+\int V\cdot dL_U=\mathcal L_U(V,\phi).         \tag{3}
 $$
@@ -59,18 +59,18 @@ The second bound is uniform for obstacles with a common $`\theta,K`$ **after nor
 
 ## 2. Compactness in the unconstrained class
 
-The extended cost is convex by matrix concavity, linearity in the singular part and positivity of the Hessian measures. It is lower semicontinuous for locally uniform convergence by the compact test argument of Note W2 §2 and exhaustion off zero. The same proof applies with arbitrary finite $`Z(0)`$. For $`Z\in\mathcal D`$ subtract its value at zero and a supporting linear part there to write
+The extended cost is convex by matrix concavity, linearity in the singular part and positivity of the Hessian measures. It is lower semicontinuous for locally uniform convergence by the compact test argument of Note [W2](W2-Obstacle.md) §2 and exhaustion off zero. The same proof applies with arbitrary finite $`Z(0)`$. For $`Z\in\mathcal D`$ subtract its value at zero and a supporting linear part there to write
 $$
         Z=Z(0)+b\cdot x+Z_0,\qquad Z_0\ge Z_0(0)=0,\qquad
                     D=\mathcal E(Z_0)=\mathcal E(Z)-cZ(0)\ge0 .
 $$
-Note W2 §3 with obstacle zero shows that the $`Z_0`$ for bounded $`D`$ are locally uniformly precompact, and have $`R^{-a}Z_0(Rx)\to P(x)`$ locally uniformly as $`R\to\infty`$, uniformly at bounded $`D`$. Indeed its bound (9) gives uniform $`L^1`$ convergence after rescaling, and convexity gives the local uniform convergence. In particular every $`Z\in\mathcal D`$ is superlinear with finite conjugate, and bounded $`D,Z(0),|b|`$ give uniform control at infinity. Under these bounds local uniform convergence of graphs gives local uniform convergence of conjugates by restricting each supremum for bounded slopes to a common compact ball.
+Note [W2](W2-Obstacle.md) §3 with obstacle zero shows that the $`Z_0`$ for bounded $`D`$ are locally uniformly precompact, and have $`R^{-a}Z_0(Rx)\to P(x)`$ locally uniformly as $`R\to\infty`$, uniformly at bounded $`D`$. Indeed its bound (9) gives uniform $`L^1`$ convergence after rescaling, and convexity gives the local uniform convergence. In particular every $`Z\in\mathcal D`$ is superlinear with finite conjugate, and bounded $`D,Z(0),|b|`$ give uniform control at infinity. Under these bounds local uniform convergence of graphs gives local uniform convergence of conjugates by restricting each supremum for bounded slopes to a common compact ball.
 
 The estimate
 $$
                 0\le Z_0(x)\le C_2\big(D^{1-1/a}|x|+|x|^a\big)             \tag{8}
 $$
-holds for all $`D`$. For $`D=0`$ the equality in the determinant gap gives $`Z_0=P`$, since the Hessian difference is zero as a measure and an affine change preserving this normalization of $`P`$ is trivial. For $`D>0`$, $`\widetilde Z(x)=D^{-1}Z_0(D^{1/a}x)`$ has cost one by Note W2 §7, directly by scaling the Hessian integrals. Use the uniform local Lipschitz bound at zero and the growth bound for cost one, then rescale. The same scaling is valid for unrestricted $`\mathcal D`$.
+holds for all $`D`$. For $`D=0`$ the equality in the determinant gap gives $`Z_0=P`$, since the Hessian difference is zero as a measure and an affine change preserving this normalization of $`P`$ is trivial. For $`D>0`$, $`\widetilde Z(x)=D^{-1}Z_0(D^{1/a}x)`$ has cost one by Note [W2](W2-Obstacle.md) §7, directly by scaling the Hessian integrals. Use the uniform local Lipschitz bound at zero and the growth bound for cost one, then rescale. The same scaling is valid for unrestricted $`\mathcal D`$.
 
 ## 3. Existence of positional pressure
 
@@ -84,12 +84,12 @@ Taking $`Z=U`$ gives support on $`U=G`$, proving (1). For any positional pressur
 
 ## 4. Identifying the data in slope space
 
-Take any positional pressure $`\mu`$ at $`U`$. For $`p\in\partial U(x)`$, the trial function of Note W5 W3 satisfies
+Take any positional pressure $`\mu`$ at $`U`$. For $`p\in\partial U(x)`$, the trial function of Note [W5](W5-GraphHessian.md) W3 satisfies
 $$
              U_{\tau V,\tau\phi}(x)-U(x)
                           \ge\tau (\phi(p)+V(p)\cdot x)
 $$
-for $`\tau>0`$. The graph has finite cost by compact agreement and the compact comparison in Note W2 §2. Applying (1) and Note W5 (3), and taking $`\tau\downarrow0`$, gives
+for $`\tau>0`$. The graph has finite cost by compact agreement and the compact comparison in Note [W2](W2-Obstacle.md) §2. Applying (1) and Note [W5](W5-GraphHessian.md) (3), and taking $`\tau\downarrow0`$, gives
 $$
       \int \max_{p\in\partial U(x)}(\phi(p)+V(p)\cdot x)\,d\mu(x)
                                     \le \mathcal L_U(V,\phi).               \tag{9}
@@ -121,7 +121,7 @@ $$
                     G(x)=\max_{p\in\operatorname{supp}\nu}
                                           (p\cdot x-U^*(p)).
 $$
-It is finite convex Lipschitz, below $`U`$, and is an allowed obstacle. Every $`Z\ge G`$ has $`Z^*\le U^*`$ on the support of $`\nu`$, so optimality in (5) gives $`\mathcal E(Z)\ge\mathcal E(U)`$. Thus $`U`$ is a minimizing graph. Take now $`U_{0,\tau\phi}`$ of Note W5 for any compactly supported smooth $`\phi`$. Its conjugate is at most $`U^*-\tau\phi`$. Optimality in (5) and Note W5 (3) give
+It is finite convex Lipschitz, below $`U`$, and is an allowed obstacle. Every $`Z\ge G`$ has $`Z^*\le U^*`$ on the support of $`\nu`$, so optimality in (5) gives $`\mathcal E(Z)\ge\mathcal E(U)`$. Thus $`U`$ is a minimizing graph. Take now $`U_{0,\tau\phi}`$ of Note [W5](W5-GraphHessian.md) for any compactly supported smooth $`\phi`$. Its conjugate is at most $`U^*-\tau\phi`$. Optimality in (5) and Note [W5](W5-GraphHessian.md) (3) give
 $$
        \tau\int\phi\,d\nu\le \mathcal E(U_{0,\tau\phi})-\mathcal E(U)
                          \le\tau\int\phi\,d\nu_U+O(\tau^2).
@@ -135,7 +135,7 @@ $$
 $$
 It is a finite convex Lipschitz function equal to $`U`$ on the support, hence dropping the linear term in (6) preserves optimality under the constraint $`Z\ge G`$. The equivalence with (1) is immediate.
 
-In both problems the objective is convex in the graph, since the conjugate value at any fixed slope is a supremum of affine functions of the graph. If there are two minimizers the cost $`\mathcal E`$ itself must give equality at their midpoint. Both have positive definite a.e. Hessian and are locally $`W^{2,1}`$ by Note W2 and W5 as applied to the displayed obstacles. By strict concavity of $`F`$ on positive definite matrices, the Hessians agree a.e., hence agree as measures. The difference is affine. This is precisely the ambiguity in (6). In (5), adding a linear form $`b\cdot x`$ preserves the set of positional pressures by (1) and translates the slope measure by $`b`$. Since the prescribed compactly supported measure has positive mass, it is invariant under that translation only for $`b=0`$. This proves the claimed uniqueness in (5) and the bijection using (10).
+In both problems the objective is convex in the graph, since the conjugate value at any fixed slope is a supremum of affine functions of the graph. If there are two minimizers the cost $`\mathcal E`$ itself must give equality at their midpoint. Both have positive definite a.e. Hessian and are locally $`W^{2,1}`$ by Note [W2](W2-Obstacle.md) and W5 as applied to the displayed obstacles. By strict concavity of $`F`$ on positive definite matrices, the Hessians agree a.e., hence agree as measures. The difference is affine. This is precisely the ambiguity in (6). In (5), adding a linear form $`b\cdot x`$ preserves the set of positional pressures by (1) and translates the slope measure by $`b`$. Since the prescribed compactly supported measure has positive mass, it is invariant under that translation only for $`b=0`$. This proves the claimed uniqueness in (5) and the bijection using (10).
 
 For weakly convergent prescribed measures in either problem with a common bounded support the compactness bounds above are uniform. Every limit of the corresponding normalized graphs minimizes the limiting objective by lower semicontinuity and comparison with each fixed competitor. This uses locally uniform convergence of the graphs or conjugates on the common support as appropriate. For (6) first take the convergent subsequence in the supporting-plane normalization, then apply the specified affine normalization. By uniqueness all subsequences lead to the same normalized solution. The conjugate convergence follows from the same uniform bounds. This proves W2.
 
@@ -146,7 +146,7 @@ $$
  \mathcal E(U_{\tau V,\tau\phi})-\mathcal E(Z)
       \ge\int (Z^*-U^*)\,d\nu_Z +\tau\mathcal L_Z(V,\phi).
 $$
-Constants in the two graphs do not affect $`\mathcal R`$ or either pressure, so normalize their obstacles. Under the uniformity assumptions the pressures from §3 are supported on one fixed ball by the uniform asymptotics of Note W5 §2, and slopes on these contacts are uniformly bounded. Thus all $`\nu,L`$ under consideration have a common bounded support and total variation bounds. Multiply each test of norm sum at most one by a fixed cutoff equal to one there. This does not change the linear functionals, and the resulting $`C^2`$ norms are bounded uniformly. Note W5 (3) now gives for all sufficiently small $`0<\tau\le\tau_0`$
+Constants in the two graphs do not affect $`\mathcal R`$ or either pressure, so normalize their obstacles. Under the uniformity assumptions the pressures from §3 are supported on one fixed ball by the uniform asymptotics of Note [W5](W5-GraphHessian.md) §2, and slopes on these contacts are uniformly bounded. Thus all $`\nu,L`$ under consideration have a common bounded support and total variation bounds. Multiply each test of norm sum at most one by a fixed cutoff equal to one there. This does not change the linear functionals, and the resulting $`C^2`$ norms are bounded uniformly. Note [W5](W5-GraphHessian.md) (3) now gives for all sufficiently small $`0<\tau\le\tau_0`$
 $$
            \tau(\mathcal L_Z(V,\phi)-\mathcal L_U(V,\phi))
                      \le\mathcal R(U,Z)+C_4 \tau^2 .
@@ -157,9 +157,9 @@ As a boundary case $`G(x)=b\cdot x+h`$ gives $`U=P+b\cdot x+h`$ by the nonnegati
 
 ## 7. Inputs and limits
 
-* Note W2. We use its W1–3 and §§2–3,7 for lower semicontinuity, compactness, growth and normalization. The pointwise convex obstacle is imposed only where stated. The minimizations (5) and (6) themselves impose no obstacle.
-* Note W5, W1–3, in particular (3) for smooth compact variations in slope space and the absolute continuity of the primal distributional Hessian.
-* Note AF6, F16–18, gives the bounded-body precedent for varying slopes together with offsets, and for extracting a unique conditional barycenter. Here we use the whole-space graph version in Note W5 (3) and prove the pressure statements directly.
-* For comparison Note BM1, prescribes a spherical support pressure on bounded bodies by a support budget. The two variational problems here are for entire graphs in the tangent space. No transfer from the bounded support-budget conclusion is used.
+* Note [W2](W2-Obstacle.md). We use its W1–3 and §§2–3,7 for lower semicontinuity, compactness, growth and normalization. The pointwise convex obstacle is imposed only where stated. The minimizations (5) and (6) themselves impose no obstacle.
+* Note [W5](W5-GraphHessian.md), W1–3, in particular (3) for smooth compact variations in slope space and the absolute continuity of the primal distributional Hessian.
+* Note [AF6](AF6-MovingPlanes.md), F16–18, gives the bounded-body precedent for varying slopes together with offsets, and for extracting a unique conditional barycenter. Here we use the whole-space graph version in Note [W5](W5-GraphHessian.md) (3) and prove the pressure statements directly.
+* For comparison Note [BM1](BM1-SupportBudget.md), prescribes a spherical support pressure on bounded bodies by a support budget. The two variational problems here are for entire graphs in the tangent space. No transfer from the bounded support-budget conclusion is used.
 
 The data in (4) determine a single graph modulo constants and the canonical positional pressure in W1.

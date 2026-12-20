@@ -2,7 +2,7 @@
 
 ## 1. Statements
 
-Maximize generalized affine surface area among all compact convex subsets of the four-dimensional cube $`[-1,1]^4`$. Take a facet normal $`n`$, say $`e_4`$, and use coordinates $`x\in n^\perp=\mathbb R^3`$ from its center, with inward height $`u_M(x)`$ on the facing boundary of a global maximizer $`M`$. Put $`r=|x|`$, $`\theta=x/r`$, $`a=9/2`$, and use the common $`C>0`$ from Note T1, so that $`u_M=C r^a+o(r^a)`$. In the following, $`O_*(r^b)`$ means the same bound after any fixed number of applications of $`r\partial_r`$ and smooth angular derivatives. Define
+Maximize generalized affine surface area among all compact convex subsets of the four-dimensional cube $`[-1,1]^4`$. Take a facet normal $`n`$, say $`e_4`$, and use coordinates $`x\in n^\perp=\mathbb R^3`$ from its center, with inward height $`u_M(x)`$ on the facing boundary of a global maximizer $`M`$. Put $`r=|x|`$, $`\theta=x/r`$, $`a=9/2`$, and use the common $`C>0`$ from Note [T1](T1-Tangent.md), so that $`u_M=C r^a+o(r^a)`$. In the following, $`O_*(r^b)`$ means the same bound after any fixed number of applications of $`r\partial_r`$ and smooth angular derivatives. Define
 $$
             \lambda_j=\frac{9+\sqrt{81+56j(j-2)}}4\quad (j\ge3).
 $$
@@ -33,7 +33,7 @@ $$
 $$
 for a nonzero real $`c`$, integer $`0\le j_0\le l`$, and the $`j,l`$ of D2. Thus equality on **any infinite subsequence** of this fixed sequence suffices for equality of maximizers. All tests are in a single three-dimensional subspace. No uniform starting index over pairs, finite truncation, or uniqueness is claimed.
 
-We use the Note T1 and Note W1 theorems only for their 4D cube conclusions. The proof below obtains an initial power improvement by an explicit spectral calculation and the contact flux. Ruling out agreement to every power is a separate step, using a coupled second-order system and its energy. The indicial polynomial by itself would leave that possibility open.
+We use the Note [T1](T1-Tangent.md) and Note [W1](W1-Separation.md) theorems only for their 4D cube conclusions. The proof below obtains an initial power improvement by an explicit spectral calculation and the contact flux. Ruling out agreement to every power is a separate step, using a coupled second-order system and its energy. The indicial polynomial by itself would leave that possibility open.
 
 ## 2. Annular convergence and the linearized equation
 
@@ -237,6 +237,6 @@ The homogeneous harmonic polynomial associated to $`Y_l`$ cannot vanish identica
 
 ## 8. Input record and checks
 
-* Note T1, T1 and T2, with the prior method attribution there to the OpenAI affine Bernstein preprint §§4.1–4.3. Note W1, free smooth positive curvature and analyticity, symmetry and contacts within the 4D cube scope. Their hypotheses allow distinct supporting planes with possibly coincident faces in Corners C11.
+* Note [T1](T1-Tangent.md), T1 and T2, with the prior method attribution there to the OpenAI affine Bernstein preprint §§4.1–4.3. Note [W1](W1-Separation.md), free smooth positive curvature and analyticity, symmetry and contacts within the 4D cube scope. Their hypotheses allow distinct supporting planes with possibly coincident faces in Corners C11.
 * [Trudinger and Wang, The affine Plateau problem](https://arxiv.org/pdf/math/0405541#page=17), author PDF, §§1, 4 and especially Theorem 4.2, applied on buffered balls with the uniform modulus checked above. The only other local estimates used are ordinary interior elliptic estimates for smooth uniformly elliptic equations on fixed patches.
 * Reproduction of the characteristic calculation can be done by direct polynomial expansion of (8)–(9). At $`l=0`$ the four roots are $`0,9/2,(9\pm\sqrt{249})/4`$. For $`l=2`$ there is again a neutral exponent $`9/2`$, so the coefficient argument using only the scalar pole flux would fail in a class allowing quadratic harmonics. At $`l=4`$, $`\sum_i\theta_i^4-3/5`$ is an allowed nonconstant angular harmonic and $`8`$ is an indicial root. This verifies an available mode of the limiting linear equation only.

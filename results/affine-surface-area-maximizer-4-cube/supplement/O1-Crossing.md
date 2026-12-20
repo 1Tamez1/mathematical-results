@@ -36,7 +36,7 @@ The conclusions give restrictions on actual global maximizers. Neither the exist
 
 ## 2. Integrability and the free equation
 
-The inputs Note W1, T1, D1 and F1 give positive definite $`A,B`$, real analyticity on the free sphere and signed-permutation invariance. Near a pole write $`r`$ for the size of its affine normal coordinate $`p`$ in $`n+p`$, comparable to angular distance. Uniformly on the family,
+The inputs Note [W1](W1-Separation.md), T1, D1 and F1 give positive definite $`A,B`$, real analyticity on the free sphere and signed-permutation invariance. Near a pole write $`r`$ for the size of its affine normal coordinate $`p`$ in $`n+p`$, comparable to angular distance. Uniformly on the family,
 $$
  \begin{split}
    A,B&\asymp r^{-5/7}I,\qquad a,b\asymp r^{3/7},\\
@@ -139,5 +139,5 @@ At any free normal $`u`$, the identity $`x_M(u)=h(u)u+\nabla h(u)`$ and its anal
 
 * The trilinear form is normalized by $`[P,P,P]=\det P`$. With $`S=\operatorname{diag}(-2,1,1)`$, $`T=\operatorname{diag}(8,2,2)`$ gives zero in the trace test (11), and $`T=\operatorname{diag}(9,2,2)`$ gives $`1`$. This verifies that the matrix test has a genuine threshold. These are pointwise matrices only, with no global realization claimed.
 * The same $`S`$ attains the upper eigenvalue bound $`|S|^2/6`$ for the cofactor. For an origin-centered ellipsoid the unit ball calculation transported by a linear map gives the stronger coefficient one in (4), but that example is not an optimizer of the cube. For the unit ball this is simply $`|x-su|^2\le1-s^2`$ for $`x`$ in the ball.
-* Note W1, statements 1 and 3. Note T1, T1 and T2. Note D1, §§1–2. Note F1, F1 and §§2–4, with the outer collar convention in §2 above. These are used for the four-dimensional cube.
+* Note [W1](W1-Separation.md), statements 1 and 3. Note [T1](T1-Tangent.md), T1 and T2. Note [D1](D1-Difference.md), §§1–2. Note [F1](F1-Finite.md), F1 and §§2–4, with the outer collar convention in §2 above. These are used for the four-dimensional cube.
 * Signed matrix identities alone do not rule out a separated pair satisfying (2) and (3). No estimate here forces (4) for all optimizers. The bound on chain cardinality is existential.

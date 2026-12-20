@@ -2,7 +2,7 @@
 
 ## 1. Scope and conclusions
 
-Keep the original cube $`[-1,1]^4`$, generalized affine area, and zero volume coefficient. Take as reference $`M`$ the stationary body of Note F22 F2. More generally the results below hold at any first-order stationary body of Note J1 (1) in this same cube. All assumptions on the reference are then available by Note F14. In its comparison (5) the target is paired at the same dual coordinate. The task is to force the comparison for **every** possible global maximizer. For this it suffices to check a smaller collection of statements than a quantitative inequality for the full algebraic test.
+Keep the original cube $`[-1,1]^4`$, generalized affine area, and zero volume coefficient. Take as reference $`M`$ the stationary body of Note [F22](F22-FixedRoot.md) F2. More generally the results below hold at any first-order stationary body of Note [J1](J1-Stationary.md) (1) in this same cube. All assumptions on the reference are then available by Note [F14](F14-PressureError.md). In its comparison (5) the target is paired at the same dual coordinate. The task is to force the comparison for **every** possible global maximizer. For this it suffices to check a smaller collection of statements than a quantitative inequality for the full algebraic test.
 
 Here we change the target variables, remove one side of the ratio bounds when desired, and bound the log comparison explicitly. There is no implicit optimizing scale to solve for. All matrix tests below involve three by three matrices computed from the weights and reference, with no free target matrix.
 
@@ -12,18 +12,18 @@ $$
 $$
 This holds also over the vertex of the reference simplex, for the symmetrized matrix in (4). Equality is possible as a limit. Thus the first test of F2 below passes for all sufficiently small $`t>0`$. No effective threshold is asserted.
 
-**F2.** At any strictly ordered reference point and admissible positive target weights, either test (6) or test (8) below suffices for $`\mathcal G>0`$ in Note F14 (5) for every target matrix. The scale $`s>0`$ of (8) may be chosen at each point, for instance $`1`$ or $`1+\Psi`$ when positive. The estimates include an explicit second-order calculation at equality in §5. No pressure or maximizing hypothesis on the target enters these algebraic tests.
+**F2.** At any strictly ordered reference point and admissible positive target weights, either test (6) or test (8) below suffices for $`\mathcal G>0`$ in Note [F14](F14-PressureError.md) (5) for every target matrix. The scale $`s>0`$ of (8) may be chosen at each point, for instance $`1`$ or $`1+\Psi`$ when positive. The estimates include an explicit second-order calculation at equality in §5. No pressure or maximizing hypothesis on the target enters these algebraic tests.
 
-**F3.** Suppose at every strictly ordered reference point one of those two tests passes for every positive target vector **different from the reference weights** and satisfying Note F14 (2)'s ratio bounds. Then $`M`$ is the unique global maximizer among all compact convex subsets of the cube. One may instead use the larger one-sided domain of F1, or prove strict positivity of $`\mathcal G`$ by other means on parts of the domain. This implication does not require a uniform quadratic margin. The sign is needed at the actual stationary reference. Verification of this global sign remains open.
+**F3.** Suppose at every strictly ordered reference point one of those two tests passes for every positive target vector **different from the reference weights** and satisfying Note [F14](F14-PressureError.md) (2)'s ratio bounds. Then $`M`$ is the unique global maximizer among all compact convex subsets of the cube. One may instead use the larger one-sided domain of F1, or prove strict positivity of $`\mathcal G`$ by other means on parts of the domain. This implication does not require a uniform quadratic margin. The sign is needed at the actual stationary reference. Verification of this global sign remains open.
 
 ## 2. Bounded variables
 
-Use the constants and formulas Note F14 §2, including $`a=1/5,\ \delta=2/25,\ B=7/10,\ k=12/5,\ \alpha=4/5,\ \beta=1/5`$. Denote the normalized exponentials there by $`\xi_i`$, and relabel so that $`\xi_0>\xi_1>\xi_2>\xi_3`$. Use weight vectors $`w`$ for the reference and $`\bar w`$ for the target. For positive target weights of sum one require only
+Use the constants and formulas Note [F14](F14-PressureError.md) §2, including $`a=1/5,\ \delta=2/25,\ B=7/10,\ k=12/5,\ \alpha=4/5,\ \beta=1/5`$. Denote the normalized exponentials there by $`\xi_i`$, and relabel so that $`\xi_0>\xi_1>\xi_2>\xi_3`$. Use weight vectors $`w`$ for the reference and $`\bar w`$ for the target. For positive target weights of sum one require only
 $$
                   \frac{\bar w_i}{\bar w_{i-1}}
                  \le(\xi_i/\xi_{i-1})^{7/12}\qquad (1\le i\le3).          \tag{1}
 $$
-These bounds hold for $`w`$ too by F14 §6, which uses just symmetry and the supporting inequality for this step. Put
+These bounds hold for $`w`$ too by [F14](F14-PressureError.md) §6, which uses just symmetry and the supporting inequality for this step. Put
 $$
  \begin{split}
  r_i&=\bar w_i/w_i,\qquad
@@ -46,7 +46,7 @@ $$
 $$
 Here $`e_i`$ is the ordinary coordinate vector. In particular $`F_0=w_0 gg^t`$ and $`H_0=\sum_{i>0}g_i^2 x_i`$. We have $`v_i^tv_j=\mathbf1_{i=j}-\sqrt{w_iw_j}`$, $`\sum_i\sqrt{w_i}v_i=0,\ \sum_i v_i v_i^t=I`$.
 
-Use $`\Pi,\widehat\Phi,\mathfrak f,l,A_i,b_i^*,K`$ of F14 §2, so $`\mathfrak f(Y)=\det(Y)^\beta\det(I-Y)^\alpha,\ l(Y)=(aI+Y)/(a(1+a))`$. Set
+Use $`\Pi,\widehat\Phi,\mathfrak f,l,A_i,b_i^*,K`$ of [F14](F14-PressureError.md) §2, so $`\mathfrak f(Y)=\det(Y)^\beta\det(I-Y)^\alpha,\ l(Y)=(aI+Y)/(a(1+a))`$. Set
 $$
  \begin{split}
  S&=\beta\Pi^{-1}-\alpha(I-\Pi)^{-1},\quad c_i=A_i/\widehat\Phi,\qquad
@@ -99,9 +99,9 @@ Take the closure of the ordered reference and target data
 $$
            (w,\xi,g,\Pi,S,(a_i)_{i>0},(c_i)_{i\ge0},x)
 $$
-from positive weights as above. This retains angular data at the vertex and successive ratios at the sides without requiring ratios of two zeros to have a single value. All entries are bounded by F14 §§1,4 and (1)–(2). The projections onto $`x`$ over limiting reference data are still given by the four vertices, by continuity and approximation of the closed simplex by positive weights. We prove that $`T,\Psi,L`$ have continuous extensions, without requiring $`E`$ itself to extend.
+from positive weights as above. This retains angular data at the vertex and successive ratios at the sides without requiring ratios of two zeros to have a single value. All entries are bounded by [F14](F14-PressureError.md) §§1,4 and (1)–(2). The projections onto $`x`$ over limiting reference data are still given by the four vertices, by continuity and approximation of the closed simplex by positive weights. We prove that $`T,\Psi,L`$ have continuous extensions, without requiring $`E`$ itself to extend.
 
-Uniformly over the reference, $`\xi_i/\xi_1\le Cg_i^2`$ for $`i>0`$. Indeed off the vertex regions $`\xi_i\asymp w_i`$ and $`g_1^2\ge 1/3`$, while near vertex zero, $`\xi_i/\xi_0\asymp P^{38/63}g_i^2`$ by F14 §4. Thus
+Uniformly over the reference, $`\xi_i/\xi_1\le Cg_i^2`$ for $`i>0`$. Indeed off the vertex regions $`\xi_i\asymp w_i`$ and $`g_1^2\ge 1/3`$, while near vertex zero, $`\xi_i/\xi_0\asymp P^{38/63}g_i^2`$ by [F14](F14-PressureError.md) §4. Thus
 $$
         \bar w_i/(1-\bar w_0)\le C g_i^{7/6}\quad(i>0).
                                                                             \tag{9}
@@ -125,11 +125,11 @@ $$
  K'(d_0)F_0 N&=R_r\{t^{1-\sigma}H_0^\sigma F_0 N/H_0-F_0 N\}.
  \end{split}
 $$
-There are continuous extensions even when $`t`$ or $`H_0`$ is zero, likewise for $`K'(d_0)H_0 F_0`$. For the product with $`B_0`$ the only extra issue is $`t=0,\ H_0>0`$. This forces $`w_0=1`$ in the limit since $`t\ge P H_0`$. Then $`\bar w_0\to1`$, so $`B_0\to l_r=45/19`$ by F14 §4. This proves the claimed continuity.
+There are continuous extensions even when $`t`$ or $`H_0`$ is zero, likewise for $`K'(d_0)H_0 F_0`$. For the product with $`B_0`$ the only extra issue is $`t=0,\ H_0>0`$. This forces $`w_0=1`$ in the limit since $`t\ge P H_0`$. Then $`\bar w_0\to1`$, so $`B_0\to l_r=45/19`$ by [F14](F14-PressureError.md) §4. This proves the claimed continuity.
 
-At $`t=0`$ let $`X=\operatorname{diag}(x_i)_{i>0}`$ on the limiting triple. We have $`x_0=0,\ \operatorname{tr}X=1/\delta,\ N=X`$ since any surviving column $`v_i`$ with positive $`x_i`$ is the corresponding coordinate vector. At a nonvertex $`H_0=0`$ and the limiting matrices $`\Pi,S`$ on the inactive coordinate block are $`I/7,(7/15)I`$ by F18 §3. Hence $`\Psi=0,\ T=(7/15) X`$ and $`m=1-1/(15\delta)=1/6`$. Such limits occur by approaching a nonvertex face with one vanishing label and choosing $`\bar w_i`$ proportional to $`\xi_i^{7/12}`$, which makes the corresponding $`r_i`$ diverge.
+At $`t=0`$ let $`X=\operatorname{diag}(x_i)_{i>0}`$ on the limiting triple. We have $`x_0=0,\ \operatorname{tr}X=1/\delta,\ N=X`$ since any surviving column $`v_i`$ with positive $`x_i`$ is the corresponding coordinate vector. At a nonvertex $`H_0=0`$ and the limiting matrices $`\Pi,S`$ on the inactive coordinate block are $`I/7,(7/15)I`$ by [F18](F18-FaceReduction.md) §3. Hence $`\Psi=0,\ T=(7/15) X`$ and $`m=1-1/(15\delta)=1/6`$. Such limits occur by approaching a nonvertex face with one vanishing label and choosing $`\bar w_i`$ proportional to $`\xi_i^{7/12}`$, which makes the corresponding $`r_i`$ diverge.
 
-At the vertex $`w_0=1`$, put $`D=gg^t,\ d=g^t Xg`$. Then $`F_0=D,\ c_0=1,\ \Pi=\pi_r D+\pi_t(I-D)`$ and $`S=R_r D/(a(1+a))+(7/15)(I-D)`$ by F14 §4. The trace term with $`D(X-dI)`$ vanishes. It follows for $`d>0`$ that
+At the vertex $`w_0=1`$, put $`D=gg^t,\ d=g^t Xg`$. Then $`F_0=D,\ c_0=1,\ \Pi=\pi_r D+\pi_t(I-D)`$ and $`S=R_r D/(a(1+a))+(7/15)(I-D)`$ by [F14](F14-PressureError.md) §4. The trace term with $`D(X-dI)`$ vanishes. It follows for $`d>0`$ that
 $$
            \Psi=-R_r l_r d,\qquad T=(7/15)\operatorname{sym}((I-D)X).
 $$
@@ -141,7 +141,7 @@ The right hand side of (6) tends uniformly to zero as $`t\to0`$, by boundedness 
 
 ## 4. Removing the target matrix
 
-Use $`A,B_*,Q,R`$ as in F14 (4)–(5), evaluating $`Q,R`$ on the reference matrix called $`T`$ there. Thus here
+Use $`A,B_*,Q,R`$ as in [F14](F14-PressureError.md) (4)–(5), evaluating $`Q,R`$ on the reference matrix called $`T`$ there. Thus here
 $$
   t\bar P^\#=tB_*B_*^t=N,\qquad A(\bar u-u)=z/t,\qquad
   R=a(1+a)S,\qquad Q+R/(1+a)+S\Pi=\delta I .
@@ -249,20 +249,20 @@ $$
 $$
 This follows from $`-5/8\le j''\le0`$ in the scalar Taylor formula, again summing with squared overlaps. Thus (8) can be tested using quantities vanishing to the corresponding orders at equality.
 
-To prove F3 let $`N`$ now denote any global maximizing body. By F14 §§1,6 such bodies exist, are references, and their paired weights obey the two-sided constraints there. At strictly ordered reference points, $`\mathcal G`$ is nonnegative also when $`\bar w=w`$, by continuity in positive weights for each fixed target matrix. Indeed the feasible two-sided set at the point is convex, being cut out by linear inequalities, and contains at least two distinct positive vectors, for example the normalized first and second powers of $`\xi`$. Strict positivity away from equality follows by hypothesis and F2. Ties in the reference dual coordinates are null. In F14 (8) the pressure error is zero by stationarity. Therefore
+To prove F3 let $`N`$ now denote any global maximizing body. By [F14](F14-PressureError.md) §§1,6 such bodies exist, are references, and their paired weights obey the two-sided constraints there. At strictly ordered reference points, $`\mathcal G`$ is nonnegative also when $`\bar w=w`$, by continuity in positive weights for each fixed target matrix. Indeed the feasible two-sided set at the point is convex, being cut out by linear inequalities, and contains at least two distinct positive vectors, for example the normalized first and second powers of $`\xi`$. Strict positivity away from equality follows by hypothesis and F2. Ties in the reference dual coordinates are null. In [F14](F14-PressureError.md) (8) the pressure error is zero by stationarity. Therefore
 $$
              0\ge(\Omega(M)-\Omega(N))/\Omega(M)
                   =\int \rho v_*\,\mathcal G\,du\ge0
 $$
-in that notation. Both density factors are positive. Thus the paired weights agree almost everywhere, hence everywhere in dual space by continuity and the change of variables of F14 §3.
+in that notation. Both density factors are positive. Thus the paired weights agree almost everywhere, hence everywhere in dual space by continuity and the change of variables of [F14](F14-PressureError.md) §3.
 
 The gradients of the two shifted log supports on the open simplex therefore agree. Their difference is constant, zero by continuity and unit intercepts at the vertices. Equality of log supports determines the bodies. Indeed the coordinatewise logarithms of positive points of either body form a relatively closed downward closed convex set in $`\mathbb R^4`$, by unconditionality, convexity and the coordinatewise arithmetic-geometric mean inequality. Its separating covectors are nonnegative, so they can be normalized to the closed probability simplex. The support at a boundary weight is the continuous extension from positive weights, by approximation using any one finite point near the supremum for the lower bound and nonpositive log coordinates for the upper bound. This gives equality by separation, then closure and symmetry in the original coordinates.
 
 ## 6. Inputs and limits
 
-* Note J1 (1) and J1, stationary class in the original cube.
-* Note F14 §§1–4,6, reference properties, formula, exact identity, limits and ratio bounds.
-* Note F18 §§2–3, nonvertex inactive block of the reference.
-* Note F22 F2, existence of a reference stationary in the specified neighborhood.
+* Note [J1](J1-Stationary.md) (1) and J1, stationary class in the original cube.
+* Note [F14](F14-PressureError.md) §§1–4,6, reference properties, formula, exact identity, limits and ratio bounds.
+* Note [F18](F18-FaceReduction.md) §§2–3, nonvertex inactive block of the reference.
+* Note [F22](F22-FixedRoot.md) F2, existence of a reference stationary in the specified neighborhood.
 
 The two tests are sufficient. Failure at a point need not give a feasible maximizing rival. This paper does not verify either test over the entire remaining compact region, nor infer global optimality or uniqueness for the enclosed root.

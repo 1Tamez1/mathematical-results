@@ -88,7 +88,7 @@ be its affine surface area, where $\kappa_L$ is the generalized Gauss curvature.
 \end{equation}
 The maximum exists because $\Omega$ is upper semicontinuous for the Hausdorff distance $\dH$, and it is positive because $K$ contains a ball. We call a maximizer a \emph{maximal affine body} of $K$ and write $\cM(K)$ for the set of maximizers.
 
-The functional $\Omega$ is not monotone under inclusion. Polytopes have affine surface area zero, and a maximal affine body of a polytope is never the polytope itself. In the plane B\'ar\'any \cite{Ba97} proved that there is exactly one maximal affine body and that it is a limit shape for random points. Schneider \cite{Sch14} proved uniqueness when $K$ itself is of elliptic type. Sheng, Trudinger and Wang \cite{STW06} proved $C^{1,\alpha}$ regularity of every maximizer in $\R^3$, and $C^{1,1}$ regularity when $K$ is uniformly convex. Giladi, Huang, Sch\"utt and Werner \cite{GHSW} estimated $A(K)$ in terms of volume. Our first result settles uniqueness in space.
+The functional $\Omega$ is not monotone under inclusion. Polytopes have affine surface area zero, and a maximal affine body of a polytope is never the polytope itself. In the plane B\'ar\'any \cite{Ba97} proved that there is exactly one maximal affine body and that it is the limit shape of uniform lattice polygons. He obtained the corresponding limit for independent uniform points conditioned on convex position in \cite{Ba99}. The discussion preceding (3.1) of \cite{Ba99} identifies uniqueness as one of the issues in passing to higher dimensions. Schneider \cite{Sch14} proved uniqueness when $K$ itself is of elliptic type. Sheng, Trudinger and Wang \cite{STW06} proved $C^{1,\alpha}$ regularity of every maximizer in $\R^3$, and $C^{1,1}$ regularity when $K$ is uniformly convex. Giladi, Huang, Sch\"utt and Werner \cite{GHSW} estimated $A(K)$ in terms of volume. Our first result settles uniqueness in space.
 
 \begin{theorem}\label{thm:unique}
 Every convex body in $\R^3$ contains exactly one maximal affine body.
@@ -136,6 +136,11 @@ Let $K\subset\R^3$ be a convex body and let $M(K)$ be its unique maximal affine 
 for all sufficiently large $n$.
 \end{corollary}
 
+The lattice assertion in Corollary~\ref{cor:shape} answers
+Question~1 of B\'ar\'any, Bureaux and Lund \cite[Section 6]{BBL} for
+three-dimensional containers. Their question concerns all lattice
+polytopes, with each geometric polytope counted once.
+
 The method of proof of Theorem~\ref{thm:unique} also gives quantitative information.
 
 \begin{theorem}\label{thm:stability}
@@ -164,7 +169,7 @@ The function $h$ depends linearly on the interpolation, and $x^{1/4}y^{3/4}$ is 
 The exponents $1/4+3/4=1$ match only for $d=3$. In $\R^d$ the integrand in \eqref{eq:introformula} becomes $(-h_{ss})^{1/(d+1)}\det(\nabla^2h+h\,\mathrm{Id})^{d/(d+1)}$ with a determinant of size $d-2$. It is homogeneous of degree $(d-1)^2/(d+1)$, which exceeds one for $d\ge4$, so the argument does not extend. For generic convex bodies in every dimension, and for the four-dimensional cube, uniqueness is treated by other methods in the companion papers \cite{GU,FC}.
 
 \begin{remark}\label{rem:limits}
-We do not prove uniqueness of maximal affine bodies in dimension $d\ge4$. The tolerance $\eps$ in the two concentration statements is fixed as $n\to\infty$, and nothing is said about shrinking tolerances or fluctuations. The random-point statement depends on the two theorems quoted from \cite{CP} in Section~\ref{sec:random}. The lattice statement depends on the local counting and equidistribution inputs stated in Section~\ref{sec:lattice}.
+The case of an arbitrary convex body in dimension $d\ge4$ remains open in this argument. Both concentration statements concern fixed $\eps>0$ as $n\to\infty$. The random-point statement depends on the two theorems quoted from \cite{CP} in Section~\ref{sec:random}. The lattice statement depends on the local counting and equidistribution inputs stated in Section~\ref{sec:lattice}.
 \end{remark}
 
 Section~\ref{sec:prelim} collects facts on affine surface area. Section~\ref{sec:sections} contains the section interpolation and its concavity inequality. Uniqueness is proved in Section~\ref{sec:uniqueness} and Theorem~\ref{thm:stability} in Section~\ref{sec:stability}. Section~\ref{sec:random} treats random points and Section~\ref{sec:lattice} treats lattice polytopes.
@@ -754,6 +759,7 @@ The arguments in this paper were developed and written with extensive use of AI 
 \bibitem{Al39} A. D. Aleksandrov, \emph{Almost everywhere existence of the second differential of a convex function and some properties of convex surfaces connected with it}, Leningrad State Univ. Ann. Math. Ser. \textbf{6} (1939), 3--35.
 \bibitem{Ba97} I. B\'ar\'any, \emph{Affine perimeter and limit shape}, J. Reine Angew. Math. \textbf{484} (1997), 71--84.
 \bibitem{Ba99} I. B\'ar\'any, \emph{Sylvester's question: the probability that $n$ points are in convex position}, Ann. Probab. \textbf{27} (1999), no.~4, 2020--2034.
+\bibitem{BBL} I. B\'ar\'any, J. Bureaux and B. Lund, \emph{Convex cones, integral zonotopes, limit shape}, \href{https://arxiv.org/abs/1610.06400}{arXiv:1610.06400}.
 \bibitem{BV92} I. B\'ar\'any and A. M. Vershik, \emph{On the number of convex lattice polytopes}, Geom. Funct. Anal. \textbf{2} (1992), no.~4, 381--393.
 \bibitem{CP} D. Tamez, \emph{The limit law for random points in convex position}, available in the same repository.
 \bibitem{DH95} G. Dolzmann and D. Hug, \emph{Equality of two representations of extended affine surface area}, Arch. Math. (Basel) \textbf{65} (1995), no.~4, 352--356.

@@ -1,6 +1,6 @@
 # Note Global. Sharp Gaussian weighted affine area and stability
 
-This proof also works in every fixed dimension $`d\ge2`$. It is independent of the existence or value of a stochastic local pressure. Its normalization matches Note Local (L1)–(L2). Put $`m=d-1,\ \beta=1/(d+1),\ b=m\beta,\ f(x)=(2\pi)^{-d/2}\exp(-|x|^2/2)`$. Use ordinary surface area, $`S=|S^{d-1}|`$, $`\nu=d\sigma/S`$. Use generalized Gauss curvature at boundary points with a second-order expansion. Singular surface area measure in normal coordinates contributes no extra term.
+This proof also works in every fixed dimension $`d\ge2`$. It is independent of the existence or value of a stochastic local pressure. Its normalization matches Note [Local](Local.md) (L1)–(L2). Put $`m=d-1,\ \beta=1/(d+1),\ b=m\beta,\ f(x)=(2\pi)^{-d/2}\exp(-|x|^2/2)`$. Use ordinary surface area, $`S=|S^{d-1}|`$, $`\nu=d\sigma/S`$. Use generalized Gauss curvature at boundary points with a second-order expansion. Singular surface area measure in normal coordinates contributes no extra term.
 
 For every closed full-dimensional convex L, including unbounded ones, with B the unit ball,
 $$

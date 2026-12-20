@@ -8,7 +8,7 @@ Put $`m=d-1\ge3`$ and let $`K`$ be a centered cube or regular simplex of inradiu
 $$
                        \int_D(h_N-h_M) W_{M,N}\,d\omega=0.               \tag{1}
 $$
-The weight has the explicit spectral formula (8) below. It depends only on the two bodies and the fixed choice of $`r`$. The map $`(M,N)\mapsto r^q W_{M,N}`$ is continuous into $`L^1`$, including on the diagonal. In particular distinct maximizing bodies are incomparable by inclusion. This part uses Note C1, G1a and H1. The proof extends the cofactor method of Note N1 and integrates an exact identity that also applies away from zeros of the eigenvalue.
+The weight has the explicit spectral formula (8) below. It depends only on the two bodies and the fixed choice of $`r`$. The map $`(M,N)\mapsto r^q W_{M,N}`$ is continuous into $`L^1`$, including on the diagonal. In particular distinct maximizing bodies are incomparable by inclusion. This part uses Note [C1](C1-Contacts.md), G1a and H1. The proof extends the cofactor method of Note [N1](N1-Noncontainment.md) and integrates an exact identity that also applies away from zeros of the eigenvalue.
 
 **Z2.** There is a finite list $`F`$ from any prescribed dense subset of $`D`$, and a constant $`c>0`$, such that for every ordered pair in $`\mathcal M`$
 $$
@@ -34,7 +34,7 @@ $$
  A_t\asymp r^{-\tau} I,\qquad C_t\asymp \rho I,\qquad
           |\delta|\le C r^q,\qquad |H\delta|\le C r^{-\tau}.              \tag{3}
 $$
-Indeed H1 gives smooth annular convergence of the rescaled support, in affine pole coordinates after subtraction of the supporting linear function, to $`K_0|y|^q`$ with $`K_0>0`$. Its Hessian is positive definite off zero. Pullback by the spherical chart and homogeneity give (3), with corresponding bounded scaled derivatives in all orders. In particular $`r^\tau A_t`$ extends in polar coordinates over each pole, uniformly over both bodies and the segment parameter, with the same limiting angular matrix for all of them. On compact free patches the bounds and smooth convergence follow as in Note D1 §2 from the interior estimate of Trudinger–Wang, The affine Plateau problem, Theorem 4.2. More explicitly, on buffered graph patches a converging sequence of maximizing bodies has a smooth strictly positively curved limit by G1a. Convexity yields uniform convergence of the graphs and their gradients after shrinking the patches, and for each fixed separation positive tangent-plane gaps have a common lower bound by those of the limit and the finitely many initial cases. This provides a common modulus of convexity. Interior $`C^{4,\alpha}`$ estimates and bootstrapping on smaller patches give smooth convergence, which passes to support coordinates by inverse gradients. Thus (3) is uniform by compactness, and $`A_t,C_t`$ depend continuously on $`(M,N,t)`$ in the respective sup norms after division by $`r^{-\tau},\rho`$.
+Indeed H1 gives smooth annular convergence of the rescaled support, in affine pole coordinates after subtraction of the supporting linear function, to $`K_0|y|^q`$ with $`K_0>0`$. Its Hessian is positive definite off zero. Pullback by the spherical chart and homogeneity give (3), with corresponding bounded scaled derivatives in all orders. In particular $`r^\tau A_t`$ extends in polar coordinates over each pole, uniformly over both bodies and the segment parameter, with the same limiting angular matrix for all of them. On compact free patches the bounds and smooth convergence follow as in Note [D1](D1-Difference.md) §2 from the interior estimate of Trudinger–Wang, The affine Plateau problem, Theorem 4.2. More explicitly, on buffered graph patches a converging sequence of maximizing bodies has a smooth strictly positively curved limit by G1a. Convexity yields uniform convergence of the graphs and their gradients after shrinking the patches, and for each fixed separation positive tangent-plane gaps have a common lower bound by those of the limit and the finitely many initial cases. This provides a common modulus of convexity. Interior $`C^{4,\alpha}`$ estimates and bootstrapping on smaller patches give smooth convergence, which passes to support coordinates by inverse gradients. Thus (3) is uniform by compactness, and $`A_t,C_t`$ depend continuously on $`(M,N,t)`$ in the respective sup norms after division by $`r^{-\tau},\rho`$.
 
 The tensor $`C_t`$ is divergence free, since $`Hf`$ is Codazzi by the round curvature formula. In the alternating determinant expression, a derivative of a Hessian block cancels upon swapping its derivative index with that block's first index. This also holds for polarizations. At the two endpoints
 $$
@@ -123,12 +123,12 @@ $$
 
 ## 4. Uniform signed tests
 
-For $`M\ne N`$ put $`f=(h_N-h_M)/d_H(M,N)`$. By Note K1 (5), used only on the small punctured contact charts in every tangential direction, one has
+For $`M\ne N`$ put $`f=(h_N-h_M)/d_H(M,N)`$. By Note [K1](K1-Coefficients.md) (5), used only on the small punctured contact charts in every tangential direction, one has
 $$
           |f|\le C r^\alpha,\qquad |\nabla f|\le C r^{\alpha-1},
                           \qquad \alpha=\lambda_{j_*}^{\rm graph}/(m^2/2-1)>q .
 $$
-Here $`\lambda_{j_*}^{\rm graph}`$ means K1's first allowed graph power, unrelated to the spectral parameter in (6). In applying that estimate, smooth positive factors from homogeneous chart changes are harmless. On compact free patches the normalized supports are precompact in the smooth topology as in Note K1 §4. Hence along every sequence with $`M_i\to M,\ N_i\to N`$, a subsequence of $`f_i/r^q`$ converges uniformly on $`D`$, with extension by zero to the poles. Write $`f_*`$ for the corresponding uniform limit of $`f_i`$. It has sup norm one by the support formula for Hausdorff distance. By (1) and the $`L^1`$ convergence proved above,
+Here $`\lambda_{j_*}^{\rm graph}`$ means K1's first allowed graph power, unrelated to the spectral parameter in (6). In applying that estimate, smooth positive factors from homogeneous chart changes are harmless. On compact free patches the normalized supports are precompact in the smooth topology as in Note [K1](K1-Coefficients.md) §4. Hence along every sequence with $`M_i\to M,\ N_i\to N`$, a subsequence of $`f_i/r^q`$ converges uniformly on $`D`$, with extension by zero to the poles. Write $`f_*`$ for the corresponding uniform limit of $`f_i`$. It has sup norm one by the support formula for Hausdorff distance. By (1) and the $`L^1`$ convergence proved above,
 $$
                               \int_D f_* W_{M,N}\,d\omega=0 .
 $$
@@ -136,14 +136,14 @@ This covers $`M=N`$ as well, giving the diagonal statement by (10). Positivity a
 
 ## 5. Checks and scope
 
-With $`m=3`$ the powers in (3)–(5) reduce to $`q=9/7,\tau=5/7,\sigma=3/7,\rho=r^{-10/7}`$, as in Note N1. At a zero of the eigenvalue (9) applied to $`v_t`$ leaves only the nonpositive quadratic factor $`-|R_t(v_t)|^2`$. Away from zeros the trace term cannot be dropped. A scalar $`R`$ gives the opposite sign, and the term $`b_t\lambda_t^2`$ precisely cancels its contribution after multiplication by the integrating factor. The unweighted integral of $`W_{M,N}`$ is not required. The result gives pair-dependent weights, without a common global linear constraint on the family or a uniqueness claim.
+With $`m=3`$ the powers in (3)–(5) reduce to $`q=9/7,\tau=5/7,\sigma=3/7,\rho=r^{-10/7}`$, as in Note [N1](N1-Noncontainment.md). At a zero of the eigenvalue (9) applied to $`v_t`$ leaves only the nonpositive quadratic factor $`-|R_t(v_t)|^2`$. Away from zeros the trace term cannot be dropped. A scalar $`R`$ gives the opposite sign, and the term $`b_t\lambda_t^2`$ precisely cancels its contribution after multiplication by the integrating factor. The unweighted integral of $`W_{M,N}`$ is not required. The result gives pair-dependent weights, without a common global linear constraint on the family or a uniqueness claim.
 
 Internal input record follows.
 
-* Note C1, for contact geometry and compactness.
-* Note G1, G2 via §2A using Note Lat-R2 R7 and G3 (1) on the free region.
-* Note H1, H1 uniform smooth annular limit, with the prior level method attribution recorded there.
-* Note K1, local (5) and §4 for normalized compactness in Z2 only.
-* Note N1, four-dimensional cube method of cofactor variation. Note D1, §2 for the buffered patch argument using [Trudinger and Wang, The affine Plateau problem, Theorem 4.2](https://arxiv.org/pdf/math/0405541#page=17). The common-modulus verification for the dimensions here appears in §2 above.
+* Note [C1](C1-Contacts.md), for contact geometry and compactness.
+* Note [G1](G1-FreeRegularity.md), G2 via §2A using Note [Lat-R2](Lat-R2-Gauges.md) R7 and G3 (1) on the free region.
+* Note [H1](H1-ContactAll.md), H1 uniform smooth annular limit, with the prior level method attribution recorded there.
+* Note [K1](K1-Coefficients.md), local (5) and §4 for normalized compactness in Z2 only.
+* Note [N1](N1-Noncontainment.md), four-dimensional cube method of cofactor variation. Note [D1](D1-Difference.md), §2 for the buffered patch argument using [Trudinger and Wang, The affine Plateau problem, Theorem 4.2](https://arxiv.org/pdf/math/0405541#page=17). The common-modulus verification for the dimensions here appears in §2 above.
 
 All walls are in the stated normalized coordinates.

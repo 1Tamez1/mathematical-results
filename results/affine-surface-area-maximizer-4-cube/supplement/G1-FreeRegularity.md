@@ -8,7 +8,7 @@ $$
 $$
 among compact convex subsets of $`K`$. Put $`h=h_M`$, $`Hf=\nabla^2_S f+fI`$, $`\beta=1/(m+2)`$.
 
-**G1.** There is a punctured neighborhood of each contact in which the boundary of $`M`$ is smooth with positive definite second form. Section 2 gives a local argument using a minimum dimension of normal cones. This part is independent of the 2026 Plateau theorem. The same local smoothness, with uniform annular estimates, is already included in Note Lat-R1 by another method.
+**G1.** There is a punctured neighborhood of each contact in which the boundary of $`M`$ is smooth with positive definite second form. Section 2 gives a local argument using a minimum dimension of normal cones. This part is independent of the 2026 Plateau theorem. The same local smoothness, with uniform annular estimates, is already included in Note [Lat-R1](Lat-R1-Profiles.md) by another method.
 
 **G2.** $`M`$ is strictly convex, its boundary is $`C^1`$ everywhere and real analytic with positive definite second form outside its $`N`$ contacts. Its support is real analytic with $`Hh>0`$ on $`D=\mathbb S^m\setminus E`$.
 
@@ -28,11 +28,11 @@ $$
 $$
 on $`\mathbb R^m`$. In (1)–(2) the pressure is written before the first-variation factor $`1-\beta`$.
 
-The regularity and projection assertions transport to nonsingular affine images, with directions transformed by the dual map. The pressure formula uses the stated centered normalization. No uniqueness is claimed. There are two independent routes to G2. Section 2A invokes Note Lat-R2 (R7) with Note C1, without using the 2026 preprint. Sections 3–4 use G1 and the 2026 general Plateau theorem, including its admissible class convention, without Note Lat-R2. Section 5 works with either route. In dimension four for the cube the conclusions were already obtained by Note W1.
+The regularity and projection assertions transport to nonsingular affine images, with directions transformed by the dual map. The pressure formula uses the stated centered normalization. No uniqueness is claimed. There are two independent routes to G2. Section 2A invokes Note [Lat-R2](Lat-R2-Gauges.md) (R7) with Note [C1](C1-Contacts.md), without using the 2026 preprint. Sections 3–4 use G1 and the 2026 general Plateau theorem, including its admissible class convention, without Note [Lat-R2](Lat-R2-Gauges.md). Section 5 works with either route. In dimension four for the cube the conclusions were already obtained by Note [W1](W1-Separation.md).
 
 ## 2. A local argument at the removed caps
 
-Note C1 gives the exact contact set $`E`$ in these coordinates, a single support point for each facet normal, and an inward graph $`u`$ at $`n`$ with
+Note [C1](C1-Contacts.md) gives the exact contact set $`E`$ in these coordinates, a single support point for each facet normal, and an inward graph $`u`$ at $`n`$ with
 $$
                     c|x|^{m^2/2}\le u(x)\le C|x|^{m^2/2}.                 \tag{3}
 $$
@@ -46,7 +46,7 @@ Thus the union of **all** support faces through $`x`$ is a single compact convex
 
 ## 2A. A direct route to G2 by the free point criterion
 
-Here the inputs are Note C1 and Note Lat-R2, R7. By C1 the only wall contacts are the facet centers. At each the estimate (3) gives a unique supporting normal, and the supporting face is a singleton. An exposed face through a noncontact point therefore cannot contain a contact, since its plane would be the unique supporting plane there and the face would be that singleton. Consequently the whole union of exposed faces through any noncontact point lies in the interior of $`K`$. These are exactly the hypotheses of R7 at that point. R7 gives real analyticity and positive definite second form locally. We use no contact assertion from R8, whose wall power condition does not apply on a flat facet.
+Here the inputs are Note [C1](C1-Contacts.md) and Note [Lat-R2](Lat-R2-Gauges.md), R7. By C1 the only wall contacts are the facet centers. At each the estimate (3) gives a unique supporting normal, and the supporting face is a singleton. An exposed face through a noncontact point therefore cannot contain a contact, since its plane would be the unique supporting plane there and the face would be that singleton. Consequently the whole union of exposed faces through any noncontact point lies in the interior of $`K`$. These are exactly the hypotheses of R7 at that point. R7 gives real analyticity and positive definite second form locally. We use no contact assertion from R8, whose wall power condition does not apply on a flat facet.
 
 There are now no boundary line segments, since none can contain a contact and each noncontact point has positive curvature. Every point has a unique normal, so the closed normal graph gives $`C^1`$ regularity. At each normal off $`E`$ the support point is free, and the analytic inverse function theorem for the Gauss map gives an analytic support with positive radii there. This proves G2 directly. The next two sections give the alternative Plateau argument.
 
@@ -93,7 +93,7 @@ To compute the coefficient, test with the support modified in each chart to $`1+
 
 ## 6. Checks and provenance
 
-* Note C1, for all maximizing bodies via Projection §§1–3. Its auxiliary inputs are Notes Rigidity and Hessian. Note Lat-R1, already gives G1 and stronger estimates by simultaneous approximation. The proof here uses the local STW criterion directly. The pressure argument extends the method in Note W1.
+* Note [C1](C1-Contacts.md), for all maximizing bodies via Projection §§1–3. Its auxiliary inputs are Notes Rigidity and Hessian. Note [Lat-R1](Lat-R1-Profiles.md), already gives G1 and stronger estimates by simultaneous approximation. The proof here uses the local STW criterion directly. The pressure argument extends the method in Note [W1](W1-Separation.md).
 * The 2026 preprint above is v1, 7 October 2026, PDF. Its general Theorem 2.4 concerns a smooth **reference**, not just a set of nonsmooth Plateau data. The construction in §3 supplies it. We have used the theorem and extension property as external inputs. This is not an independent verification of the full preprint.
 * Other source PDF hashes are STW, 2005 Plateau paper, Alexander–Ghomi and Morrey. The proof uses STW Lemma 2.3 in its stated form, independent of the exponent misprint just after its (2.12).
 * In the 4D cube $`m=3,N=8`$ give $`3\Omega/8`$ in (1) and $`3\Omega/10`$ after multiplication by $`1-\beta`$, as required. The projection dimension argument needs connectedness after removing finitely many poles, and the collar argument needs positive spanning of the removed normals.

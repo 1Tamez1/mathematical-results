@@ -2,7 +2,7 @@
 
 ## 1. Statements
 
-Use $`K=[-1,1]^4`$, $`A_*`$ the maximum of generalized affine area over all nonempty compact convex subsets, zero on thin sets. There is no volume term. Let $`\mathcal S`$ consist of bodies with interior satisfying first-order stationarity in Note J1 (1). In particular all global maximizers are included. Put
+Use $`K=[-1,1]^4`$, $`A_*`$ the maximum of generalized affine area over all nonempty compact convex subsets, zero on thin sets. There is no volume term. Let $`\mathcal S`$ consist of bodies with interior satisfying first-order stationarity in Note [J1](J1-Stationary.md) (1). In particular all global maximizers are included. Put
 $$
   \alpha=4/5,\quad \beta=1/5,\quad b=3/5,\quad k=4b,\qquad
                   1/8\le a\le3/20,\quad \delta=\beta-ba .
@@ -73,7 +73,7 @@ No sign in the full region needed by F1 or F2 is asserted here. No uniqueness or
 
 ## 2. Dual coordinates and first variations
 
-By Note J1 and Note J2 §§5–6 the stationary bodies are invariant under all signed permutations, touch the wall only at the axial poles, and are smooth, analytic and positively curved elsewhere. Use Note Lat-L1 §1 and Note Q4 §§2–4. In particular $`U,G-U`$ are bounded below by a uniform positive multiple of $`G`$. For any fixed $`p`$ the supremum in (1) is interior, since moving from the boundary toward the center gives right derivative $`-\infty`$ for $`H`$ and a bounded upper difference quotient for $`F`$ by convexity. The Hessian bounds give the smooth diffeomorphism and (1). Analyticity on the open simplex follows also from Note Q3 §2, since there $`X_i`$ is analytic in the square-root coordinates.
+By Note [J1](J1-Stationary.md) and Note [J2](J2-Critical.md) §§5–6 the stationary bodies are invariant under all signed permutations, touch the wall only at the axial poles, and are smooth, analytic and positively curved elsewhere. Use Note [Lat-L1](Lat-L1-LogBlocks.md) §1 and Note [Q4](Q4-SimplexEntropy.md) §§2–4. In particular $`U,G-U`$ are bounded below by a uniform positive multiple of $`G`$. For any fixed $`p`$ the supremum in (1) is interior, since moving from the boundary toward the center gives right derivative $`-\infty`$ for $`H`$ and a bounded upper difference quotient for $`F`$ by convexity. The Hessian bounds give the smooth diffeomorphism and (1). Analyticity on the open simplex follows also from Note [Q3](Q3-PlaneProjections.md) §2, since there $`X_i`$ is analytic in the square-root coordinates.
 
 With $`j_F=F-x\cdot dF`$, the area element in $`du`$ is
 $$
@@ -87,7 +87,7 @@ $$
       \int \rho\{k(g-x\cdot dg)+R:g''\}\,du=0,\qquad
                    R=\alpha U^{-1}-\beta(G-U)^{-1}.                    \tag{8}
 $$
-We use this for smooth interior $`g`$ with bounded first derivatives and bounded $`P^{1/2}g''P^{1/2}`$. The proof of Note F10 (8) applies to stationary bodies. The uniform matrix bounds give feasibility for both signs of a small factor, the Hausdorff displacement is bounded by a constant times the factor in absolute value by Q4 (6), and bounded domination in (7) and stationarity give (8).
+We use this for smooth interior $`g`$ with bounded first derivatives and bounded $`P^{1/2}g''P^{1/2}`$. The proof of Note [F10](F10-RayPressure.md) (8) applies to stationary bodies. The uniform matrix bounds give feasibility for both signs of a small factor, the Hausdorff displacement is bounded by a constant times the factor in absolute value by Q4 (6), and bounded domination in (7) and stationarity give (8).
 
 For a variation $`\dot F=g`$, at fixed $`p`$
 $$
@@ -99,7 +99,7 @@ $$
 $$
 This follows by differentiating (7) composed with the varying inverse coordinate map at fixed $`p`$, including its Jacobian. The formula is local and uses only the first two derivatives of $`g`$.
 
-Here are boundary details for (9). Let $`s=1-w_4,\ y=u/s,\ S=\operatorname{diag}(\sqrt{u_i})_{i\le3}`$. We use Note F10 §2, which follows from Note J1 (4) and Note Q3 §§2–3 for every stationary body. In particular, as $`s\to0`$,
+Here are boundary details for (9). Let $`s=1-w_4,\ y=u/s,\ S=\operatorname{diag}(\sqrt{u_i})_{i\le3}`$. We use Note [F10](F10-RayPressure.md) §2, which follows from Note [J1](J1-Stationary.md) (4) and Note [Q3](Q3-PlaneProjections.md) §§2–3 for every stationary body. In particular, as $`s\to0`$,
 $$
  \begin{split}
  \partial_i F &=\tfrac12\log u_i-\tfrac5{18}\log s+c_M+O_*(s^{2/9}),\\
@@ -207,7 +207,7 @@ throughout the segment. Thus the whole segment lies in the domain and satisfies 
 
 ## 5. From the pointwise Hessian to the full energy
 
-Take a smooth invariant gauge variation $`p_M+t q`$ compactly supported away from the contact rays in its varying part. Here $`p_M`$ denotes the gauge and $`p`$ still denotes the dual coordinate of (1). Both signs of small $`t`$ are feasible by strict free curvature and slack, with the old gauge unchanged near the poles. Write $`F_t`$ for the corresponding log supports. They agree with $`F`$ near the vertices. Indeed the supporting positions and normalized covectors there remain unchanged. The reciprocal maps of Note Q3 §2, using signed square roots and parity as in F10 (9), give smooth free dependence including all mirror faces. More explicitly $`X_i/\sqrt{w_i}`$ extends positively there with smooth dependence on $`t`$, by the invertible signed root differential and division of odd coordinates. Consequently $`F_t-H/2`$ is smooth on the remaining closed region, with all the derivatives in $`t`$ needed below.
+Take a smooth invariant gauge variation $`p_M+t q`$ compactly supported away from the contact rays in its varying part. Here $`p_M`$ denotes the gauge and $`p`$ still denotes the dual coordinate of (1). Both signs of small $`t`$ are feasible by strict free curvature and slack, with the old gauge unchanged near the poles. Write $`F_t`$ for the corresponding log supports. They agree with $`F`$ near the vertices. Indeed the supporting positions and normalized covectors there remain unchanged. The reciprocal maps of Note [Q3](Q3-PlaneProjections.md) §2, using signed square roots and parity as in [F10](F10-RayPressure.md) (9), give smooth free dependence including all mirror faces. More explicitly $`X_i/\sqrt{w_i}`$ extends positively there with smooth dependence on $`t`$, by the invertible signed root differential and division of odd coordinates. Consequently $`F_t-H/2`$ is smooth on the remaining closed region, with all the derivatives in $`t`$ needed below.
 
 Write $`f=\dot F`$. The derivative with respect to the gauge at the maximizing point gives
 $$
@@ -220,11 +220,11 @@ The second derivative of the integral of the perspective has a term linear in $`
 $$
                    Q(q,q)=16\int v\,d^2\Phi(z)[\dot z,\dot z]\,dp,        \tag{18}
 $$
-where $`Q`$ is the gauge Hessian of Note J2. The cancellation follows also by twice differentiating $`v\Phi(z)`$ and using linearity of $`v z`$ in the derivatives of $`v`$.
+where $`Q`$ is the gauge Hessian of Note [J2](J2-Critical.md). The cancellation follows also by twice differentiating $`v\Phi(z)`$ and using linearity of $`v z`$ in the derivatives of $`v`$.
 
 To justify differentiation, the family is unchanged in the vertex tails of the dual chart. On the other region the derivatives of $`w_i(t)`$ at fixed $`p`$ through order two are $`O(w_i(t))`$, since $`\dot x=-L d\dot F_t`$ and the corresponding vector field is smooth up to free faces with normal component zero. Its time derivative and derivative along the field have the same normal vanishing. Hence the weights stay comparable and derivatives of $`P_t`$ through second order are bounded in the $`P_t`$ normalization. For $`L_t`$, differentiate its inverse $`(a+1/2)G+`$ smooth. The inverse derivatives before inversion are bounded relative to $`G`$ by the same weight estimates, so those of $`L_t`$ are bounded relative to $`P_t`$. The determinant factors have a uniform positive lower bound relative to $`P_t`$, and $`\dot v_t/v_t,\ddot v_t/v_t`$ are bounded. These bounds give a common integrable majorant by a constant times $`v\Phi`$ for the first two derivatives. They justify the separated linear term as well, using (17) for the induced first variation.
 
-Suppose the condition of F2 holds. Then (18) is nonpositive on these tests. Use Note J2 §§1–2 and the compact free approximation in Note F3 §5. Invariant compact free tests are dense in the invariant energy space, with local $`H^2`$ convergence off the poles and continuous $`Q`$. If an invariant vector has $`Q=0`$, on each compact subset of finite dual coordinates the approximating $`f`$'s converge in $`H^2`$ by the first formula of (17). Thus the nonpositive integrand in (18) vanishes a.e. there for the limit. The determinant of $`\Phi''(z_M(p))`$ is real analytic in $`p`$ and is nonzero on the vertex tails by §4, hence nonzero almost everywhere. For example cover its zeros by the countably many regular zero loci of derivatives one order below a first nonzero derivative. It follows that $`\dot x=0`$ a.e., so $`f`$ is constant. By (17), symmetry and the energy condition $`r^{-9/4}q(n+\xi)\in L^2(dr/r\,d\theta)`$ at a pole, with $`\xi=r\theta`$, only zero is possible. The nonnegative spectral space on the full energy lies in the invariant space by Note J2. This proves zero positive index and zero nullity. Now apply Note J6 J2 (3) at the original wall to obtain (5) with the quantifiers in F2.
+Suppose the condition of F2 holds. Then (18) is nonpositive on these tests. Use Note [J2](J2-Critical.md) §§1–2 and the compact free approximation in Note [F3](F3-Frame.md) §5. Invariant compact free tests are dense in the invariant energy space, with local $`H^2`$ convergence off the poles and continuous $`Q`$. If an invariant vector has $`Q=0`$, on each compact subset of finite dual coordinates the approximating $`f`$'s converge in $`H^2`$ by the first formula of (17). Thus the nonpositive integrand in (18) vanishes a.e. there for the limit. The determinant of $`\Phi''(z_M(p))`$ is real analytic in $`p`$ and is nonzero on the vertex tails by §4, hence nonzero almost everywhere. For example cover its zeros by the countably many regular zero loci of derivatives one order below a first nonzero derivative. It follows that $`\dot x=0`$ a.e., so $`f`$ is constant. By (17), symmetry and the energy condition $`r^{-9/4}q(n+\xi)\in L^2(dr/r\,d\theta)`$ at a pole, with $`\xi=r\theta`$, only zero is possible. The nonnegative spectral space on the full energy lies in the invariant space by Note [J2](J2-Critical.md). This proves zero positive index and zero nullity. Now apply Note [J6](J6-IndexSupport.md) J2 (3) at the original wall to obtain (5) with the quantifiers in F2.
 
 ## 6. A feasible test of the global tangent
 
@@ -235,7 +235,7 @@ $$
 $$
 At this new point change the log support of the ball without changing the value or gradient there. Prescribe its normalized Hessian $`T'`$ to have eigenvalue $`\eta`$ in the $`\mathbf1`$ direction and $`1-\eta`$ on the perpendicular plane, where $`0<\eta<1/2`$ is fixed small.
 
-Here is a realization with only small neighborhoods of the four permuted points changed. Use centered local variable $`y=G(u')^{1/2}(u-u')`$ with $`G(u')`$ evaluated at the target. Add $`\tfrac12 y^t(T'-I/2)y`$ times a smooth radial cutoff equal to one for very small $`|y|`$ and zero outside a small ball. Take the ball compactly interior, with disjoint permuted copies, and small enough that the normalized $`G`$ there is arbitrarily close to $`I`$ in these fixed coordinates. Let the cutoff decrease from one to zero over a sufficiently long interval in $`\log|y|`$ below the outer radius. Its first two logarithmic derivatives can be made arbitrarily small. The normalized Hessian of the addition thus differs by an arbitrarily small error from the cutoff times $`T'-I/2`$. The stabilizer preserves the addition, so copy by permutations. Both $`F_N''`$ and $`G-F_N''`$ are positive definite everywhere inside. By Note Lat-L1 §1 the resulting support with unchanged vertex values gives a feasible body $`N`$ invariant under all signed permutations. Its dual weight at $`p`$ is still $`u'`$.
+Here is a realization with only small neighborhoods of the four permuted points changed. Use centered local variable $`y=G(u')^{1/2}(u-u')`$ with $`G(u')`$ evaluated at the target. Add $`\tfrac12 y^t(T'-I/2)y`$ times a smooth radial cutoff equal to one for very small $`|y|`$ and zero outside a small ball. Take the ball compactly interior, with disjoint permuted copies, and small enough that the normalized $`G`$ there is arbitrarily close to $`I`$ in these fixed coordinates. Let the cutoff decrease from one to zero over a sufficiently long interval in $`\log|y|`$ below the outer radius. Its first two logarithmic derivatives can be made arbitrarily small. The normalized Hessian of the addition thus differs by an arbitrarily small error from the cutoff times $`T'-I/2`$. The stabilizer preserves the addition, so copy by permutations. Both $`F_N''`$ and $`G-F_N''`$ are positive definite everywhere inside. By Note [Lat-L1](Lat-L1-LogBlocks.md) §1 the resulting support with unchanged vertex values gives a feasible body $`N`$ invariant under all signed permutations. Its dual weight at $`p`$ is still $`u'`$.
 
 Use the normalized basis at $`M`$, with one radial and two perpendicular directions. The three eigenvalues there satisfy $`t_r\to2/9,\ t_\perp\to1/2`$. By symmetry the matrices split into these blocks. The normalized $`P_N/d`$ tends to $`I`$, and $`L_N/d`$ in the same normalization differs by $`o(1)`$ from the diagonal with entries $`1/(a+\eta)`$ radially and $`1/(a+1-\eta)`$ perpendicularly. The normalized square $`d_*d_*^t`$ of the change in $`x`$ is $`O(\sigma^2/s)=o(d)`$. By the first-differential formula before (15) the tangent
 $$
@@ -250,13 +250,13 @@ Indeed $`S_\perp=2\delta`$, and an upper bound is $`3/8-4/5+18/35-(22/100)/(23/2
 
 ## 7. Inputs and scope
 
-* Note J1, J1–2 and (4). Fixed cube stationary regularity and contact constants.
-* Note J2, J1 and §§2,5–6. Spectral restriction, energy, compactness and stationary coverage.
-* Note J6, J2 (3). Necessary lower stationary level for any tie.
-* Note F3, §5. Invariant energy approximation and localization.
-* Note Lat-L1, §1. Paired log coordinates and converse for F3.
-* Note Q3, §§2–3. Signed reciprocal variables and free invertibility.
-* Note Q4, §§2–4. Area formula and two-sided normalized spectrum bounds.
-* Note F10, §2 (7)–(10). Vertex estimates from stationary inputs, with (8) here justified for stationary bodies.
+* Note [J1](J1-Stationary.md), J1–2 and (4). Fixed cube stationary regularity and contact constants.
+* Note [J2](J2-Critical.md), J1 and §§2,5–6. Spectral restriction, energy, compactness and stationary coverage.
+* Note [J6](J6-IndexSupport.md), J2 (3). Necessary lower stationary level for any tie.
+* Note [F3](F3-Frame.md), §5. Invariant energy approximation and localization.
+* Note [Lat-L1](Lat-L1-LogBlocks.md), §1. Paired log coordinates and converse for F3.
+* Note [Q3](Q3-PlaneProjections.md), §§2–3. Signed reciprocal variables and free invertibility.
+* Note [Q4](Q4-SimplexEntropy.md), §§2–4. Area formula and two-sided normalized spectrum bounds.
+* Note [F10](F10-RayPressure.md), §2 (7)–(10). Vertex estimates from stationary inputs, with (8) here justified for stationary bodies.
 
 The endpoint argument tests an ordered pair in the same fixed cube. The stationary level argument is separate and uses (4) only at the given body. Neither requires that interpolations of the dual data represent feasible convex bodies.

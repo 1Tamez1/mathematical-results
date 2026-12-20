@@ -2,16 +2,16 @@
 
 ## 1. Statements
 
-Use the original cube $`[-1,1]^d,\ d=m+1\ge4`$, and the class of all bodies of first-order stationarity in it from Note J1 (1). In particular all global maximizers are allowed. For such a body $`M`$, take a point $`X\in\partial M`$, its normal $`Y=\nabla p_M(X)`$ normalized by $`X\cdot Y=1`$, and
+Use the original cube $`[-1,1]^d,\ d=m+1\ge4`$, and the class of all bodies of first-order stationarity in it from Note [J1](J1-Stationary.md) (1). In particular all global maximizers are allowed. For such a body $`M`$, take a point $`X\in\partial M`$, its normal $`Y=\nabla p_M(X)`$ normalized by $`X\cdot Y=1`$, and
 $$
         \xi_i=\operatorname{sgn}(X_i)\sqrt{X_iY_i},\qquad \xi\in\mathbb S^m .
 $$
-Here $`p_M`$ is the gauge. Let $`\pi_M`$ be the law of $`\xi`$ for $`X`$ sampled by generalized affine area divided by $`\Omega(M)`$. Thus we use both the boundary point and its normal. The coordinates $`\xi_i^2`$ are the logarithmic weights of Note Lat-L1 §1. The projections below act on $`\xi`$.
+Here $`p_M`$ is the gauge. Let $`\pi_M`$ be the law of $`\xi`$ for $`X`$ sampled by generalized affine area divided by $`\Omega(M)`$. Thus we use both the boundary point and its normal. The coordinates $`\xi_i^2`$ are the logarithmic weights of Note [Lat-L1](Lat-L1-LogBlocks.md) §1. The projections below act on $`\xi`$.
 
 Consider either of these signed measures $`\Delta\pi`$, with size $`D`$ as indicated.
 
 * $`\pi_N-\pi_M`$ for distinct stationary bodies, $`D=d_H(M,N)`$. Their areas need not agree.
-* The derivative at $`M`$ in any nonzero gauge velocity $`v`$ in its full fixed-wall energy kernel, $`D=\|v\|_{\mathcal E}`$ in Note J2. Use the fixed-plane comparison chart to take this derivative. No curve of stationary bodies is assumed.
+* The derivative at $`M`$ in any nonzero gauge velocity $`v`$ in its full fixed-wall energy kernel, $`D=\|v\|_{\mathcal E}`$ in Note [J2](J2-Critical.md). Use the fixed-plane comparison chart to take this derivative. No curve of stationary bodies is assumed.
 
 Write $`E=\{\pm e_i:1\le i\le d\}`$, and $`P_V`$ for orthogonal projection onto a linear subspace $`V`$.
 
@@ -39,7 +39,7 @@ Neither a second body, a nonzero kernel nor an exceptional projection is asserte
 
 ## 2. Local coordinates, normalization and compactness
 
-Use Note J1 J1–2. The bodies are invariant under signed permutations, strictly convex and $`C^1`$, analytic with positive curvature off $`E`$. On a coordinate plane $`X_i=0`$ away from $`E`$, $`Y_i/X_i`$ extends positively and analytically by evenness of the gauge and positivity of its transverse second derivative. At $`X_i\ne0`$, $`X_iY_i>0`$ by strict convexity and reflection in that plane. Thus the signed roots are analytic across all free mirrors. On free tangent vectors
+Use Note [J1](J1-Stationary.md) J1–2. The bodies are invariant under signed permutations, strictly convex and $`C^1`$, analytic with positive curvature off $`E`$. On a coordinate plane $`X_i=0`$ away from $`E`$, $`Y_i/X_i`$ extends positively and analytically by evenness of the gauge and positivity of its transverse second derivative. At $`X_i\ne0`$, $`X_iY_i>0`$ by strict convexity and reflection in that plane. Thus the signed roots are analytic across all free mirrors. On free tangent vectors
 $$
   4|d\xi|^2=\sum_i\left(\frac{Y_i}{X_i}dX_i^2+2\,dX_i\,dY_i+
                                       \frac{X_i}{Y_i}dY_i^2\right)
@@ -47,7 +47,7 @@ $$
 $$
 The last form is positive definite. The map is bijective, since on the relative interior of any coordinate orthant the prescribed positive weights $`\xi_i^2`$ on the nonzero coordinates give a unique maximizer of the weighted sum of log absolute coordinates in that section. Its supporting covector has those weights as coordinate products by differentiation and normal normalization. Conversely a point giving the weights maximizes that sum by the supporting inequality. This includes the axes by the contact description. Hence the density is positive and analytic on the free sphere.
 
-At $`n\in E`$ write the inward graph as $`X=(1-u_M(x))n+x`$ for $`x\perp n`$. Put $`a=m^2/2,\ \beta=1/(m+2)`$, and let $`C_M,L_M`$ be as in Note J1 J2. Change variables to
+At $`n\in E`$ write the inward graph as $`X=(1-u_M(x))n+x`$ for $`x\perp n`$. Put $`a=m^2/2,\ \beta=1/(m+2)`$, and let $`C_M,L_M`$ be as in Note [J1](J1-Stationary.md) J2. Change variables to
 $$
          z=C_M^{1/a}x,\qquad U_M(z)=u_M(C_M^{-1/a}z),\qquad z=r\theta .
 $$
@@ -56,9 +56,9 @@ $$
      K_m(\det D^2 U_M)^\beta\, dz,\qquad
           K_m=C_M^{-2\beta}/\Omega(M).
 $$
-Indeed $`m(1-2\beta)/a=2\beta`$, and $`K_m`$ is independent of $`M`$ by Note J1. The coordinate products determining $`\xi`$ are unchanged by this transverse scaling together with the inverse scaling of the conormal.
+Indeed $`m(1-2\beta)/a=2\beta`$, and $`K_m`$ is independent of $`M`$ by Note [J1](J1-Stationary.md). The coordinate products determining $`\xi`$ are unchanged by this transverse scaling together with the inverse scaling of the conormal.
 
-We record the exact input needed from Note X5 §2, allowing for the change of scale. For every increment at every pole,
+We record the exact input needed from Note [X5](X5-Sectors.md) §2, allowing for the change of scale. For every increment at every pole,
 $$
  \begin{split}
  \Delta U(r\theta)&=r^\lambda\!\sum_{l\in\{j,j-m\}}Y_l(\theta)
@@ -68,9 +68,9 @@ $$
 $$
 Here $`\epsilon>0`$, $`j`$ is an integer bounded in terms of $`d`$, and the $`Y_l`$ are invariant spherical harmonics of their indicated degrees under signed permutations in $`n^\perp`$. Negative degrees are absent and some harmonic is nonzero.
 
-To check this, the expansions of Note X5 (5) with Lipschitz coefficients and remainders pass to $`U`$ by dilation. In a kernel direction $`DC_M=0`$ and $`D\Omega=0`$ by Note X5 §2, so the derivative rescales by the fixed dilation. For an unequal-area pair the two new graphs solve the same free affine maximal equation by linear change of coordinates, with a common leading coefficient one. They cannot agree on a punctured patch. That would give agreement of the two bodies after their respective transverse dilations on an open boundary patch, hence of the corresponding gauges on an open set. These are analytic off the same finite rays, so they agree everywhere by continuation and continuity. The transverse intercepts force the dilations to coincide, giving $`M=N`$.
+To check this, the expansions of Note [X5](X5-Sectors.md) (5) with Lipschitz coefficients and remainders pass to $`U`$ by dilation. In a kernel direction $`DC_M=0`$ and $`D\Omega=0`$ by Note [X5](X5-Sectors.md) §2, so the derivative rescales by the fixed dilation. For an unequal-area pair the two new graphs solve the same free affine maximal equation by linear change of coordinates, with a common leading coefficient one. They cannot agree on a punctured patch. That would give agreement of the two bodies after their respective transverse dilations on an open boundary patch, hence of the corresponding gauges on an open set. These are analytic off the same finite rays, so they agree everywhere by continuation and continuity. The transverse intercepts force the dilations to coincide, giving $`M=N`$.
 
-Thus the infinite-order exclusion of Note K1 §4 applies exactly as in Note X5 §2. It uses the averaged free Hessian pairing between the two normalized graphs or the exact linearized pairing, the $`O_*(r)`$ convergence of scaled Hessians to the common model, and nonvanishing on every tail. The midpoint error estimate in the distinct case is local to this pairing. The leading term is therefore a pure indicial mode with (2). For uniform boundedness of $`j`$, use the compactness in Note X5 §2 of the normalized increments. Separated limits stay separated after the respective dilations by the argument above. In coalescing pairs $`|C_M-C_N|=O(D^2)`$ by Note J1 (3), so dilation passes the nonzero limiting kernel increment to its fixed rescaling. Unit kernel increments have the same compactness. Unbounded $`j`$ would give a limit with all coefficients zero.
+Thus the infinite-order exclusion of Note [K1](K1-Coefficients.md) §4 applies exactly as in Note [X5](X5-Sectors.md) §2. It uses the averaged free Hessian pairing between the two normalized graphs or the exact linearized pairing, the $`O_*(r)`$ convergence of scaled Hessians to the common model, and nonvanishing on every tail. The midpoint error estimate in the distinct case is local to this pairing. The leading term is therefore a pure indicial mode with (2). For uniform boundedness of $`j`$, use the compactness in Note [X5](X5-Sectors.md) §2 of the normalized increments. Separated limits stay separated after the respective dilations by the argument above. In coalescing pairs $`|C_M-C_N|=O(D^2)`$ by Note [J1](J1-Stationary.md) (3), so dilation passes the nonzero limiting kernel increment to its fixed rescaling. Unit kernel increments have the same compactness. Unbounded $`j`$ would give a limit with all coefficients zero.
 
 ## 3. Response of the normalized law
 
@@ -94,7 +94,7 @@ $$
   \zeta_i=\operatorname{sgn}(z_i)\sqrt{\frac{z_i\partial_i U}{z\cdot DU}}.
 $$
 At the model $`U=r^a`$, $`t=a r^a/(1+(a-1)r^a)`$, $`\zeta=\theta`$. The area element at the model is
-$`K_m a^{m\beta}(a-1)^\beta r^{a-1}dr\,d\theta`$, giving the asserted leading constant by Note X5 §1. For a general graph, the map $`(\log r,\theta)\mapsto(\log t,\zeta)`$ is a perturbation of $`(a\log r+\log a,\theta)`$ by $`O_*(r)`$. In particular all inverse substitutions on a sufficiently small tail have the same differentiated control. This holds through $`z_i=0`$ because the scaled gradient component divided by $`\theta_i`$ is regular by oddness, with one additional derivative sufficient for the quotient, and it is close to the positive model value $`a`$.
+$`K_m a^{m\beta}(a-1)^\beta r^{a-1}dr\,d\theta`$, giving the asserted leading constant by Note [X5](X5-Sectors.md) §1. For a general graph, the map $`(\log r,\theta)\mapsto(\log t,\zeta)`$ is a perturbation of $`(a\log r+\log a,\theta)`$ by $`O_*(r)`$. In particular all inverse substitutions on a sufficiently small tail have the same differentiated control. This holds through $`z_i=0`$ because the scaled gradient component divided by $`\theta_i`$ is regular by oddness, with one additional derivative sufficient for the quotient, and it is close to the positive model value $`a`$.
 
 For a variation with first term $`r^\lambda Y_l`$, the relative variation of the area integrand at fixed $`z`$ has leading term
 $$
@@ -108,7 +108,7 @@ $$
 $$
 The transport contribution to the density is minus the divergence of its current density times this velocity, in $`dt\,d\zeta`$. This follows by testing the pushforward on smooth functions supported off the pole. Substituting $`r=(t/a)^{1/a}(1+O_*(t^{1/a}))`$, the relative contributions from the two components at order $`r^{\lambda-a}`$ are $`-\lambda^2/a^2`$ and $`e_l/(2a)`$. This proves (3). All omitted terms have a positive power saving by (2), the $`O_*(r)`$ control and smooth inversion on scaled annuli. For a finite difference apply the calculation on the straight segment of $`U`$'s with $`K_m`$ fixed. These intermediate local graphs have the same leading terms and uniform scaled convexity on a tail, so integration gives (3) without assuming stationarity along the segment.
 
-For total variation and compactness one needs just the lower-order bounds. On the tails the original stationary differences in $`dt\,d\zeta`$ are $`O(D t^{1/a})`$ by the scaled graph estimates above applied to the inverse map and density. For kernel derivatives use the bounds in Note X5 §2. To justify differentiation as measures, along the fixed-plane charts of Note J2 §3 the gauge has the common scalar leading coefficient for each given chart member by symmetry, and the scaled remainder and its parameter derivative are $`O(r^{1/2})`$ through four cylinder derivatives by the stated Sobolev order. This passes to the graph by the implicit equation. The inverse map and density thus have bounded parameter derivatives on a tail in these coordinates, allowing also the varying normalization there. On compact free patches the same assertion follows from ordinary smooth inversion and the positive extension across mirrors. Hence the derivative is in total variation and depends only on the velocity. For stationary differences on compact free patches the charts and the bi-Lipschitz moments of Note J3 give the stated Lipschitz bound. These arguments also show that along the subsequences in §2 the normalized signed measures converge in total variation to the corresponding limiting increment, with its normalization. Indeed one has convergence on every compact free patch by the chart derivative or the separated limit, and uniformly negligible tails in $`dt\,d\zeta`$.
+For total variation and compactness one needs just the lower-order bounds. On the tails the original stationary differences in $`dt\,d\zeta`$ are $`O(D t^{1/a})`$ by the scaled graph estimates above applied to the inverse map and density. For kernel derivatives use the bounds in Note [X5](X5-Sectors.md) §2. To justify differentiation as measures, along the fixed-plane charts of Note [J2](J2-Critical.md) §3 the gauge has the common scalar leading coefficient for each given chart member by symmetry, and the scaled remainder and its parameter derivative are $`O(r^{1/2})`$ through four cylinder derivatives by the stated Sobolev order. This passes to the graph by the implicit equation. The inverse map and density thus have bounded parameter derivatives on a tail in these coordinates, allowing also the varying normalization there. On compact free patches the same assertion follows from ordinary smooth inversion and the positive extension across mirrors. Hence the derivative is in total variation and depends only on the velocity. For stationary differences on compact free patches the charts and the bi-Lipschitz moments of Note [J3](J3-Saddles.md) give the stated Lipschitz bound. These arguments also show that along the subsequences in §2 the normalized signed measures converge in total variation to the corresponding limiting increment, with its normalization. Indeed one has convergence on every compact free patch by the chart derivative or the separated limit, and uniformly negligible tails in $`dt\,d\zeta`$.
 
 ## 4. Nonvanishing of the factors
 
@@ -181,7 +181,7 @@ $$
 $$
 when both degrees have the parity of $`j`$. If the only nonzero degree is $`j-m`$, one may always use its own degree instead, multiplying by $`|P_{n^\perp}v|^2`$ to cover the parallel direction. This gives the polynomial exception in Q2 with a uniform degree bound by (2).
 
-Now suppose $`\dim V=d-2`$. For $`n\notin V`$ the range $`L^*V`$ is a hyperplane in $`n^\perp`$ perpendicular to the line $`V^\perp\cap n^\perp`$. There are only boundedly many such lines that can fail the test for that $`n`$. Indeed homogenize (6) as just done. A polynomial vanishing on a hyperplane is divisible by its linear form. The number of distinct factors is at most the degree. Two poles have linearly independent projections onto $`V^\perp`$ since $`E`$ spans, so the two corresponding lines $`V^\perp\cap n^\perp`$ span $`V^\perp`$. This proves the claimed finite bound on possible exceptional subspaces for each increment. For a coordinate subspace the restriction is to a coordinate mirror in $`n^\perp`$. It is nonzero even for the mixed degrees by the biharmonic argument in Note K1 §5, which applies to any nonzero invariant combination of these two degrees.
+Now suppose $`\dim V=d-2`$. For $`n\notin V`$ the range $`L^*V`$ is a hyperplane in $`n^\perp`$ perpendicular to the line $`V^\perp\cap n^\perp`$. There are only boundedly many such lines that can fail the test for that $`n`$. Indeed homogenize (6) as just done. A polynomial vanishing on a hyperplane is divisible by its linear form. The number of distinct factors is at most the degree. Two poles have linearly independent projections onto $`V^\perp`$ since $`E`$ spans, so the two corresponding lines $`V^\perp\cap n^\perp`$ span $`V^\perp`$. This proves the claimed finite bound on possible exceptional subspaces for each increment. For a coordinate subspace the restriction is to a coordinate mirror in $`n^\perp`$. It is nonzero even for the mixed degrees by the biharmonic argument in Note [K1](K1-Coefficients.md) §5, which applies to any nonzero invariant combination of these two degrees.
 
 For even $`d`$, $`m`$ is odd so only one degree can occur. We show that a nonzero spherical harmonic invariant under signed permutations in $`m\ge3`$ variables cannot vanish on **any** linear hyperplane. This also covers degree zero trivially. If it vanished on the hyperplane with unit normal $`a`$, the homogeneous harmonic polynomial would be odd under the reflection $`s_a`$. Indeed its even part has both zero value and zero normal derivative on this hyperplane and hence is zero by the Laplace equation successively on the normal Taylor coefficients. For any signed permutation mirror normal $`b`$ of unit norm, the composition $`s_a s_b`$ then acts by $`-1`$ on the polynomial. Parallel normals are impossible. This plane rotation must have finite even order $`q`$, since for infinite order the even powers are dense in the rotation circle, and odd order cannot act by $`-1`$.
 
@@ -193,12 +193,12 @@ The normalized signed measures from §3 form a relatively compact family in tota
 
 ## 8. Inputs and limits
 
-* Note J1, J1–2 and (3)–(4) for all original stationary bodies.
-* Note J2, J1 and §3 for the full energy kernel and strong comparison chart.
-* Note J3, §§2–3 for the common chart, symmetry and moment bounds at the original wall.
-* Note X5, §§1–3 for the graph expansion including derivatives, compactness of normalized increments and the fixed-height calculation for comparison.
-* Note K1, §§4–5 for the local frequency and mirror arguments under the hypotheses checked in §2 here.
-* Note Lat-L1, §1 coordinate interpretation with singleton blocks, also verified directly in §2 here.
+* Note [J1](J1-Stationary.md), J1–2 and (3)–(4) for all original stationary bodies.
+* Note [J2](J2-Critical.md), J1 and §3 for the full energy kernel and strong comparison chart.
+* Note [J3](J3-Saddles.md), §§2–3 for the common chart, symmetry and moment bounds at the original wall.
+* Note [X5](X5-Sectors.md), §§1–3 for the graph expansion including derivatives, compactness of normalized increments and the fixed-height calculation for comparison.
+* Note [K1](K1-Coefficients.md), §§4–5 for the local frequency and mirror arguments under the hypotheses checked in §2 here.
+* Note [Lat-L1](Lat-L1-LogBlocks.md), §1 coordinate interpretation with singleton blocks, also verified directly in §2 here.
 
 The weights $`X_iY_i`$ also occur in [Hu and Ivaki, Proposition 8.2](https://arxiv.org/pdf/2606.04774v3#page=43). We use no Poincaré conclusion from that paper. Their global smoothness and the weights of their Poincaré inequalities would require separate checks. For the standard Fourier identity see [Lemoine, p.126, (1.3.3)](https://www.numdam.org/item/ASNSP_1972_3_26_1_117_0.pdf#page=11).
 

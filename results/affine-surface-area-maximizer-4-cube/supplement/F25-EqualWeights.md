@@ -2,7 +2,7 @@
 
 ## 1. Statement
 
-Keep the original four-cube $`[-1,1]^4`$, generalized affine area and zero volume coefficient. Take the stationary reference $`M`$ of Note F22 F2. Use the algebraic comparison of Note F14 (4)–(5) at its strictly ordered points, with the largest reference label numbered zero and the transverse labels in increasing order as in Note F24. Use strictly positive target weights of sum one, $`r_i=\bar w_i/w_i`$. Put $`u=(r_i-1)_{1\le i\le3}`$.
+Keep the original four-cube $`[-1,1]^4`$, generalized affine area and zero volume coefficient. Take the stationary reference $`M`$ of Note [F22](F22-FixedRoot.md) F2. Use the algebraic comparison of Note [F14](F14-PressureError.md) (4)–(5) at its strictly ordered points, with the largest reference label numbered zero and the transverse labels in increasing order as in Note [F24](F24-ExtremeRatios.md). Use strictly positive target weights of sum one, $`r_i=\bar w_i/w_i`$. Put $`u=(r_i-1)_{1\le i\le3}`$.
 
 **F1.** There is an absolute $`\gamma>0`$ for this reference such that
 $$
@@ -10,7 +10,7 @@ $$
        \quad\Longrightarrow\quad
       \mathcal G\ge\gamma\big(|u|^2+\|Y-\Pi\|_F^2\big).\quad}               \tag{1}
 $$
-The ratio bounds of F14 (2) are unnecessary on this part of the domain. The constants are uniform up to the sides and vertices by the finite estimates below. We do not give a numerical value for $`\gamma`$.
+The ratio bounds of [F14](F14-PressureError.md) (2) are unnecessary on this part of the domain. The constants are uniform up to the sides and vertices by the finite estimates below. We do not give a numerical value for $`\gamma`$.
 
 **F2.** Consequently, if a global maximizing body $`N`$ in this cube differs from $`M`$, on a set of positive measure in paired dual coordinates one must have simultaneously
 $$
@@ -18,11 +18,11 @@ $$
                    d_0=(1-\bar w_0)/(1-w_0)>2^{-17},\qquad \mathcal G<0
                                                                             \tag{2a}
 $$
-where the two-sided ratio bounds of F14 (2) hold. In particular to force equality of every maximizing pair it suffices to show **nonnegativity** on this remaining region for all independent matrices and weights with both ratio bounds. We do not prove this remaining sign.
+where the two-sided ratio bounds of [F14](F14-PressureError.md) (2) hold. In particular to force equality of every maximizing pair it suffices to show **nonnegativity** on this remaining region for all independent matrices and weights with both ratio bounds. We do not prove this remaining sign.
 
 ## 2. A scalar and matrix reduction
 
-Use F23 §§2,4, dividing the homogeneous quantities by its common positive factor $`t`$, and the notation $`v_i,D_i,F_i,S,K,c_i`$ of F24. Write $`s_i=1-w_i,\ \delta=.08,\ k=2.4,\ \sigma=2/21,\ \rho=152/875`$. To avoid confusion, reserve $`s`$ in this paper for a free positive scale, distinct from the physical coordinate of F24. Use
+Use [F23](F23-CompactTest.md) §§2,4, dividing the homogeneous quantities by its common positive factor $`t`$, and the notation $`v_i,D_i,F_i,S,K,c_i`$ of F24. Write $`s_i=1-w_i,\ \delta=.08,\ k=2.4,\ \sigma=2/21,\ \rho=152/875`$. To avoid confusion, reserve $`s`$ in this paper for a free positive scale, distinct from the physical coordinate of F24. Use
 $$
  \begin{split}
  z&=\sum_i\sqrt{w_i}r_i v_i,\qquad
@@ -36,14 +36,14 @@ $$
  m=L+\operatorname{tr} T_- .
  \end{split}                                                             \tag{2}
 $$
-Here $`N`$ denotes a matrix within the calculation, $`T_-`$ is the nonpositive part and $`l(\Pi)=(\Pi+.2I)/.24`$. From F23 (10)
+Here $`N`$ denotes a matrix within the calculation, $`T_-`$ is the nonpositive part and $`l(\Pi)=(\Pi+.2I)/.24`$. From [F23](F23-CompactTest.md) (10)
 $$
      \mathcal G=L+D:Y-(\textstyle\prod_i r_i)^\delta
                                    \mathfrak f(Y)/\mathfrak f(\Pi).
 $$
-Replacing $`D`$ by $`T`$ suffices for lower bounds on the **minimum** of the log ratio of affine to determinant terms. This is the diagonal transfer in F23 §4. In particular $`L+D:Y\ge m`$.
+Replacing $`D`$ by $`T`$ suffices for lower bounds on the **minimum** of the log ratio of affine to determinant terms. This is the diagonal transfer in [F23](F23-CompactTest.md) §4. In particular $`L+D:Y\ge m`$.
 
-Use $`p,G,j`$ of F23 §4, with $`G'=p,\ j(x)=xp(x),\ \Pi=p(S)`$. Set
+Use $`p,G,j`$ of [F23](F23-CompactTest.md) §4, with $`G'=p,\ j(x)=xp(x),\ \Pi=p(S)`$. Set
 $$
  \begin{split}
    V&=T-sS,\qquad W=L+s\operatorname{tr}j(T/s)-s,\qquad
@@ -56,9 +56,9 @@ $$
  \Psi+.68 d_s(1)+\delta\sum_i d_s(r_i)
        -\frac{.145}{s}\|V\|_F^2-\frac{W^2}{2m-\max(0,W)} .                \tag{3}
 $$
-Indeed in F23 §4 use the scalar Taylor lower bound on $`G(y)`$ at $`x`$ with quadratic term $`-.145(y-x)^2`$ by $`-.29\le p'\le0`$ in F24 §3. Apply it with the eigenvalues of $`T/s,S`$, summing with squared overlaps. This gives
+Indeed in [F23](F23-CompactTest.md) §4 use the scalar Taylor lower bound on $`G(y)`$ at $`x`$ with quadratic term $`-.145(y-x)^2`$ by $`-.29\le p'\le0`$ in [F24](F24-ExtremeRatios.md) §3. Apply it with the eigenvalues of $`T/s,S`$, summing with squared overlaps. This gives
 $`s\operatorname{tr}G(T/s)\ge s\operatorname{tr}G(S)+\Pi:V-.145\|V\|_F^2/s`$.
-Use F23 (11) and the entropy inequality following it. This variant needs no lower eigenvalue hypothesis for $`T/s`$. Similarly $`-.625\le j''\le0`$ yields
+Use [F23](F23-CompactTest.md) (11) and the entropy inequality following it. This variant needs no lower eigenvalue hypothesis for $`T/s`$. Similarly $`-.625\le j''\le0`$ yields
 $$
  -\frac{.3125}{s}\|V\|_F^2
  \le W-\left(1+\delta\sum_i(r_i-1)+\Psi-s+C_0:V\right)\le0.              \tag{4}
@@ -83,7 +83,7 @@ $$
         U_{0j}=-\sqrt{w_0}g_j
            \operatorname{sym}(g(e^{(j)}-g_j g)^t).
 $$
-In particular these matrices stay bounded. We have $`Nv_i=r_i(v_i-\sqrt{w_i}z)`$ and $`v_i^tz=\sqrt{w_i}(r_i-1)`$ by the frame identities in F24 §2. Hence
+In particular these matrices stay bounded. We have $`Nv_i=r_i(v_i-\sqrt{w_i}z)`$ and $`v_i^tz=\sqrt{w_i}(r_i-1)`$ by the frame identities in [F24](F24-ExtremeRatios.md) §2. Hence
 $$
        \operatorname{sym}(F_i N)=\bar w_i(d_iD_i-U_i(u)),\qquad
                          \operatorname{tr}U_i=0.                          \tag{5}
@@ -179,20 +179,20 @@ using upper bounds for magnitudes. Negate for the maximum.
 
 ## 5. Certificate details
 
-Use the F24 §§5–6 fields, end and interval arithmetic, with the same coordinate order and transfer bounds. Every box must have valid enclosures, split, or be excluded by those same geometric tests. In the derivatives of (7), $`K'=\rho(1-d^{\sigma-1}),\ K''=\rho(1-\sigma)d^{\sigma-2}`$, and $`K'''=(\sigma-2)K''/d`$. For (8) the reference term $`S\Pi`$ uses the .0033 allowance in F24 §5. For (9) bound $`U_i(u)`$ entrywise by $`\sum h_j |U_{ij}|`$. For the end and all other panels the code checks $`s_l>.45`$. All inner products in the Gram matrices use the full symmetric arrays.
+Use the [F24](F24-ExtremeRatios.md) §§5–6 fields, end and interval arithmetic, with the same coordinate order and transfer bounds. Every box must have valid enclosures, split, or be excluded by those same geometric tests. In the derivatives of (7), $`K'=\rho(1-d^{\sigma-1}),\ K''=\rho(1-\sigma)d^{\sigma-2}`$, and $`K'''=(\sigma-2)K''/d`$. For (8) the reference term $`S\Pi`$ uses the .0033 allowance in [F24](F24-ExtremeRatios.md) §5. For (9) bound $`U_i(u)`$ entrywise by $`\sum h_j |U_{ij}|`$. For the end and all other panels the code checks $`s_l>.45`$. All inner products in the Gram matrices use the full symmetric arrays.
 
-Here is how the two scalar spectral functions enter the computation. Use the centers $`S_c,\Pi_c`$ of the trial interval fields before the transfer widening, including the end centers where applicable. Denote the bounds for the Frobenius distances to $`S,\Pi`$ by $`\epsilon_S,\epsilon_\Pi`$, obtained by adding the scalar transfer allowance to the Frobenius norm of the array of field radii. Use the actual spectral range from F24 F1. The matrix $`\Pi_c`$ is separately checked between 0 and $`I`$.
+Here is how the two scalar spectral functions enter the computation. Use the centers $`S_c,\Pi_c`$ of the trial interval fields before the transfer widening, including the end centers where applicable. Denote the bounds for the Frobenius distances to $`S,\Pi`$ by $`\epsilon_S,\epsilon_\Pi`$, obtained by adding the scalar transfer allowance to the Frobenius norm of the array of field radii. Use the actual spectral range from [F24](F24-ExtremeRatios.md) F1. The matrix $`\Pi_c`$ is separately checked between 0 and $`I`$.
 
-* For $`C_0`$ take the rational function $`p(1-p)(p-.2)/((p-.2)^2+.16)`$ of $`\Pi`$, by the scalar slope equation. Its derivative is $`.32 p(1-p)/((p-.2)^2+.16)^2-1`$, bounded in absolute value by 1.8 on $`[0,1]`$. For $`p\le.32`$ use the numerator bound $`.32^2\cdot.68`$ and denominator lower bound $`.16^2`$. Otherwise use .08 and $`(.12^2+.16)^2`$. Thus evaluate at $`\Pi_c`$ and allow $`1.8\epsilon_\Pi`$ by squared overlaps as in F24 §3.
+* For $`C_0`$ take the rational function $`p(1-p)(p-.2)/((p-.2)^2+.16)`$ of $`\Pi`$, by the scalar slope equation. Its derivative is $`.32 p(1-p)/((p-.2)^2+.16)^2-1`$, bounded in absolute value by 1.8 on $`[0,1]`$. For $`p\le.32`$ use the numerator bound $`.32^2\cdot.68`$ and denominator lower bound $`.16^2`$. Otherwise use .08 and $`(.12^2+.16)^2`$. Thus evaluate at $`\Pi_c`$ and allow $`1.8\epsilon_\Pi`$ by squared overlaps as in [F24](F24-ExtremeRatios.md) §3.
 * For $`m_0`$ write $`S_c'=.2\Pi_c^{-1}-.8(I-\Pi_c)^{-1}`$. The scalar $`\min(y,0)-j(y)`$ is .8-Lipschitz from $`0<j'<1,\ j'(0)=.2,\ j''\le0`$. Its spectral trace is $`1.386`$-Lipschitz in Frobenius norm by the same overlaps and Cauchy–Schwarz. Thus use $`1-\Pi_c:S_c'+\operatorname{tr}(S_c')_-`$ with error $`1.386(\epsilon_S+\|S_c-S_c'\|_F)`$. Another lower bound uses the interval trace of $`j(S)`$ directly and $`\operatorname{tr}(S_c)_-`$ with error $`1.733\epsilon_S`$. In either case to bound $`\operatorname{tr}B_-`$ below, any proposed matrix $`U`$ of the form $`L L^t`$ with $`B+U\succeq0`$ gives the bound $`-\operatorname{tr}U`$ by the minimum over $`0\le Y\le I`$ of $`B:Y`$. If its verification fails one can use $`-1.733\|B\|_F`$.
 
-The type for intervals, integer subdivision and definite-matrix tests are those of F24 §6. The extra magnitude sums and norm estimates use that same padding after at most 32 nonnegative products, additions and square roots. The denominator used for (11) uses the lower bound (10) throughout. The code includes branches for off-center Taylor expansions which are unused here. The success flags in §8 certify the stated tests at every retained box, hence uniformly by finiteness.
+The type for intervals, integer subdivision and definite-matrix tests are those of [F24](F24-ExtremeRatios.md) §6. The extra magnitude sums and norm estimates use that same padding after at most 32 nonnegative products, additions and square roots. The denominator used for (11) uses the lower bound (10) throughout. The code includes branches for off-center Taylor expansions which are unused here. The success flags in §8 certify the stated tests at every retained box, hence uniformly by finiteness.
 
 ## 6. The target matrix and the global implication
 
-For completeness the margin in $`u`$ controls the actual independent matrix too. Write $`A(Y)=L+D:Y`$, and $`B(Y)=(\prod r_i)^\delta\mathfrak f(Y)/\mathfrak f(\Pi)`$. We have $`m_l\le A(Y)\le C`$ with uniform positive bounds by (2),(5)–(6),(10), using that all $`r_i,d_i`$ are near 1. In particular $`B_*=I+O(|u|)`$ in F14 (4). Indeed $`w_0\ge1/4,\ \bar w_0\ge(1-3/64)/4`$, and the square roots of the transverse entries change by $`O(|u|)`$ in Euclidean norm. The rank-one square root formulas from F24 give the bound. Thus $`D=S+O(|u|)`$. The positive bounds on $`s`$ and on the smallest eigenvalue in (11) are uniform by the finite checks.
+For completeness the margin in $`u`$ controls the actual independent matrix too. Write $`A(Y)=L+D:Y`$, and $`B(Y)=(\prod r_i)^\delta\mathfrak f(Y)/\mathfrak f(\Pi)`$. We have $`m_l\le A(Y)\le C`$ with uniform positive bounds by (2),(5)–(6),(10), using that all $`r_i,d_i`$ are near 1. In particular $`B_*=I+O(|u|)`$ in [F14](F14-PressureError.md) (4). Indeed $`w_0\ge1/4,\ \bar w_0\ge(1-3/64)/4`$, and the square roots of the transverse entries change by $`O(|u|)`$ in Euclidean norm. The rank-one square root formulas from F24 give the bound. Thus $`D=S+O(|u|)`$. The positive bounds on $`s`$ and on the smallest eigenvalue in (11) are uniform by the finite checks.
 
-Take $`0<Y<I,\ \theta=\log(s/A(Y))`$. In F23 §4 apply the scalar log representation to the **original** matrix $`D`$. With the target-independent constants included, write
+Take $`0<Y<I,\ \theta=\log(s/A(Y))`$. In [F23](F23-CompactTest.md) §4 apply the scalar log representation to the **original** matrix $`D`$. With the target-independent constants included, write
 $$
   F(\theta)=e^\theta L-s-s\theta+s\operatorname{tr}G(e^\theta D/s)
                 +s\log s-s\delta\sum_i\log r_i+s\log\mathfrak f(\Pi).
@@ -204,22 +204,22 @@ $$
 $$
 Indeed $`p(e^\theta D/s)`$ minimizes the trace pairing minus log determinant terms, and $`-\log\mathfrak f`$ has Hessian bounded below by the identity. For the latter, each inverse-factor congruence by $`Y^{-1/2}`$ or $`(I-Y)^{-1/2}`$ increases the Frobenius norm. Constants $`c>0`$ here can decrease between bounds.
 
-By the minimization in F23 and the diagonal transfer of §2, $`F(\theta)\ge\inf_{\tau} F(\tau)\ge c|u|^2`$ by (3),(11). The infimum over $`\tau`$ is the infimum of the scaled log ratio, since the two minimizations commute. Also $`F''(\tau)\ge m_l e^\tau`$ as in F23 (11), and $`F'(0)=O(|u|)`$ by $`D=S+O(|u|),\ s=1+O(|u|)`$ and the bounded derivative of $`p`$. The chosen $`\theta`$ is uniformly bounded, hence $`F(\theta)\ge c\theta^2-C|u|^2`$ by Taylor expansion and Young's inequality. Taking a small positive fraction of this estimate and the remaining fraction of the first gives $`F(\theta)\ge c'(|u|^2+\theta^2)`$. The Frobenius difference between $`p(e^\theta D/s)`$ and $`\Pi`$ is at most $`C(|u|+|\theta|)`$. This proves the claimed quadratic margin for the log ratio. Since $`A(Y)\ge m_l`$ and the discrepancy in (1) is bounded above, the identity $`A-B=A(1-\exp(-\log(A/B)))`$ gives (1). Extend to the endpoints by continuity.
+By the minimization in F23 and the diagonal transfer of §2, $`F(\theta)\ge\inf_{\tau} F(\tau)\ge c|u|^2`$ by (3),(11). The infimum over $`\tau`$ is the infimum of the scaled log ratio, since the two minimizations commute. Also $`F''(\tau)\ge m_l e^\tau`$ as in [F23](F23-CompactTest.md) (11), and $`F'(0)=O(|u|)`$ by $`D=S+O(|u|),\ s=1+O(|u|)`$ and the bounded derivative of $`p`$. The chosen $`\theta`$ is uniformly bounded, hence $`F(\theta)\ge c\theta^2-C|u|^2`$ by Taylor expansion and Young's inequality. Taking a small positive fraction of this estimate and the remaining fraction of the first gives $`F(\theta)\ge c'(|u|^2+\theta^2)`$. The Frobenius difference between $`p(e^\theta D/s)`$ and $`\Pi`$ is at most $`C(|u|+|\theta|)`$. This proves the claimed quadratic margin for the log ratio. Since $`A(Y)\ge m_l`$ and the discrepancy in (1) is bounded above, the identity $`A-B=A(1-\exp(-\log(A/B)))`$ gives (1). Extend to the endpoints by continuity.
 
-For F2 take a global maximizing $`N`$. By F14 §§1,6 its paired weights are continuous, with the required two-sided bounds, and the dual coordinate ranges over all of $`\mathbb R^3`$. Suppose $`\mathcal G\ge0`$ almost everywhere. As in F23 §5, F14 (8) with zero interior pressure error now implies $`\mathcal G=0`$ almost everywhere because $`\Omega(N)\ge\Omega(M)`$. In any strict ordering chamber consider the continuous function $`\|u\|_\infty`$ of the dual coordinate. It tends to zero at the origin since the two weight vectors there equal $`(1/4,\ldots,1/4)`$ by symmetry. It cannot take a value strictly between zero and $`1/64`$, since a nonempty open subset with such values would contradict (1). By connectedness it is zero throughout the chamber. Continuity gives agreement of the weight maps everywhere, and F23 §5 then gives equality of the bodies by log support and the unit intercepts. Thus a distinct maximizing body requires a positive-measure set of strict negativity. Equations (1) and F24 F2 confine it to (2a), proving F2.
+For F2 take a global maximizing $`N`$. By [F14](F14-PressureError.md) §§1,6 its paired weights are continuous, with the required two-sided bounds, and the dual coordinate ranges over all of $`\mathbb R^3`$. Suppose $`\mathcal G\ge0`$ almost everywhere. As in [F23](F23-CompactTest.md) §5, [F14](F14-PressureError.md) (8) with zero interior pressure error now implies $`\mathcal G=0`$ almost everywhere because $`\Omega(N)\ge\Omega(M)`$. In any strict ordering chamber consider the continuous function $`\|u\|_\infty`$ of the dual coordinate. It tends to zero at the origin since the two weight vectors there equal $`(1/4,\ldots,1/4)`$ by symmetry. It cannot take a value strictly between zero and $`1/64`$, since a nonempty open subset with such values would contradict (1). By connectedness it is zero throughout the chamber. Continuity gives agreement of the weight maps everywhere, and [F23](F23-CompactTest.md) §5 then gives equality of the bodies by log support and the unit intercepts. Thus a distinct maximizing body requires a positive-measure set of strict negativity. Equations (1) and [F24](F24-ExtremeRatios.md) F2 confine it to (2a), proving F2.
 
 ## 7. Inputs and limits
 
-* Note F14 §§1–3,6, paired coordinates, formula and integral identity.
-* Note F22 F2, the stationary reference in its prescribed neighborhood.
-* Note F23 §§2,4–5, matrix transfer and logarithmic minimization, entropy bound and equality.
-* Note F24 F1–2 and §§2–8, trial-to-root transfer, panel data, arithmetical enclosures and extreme ratios with both ratio bounds.
+* Note [F14](F14-PressureError.md) §§1–3,6, paired coordinates, formula and integral identity.
+* Note [F22](F22-FixedRoot.md) F2, the stationary reference in its prescribed neighborhood.
+* Note [F23](F23-CompactTest.md) §§2,4–5, matrix transfer and logarithmic minimization, entropy bound and equality.
+* Note [F24](F24-ExtremeRatios.md) F1–2 and §§2–8, trial-to-root transfer, panel data, arithmetical enclosures and extreme ratios with both ratio bounds.
 
 The comparison here is local in the relative weights and unrestricted in the target matrix interval. No global maximum claim for $`M`$, no tie and no uniqueness result is asserted.
 
 ## 8. Running the computation
 
-Use the F24 §8 inputs, exact source blocks and build instructions through generating the sixteen arrays in **cache** with **fields.py**. The previously checked arrays can be reused if identical. Keep **alg.hh**, **leaf.hh**, **range.hh**, **geo.hh** and **tailfix.hh** unchanged from F24. Add the source files below, each including its final line feed. Use the same platform, floating-point conventions and enabled assertions as F24.
+Use the [F24](F24-ExtremeRatios.md) §8 inputs, exact source blocks and build instructions through generating the sixteen arrays in **cache** with **fields.py**. The previously checked arrays can be reused if identical. Keep **alg.hh**, **leaf.hh**, **range.hh**, **geo.hh** and **tailfix.hh** unchanged from F24. Add the source files below, each including its final line feed. Use the same platform, floating-point conventions and enabled assertions as F24.
 
 ```sh
 g++ -std=c++17 -O3 -march=native -fno-fast-math -ffp-contract=off -frounding-math near.cc -o near

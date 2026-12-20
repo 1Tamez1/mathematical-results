@@ -181,4 +181,4 @@ Since $`b<m`$ and the Laplacian integrates to zero, $`\int u=0`$. This finishes 
 
 (O2) is a conditional compactness statement for pairs, preparatory to a contradiction. It does not show two such maximizers exist. The essential strict threshold for the frequency estimate as written is $`p>m/2`$. A dimension-free substitution of $`p=1`$ fails. The restrictions in §6 are applied to first or second derivative **tests**, never to a differentiated moving cutoff. Translation in (O8) is common to both bodies and their whole wall. Shifting one body independently need not preserve maximality. To check the argument, confirm (H1), (H3)–(H4), (N3), (N7) and the chart determinant integral at the following versions, then apply (O9) in the two opposite orders before summing the frequency annuli. This is an analytic proof, with no machine-verification claim.
 
-Inputs: Note Rigidity, Note Hessian, Note Sections.
+Inputs: Note [Rigidity](Rigidity.md), Note [Hessian](Hessian.md), Note [Sections](Sections.md).

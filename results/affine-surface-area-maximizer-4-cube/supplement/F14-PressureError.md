@@ -2,14 +2,14 @@
 
 ## 1. Question and statements
 
-Take $`K=[-1,1]^4`$ and $`A_*=\max_{N\subseteq K}\Omega(N)`$ over all nonempty compact convex subsets, with generalized affine area zero on thin sets and no volume term. We give a sufficient uniqueness test using one reference. It can be applied also to trial bodies which do not solve the pressure equation. The condition to be proved in the remaining region uses only the first two derivatives of a log support. In contrast with the local construction of Note F13 it has no cutoff to choose.
+Take $`K=[-1,1]^4`$ and $`A_*=\max_{N\subseteq K}\Omega(N)`$ over all nonempty compact convex subsets, with generalized affine area zero on thin sets and no volume term. We give a sufficient uniqueness test using one reference. It can be applied also to trial bodies which do not solve the pressure equation. The condition to be proved in the remaining region uses only the first two derivatives of a log support. In contrast with the local construction of Note [F13](F13-CapFlux.md) it has no cutoff to choose.
 
 Write $`w`$ for the open probability simplex of four weights. In a chart omitting $`w_j`$ let $`u`$ be the remaining triple, $`e=(1,1,1)^t,\ x=u-e/4,\ s=1-w_j=e\cdot u,\ y=u/s`$. Use
 $$
   \alpha=4/5,\quad \beta=1/5,\quad b=3/5,\quad k=4b,\qquad
   a=1/5,\quad B=a+1/2=7/10,\quad \delta=\beta-ba=2/25.
 $$
-This shift $`a`$ is outside the range used for the sign estimates in Note F11 and F12. The needed comparisons at this shift are proved below.
+This shift $`a`$ is outside the range used for the sign estimates in Note [F11](F11-ShiftedDual.md) and F12. The needed comparisons at this shift are proved below.
 
 A **reference** is an unconditional body $`M`$ with unit intercepts, invariant under coordinate permutations. Write
 $$
@@ -26,7 +26,7 @@ $$
 $$
 The bound holds under up to three $`s\partial_s`$ and angular derivatives in the ordinary $`y`$-simplex variables, up to its sides. The vertex neighborhoods have fixed size. One may require the free and vertex bounds on overlapping sets.
 
-All first-order stationary bodies in Note J1 (1), including every global maximizer, are references with uniform bounds by Note J1, J2, Q4 and the expansions Note F11 (10)–(11). The target $`N`$ in the exact identity can be any unconditional body with unit intercepts. Bars refer to this target. Pair at the same dual coordinate $`p=d_x(F+aH)`$, with $`p_j=0`$ understood when listing four entries.
+All first-order stationary bodies in Note [J1](J1-Stationary.md) (1), including every global maximizer, are references with uniform bounds by Note [J1](J1-Stationary.md), J2, Q4 and the expansions Note [F11](F11-ShiftedDual.md) (10)–(11). The target $`N`$ in the exact identity can be any unconditional body with unit intercepts. Bars refer to this target. Pair at the same dual coordinate $`p=d_x(F+aH)`$, with $`p_j=0`$ understood when listing four entries.
 
 **F1.** The gap $`A_*-\Omega(M)`$ can be tested using the exact comparison (8) below. Its first term uses an explicit algebraic comparison $`\mathcal G`$ at the paired data, and its second term is linear in the weight displacement with coefficient determined by the error in the pressure equation of $`M`$. The pressure term vanishes for stationary $`M`$. The comparison before including this error is affine in the target Hessian minus a determinant product.
 
@@ -57,12 +57,12 @@ $$
       v=e^{-k\psi},\quad x=d_p\psi,\quad L=d_p^2\psi=V^{-1},\qquad
       z_i=\frac{\exp(p_i/B)}{\sum_l\exp(p_l/B)} .
 $$
-Here $`z`$ denotes the normalized exponentials, different from the argument of $`\Phi`$ in Note F13. Use $`Z_*=(x,L-kxx^t)`$ for that argument, so that
+Here $`z`$ denotes the normalized exponentials, different from the argument of $`\Phi`$ in Note [F13](F13-CapFlux.md). Use $`Z_*=(x,L-kxx^t)`$ for that argument, so that
 $$
               \Phi(Z_*)=(\det P)^{-\alpha-ba}
                            \det(P-aL)^\alpha\det((1+a)L-P)^\beta .
 $$
-Use (2) of Note F13 with the present $`a,\delta`$,
+Use (2) of Note [F13](F13-CapFlux.md) with the present $`a,\delta`$,
 $$
  \pi(t)=\frac{a(1-t)}{a+t},\quad l(q)=\frac{a+q}{a(1+a)},\quad
  S(t)=\frac{\beta(1+a)}{1-t}-\frac{\alpha a}t,\quad
@@ -109,7 +109,7 @@ $$
        +(Q(T)-kR(T))[A(\bar u-u),A(\bar u-u)]
        -(\prod_i r_i)^\delta\mathfrak f(Y)/\mathfrak f(\Pi)
 $$
-by differentiation, as in Note F12 (6). In particular (2) uses only algebraic operations and rational powers of the data $`w,z,T,c_*`$ and target variables, allowing positive matrix roots. For testing plain nonnegativity in (5) at fixed paired weights the scalar elimination of Note F12 §4 applies with updated affine coefficients. The quadratic remainder in (2) is an additional requirement.
+by differentiation, as in Note [F12](F12-WeightTest.md) (6). In particular (2) uses only algebraic operations and rational powers of the data $`w,z,T,c_*`$ and target variables, allowing positive matrix roots. For testing plain nonnegativity in (5) at fixed paired weights the scalar elimination of Note [F12](F12-WeightTest.md) §4 applies with updated affine coefficients. The quadratic remainder in (2) is an additional requirement.
 
 ## 3. Pressure error and exact identity
 
@@ -136,7 +136,7 @@ $$
               \quad}                                                     \tag{8}
 $$
 
-Here are pressure and boundary details. The area formula in (6) and $`16v\Phi\,dp=\Omega(M)\rho\,du`$ follow as in Note F11 §2 and F12 §2 from Note Lat-L1 (66)–(67). This change of variables works also on the target using a.e. Hessians. In fact both log supports are continuous on the closed simplex, between $`H`$ and zero, and the Hessian bounds $`0\le U\le G`$ hold locally a.e. with locally Lipschitz first derivatives. The shift $`aH`$ makes the maps onto dual space by the inward entropy derivative, and locally bi-Lipschitz in the interior. This justifies inversion and (4). In particular $`4^{-k}\le v_*\le4^k`$.
+Here are pressure and boundary details. The area formula in (6) and $`16v\Phi\,dp=\Omega(M)\rho\,du`$ follow as in Note [F11](F11-ShiftedDual.md) §2 and [F12](F12-WeightTest.md) §2 from Note [Lat-L1](Lat-L1-LogBlocks.md) (66)–(67). This change of variables works also on the target using a.e. Hessians. In fact both log supports are continuous on the closed simplex, between $`H`$ and zero, and the Hessian bounds $`0\le U\le G`$ hold locally a.e. with locally Lipschitz first derivatives. The shift $`aH`$ makes the maps onto dual space by the inward entropy derivative, and locally bi-Lipschitz in the interior. This justifies inversion and (4). In particular $`4^{-k}\le v_*\le4^k`$.
 
 For smooth $`h`$ vanishing at all vertices we claim
 $$
@@ -163,16 +163,16 @@ $$
 $$
 It implies the bound for $`\eta`$ after (3).
 
-Integrate twice by parts outside fixed small vertex caps, first truncating free faces. The normal rows and components just estimated give vanishing face terms by the integrated inverse square roots. The caps have boundary area element a constant times $`s^2 dy_1dy_2`$. Their flux terms vanish as $`s\to0`$ by (10), since $`R_0=O(s),\ b_0=O(1)`$ and $`h=O(s)`$. This proves (9). For stationary $`M`$, compactly supported interior tests give $`r=0`$ by Note F11 (8).
+Integrate twice by parts outside fixed small vertex caps, first truncating free faces. The normal rows and components just estimated give vanishing face terms by the integrated inverse square roots. The caps have boundary area element a constant times $`s^2 dy_1dy_2`$. Their flux terms vanish as $`s\to0`$ by (10), since $`R_0=O(s),\ b_0=O(1)`$ and $`h=O(s)`$. This proves (9). For stationary $`M`$, compactly supported interior tests give $`r=0`$ by Note [F11](F11-ShiftedDual.md) (8).
 
-For a general target use $`h=(v_*-1)/k`$ pulled back to the reference simplex. The proof of Note F12 §3 works at the present shift, as can be checked as follows. In differences of dual entries we have
+For a general target use $`h=(v_*-1)/k`$ pulled back to the reference simplex. The proof of Note [F12](F12-WeightTest.md) §3 works at the present shift, as can be checked as follows. In differences of dual entries we have
 $`p_i-p_l=\log(X_i/X_l)+a\log(w_i/w_l)`$
 for the optimizing point with $`w_i\le X_i\le1`$, and likewise on the target. Near vertex $`j`$ use (1) and $`(1+a)\log\bar w_i\le p_i-p_j`$ to obtain
 $$
        \bar w_i\le C s^{19/54} y_i^{7/12}\quad(i\ne j).
                                                                          \tag{11}
 $$
-Off the vertex regions use $`\bar w_i\le C w_i^{7/12}`$ by the free-face bounds. Thus $`B_0=1+\sum_i r_i`$ is integrable against $`\rho`$, uniformly, by (10) and the exponents $`19/54>0,\ 7/12>1/2`$. The function $`h`$ tends to zero at the vertices by the two optimizing inequalities for the Legendre transforms. As in F12 (5), using $`d_*=\bar u-u`$,
+Off the vertex regions use $`\bar w_i\le C w_i^{7/12}`$ by the free-face bounds. Thus $`B_0=1+\sum_i r_i`$ is integrable against $`\rho`$, uniformly, by (10) and the exponents $`19/54>0,\ 7/12>1/2`$. The function $`h`$ tends to zero at the vertices by the two optimizing inequalities for the Legendre transforms. As in [F12](F12-WeightTest.md) (5), using $`d_*=\bar u-u`$,
 $$
  \begin{split}
  dh&=-v_* V d_*,\\
@@ -180,11 +180,11 @@ $$
  |dh|+\|P^{1/2}h''P^{1/2}\|&\le C B_0 .
  \end{split}                                                            \tag{12}
 $$
-Indeed $`V=B\operatorname{diag}(1/u_i)+O(1/s)`$ with first derivative $`O(1/s^2)`$ of the remainder by (1), and with smooth remainder off the vertex regions. For this formula $`B`$ is the scalar shift plus $`1/2`$. Also $`\bar P\le B_0 P`$ by the minimum formula for variances, and $`d_*^t P^{-1}d_*\le B_0`$. This yields (12), including the gradient square with the $`P`$ normalization. Contract toward the center and smooth as in F12 §3. The integrable majorants use $`s^{19/54-7/12}\sum u_i^{7/12-1}`$ near vertices, stable under these displacements, and the boundary values at the vertices converge to zero. Subtract the affine vertex interpolant before using (9) and pass to the limit by local $`L^1`$ convergence of derivatives and the common majorants, also using $`r\in L^1(\rho\,du)`$. This proves (9) for $`h`$.
+Indeed $`V=B\operatorname{diag}(1/u_i)+O(1/s)`$ with first derivative $`O(1/s^2)`$ of the remainder by (1), and with smooth remainder off the vertex regions. For this formula $`B`$ is the scalar shift plus $`1/2`$. Also $`\bar P\le B_0 P`$ by the minimum formula for variances, and $`d_*^t P^{-1}d_*\le B_0`$. This yields (12), including the gradient square with the $`P`$ normalization. Contract toward the center and smooth as in [F12](F12-WeightTest.md) §3. The integrable majorants use $`s^{19/54-7/12}\sum u_i^{7/12-1}`$ near vertices, stable under these displacements, and the boundary values at the vertices converge to zero. Subtract the affine vertex interpolant before using (9) and pass to the limit by local $`L^1`$ convergence of derivatives and the common majorants, also using $`r\in L^1(\rho\,du)`$. This proves (9) for $`h`$.
 
-The perspective derivative in direction $`\bar v-v`$, divided by $`\Omega(M)`$, is the left integrand in (9) minus $`\operatorname{div}(\rho L dh)`$, by the local change of variables Note F11 (9). This uses no stationarity of $`M`$. The last field equals $`-\rho v_*d_*`$. Its flux through $`w_i=\epsilon`$ tends to zero. Off vertices use $`O(\epsilon^{7/12-1/2})`$, and near vertices the bound is a constant times
+The perspective derivative in direction $`\bar v-v`$, divided by $`\Omega(M)`$, is the left integrand in (9) minus $`\operatorname{div}(\rho L dh)`$, by the local change of variables Note [F11](F11-ShiftedDual.md) (9). This uses no stationarity of $`M`$. The last field equals $`-\rho v_*d_*`$. Its flux through $`w_i=\epsilon`$ tends to zero. Off vertices use $`O(\epsilon^{7/12-1/2})`$, and near vertices the bound is a constant times
 $`\epsilon^{7/12-1/2}\int_\epsilon^1 s^{19/54-7/12-1/2}\,ds=o(1)`$
-as in Note F12 §3. The differential is integrable by the matrix bounds and (12), since its increments of $`P,L`$ are $`\bar P-P+d_*d_*^t,\ \bar L-L-kd_*d_*^t`$ when differentiating along the affine chord in $`Z_*`$.
+as in Note [F12](F12-WeightTest.md) §3. The differential is integrable by the matrix bounds and (12), since its increments of $`P,L`$ are $`\bar P-P+d_*d_*^t,\ \bar L-L-kd_*d_*^t`$ when differentiating along the affine chord in $`Z_*`$.
 
 Consequently, using only the first line of (5) for now, the normalized area difference is its integral against $`\rho v_*`$ minus $`\int\rho r h`$. Integrate $`h(s y)`$ from zero using (12) along the segments in (7). Fubini gives
 $$
@@ -198,7 +198,7 @@ In the chart omitting $`j`$, $`\partial_e\log A_j=b_j^*`$. Indeed $`\partial_e\l
 $$
                         \operatorname{div}_p(\bar v A_j K(d_j)e).          \tag{13}
 $$
-As at Note F13 (3), this uses the local a.e. chain rule.
+As at Note [F13](F13-CapFlux.md) (3), this uses the local a.e. chain rule.
 
 We verify that $`A_j/\widehat\Phi`$ is uniformly bounded. Near vertex $`j`$, let $`\theta=(a+2/9)/B=38/63`$. By (1), uniformly up to the sides,
 $$
@@ -210,7 +210,7 @@ In the same vertex $`j`$ limit,
 $$
        b_j^*+k(\bar w_j-1/4)\longrightarrow 3\delta l_r+3k/4=l_r .
 $$
-Write $`E=nn^t,\ d=d_j=n^t Xn,\ \bar n=X^{1/2}n/\sqrt d,\ q=\bar n^tY\bar n`$. Exactly $`\bar L_j/\bar s_j=(1-\bar s_j)l(q)`$ and $`L_j/s_j\to l_r`$. In (4), replacing $`B_*`$ by $`X^{1/2}`$ in its two congruences costs $`O((s+\bar s_j)\operatorname{tr}X)`$, while $`|A d_*|^2\le C(s+\bar s_j\operatorname{tr}X)`$. This is the calculation of Note F13 §3. Hence
+Write $`E=nn^t,\ d=d_j=n^t Xn,\ \bar n=X^{1/2}n/\sqrt d,\ q=\bar n^tY\bar n`$. Exactly $`\bar L_j/\bar s_j=(1-\bar s_j)l(q)`$ and $`L_j/s_j\to l_r`$. In (4), replacing $`B_*`$ by $`X^{1/2}`$ in its two congruences costs $`O((s+\bar s_j)\operatorname{tr}X)`$, while $`|A d_*|^2\le C(s+\bar s_j\operatorname{tr}X)`$. This is the calculation of Note [F13](F13-CapFlux.md) §3. Hence
 $$
       \mathcal G=\mathcal H+o(1+\operatorname{tr}X),\qquad
  \begin{split}
@@ -222,13 +222,13 @@ $$
  \Pi_0=\pi(T_0).
  \end{split}                                                            \tag{14}
 $$
-Here $`Q_r+R_r l_r=\delta,\ S_t=2\delta,\ R_r+K'=R_r d^{\sigma-1}`$ combine the terms as in F13 (10), and $`3\delta<1`$. This estimate uses (11) and holds uniformly for all the allowed $`\bar w,Y`$. Indeed all contributions $`i\ne j`$ in (13) after normalization are $`o(1)`$, since $`s_i,\bar s_i\to1`$.
+Here $`Q_r+R_r l_r=\delta,\ S_t=2\delta,\ R_r+K'=R_r d^{\sigma-1}`$ combine the terms as in [F13](F13-CapFlux.md) (10), and $`3\delta<1`$. This estimate uses (11) and holds uniformly for all the allowed $`\bar w,Y`$. Indeed all contributions $`i\ne j`$ in (13) after normalization are $`o(1)`$, since $`s_i,\bar s_i\to1`$.
 
 The difference in (14) also tends to zero with its first two derivatives in independent diagonal $`X`$ and symmetric $`Y`$ on a small fixed neighborhood of $`I,\Pi_0`$. There $`d`$ stays bounded away from zero, $`\bar s_j=sd`$, and $`A d_*=\sqrt s\,J^{-1/2}(X-I)n`$. The ratios $`\bar L_i/\bar s_i`$ for $`i\ne j`$ have uniformly bounded derivatives there by expressing $`\bar L`$ in the $`j`$ chart and transforming linearly. This proves the claimed convergence by smoothness of the remaining factors.
 
 ## 5. Strict quadratic lower bound in (14)
 
-We give the model argument at full strength of the correction. The uncorrected Hessian shortcut of Note F13 §5 need not work at this shift.
+We give the model argument at full strength of the correction. The uncorrected Hessian shortcut of Note [F13](F13-CapFlux.md) §5 need not work at this shift.
 
 Use any unit $`n`$ with nonnegative components, nonnegative diagonal $`X`$, and $`0\le Y\le I`$. At $`d=0`$ read the term with $`d^\sigma`$ as zero. First let $`X>0`$. Set
 $$
@@ -268,13 +268,13 @@ $$
 $$
 We have $`\dot W=0`$. Indeed the radial entry $`d C(q)`$ has derivative zero. The radial-transverse block has derivative zero by the Cauchy–Schwarz slack, using the Schur formula for $`n^t W^{-1}n`$ in terms of this block. The transverse determinant has derivative zero by the compression bound with slack $`o(t^2)`$, and the two transverse eigenvalues differ by $`o(t)`$ by the trace bound, whose slack relative to twice the square root of that determinant is the squared difference of their square roots. Thus the transverse derivative vanishes as well. Now $`Wn=C(q)Xn+o(t)`$ forces $`\dot X n=0`$, so $`\dot{\bar n}=0,\ \dot Y=0`$, and finally $`\dot X=0`$ from $`\dot W=0`$ and $`C(\Pi_0)>0`$. This proves the strict Hessian assertion.
 
-Compactness in $`n`$, strictness on bounded sets off equality and the linear lower bound at infinity now give a uniform bound of the form (6) in Note F13 for the model. Transfer by (14) and its two-derivative version. The actual equality point $`I,\Pi`$ tends uniformly to $`I,\Pi_0`$. At that point (5) and its first derivatives in $`X,Y`$ vanish, since $`K(1)=K'(1)=0`$ and the two ratios multiplying $`d_j K'(d_j)`$ coincide. Taylor's formula near equality and (14) elsewhere prove F2. The fourth ratio in (4) causes no problem, since $`|r_j-1|\le s\max_{i\ne j}|r_i-1|/(1-s)`$.
+Compactness in $`n`$, strictness on bounded sets off equality and the linear lower bound at infinity now give a uniform bound of the form (6) in Note [F13](F13-CapFlux.md) for the model. Transfer by (14) and its two-derivative version. The actual equality point $`I,\Pi`$ tends uniformly to $`I,\Pi_0`$. At that point (5) and its first derivatives in $`X,Y`$ vanish, since $`K(1)=K'(1)=0`$ and the two ratios multiplying $`d_j K'(d_j)`$ coincide. Taylor's formula near equality and (14) elsewhere prove F2. The fourth ratio in (4) causes no problem, since $`|r_j-1|\le s\max_{i\ne j}|r_i-1|/(1-s)`$.
 
 ## 6. Transfer to actual global maximizers
 
-Existence and positivity follow from Note MP1 §2 and the inscribed ball. For a global maximizer $`N`$, Note J1 and J2 give all the reference properties. For the optimizing point $`X`$ at the target, its normalized supporting covector has entries $`\bar w_i/X_i`$. Permuting any two entries of the point cannot increase this supporting functional. Thus the two lists have compatible weak orders. The differences of $`p_i`$ are the corresponding differences of
+Existence and positivity follow from Note [MP1](MP1-MountainPass.md) §2 and the inscribed ball. For a global maximizer $`N`$, Note [J1](J1-Stationary.md) and J2 give all the reference properties. For the optimizing point $`X`$ at the target, its normalized supporting covector has entries $`\bar w_i/X_i`$. Permuting any two entries of the point cannot increase this supporting functional. Thus the two lists have compatible weak orders. The differences of $`p_i`$ are the corresponding differences of
 $`(1+a)\log X_i+a\log(\bar w_i/X_i)`$.
-This gives exactly the bounds on the paired target weights in (2), since $`B/(1+a)=7/12,\ B/a=7/2`$. This repeats the necessary direction of Note F12 (10) at our shift. Tied entries of $`p`$ form a null set.
+This gives exactly the bounds on the paired target weights in (2), since $`B/(1+a)=7/12,\ B/a=7/2`$. This repeats the necessary direction of Note [F12](F12-WeightTest.md) (10) at our shift. Tied entries of $`p`$ form a null set.
 
 For this target the ratios $`r_i`$ are bounded above and below uniformly. Indeed the dual differences put both weights near the same vertex by (11) in both directions. There, subtracting (1) at the paired arguments gives
 $$
@@ -297,7 +297,7 @@ Indeed $`\|B_*-I\|\le C\max_i|r_i-1|`$, by (4) and the lower bounds for $`w_j,\b
 $`\|\bar L^\#-L^\#\|\le C\sqrt{\mathcal D}`$.
 For $`(\partial V)d_*`$, the diagonal entries from differentiating $`1/u_i`$ are $`O(|r_i-1|/u_i)`$ and the remaining entries are $`O(\max_i|r_i-1|/s)`$ before normalization. The gradient square is controlled as well. This proves the improvement.
 
-The function $`h=(v_*-1)/k`$ is continuous on the closed simplex by the derivative bounds and has zero vertex values. The spherical identity and estimate of Note Q4 §§5–6 therefore give
+The function $`h=(v_*-1)/k`$ is continuous on the closed simplex by the derivative bounds and has zero vertex values. The spherical identity and estimate of Note [Q4](Q4-SimplexEntropy.md) §§5–6 therefore give
 $$
     \|h\|_\infty^2\le C \int \|P^{1/2}h''P^{1/2}\|^2\,d\lambda_0
                           \le C\mathcal E,                              \tag{18}
@@ -308,13 +308,13 @@ Finally $`v_*`$ is uniformly bounded above and below, so $`\|\bar\psi-\psi\|_\in
 
 ## 7. Inputs and limits
 
-* Note F13, §§2–5. Divergence method and model compression. The shift, coefficient, strict model Hessian and full formula here are rechecked directly.
-* Note F12, §§2–4 and (10). Rough comparison method and scalar elimination. We repeat the changed estimates at the larger shift and allow an interior pressure error.
-* Note F11, §§2–4. Dual first variation, stationary pressure tests, log support expansion and its uniformity. The uncorrected curvature test at the old shifts is not used.
-* Note J1, J1–2 and (1). Original cube stationary class, contacts and symmetry.
-* Note J2, §§5–6. Stationary coverage.
-* Note Q4, §§2–3 and §§5–6. Area law and logarithmic Hessian estimates, including the spherical identity.
-* Note Lat-L1, §1 (66)–(67). Log supports and full a.e. area formula.
-* Note MP1, §2 first paragraph. Existence for the compact fixed wall.
+* Note [F13](F13-CapFlux.md), §§2–5. Divergence method and model compression. The shift, coefficient, strict model Hessian and full formula here are rechecked directly.
+* Note [F12](F12-WeightTest.md), §§2–4 and (10). Rough comparison method and scalar elimination. We repeat the changed estimates at the larger shift and allow an interior pressure error.
+* Note [F11](F11-ShiftedDual.md), §§2–4. Dual first variation, stationary pressure tests, log support expansion and its uniformity. The uncorrected curvature test at the old shifts is not used.
+* Note [J1](J1-Stationary.md), J1–2 and (1). Original cube stationary class, contacts and symmetry.
+* Note [J2](J2-Critical.md), §§5–6. Stationary coverage.
+* Note [Q4](Q4-SimplexEntropy.md), §§2–3 and §§5–6. Area law and logarithmic Hessian estimates, including the spherical identity.
+* Note [Lat-L1](Lat-L1-LogBlocks.md), §1 (66)–(67). Log supports and full a.e. area formula.
+* Note [MP1](MP1-MountainPass.md), §2 first paragraph. Existence for the compact fixed wall.
 
 The uniform estimates are analytic with existential constants. The global algebraic test (2) away from vertices is an assumption. Satisfying it at a finite list of weights, or verifying it on a trial with nonzero pressure error, does not by itself establish uniqueness.
