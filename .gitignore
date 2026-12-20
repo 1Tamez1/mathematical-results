@@ -1,0 +1,16 @@
+.DS_Store
+.lake/
+*.olean
+*.aux
+*.log.tmp
+__pycache__/
+*.synctex.gz
+*.out
+*.toc
+*.xdv
+*.pyc
+**/manuscript/main.pdf
+**/manuscript/main.log
+**/paper/*.pdf
+**/paper/*.log
+**/certificates/*/work/

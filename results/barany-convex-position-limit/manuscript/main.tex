@@ -1,0 +1,970 @@
+% House style: classical journal typesetting, black only.
+\documentclass[11pt,leqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=32mm,top=30mm,bottom=32mm,headsep=9mm]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\makeatletter
+% run-in bold section headings, as in the Annals of Probability
+\renewcommand\section{\@startsection{section}{1}{\parindent}%
+  {1.6\linespacing\@plus\linespacing}{-.6em}{\normalfont\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\parindent}%
+  {.9\linespacing\@plus.5\linespacing}{-.6em}{\normalfont\itshape}}
+\def\@secnumfont{}
+\renewcommand\thesubsection{\normalfont\thesection.\arabic{subsection}}
+\makeatother
+% small-caps theorem labels, italic statements
+\newtheoremstyle{classical}{8pt plus 2pt}{8pt plus 2pt}{\itshape}{\parindent}{\scshape}{.}{.6em}{}
+\newtheoremstyle{classicalup}{8pt plus 2pt}{8pt plus 2pt}{\normalfont}{\parindent}{\scshape}{.}{.6em}{}
+\theoremstyle{classical}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{classicalup}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\Haus}{\mathcal H}
+\newcommand{\Bq}{\mathbf B}
+\newcommand{\Dc}{\overline D}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\inte}{\operatorname{int}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\vol}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dd}{\,d}
+\newcommand{\hf}{\widehat\varphi}
+\newcommand{\hg}{\widehat g}
+\newcommand{\Prob}{\mathbb P}
+
+\begin{document}
+
+\title[Random points in convex position]{The limit law for random points in convex position}
+\author{Diego Tamez}
+\date{20 December 2026}
+\subjclass[2020]{Primary 60D05; Secondary 52A22, 52A20, 52A38}
+\keywords{Convex sets, random points in convex position, Sylvester's problem, affine surface area}
+
+\begin{abstract}
+For a convex body $K$ in $\R^d$ let $P_n(K)$ be the probability that $n$ random, independent, and uniform points from $K$ are in convex position, that is, none of them lies in the convex hull of the others. We prove that, as $n$ goes to infinity, $n^{2/(d-1)}P_n(K)^{1/n}$ tends to $c_d\,A(K)^{(d+1)/(d-1)}/\vol K$, where $A(K)$ is the maximal affine surface area of the convex subsets of $K$ and $c_d$ is a finite and positive constant depending only on $d$. This was conjectured by B\'ar\'any in 1999, who proved it for $d=2$. We also bound the probability that the points are in convex position and that their convex hull belongs to a given closed family of convex sets.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Let $K\subset\R^d$, $d\ge2$, be a convex body, that is, a compact convex set with nonempty interior, and write $\vol K$ for its volume. Points $x_1,\dots,x_n\in\R^d$ are in \emph{convex position} if none of them is in the convex hull of the others. Equivalently, they are distinct and each of them is a vertex of $\conv\{x_1,\dots,x_n\}$. Let $P_n(K)$ denote the probability that $n$ independent points, distributed uniformly in $K$, are in convex position. In this paper we determine the asymptotic behaviour of $P_n(K)^{1/n}$ for fixed $K$ as $n$ goes to infinity.
+
+The question goes back to Sylvester's four-point problem of 1864, which was solved by Blaschke for planar convex bodies; see \cite{Barany2001,Barany2008} for the history. Valtr \cite{Valtr95,Valtr96} found the exact value of $P_n(K)$ when $K$ is a parallelogram or a triangle. B\'ar\'any \cite{Barany1999} proved that for every convex body $K\subset\R^2$
+\begin{equation}\label{eq:planar}
+ \lim_{n\to\infty}n^2P_n(K)^{1/n}=\frac{e^2}{4}\,\frac{A(K)^3}{\vol K},
+\end{equation}
+where $A(K)$ is the supremum of the affine perimeters of the convex subsets of $K$. For $d\ge2$ he proved in \cite{Barany2001} that
+\begin{equation}\label{eq:order}
+ c_1<n^{\frac2{d-1}}P_n(K)^{1/n}<c_2
+\end{equation}
+if $\vol K=1$ and $n$ is large, with positive constants $c_1$ and $c_2$ that depend only on $d$. In \cite[(3.1)]{Barany1999} he conjectured that \eqref{eq:planar} has an analogue in every dimension, with the affine perimeter replaced by the affine surface area. We prove this conjecture.
+
+For a convex body $L\subset\R^d$ let
+\[
+ \Omega(L)=\int_{\partial L}\kappa_L^{1/(d+1)}\dd\Haus^{d-1}
+\]
+be its affine surface area. Here $\kappa_L$ is the generalized Gauss curvature, which exists at almost every boundary point by Alexandrov's theorem. The precise convention is recalled in Section~\ref{sec:boundary}. If $L$ is compact and convex with empty interior we put $\Omega(L)=0$. Let
+\[
+ A(K)=\max\{\Omega(L): L\subset K\text{ nonempty, compact, convex}\}.
+\]
+The maximum exists because $\Omega$ is upper semicontinuous with respect to the Hausdorff distance $d_H$. This is a classical fact, for which we give a proof in Corollary~\ref{cor:usc}.
+
+\begin{theorem}\label{thm:main}
+For every $d\ge2$ there is a constant $c_d\in(0,\infty)$, depending only on $d$, such that for every convex body $K\subset\R^d$
+\begin{equation}\label{eq:main}
+ \lim_{n\to\infty} n^{\frac{2}{d-1}}\,P_n(K)^{1/n}
+   = c_d\,\frac{A(K)^{\frac{d+1}{d-1}}}{\vol K}.
+\end{equation}
+\end{theorem}
+
+The existence of the limit is part of the statement. The conjecture in \cite{Barany1999} is \eqref{eq:main} for $\vol K=1$, and the general case follows from this one by scaling. The conjecture is repeated in \cite[p.~74]{Barany2001}, where it is said to look ``hopeless at the moment''. For $d=2$ our argument gives the limit and its dependence on $K$ but not the value of the constant, and comparison with \eqref{eq:planar} shows that $c_2=e^2/4$.
+
+The second result restricts the convex hull of the points. Let $\cK(K)$ be the set of nonempty compact convex subsets of $K$ with the metric $d_H$. It is compact by Blaschke's selection theorem.
+
+\begin{theorem}\label{thm:local}
+Let $K\subset\R^d$, $d\ge2$, be a convex body and let $c_d$ be the constant of Theorem~\ref{thm:main}. Let $\cF\subset\cK(K)$ be closed, and let $X_1,\dots,X_n$ be independent and uniformly distributed in $K$. Then the event $\mathcal E_n(\cF)$ that $X_1,\dots,X_n$ are in convex position and $\conv\{X_1,\dots,X_n\}\in\cF$ is measurable, and
+\begin{equation}\label{eq:local}
+ \limsup_{n\to\infty}\, n^{\frac2{d-1}}\,\Prob(\mathcal E_n(\cF))^{1/n}
+ \le c_d\,\frac{\bigl(\sup_{L\in\cF}\Omega(L)\bigr)^{\frac{d+1}{d-1}}}{\vol K}.
+\end{equation}
+The right side is read as $0$ if $\cF$ is empty or if $\Omega$ vanishes on $\cF$.
+\end{theorem}
+
+If $\cF$ is closed and contains no maximizer of $\Omega$ on $\cK(K)$, then $\sup_\cF\Omega<A(K)$ by upper semicontinuity and compactness. Dividing \eqref{eq:local} by \eqref{eq:main} one sees that the hull of the points, conditional on convex position, belongs to $\cF$ with exponentially small probability. In the plane the maximizer is unique \cite{Barany1997}, and this is the limit shape theorem of \cite{Barany1999}. The consequences in higher dimensions, and the uniqueness of the maximizer for $d=3$, are the subject of \cite{TamezUA}. The behaviour of $c_d$ for large $d$ is studied in \cite{TamezHD}. The present paper does not depend on either of them.
+
+We mention some further related work. Marckert \cite{Marckert2017} gave a recursive formula for $P_n(K)$ when $K$ is a disk. Morin \cite{Morin2025,Morin2026} found an asymptotic equivalent of $P_n(K)$ itself, first for regular polygons and then for all convex polygons. Marckert and Morin \cite{MarckertMorin} consider points in $\R^d$ that are in convex position together with a flat floor. The affine surface area of general convex bodies was studied by Leichtwei\ss, by Sch\"utt and Werner \cite{SchuttWerner1990}, by Lutwak \cite{Lutwak1991} and by others; see also \cite{Schutt1993,DolzmannHug,Hug1996,LudwigReitzner}. Convex subsets of $K$ of maximal affine surface area appear in \cite{Barany1997} for $d=2$, and for $d\ge3$ in the work of Sheng, Trudinger and Wang \cite{STW}, Schneider \cite{Schneider2014}, and Giladi, Huang, Sch\"utt and Werner \cite{GHSW}. The exponents in \eqref{eq:main} are also those of best volume approximation of smooth convex bodies by polytopes with $n$ vertices, see Gruber \cite{Gruber1993}, and this analogy is B\'ar\'any's motivation for the conjecture. Limit shapes of lattice polytopes are discussed in \cite{BBL}.
+
+The method is as follows. Write $q=d-1$, $a=2/q$, $p=1+a=(d+1)/(d-1)$ and $b=1/p$. Near a boundary point with positive curvature, a small patch of $\partial L$ is an affine image of a patch of the paraboloid $z=|u|^2/2$. In Section~\ref{sec:constant} we consider lists of $k$ points near the unit patch of the paraboloid that are exposed by hyperplanes whose slopes are close to those of the paraboloid, and we show that the volume of the set of such lists is $(c_dk^{-a}(1+o(1)))^k$ when the tolerances tend to zero after $k\to\infty$. The existence of this limit follows from an argument in which small copies of a configuration are placed side by side; the condition on the slopes ensures that different copies do not interfere. If $\partial L$ is divided into patches for which the affine maps have determinants $V_i$, then lists of $n$ points near $\partial L$ have volume about
+\[
+ \sum_{k_1+k_2+\cdots=n}\frac{n!}{\prod_i k_i!}\prod_i\bigl(c_dV_ik_i^{-a}\bigr)^{k_i}
+  \approx\Bigl(c_dn^{-a}\bigl(\textstyle\sum_iV_i^b\bigr)^p\Bigr)^n ,
+\]
+and $V_i^b$ is the integral of $\kappa_L^{1/(d+1)}$ over the patch, so that $\sum_iV_i^b=\Omega(L)$.
+
+To make this rigorous one has to admit every convex set $L\subset K$, since neither $K$ nor the hull of the points has any regularity. Alexandrov's theorem gives second-order expansions at almost every boundary point, on a scale that depends on the point. We choose patches of different sizes by a Vitali argument. The rest of the boundary has small area, but the curvature may be concentrated there, as on the edges of a polytope. Lemma~\ref{lem:residual} shows that its contribution is small nevertheless. Patches where the second derivative is nearly singular may cover a set of positive area and are treated separately. This gives an upper bound for hulls close to a fixed $L$ (Proposition~\ref{prop:upper}), and the theorems follow from it by the compactness of $\cK(K)$. For the lower bound we insert points into the interior of $L$ near finitely many patches. The boundary of $K$ then plays no role, even where $L$ touches it. Lemma~\ref{lem:exclusion} shows that points from different patches do not interfere, without any assumption on the rest of $\partial L$.
+
+\begin{remark}\label{rem:limits}
+We do not determine $c_d$ for $d\ge3$; we only prove $0<c_d<\infty$, with a crude lower bound in \eqref{eq:positive}. The value $c_2=e^2/4$ is B\'ar\'any's and is not proved independently here. The theorems concern the $n$-th root of a probability. They give no asymptotic equivalent of $P_n(K)$, no rate of convergence and no uniformity in $K$. Uniqueness of the maximizer of $\Omega$ on $\cK(K)$ is neither used nor proved, and Theorem~\ref{thm:local} is an upper bound only. We treat only the uniform distribution.
+\end{remark}
+
+The paper is organized as follows. Section~\ref{sec:prelim} contains notation, measurability, and a short proof of the upper bound in \eqref{eq:order} for boxes. In Section~\ref{sec:boundary} we collect facts about boundaries of convex bodies. The constant $c_d$ is constructed in Section~\ref{sec:constant}, and Section~\ref{sec:allocation} contains two combinatorial lemmas. The upper and lower bounds are proved in Sections~\ref{sec:upper} and \ref{sec:lower}, and the theorems in Section~\ref{sec:proofs}. Besides elementary analysis we use Alexandrov's theorem, Lebesgue's differentiation theorem, the area formula for Lipschitz graphs and Blaschke's selection theorem.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout $d\ge2$ and
+\[
+ q=d-1,\qquad a=\frac2q,\qquad p=1+a=\frac{q+2}{q}=\frac{d+1}{d-1},\qquad b=\frac1p=\frac{q}{q+2}.
+\]
+Note the identities
+\begin{equation}\label{eq:exponents}
+ b(q+2)=q,\qquad q(1-b)=2b .
+\end{equation}
+We write $\vol{\,\cdot\,}$ for Lebesgue measure in any Euclidean space and also for the Euclidean norm of vectors; the meaning is clear from the argument. $\Haus^q$ is $q$-dimensional Hausdorff measure in $\R^d$, which is the surface area on boundaries of convex bodies. $B(x,s)$ is the closed ball in $\R^d$ or $\R^q$, $\Bq_s$ is the \emph{open} ball of radius $s$ about $0$ in $\R^q$, $\omega_q=\vol{\Bq_1}$, and $S^q$ is the unit sphere of $\R^d$. Further,
+\[
+ D=(-\tfrac12,\tfrac12)^q,\qquad \Dc=[-\tfrac12,\tfrac12]^q,\qquad Q(v)=\tfrac12|v|^2\quad(v\in\R^q).
+\]
+For symmetric matrices $G\ge H$ means that $G-H$ is positive semidefinite, and $\norm H$ is the operator norm. A \emph{box} is a nondegenerate parallelepiped, that is, an affine image of a cube. The letter $C$, possibly with subscripts, denotes a finite positive constant which may change from line to line. Without further comment it depends only on $d$.
+
+$\cK$ is the set of nonempty compact convex subsets of $\R^d$. The support function of $M\in\cK$ is $h_M(N)=\max_{x\in M}N\cdot x$. We recall that
+\begin{equation}\label{eq:supportdist}
+ d_H(M,L)=\max_{N\in S^q}|h_M(N)-h_L(N)| .
+\end{equation}
+Blaschke's selection theorem \cite[Section 1.8]{Schneider} says that $\{M\in\cK:M\subset B\}$ is compact for $d_H$ if $B$ is a ball. Hence $\cK(K)$ is compact, since $M\subset K$ is a closed condition.
+
+A \emph{list} is an element $(x_1,\dots,x_n)$ of $(\R^d)^n$. Let $\cC_n$ be the set of lists in convex position. For $E\subset\R^d$ we write $E^n$ for the set of lists with all entries in $E$. By definition
+\begin{equation}\label{eq:probvol}
+ P_n(K)=\frac{\vol{\cC_n\cap K^n}}{\vol K^n}.
+\end{equation}
+So the problem is to estimate volumes of sets of lists.
+
+\subsection{Exposure and measurability}
+
+\begin{lemma}\label{lem:exposed}
+A list $(x_1,\dots,x_n)$ is in convex position if and only if for each $i$ there is $N_i\in S^q$ with $N_i\cdot x_j<N_i\cdot x_i$ for all $j\ne i$. The set $\cC_n$ is open. Every sublist of a list in convex position is in convex position, and an invertible affine map preserves convex position.
+\end{lemma}
+\begin{proof}
+If $x_i\notin\conv\{x_j:j\neq i\}$, then strict separation of a point from a compact convex set gives $N_i$. Conversely, if $N_i$ exists then the open half-space $\{N_i\cdot x<N_i\cdot x_i\}$ contains all $x_j$, $j\ne i$, hence their hull, but not $x_i$. For a fixed $(N_i)$ the conditions are open in the list, and $\cC_n$ is the union of these open sets. The last two statements are clear.
+\end{proof}
+
+For $M\in\cK$ let
+\[
+ \cN(M)=\{(x,N)\in M\times S^q:\ N\cdot x=h_M(N)\}
+\]
+be its set of supporting pairs. It is compact.
+
+\begin{definition}\label{def:W}
+For $L\in\cK$, $\delta>0$ and $n\ge1$ let $\cW_n(L,\delta)$ be the set of lists $(x_1,\dots,x_n)$ for which there are $M\in\cK$ with $d_H(M,L)<\delta$ and unit vectors $N_1,\dots,N_n$ such that
+\begin{equation}\label{eq:W}
+ (x_i,N_i)\in\cN(M)\ \text{ for all }i,\qquad N_i\cdot x_j<N_i\cdot x_i\ \text{ for all } j\neq i .
+\end{equation}
+\end{definition}
+
+Thus each $x_i$ is exposed against the other $x_j$ by a hyperplane that supports a common convex set $M$ close to $L$. The set $M$ may be larger than the hull of the list. If the list is in convex position and $L'$ is its hull, then $M=L'$ and the vectors of Lemma~\ref{lem:exposed} satisfy \eqref{eq:W}. Indeed $h_{L'}(N_i)=\max_jN_i\cdot x_j=N_i\cdot x_i$. Therefore
+\begin{equation}\label{eq:hullW}
+ (x_1,\dots,x_n)\in\cC_n,\quad d_H(\conv\{x_1,\dots,x_n\},L)<\delta\quad\Longrightarrow\quad (x_1,\dots,x_n)\in\cW_n(L,\delta).
+\end{equation}
+
+\begin{lemma}\label{lem:measurable}
+\textup{(a)} $\cW_n(L,\delta)$ is a countable union of compact sets.
+\textup{(b)} If $\cF\subset\cK(K)$ is closed, then the set of lists in $\cC_n\cap K^n$ with $\conv\{x_1,\dots,x_n\}\in\cF$ is a Borel set.
+\end{lemma}
+\begin{proof}
+(a) Fix a ball $B$ that contains all points at distance at most $\delta$ from $L$. For $m\ge1$ let $Z_m$ be the set of all
+\[
+ (x_1,\dots,x_n,N_1,\dots,N_n,M)\in B^n\times (S^q)^n\times\{M\in\cK:M\subset B\}
+\]
+with $d_H(M,L)\le\delta-1/m$, $x_i\in M$, $N_i\cdot x_i=h_M(N_i)$ for all $i$, and $N_i\cdot x_j\le N_i\cdot x_i-1/m$ for all $j\ne i$. The product space is compact by Blaschke's theorem. The function $(M,N)\mapsto h_M(N)$ is continuous by \eqref{eq:supportdist}, and $\{(x,M):x\in M\}$ is closed. So $Z_m$ is compact, and so is its projection to $(\R^d)^n$. The set $\cW_n(L,\delta)$ is the union of these projections over $m$.
+
+(b) The map $(x_1,\dots,x_n)\mapsto\conv\{x_1,\dots,x_n\}$ from $K^n$ to $\cK(K)$ is continuous: by \eqref{eq:supportdist}, moving each point by at most $\eps$ moves the hull by at most $\eps$. So the preimage of $\cF$ is closed, and $\cC_n$ is open.
+\end{proof}
+
+\begin{remark}\label{rem:nonmeasurable}
+For a general family $\cF$ the event in (b) need not be measurable. Let $V\subset\R$ be a Bernstein set, so that neither $V$ nor its complement contains an uncountable compact set. Let $\cF$ be the family of those $L\in\cK(K)$ for which $\max_{x\in L}x^{(1)}\in V$, where $x^{(1)}$ is the first coordinate. If the event of (b) were measurable for $V$, then it would be so for $\R\setminus V$, and one of the two events would contain a compact set $Z$ of positive measure. The continuous function $\max_ix_i^{(1)}$ maps $Z$ onto a compact subset of $V$ or of $\R\setminus V$, which is countable. But every level set of this function is a null set, so $\vol Z=0$, a contradiction. For arbitrary $\cF$ the bound \eqref{eq:local} holds for the outer probability if $\cF$ is replaced by its closure on the right side.
+\end{remark}
+
+\subsection{The order of magnitude: an upper bound for boxes}
+The following bound is due to B\'ar\'any \cite[(2)]{Barany2001}, who deduced it from Bronshtein's estimate \cite{Bronshtein} of the metric entropy of the space of convex sets. We include a short proof by nested hulls which uses no entropy estimate.
+
+\begin{proposition}\label{prop:box}
+There is $B_d<\infty$, depending only on $d$, such that for every box $S\subset\R^d$ and all $n\ge1$
+\[
+ \vol{\cC_n\cap S^n}\le\bigl(B_d\,\vol S\,n^{-a}\bigr)^n .
+\]
+\end{proposition}
+
+Two lemmas precede the proof. Let $B=B(0,1)\subset\R^d$.
+
+\begin{lemma}\label{lem:parallel}
+If $P\subset B$ is compact and convex and $0\le t\le T$, then $\vol{P+tB}-\vol P\le C_{d,T}\,t$.
+\end{lemma}
+\begin{proof}
+We have $tB\subset\sum_{i=1}^d[-t,t]e_i$, where $e_1,\dots,e_d$ is the standard basis. If $P'$ is compact and convex, then every line parallel to $e_i$ that meets $P'$ meets it in a segment, and $P'+[-t,t]e_i$ meets the line in a segment that is longer by $2t$. Hence $\vol{P'+[-t,t]e_i}=\vol{P'}+2t\,\vol{P'\,|\,e_i^\perp}$, where $P'\,|\,e_i^\perp$ is the projection of $P'$ orthogonal to $e_i$. Add the $d$ segments one after another. All sets that occur lie in $B(0,1+dT)$, so each step adds at most $2t\,\omega_q(1+dT)^q$.
+\end{proof}
+
+\begin{lemma}\label{lem:innerhull}
+Let $H$ be the convex hull of a finite set $X\subset B$. For every integer $r\ge1$ there is $Y\subset X$ with $1\le\#Y\le r$ and $H\subset\conv Y+C_dr^{-a}B$.
+\end{lemma}
+\begin{proof}
+For $0<\delta\le1$ choose a maximal set $\Sigma_\delta$ of points of the sphere $2S^q$ with mutual distances greater than $\delta$. Every point of $2S^q$ is within $\delta$ of $\Sigma_\delta$, and $\#\Sigma_\delta\le C\delta^{-q}$ because the caps of radius $\delta/2$ about its points are disjoint. For $\xi\in\Sigma_\delta$ let $\pi(\xi)$ be the point of $H$ nearest to $\xi$. By Carath\'eodory's theorem $\pi(\xi)$ is a convex combination of at most $d+1$ points of $X$. Let $Y$ be the set of all points of $X$ used in this way. Then $\#Y\le(d+1)C\delta^{-q}$, and $\conv Y$ contains all $\pi(\xi)$.
+
+We claim that $h_H(N)\le h_{\conv Y}(N)+\delta^2/4$ for every $N\in S^q$. Let $x\in H$ with $N\cdot x=h_H(N)$. Since $|x|\le1$ there is $t\ge1$ with $|x+tN|=2$. Choose $\xi\in\Sigma_\delta$ with $\xi=x+tN+\epsilon$, $|\epsilon|\le\delta$, and put $y=\pi(\xi)$. The nearest point satisfies $(\xi-y)\cdot(x-y)\le0$, because $x\in H$. Hence
+\[
+ t\,N\cdot(x-y)\le-|x-y|^2-\epsilon\cdot(x-y)\le-|x-y|^2+\delta|x-y|\le\tfrac14\delta^2 .
+\]
+As $t\ge1$, we get $N\cdot x\le N\cdot y+\delta^2/4$. This proves the claim, and so $H\subset\conv Y+(\delta^2/4)B$.
+
+Let $r_0=(d+1)C$ be the constant in the bound for $\#Y$. If $r\ge r_0$, take $\delta=(r_0/r)^{1/q}\le1$. Then $\#Y\le r$ and $\delta^2/4=\frac14r_0^{2/q}r^{-a}$. If $r<r_0$, let $Y$ be any single point of $X$. Then $H\subset\conv Y+2B$, and $2\le2r_0^{a}r^{-a}$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:box}]
+By Lemma~\ref{lem:exposed} and affine invariance it suffices to consider one box, the cube $S\subset B$ with center $0$ and side $2/\sqrt d$. So we bound $\vol{\cC_n\cap B^n}$.
+
+Define integers $s_m=n$ and $s_{j-1}=\lfloor s_j/2\rfloor$, where $m$ is chosen so that $s_0=1$. Let $(x_1,\dots,x_n)\in\cC_n\cap B^n$, $X=\{x_1,\dots,x_n\}$ and $H=\conv X$. We construct index sets
+\[
+ I_0\subset I_1\subset\dots\subset I_m=\{1,\dots,n\},\qquad\#I_j=s_j,
+\]
+such that, with $X_j=\{x_i:i\in I_j\}$,
+\begin{equation}\label{eq:chain}
+ H\subset\conv X_j+C_1s_j^{-a}B\qquad(0\le j\le m).
+\end{equation}
+Let $I_0$ be any singleton. Given $I_{j-1}$, apply Lemma~\ref{lem:innerhull} with $r=s_j-s_{j-1}=\lceil s_j/2\rceil\ge1$. The set $Y$ obtained, together with $X_{j-1}$, has at most $s_j$ elements. Fill up with arbitrary further indices to get $I_j$. Then \eqref{eq:chain} holds since $r\ge s_j/2$.
+
+Since the list is in convex position, $x_i\notin\conv X_j$ for $i\notin I_j$. So for $0\le j<m$
+\begin{equation}\label{eq:shell}
+ x_i\in\bigl(\conv X_j+C_1s_j^{-a}B\bigr)\setminus\conv X_j\qquad(i\in I_{j+1}\setminus I_j).
+\end{equation}
+By Lemma~\ref{lem:parallel} the set on the right has volume at most $C_2s_j^{-a}$, whatever the points in $X_j$ are. For a fixed chain $(I_j)$ the set of lists satisfying \eqref{eq:shell} for all $j$ is a Borel set. Integrating successively over the points with indices in $I_m\setminus I_{m-1}$, $I_{m-1}\setminus I_{m-2}$, and so on, we find that its volume is at most
+\[
+ \vol B\prod_{j=0}^{m-1}\bigl(C_2s_j^{-a}\bigr)^{s_{j+1}-s_j}.
+\]
+The number of chains is at most $\prod_{j=0}^{m-1}\binom{s_{j+1}}{s_j}\le2^{s_1+\dots+s_m}\le4^n$, as $s_{m-i}\le2^{-i}n$. Moreover $s_{m-i}=\lfloor 2^{-i}n\rfloor\ge2^{-i-1}n$ for $0\le i\le m$, because $s_{m-i}\ge1$. Hence
+\[
+ \prod_{j=0}^{m-1}s_j^{-a(s_{j+1}-s_j)}
+ \le\prod_{i=1}^{m}\bigl(2^{i+1}n^{-1}\bigr)^{a(s_{m-i+1}-s_{m-i})}
+ \le n^{-a(n-1)}\,2^{a\sum_{i\ge1}(i+1)2^{1-i}n}.
+\]
+The last sum converges and $n^a\le C^n$. Altogether $\vol{\cC_n\cap B^n}\le(C_dn^{-a})^n$. The cube $S$ has volume $(2/\sqrt d)^d$, a dimensional constant, so the proposition follows.
+\end{proof}
+
+\section{Boundaries of convex bodies}\label{sec:boundary}
+
+In this section $L\subset\R^d$ is a convex body. Fix a point $o$ and radii $0<r<R_0$ with
+\[
+ B(o,2r)\subset L\subset B(o,R_0).
+\]
+
+\subsection{Charts}
+Let $e\in S^q$ and choose an orthonormal basis of $e^\perp$. We write points of $\R^d$ as $(u,z)\in\R^q\times\R$, where $u$ are the coordinates of the projection of $x-o$ to $e^\perp$ and $z=e\cdot(x-o)$. For $|u|<2r$ put
+\[
+ \varphi(u)=\varphi_e(u)=\min\{z:(u,z)\in L\},\qquad
+ \Gamma_e(s)=\{(u,\varphi_e(u)):|u|<s\}.
+\]
+Let $\Lambda=4R_0/r$.
+
+\begin{lemma}\label{lem:charts}
+\textup{(a)} $\varphi$ is convex, $|\varphi|\le R_0$ on $\Bq_{2r}$, and on the closed ball $|u|\le\frac32r$ it has Lipschitz constant $\Lambda$ and satisfies $\varphi<-r$.
+
+\textup{(b)} If $|u|\le\frac32r$ and $\varphi(u)<z\le r$, then $(u,z)\in\inte L$. For $0<s\le\frac32r$ we have
+$\Gamma_e(s)=\partial L\cap\{|u|<s,\ z<0\}$. In particular $\Gamma_e(s)$ is relatively open in $\partial L$.
+
+\textup{(c)} Let $(x,N)\in\cN(L)$ with $x=(u,\varphi(u))$, $|u|<\frac32r$, and write $N=(N',N_d)$. Then $N_d<0$, and $g=N'/(-N_d)$ is a subgradient of $\varphi$ at $u$.
+
+\textup{(d)} There are finitely many directions $e_1,\dots,e_m$ with $\partial L=\bigcup_i\Gamma_{e_i}(r/2)$.
+\end{lemma}
+\begin{proof}
+For $|u|<2r$ the line $\{u\}\times\R$ meets the interior of $L$. So it meets $L$ in a segment $[\varphi(u),\varphi^+(u)]$ whose relative interior lies in $\inte L$ and whose endpoints lie in $\partial L$. Convexity of $\varphi$ and the bound $|\varphi|\le R_0$ are clear. Since $B(o,2r)\subset L$, for $|u|\le\frac32r$ we have $\varphi(u)\le-\sqrt{4r^2-|u|^2}\le-\frac{\sqrt7}2r<-r$ and $\varphi^+(u)>r$. This gives (b). For the Lipschitz constant let $u_1\ne u_2$ in the closed ball of radius $\frac32r$ and extend the segment from $u_1$ through $u_2$ until it reaches a point $u_3$ with $|u_3|=s$, $\frac32r<s<2r$. By convexity
+\[
+ \frac{\varphi(u_2)-\varphi(u_1)}{|u_2-u_1|}\le\frac{\varphi(u_3)-\varphi(u_2)}{|u_3-u_2|}\le\frac{2R_0}{s-\frac32r} .
+\]
+Let $s\to2r$.
+
+(c) The point $(u,0)$ is in $\inte L$, so $N\cdot x>N\cdot(u,0)$, that is, $N_d\varphi(u)>0$. As $\varphi(u)<0$, $N_d<0$. For $|u'|<2r$ the inequality $N\cdot(u',\varphi(u'))\le N\cdot x$ reads $\varphi(u')\ge\varphi(u)+g\cdot(u'-u)$.
+
+(d) If $x\in\partial L$ and $e=-(x-o)/|x-o|$, then $x=(0,-|x-o|)$ in the coordinates for $e$, so $x\in\Gamma_e(r/2)$ by (b). The sets $\Gamma_e(r/2)$ form an open cover of the compact set $\partial L$.
+\end{proof}
+
+On $\Gamma_e(\frac32r)$ the area formula for Lipschitz graphs gives
+\begin{equation}\label{eq:area}
+ d\Haus^q=\sqrt{1+|\nabla\varphi(u)|^2}\dd u ,\qquad
+ du\le d\Haus^q\le\sqrt{1+\Lambda^2}\dd u.
+\end{equation}
+
+\subsection{Second derivatives and affine surface area}
+By Alexandrov's theorem (\cite[Section 6.4]{EvansGariepy}, \cite[Theorem 1.1]{ACH}), a convex function on $\R^q$ has a second-order expansion at almost every point. The function $\varphi$ on $|u|\le\frac32r$ extends to a convex function on $\R^q$, for instance to the supremum of the affine functions $u\mapsto\varphi(u_0)+g\cdot(u-u_0)$ with $|u_0|<\frac32r$ and $g$ a subgradient of $\varphi$ at $u_0$, which have slopes bounded by $\Lambda$. So for almost every $u\in\Bq_{3r/2}$ the gradient $\nabla\varphi(u)$ exists and there is a symmetric matrix $H(u)\ge0$ with
+\begin{equation}\label{eq:alex}
+ \varphi(u+v)=\varphi(u)+\nabla\varphi(u)\cdot v+\tfrac12v\cdot H(u)v+o(|v|^2)\qquad(v\to0).
+\end{equation}
+We call such $u$ \emph{second-order points}. $H$ is measurable, as a limit of difference quotients.
+
+\begin{definition}\label{def:curvature}
+At $x=(u,\varphi(u))$, $u$ a second-order point, the generalized Gauss curvature of $L$ is
+\begin{equation}\label{eq:kappa}
+ \kappa_L(x)=\frac{\det H(u)}{(1+|\nabla\varphi(u)|^2)^{(q+2)/2}} .
+\end{equation}
+\end{definition}
+
+This does not depend on the chart. Let $u$ be a second-order point, $\beta=\sqrt{1+|\nabla\varphi(u)|^2}$, and let $A_0v=(v,\nabla\varphi(u)\cdot v)$, a linear isomorphism of $\R^q$ onto the tangent hyperplane directions $T$. The boundary point over $u+v$ has distance $(\frac12v\cdot Hv+o(|v|^2))/\beta$ from the tangent hyperplane, and its orthogonal projection to that hyperplane is $x+A_0v+O(|v|^2)$. Hence near $x$ the boundary is a graph over the tangent hyperplane with the expansion $\frac1{2\beta}(A_0^{-1}w)\cdot H(A_0^{-1}w)+o(|w|^2)$, $w\in T$. The quadratic form in this expansion is determined by $L$ and $x$ alone. Its determinant in an orthonormal basis of $T$ is $\beta^{-q}\det H/\det(A_0^{\mathsf T}A_0)=\beta^{-q-2}\det H$, because $A_0^{\mathsf T}A_0=I+\nabla\varphi\otimes\nabla\varphi$ has determinant $\beta^2$. This is \eqref{eq:kappa}. The same computation, read backwards, shows that an expansion in one chart implies one in any other chart that contains $x$.
+
+By Lemma~\ref{lem:charts}(d) and \eqref{eq:area}, $\kappa_L$ is defined $\Haus^q$-almost everywhere on $\partial L$, and
+\begin{equation}\label{eq:F}
+ \kappa_L^{1/(d+1)}\dd\Haus^q=F(u)\dd u,\qquad F(u)=F_e(u)=(\det H(u))^{1/(q+2)},
+\end{equation}
+since the exponent of $1+|\nabla\varphi|^2$ is $\frac12-\frac{q+2}{2(q+2)}=0$. We set $\Omega(L)=\int_{\partial L}\kappa_L^{1/(d+1)}\dd\Haus^q$ for bodies $L$ and $\Omega(L)=0$ for $L\in\cK$ with empty interior.
+
+\subsection{The trace measure}
+Let $\mu=\mu_e=\Delta\varphi$ in the sense of distributions on $\Bq_{2r}$.
+
+\begin{lemma}\label{lem:trace}
+$\mu$ is a nonnegative Radon measure on $\Bq_{2r}$, and $\tr H(u)\dd u\le\mu$ on $\Bq_{3r/2}$. The function $F$ of \eqref{eq:F} is integrable on $\Bq_{3r/2}$. In particular $\Omega(L)<\infty$.
+\end{lemma}
+\begin{proof}
+Let $\psi\ge0$ be smooth with compact support in $\Bq_{2r}$ and let $\epsilon_1,\dots,\epsilon_q$ be the standard basis. Then
+\[
+ \int\varphi\,\Delta\psi\dd u=\lim_{h\to0}\int\psi(u)\sum_{i=1}^q\frac{\varphi(u+h\epsilon_i)+\varphi(u-h\epsilon_i)-2\varphi(u)}{h^2}\dd u .
+\]
+The integrand is nonnegative by convexity, so $\Delta\varphi$ is a nonnegative distribution, hence a Radon measure. If $\psi$ is supported in $\Bq_{3r/2}$, the integrand converges to $\psi\tr H$ almost everywhere, and Fatou's lemma gives $\int\psi\tr H\dd u\le\int\psi\dd\mu$. Finally $F\le(\tr H/q)^{q/(q+2)}\le1+\tr H$ by the inequality of arithmetic and geometric means. The measure $\mu$ is finite on the closed ball of radius $\frac32r$, so $F$ is integrable. Finitely many charts cover $\partial L$.
+\end{proof}
+
+In general $\mu$ has a singular part. For a polytope, for example, $H=0$ almost everywhere and $\mu$ is concentrated on the projections of the ridges. The next two lemmas show that only the total mass of $\mu$ matters for covering a small part of the boundary.
+
+\begin{lemma}\label{lem:sup}
+Let $U$ be a closed cube in $\R^q$ with center $x$ and side $t$ such that $B(x,4\sqrt q\,t)\subset\Bq_{2r}$. Let $\ell$ be an affine function with $\ell\le\varphi$ on $\Bq_{2r}$ and $\ell(x)=\varphi(x)$. Then
+\[
+\begin{split}
+ 0&\le\sup_U(\varphi-\ell)\\
+ &\le C\,t^{2-q}\,\mu\bigl(B(x,4\sqrt q\,t)\bigr).
+\end{split}
+\]
+\end{lemma}
+\begin{proof}
+Put $w=\varphi-\ell\ge0$ and $R=2\sqrt q\,t$. Let $y\in U$. Then $|y-x|\le\sqrt q\,t/2$ and so $B(y,R/2)\subset B(x,R)$. Convexity gives that $w(y)$ is at most the mean of $w$ over $B(y,R/2)$. As $w\ge0$, this is at most $2^q$ times the mean of $w$ over $B(x,R)$. Let $m(s)$ be the mean of $w$ over the sphere $\partial B(x,s)$, with $m(0)=w(x)=0$; for $q=1$ the sphere consists of two points. The function $s\mapsto m(s)$ is the average of the functions $s\mapsto w(x+s\theta)$ over unit vectors $\theta$. It is convex, and it extends to an even function of $s$. So it is nondecreasing on $s\ge0$. Therefore
+\[
+ w(y)\le2^q\,m(R).
+\]
+To bound $m(R)$, let $w_\epsilon=w*\rho_\epsilon$ with a smooth, even, nonnegative mollifier $\rho_\epsilon$ supported in $B(0,\epsilon)$, $\epsilon<R$, and let $m_\epsilon$ be the spherical means of $w_\epsilon$ about $x$. Again $m_\epsilon$ is convex, so
+\[
+ m_\epsilon(R)\le m_\epsilon(0)+R\,m_\epsilon'(R)=w_\epsilon(x)+\frac{R}{q\omega_qR^{q-1}}\int_{B(x,R)}\Delta w_\epsilon\dd u
+\]
+by the divergence theorem. Since $\Delta w_\epsilon=\mu*\rho_\epsilon$, the last integral is at most $\mu(B(x,R+\epsilon))\le\mu(B(x,2R))$. Let $\epsilon\to0$. As $w_\epsilon\to w$ uniformly on $B(x,R)$, we get $m(R)\le R^{2-q}\mu(B(x,2R))/(q\omega_q)$.
+\end{proof}
+
+\begin{lemma}\label{lem:residual}
+Let $Z\subset\partial L$ be compact and contained in the closure of $\Gamma_e(r/2)$. Let $\zeta>0$ and suppose that the projection $E$ of $Z$ to $\R^q$ satisfies $\vol E<\zeta$. Then there are finitely many open boxes $S_1,\dots,S_m\subset\R^d$ that cover $Z$ and satisfy
+\begin{equation}\label{eq:residual}
+ \sum_{j=1}^m\vol{S_j}^b\le C\,\zeta^{1-b}\,\mu(\Bq_r)^b+\zeta .
+\end{equation}
+\end{lemma}
+\begin{proof}
+$E$ is compact and contained in $\{|u|\le r/2\}$. Choose an open set $O$ with $E\subset O\subset\Bq_r$ and $\vol O<\zeta$. For small $t>0$ every closed cube of the grid $t\mathbb Z^q+[0,t]^q$ that meets $E$ is contained in $O$, and the ball of radius $4\sqrt q\,t$ about its center is contained in $\Bq_r$. Fix such a $t$ and let $U_1,\dots,U_m$ be the cubes that meet $E$, with centers $x_j$. Then $mt^q\le\vol O<\zeta$. Let $\ell_j$ be an affine function with $\ell_j\le\varphi$ and $\ell_j(x_j)=\varphi(x_j)$, and $\sigma_j=\sup_{U_j}(\varphi-\ell_j)$. The part of $Z$ over $U_j$ lies in
+\[
+ \{(u,z):u\in U_j,\ \ell_j(u)\le z\le\ell_j(u)+\sigma_j\},
+\]
+a possibly degenerate parallelepiped of volume $t^q\sigma_j\le C t^2\mu_j$, where $\mu_j=\mu(B(x_j,4\sqrt q\,t))$, by Lemma~\ref{lem:sup}. By \eqref{eq:exponents} and H\"older's inequality
+\[
+ \sum_j(t^2\mu_j)^b=\sum_j(t^q)^{1-b}\mu_j^b\le\Bigl(\sum_jt^q\Bigr)^{1-b}\Bigl(\sum_j\mu_j\Bigr)^b\le\zeta^{1-b}\bigl(C\mu(\Bq_r)\bigr)^b ,
+\]
+because each point of $\Bq_r$ lies in at most $C$ of the balls $B(x_j,4\sqrt q\,t)$. Finally enlarge each of the $m$ parallelepipeds to an open box. Since $m$ is now fixed and $s\mapsto s^b$ is continuous, this can be done so that the sum of the $b$-th powers of the volumes increases by at most $\zeta$.
+\end{proof}
+
+\begin{remark}\label{rem:ridge}
+For a surface with bounded second derivatives the height of the box over a cube of side $t$ is $O(t^2)$. This fails at a ridge. If $\varphi(u)=|u_1|$ near $0$, a cube centered on the ridge needs height about $t$, the number of such cubes is about $t^{1-q}$, and the sum in \eqref{eq:residual} is about $t^{1-q}t^{(q+1)b}=t^{1-b}$. It tends to $0$, although the mass of $\mu$ near the ridge does not. This is the behaviour described by \eqref{eq:residual} with $\zeta\approx t$.
+\end{remark}
+
+\subsection{Normalization at a second-order point}\label{sec:normalization}
+Let $u$ be a second-order point of $\varphi$ with $|u|<r/2$ and put
+\[
+ T_u(y)=\varphi(u)+\nabla\varphi(u)\cdot(y-u).
+\]
+Let $G$ be a symmetric positive definite matrix and $h>0$. Define the affine map
+\begin{equation}\label{eq:affine}
+ \mathbf A=\mathbf A_{u,G,h}:\R^q\times\R\to\R^q\times\R,\quad
+ \mathbf A(v,w)=\bigl(y,\,T_u(y)+h^2w\bigr),\quad y=u+hG^{-1/2}v .
+\end{equation}
+Its linear part has determinant
+\begin{equation}\label{eq:V}
+ V=\frac{h^{q+2}}{\sqrt{\det G}} .
+\end{equation}
+The \emph{tile} with data $(u,G,h)$ is $T=u+hG^{-1/2}\Dc\subset\R^q$. Its volume is $\vol T=h^q/\sqrt{\det G}$, and by \eqref{eq:exponents}
+\begin{equation}\label{eq:Vb}
+ V^b=h^q(\det G)^{-\frac{q}{2(q+2)}}=\vol T\,(\det G)^{1/(q+2)} .
+\end{equation}
+In the coordinates $(v,w)$ the graph of $\varphi$ becomes the graph of
+\begin{equation}\label{eq:hf}
+ \hf(v)=h^{-2}\bigl[\varphi(y)-T_u(y)\bigr],\qquad y=u+hG^{-1/2}v ,
+\end{equation}
+which is convex where defined. If $x_i=\mathbf A(v_i,w_i)=(y_i,z_i)$ for $i=1,2$ and $g\in\R^q$, then
+\begin{equation}\label{eq:slopes}
+ z_2-z_1-g\cdot(y_2-y_1)=h^2\bigl[w_2-w_1-\hg\cdot(v_2-v_1)\bigr],\qquad
+ \hg=h^{-1}G^{-1/2}\bigl(g-\nabla\varphi(u)\bigr).
+\end{equation}
+So slopes transform by $g\mapsto\hg$, signs of exposure inequalities are preserved, and $g$ is a subgradient of $\varphi$ at $y$ if and only if $\hg$ is a subgradient of $\hf$ at $v$.
+
+\begin{lemma}\label{lem:normal}
+Let $0\le H(u)\le G$, and let $G$ be fixed.
+
+\textup{(a)} As $h\to0$, $\hf(v)\to\frac12v\cdot\Sigma v$ uniformly for $v\in2\Dc$, where $\Sigma=G^{-1/2}H(u)G^{-1/2}$ satisfies $0\le\Sigma\le I$. If $G=H(u)$ the limit is $Q$.
+
+\textup{(b)} Let $0<\eta\le1$ and suppose that $\hf$ is defined on $2\Dc$ and $|\hf-Q|\le\eta^2/32$ there. Then every subgradient $\hg$ of $\hf$ at any point $v\in\Dc$ satisfies $|\hg-v|<\eta/2$.
+\end{lemma}
+\begin{proof}
+(a) is \eqref{eq:alex} with $hG^{-1/2}v$ in place of $v$. (b) Let $\theta$ be a unit vector and $s=\eta/2\le\frac12$. Then $v+s\theta\in2\Dc$ and
+\[
+ s\,\hg\cdot\theta\le\hf(v+s\theta)-\hf(v)\le Q(v+s\theta)-Q(v)+\tfrac{\eta^2}{16}=s\,v\cdot\theta+\tfrac{s^2}2+\tfrac{\eta^2}{16}.
+\]
+Divide by $s$ to get $(\hg-v)\cdot\theta\le\frac\eta4+\frac\eta8<\frac\eta2$. Take $\theta$ in the direction of $\hg-v$.
+\end{proof}
+
+The function $\varphi$ is twice differentiable at the center $u$ in the sense of \eqref{eq:alex}, but it may fail to be differentiable at points arbitrarily close to $u$. Part (b) controls all supporting slopes over the whole tile.
+
+\section{The local constant}\label{sec:constant}
+
+\begin{definition}\label{def:Vk}
+For $k\ge1$ and $0<\eta\le1$ let $\cV_k(\eta)$ be the set of lists $((u_1,z_1),\dots,(u_k,z_k))\in(\R^q\times\R)^k$ with $u_i\in D$ and $|z_i-Q(u_i)|<\eta^2$, such that for each $i$ there is $g_i\in\R^q$ with
+\begin{equation}\label{eq:clamp}
+ \begin{gathered}
+ |g_i-u_i|<\eta,\\[-2pt]
+ z_j-z_i>g_i\cdot(u_j-u_i)\quad\text{for all }j\ne i .
+ \end{gathered}
+\end{equation}
+Let $V_k(\eta)=\vol{\cV_k(\eta)}$ and $V_0(\eta)=1$. Put
+\[
+ \underline c(\eta)=\liminf_{k\to\infty}k^aV_k(\eta)^{1/k},\qquad
+ \overline c(\eta)=\limsup_{k\to\infty}k^aV_k(\eta)^{1/k}.
+\]
+\end{definition}
+
+The set $\cV_k(\eta)$ is open, since for fixed $(g_i)$ the conditions are open. It is not empty: take distinct $u_i\in D$, $z_i=Q(u_i)$ and $g_i=u_i$, and note that
+\begin{equation}\label{eq:quad}
+ Q(u_j)-Q(u_i)-u_i\cdot(u_j-u_i)=\tfrac12|u_j-u_i|^2 .
+\end{equation}
+So $V_k(\eta)>0$ for every $k$. All these functions are nondecreasing in $\eta$.
+
+\begin{proposition}\label{prop:constant}
+For all $\eta,\eta'\in(0,1]$ and $k\ge1$
+\begin{equation}\label{eq:replicate}
+ \underline c(\eta')\ \ge\ (1+4\eta)^{-(q+2)}\;\frac{k^{p}}{e}\Bigl(\frac{V_k(\eta)}{k!}\Bigr)^{1/k}.
+\end{equation}
+Consequently the limits
+\begin{equation}\label{eq:cd}
+ c_d:=\lim_{\eta\downarrow0}\overline c(\eta)=\lim_{\eta\downarrow0}\underline c(\eta)
+\end{equation}
+exist and coincide, $0<c_d<\infty$, and $\underline c(\eta)\ge c_d$ for every $\eta\in(0,1]$.
+\end{proposition}
+\begin{proof}
+\emph{Step 1.} Fix $k,\eta,\eta'$ and let $n\to\infty$. Put $M=\lceil(n/k)^{1/q}\rceil$ and $t=1/((1+4\eta)M)$. Divide $D$ into $M^q$ open cubes of side $1/M$, up to a null set. Each of these cells has a center $x\in D$ and contains the concentric cube $x+tD$. Two points in the shrunken cubes of different cells differ in some coordinate by more than
+\begin{equation}\label{eq:gapcells}
+ \frac1M-t=4\eta t .
+\end{equation}
+For a cell with center $x$ consider the affine map
+\[
+ \Psi_x(u,z)=\bigl(x+tu,\ Q(x)+t\,x\cdot u+t^2z\bigr),
+\]
+whose determinant is $t^{q+2}$. If $(u',z')=\Psi_x(u,z)$, then
+\begin{equation}\label{eq:heighterr}
+ z'-Q(u')=t^2\bigl(z-Q(u)\bigr),
+\end{equation}
+and if $g'=x+tg$, then $g'-u'=t(g-u)$ and
+\begin{equation}\label{eq:samecell}
+ z_j'-z_i'-g_i'\cdot(u_j'-u_i')=t^2\bigl[z_j-z_i-g_i\cdot(u_j-u_i)\bigr]
+\end{equation}
+for points mapped by the same $\Psi_x$.
+
+Write $n=mk+\rho$ with $0\le\rho<k$. Since $M^q$ is an integer and $M^q\ge n/k$, there are at least $m$ cells, and at least $m+1$ if $\rho>0$. Choose $m$ cells, and one more if $\rho>0$, depending only on $n$. Put into each of the $m$ cells the image under $\Psi_x$ of a list in $\cV_k(\eta)$, and into the additional cell the image of a list in $\cV_\rho(\eta)$, with slopes $g_i'=x+tg_i$. We claim that the resulting list of $n$ points belongs to $\cV_n(\eta')$ if $n$ is large.
+
+By \eqref{eq:heighterr} the height errors are less than $t^2\eta^2$, and $|g_i'-u_i'|<t\eta$. Since $t\to0$, these are less than $\eta'^2$ and $\eta'$ for large $n$. The exposure inequalities within a cell hold by \eqref{eq:samecell}. If $i$ and $j$ are in different cells, put $\tau=|u_j'-u_i'|$, so $\tau>4\eta t$ by \eqref{eq:gapcells}. By \eqref{eq:quad}
+\begin{equation}\label{eq:crosscell}
+ z_j'-z_i'-g_i'\cdot(u_j'-u_i')\ \ge\ \tfrac12\tau^2-t\eta\tau-2t^2\eta^2 .
+\end{equation}
+The right side is increasing for $\tau\ge t\eta$, and at $\tau=4\eta t$ it equals $(8-4-2)t^2\eta^2>0$. This proves the claim.
+
+\emph{Step 2.} The $n$ labels can be distributed to the chosen cells in $n!/((k!)^m\rho!)$ ways. Different distributions give disjoint sets of lists, because the cells are disjoint. Therefore, for large $n$,
+\begin{equation}\label{eq:count}
+ V_n(\eta')\ \ge\ n!\;t^{(q+2)n}\Bigl(\frac{V_k(\eta)}{k!}\Bigr)^{m}\,\frac{V_\rho(\eta)}{\rho!}.
+\end{equation}
+Take $n$-th roots and multiply by $n^a$. We have $(n!)^{1/n}\sim n/e$ and
+\[
+ t^{q+2}\sim(1+4\eta)^{-(q+2)}\Bigl(\frac kn\Bigr)^{(q+2)/q}=(1+4\eta)^{-(q+2)}\Bigl(\frac kn\Bigr)^{1+a}.
+\]
+Also $m/n\to1/k$, and $V_\rho(\eta)/\rho!$ takes only finitely many values, all positive. This gives \eqref{eq:replicate}.
+
+\emph{Step 3.} We show that $\overline c(1)<\infty$. A list in $\cV_k(1)$ is in convex position, because $z_j-g_i\cdot u_j>z_i-g_i\cdot u_i$ for $j\neq i$. All its points lie in the box $D\times(-1,\,1+q/8)$, as $Q<q/8$ on $D$. By Proposition~\ref{prop:box}, $\overline c(1)\le B_d(2+q/8)<\infty$.
+
+\emph{Step 4.} Since $(k!)^{1/k}\sim k/e$, the right side of \eqref{eq:replicate} has the limit superior $(1+4\eta)^{-(q+2)}\,\overline c(\eta)$ as $k\to\infty$. So
+\[
+ \underline c(\eta')\ge(1+4\eta)^{-(q+2)}\,\overline c(\eta)\qquad\text{for all }\eta,\eta'\in(0,1].
+\]
+Let $\eta\downarrow0$ first: $\underline c(\eta')\ge\lim_{\eta\downarrow0}\overline c(\eta)=:c_d$ for every $\eta'$. The limit exists by monotonicity. Then let $\eta'\downarrow0$ and use $\underline c\le\overline c$ to obtain \eqref{eq:cd}. Clearly $c_d\le\overline c(1)<\infty$. For positivity use \eqref{eq:replicate} with $k=1$ and $\eta=1$. Here $V_1(1)=2$, so $\underline c(\eta')\ge2e^{-1}5^{-(q+2)}$ for all $\eta'$, and
+\begin{equation}\label{eq:positive}
+ c_d\ \ge\ \frac{2}{e\,5^{\,d+1}}>0 .\qedhere
+\end{equation}
+\end{proof}
+
+\begin{remark}\label{rem:clamp}
+The bound $|g_i-u_i|<\eta$ in \eqref{eq:clamp} is what makes replication possible. One could consider the problem without this bound, in which each point must only be exposed by some nonvertical hyperplane. Then copies in neighbouring cells may interfere. For $q=1$ and $\eta=\frac1{10}$ take two points in one cell with bases $u_1=\frac12-2\epsilon$, $u_2=\frac12-\epsilon$ and heights $Q(u_1)-\frac12\eta^2$, $Q(u_2)+\frac12\eta^2$, where $\epsilon=10^{-4}$. They are exposed against each other by steep lines. Add one point of a neighbouring cell, with base $u_3=1.4-\frac12+\epsilon$ and height $Q(u_3)-\frac12\eta^2$. A line that passes through the second point and stays below the first must have slope larger than $100$, while one that stays below the third must have slope less than $1$. So the second point is not exposed. We do not claim any relation between the volumes with and without the bound on the slopes at a fixed tolerance. Nor is $\overline c(\eta)\le c_d$ claimed for fixed $\eta>0$. The constant $c_d$ is obtained only in the limit $\eta\downarrow0$, after $k\to\infty$.
+\end{remark}
+
+\section{Allocation of points to patches}\label{sec:allocation}
+
+The number $N$ of patches is fixed while $n\to\infty$.
+
+\begin{lemma}\label{lem:allocup}
+Let $N\ge1$ and let $I_{i,k}\in[0,\infty)$ for $1\le i\le N$, $k\ge0$, with $I_{i,0}=1$ and
+\[
+ \limsup_{k\to\infty}k^aI_{i,k}^{1/k}\le B_i<\infty .
+\]
+Put $J_n=\sum\frac{n!}{k_1!\cdots k_N!}\prod_iI_{i,k_i}$, where the sum is over all $(k_1,\dots,k_N)$ with $k_i\geq 0$ and $\sum k_i=n$. Then
+\[
+ \limsup_{n\to\infty}n^aJ_n^{1/n}\le\Bigl(\sum_{i=1}^NB_i^b\Bigr)^p .
+\]
+\end{lemma}
+\begin{proof}
+Let $B_i'>B_i$. By Stirling's formula $(k!)^{a/k}\sim(k/e)^a$. So $(k!)^aI_{i,k}\le(e^{-a}B_i')^k$ for all large $k$, and there is $C_i\ge1$ with
+\[
+ (k!)^a\,I_{i,k}\le C_i\,(e^{-a}B_i')^k\qquad\text{for all }k\ge0 .
+\]
+Since $p=1+a$,
+\[
+ (n!)^aJ_n=\sum\Bigl(\frac{n!}{\prod k_i!}\Bigr)^{1+a}\prod_i(k_i!)^aI_{i,k_i}
+ \le\Bigl(\prod_iC_i\Bigr)e^{-an}\sum\Bigl(\frac{n!}{\prod k_i!}\prod_i(B_i')^{bk_i}\Bigr)^p .
+\]
+For nonnegative numbers $\sum y_j^p\le(\sum y_j)^p$, because $p\ge1$. So the last sum is at most $(\sum_i(B_i')^b)^{pn}$ by the multinomial theorem. Take $n$-th roots. As $(n!)^{a/n}\sim n^ae^{-a}$, the factors $e^{-a}$ cancel, and $\limsup n^aJ_n^{1/n}\le(\sum(B_i')^b)^p$. Let $B_i'\downarrow B_i$.
+\end{proof}
+
+\begin{lemma}\label{lem:alloclow}
+Let $N\ge1$, $m_1,\dots,m_N>0$, and let $W_k>0$ for $k\ge1$ with $\liminf_{k\to\infty} k^aW_k^{1/k}\ge c>0$. There are integers $k_i=k_i(n)\ge1$ with $\sum_ik_i=n$, defined for $n$ large, such that
+\[
+ \begin{split}
+ \liminf_{n\to\infty}n^a\Bigl(&\frac{n!}{k_1!\cdots k_N!}\prod_{i=1}^Nm_i^{k_i}W_{k_i}\Bigr)^{1/n}\\
+ &\ge c\,\Bigl(\sum_{i=1}^Nm_i^b\Bigr)^p .
+ \end{split}
+\]
+\end{lemma}
+\begin{proof}
+Let $\Sigma=\sum_jm_j^b$, $\theta_i=m_i^b/\Sigma$, and choose $k_i$ with $\sum k_i=n$ and $k_i/n\to\theta_i$. Stirling's formula gives $(n!/\prod k_i!)^{1/n}\to\prod\theta_i^{-\theta_i}$. Further
+\[
+ \liminf_n\,n^a\prod_i\bigl(m_iW_{k_i}^{1/k_i}\bigr)^{k_i/n}\ge\prod_i\bigl(m_ic\,\theta_i^{-a}\bigr)^{\theta_i},
+\]
+since $n^a=\prod_i(k_i^a(n/k_i)^a)^{k_i/n}$. The product of the two limits is $c\prod_i(m_i\theta_i^{-p})^{\theta_i}$, and $m_i\theta_i^{-p}=\Sigma^p$ for every $i$.
+\end{proof}
+
+\section{The local upper bound}\label{sec:upper}
+
+\begin{proposition}\label{prop:upper}
+For every $L\in\cK$
+\begin{equation}\label{eq:upper}
+ \lim_{\delta\downarrow0}\ \limsup_{n\to\infty}\ n^a\,\vol{\cW_n(L,\delta)}^{1/n}\ \le\ c_d\,\Omega(L)^p .
+\end{equation}
+\end{proposition}
+
+The limit in $\delta$ exists because $\cW_n(L,\delta)$ increases with $\delta$. The proof is given in eight steps. We first record the stability of supporting pairs.
+
+\begin{lemma}\label{lem:stable}
+Let $L\in\cK$ and let $\cU\subset\R^d\times S^q$ be open with $\cN(L)\subset\cU$. There is $\delta_0>0$ such that $\cN(M)\subset\cU$ for all $M\in\cK$ with $d_H(M,L)<\delta_0$.
+\end{lemma}
+\begin{proof}
+Otherwise there are $M_i\in\cK$ with $d_H(M_i,L)\to0$ and $(x_i,N_i)\in\cN(M_i)\setminus\cU$. These pairs stay bounded. Pass to a subsequence with $(x_i,N_i)\to(x,N)$. Then $x\in L$, and $N\cdot x=\lim h_{M_i}(N_i)=h_L(N)$ by \eqref{eq:supportdist} and continuity of $h_L$. So $(x,N)\in\cN(L)\subset\cU$. This contradicts that the complement of $\cU$ is closed.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:upper}]
+\emph{Step 0.} Suppose first that $L$ has empty interior. Then $L$ lies in a hyperplane, and for $0<\delta\le1$ all points of all $M$ with $d_H(M,L)<\delta$ lie in a box $S_\delta$ with $\vol{S_\delta}\le C_L\delta$. Lists in $\cW_n(L,\delta)$ are in convex position by Lemma~\ref{lem:exposed}. So $n^a\vol{\cW_n(L,\delta)}^{1/n}\le B_dC_L\delta$ by Proposition~\ref{prop:box}, and the limit is $0=\Omega(L)$.
+
+From now on $L$ is a convex body. We use the notation of Section~\ref{sec:boundary}.
+
+\emph{Step 1.} Choose $e_1,\dots,e_m$ as in Lemma~\ref{lem:charts}(d). Write $\varphi_i$, $\mu_i$, $F_i$, $\Gamma_i(s)$ for the objects belonging to $e_i$. Define inductively the relatively open sets
+\[
+ O_i=\Gamma_i(r/2)\setminus\bigcup_{j<i}\overline{\Gamma_j(r/2)} .
+\]
+They are pairwise disjoint. A point of $\partial L$ that belongs to no $O_i$ lies in some $\overline{\Gamma_j(r/2)}\setminus\Gamma_j(r/2)$, which is the graph of $\varphi_j$ over the sphere $|u|=r/2$ and has $\Haus^q$-measure zero. Let $G_i\subset\Bq_{r/2}$ be the projection of $O_i$ in the chart $e_i$. It is open, and by \eqref{eq:area}
+\begin{equation}\label{eq:SL}
+ \sum_i\vol{G_i}\le S_L:=\Haus^q(\partial L),\qquad \sum_i\int_{G_i}F_i\dd u=\Omega(L).
+\end{equation}
+
+Let $\zeta\in(0,1)$. Choose $M_0=M_0(\zeta)\ge1$ such that the sets
+\[
+\cG_i=\left\{u\in G_i:\begin{gathered}
+u\text{ is a second-order point of }\varphi_i\text{ and a Lebesgue point of }F_i,\\[-2pt]
+\norm{H_i(u)}\le M_0
+\end{gathered}\right\}
+\]
+satisfy
+\begin{equation}\label{eq:discard}
+ \sum_i\vol{G_i\setminus\cG_i}<\zeta .
+\end{equation}
+This is possible because almost every point of $G_i$ is a second-order point and a Lebesgue point, and $\norm{H_i}<\infty$ there. Then choose further parameters $\lambda,\eta,s\in(0,1)$. All of them are fixed until Step~8.
+
+\emph{Step 2.} Let $u\in\cG_i$, $H=H_i(u)$. We call $u$ \emph{regular} if $H\ge\lambda I$ and \emph{degenerate} otherwise, and put
+\[
+ G=H\ \text{ if $u$ is regular},\qquad G=H+\lambda I\ \text{ if $u$ is degenerate}.
+\]
+In both cases $H\le G$ and
+\begin{equation}\label{eq:ecc}
+ \lambda I\le G\le(M_0+1)I .
+\end{equation}
+For $h>0$ let $T=u+hG^{-1/2}\Dc$ be the tile, and let $\mathbf A$, $V$, $\hf$ be as in Section~\ref{sec:normalization}. We call $h$ \emph{admissible} for $u$ if (i) $T\subset G_i$ and $u+hG^{-1/2}(2\Dc)\subset\Bq_{r}$; (ii) if $u$ is regular, then $|\hf-Q|\le\eta^2/32$ on $2\Dc$ and $\bigl|\vol T F_i(u)-\int_TF_i\dd y\bigr|\le s\vol T$; (iii) if $u$ is degenerate, then $-1<\hf(v)<1+q/8$ for $v\in\Dc$.
+
+For every $u\in\cG_i$ all sufficiently small $h>0$ are admissible. For (i) this is clear since $G_i$ is open. The first part of (ii) and (iii) follow from Lemma~\ref{lem:normal}(a); in (iii) the limit of $\hf$ takes values in $[0,q/8]$ on $\Dc$. For the second part of (ii), note that by \eqref{eq:ecc} the tile $T$ is contained in the ball about $u$ of radius $\rho=\sqrt q\,h\lambda^{-1/2}$ and $\vol T\ge h^q(M_0+1)^{-q/2}\ge c\,\vol{B(u,\rho)}$, where $c>0$ depends on $q,\lambda,M_0$ only. Hence
+\[
+ \frac1{\vol T}\int_T|F_i-F_i(u)|\dd y\le\frac1{c\,\vol{B(u,\rho)}}\int_{B(u,\rho)}|F_i-F_i(u)|\dd y\longrightarrow0\qquad(h\to0)
+\]
+at the Lebesgue point $u$.
+
+\emph{Step 3.} Apply Lemma~\ref{lem:vitali} below in each chart, with $G=G_i$, $E=\cG_i$, the family of all tiles with center $u\in\cG_i$ and $h$ admissible for $u$, and the eccentricity constant $\Theta=q^{q/2}\lambda^{-q/2}(M_0+1)^{q/2}$. It gives finitely many pairwise disjoint tiles in $G_i$ that cover $\cG_i$ up to measure $\zeta/m$. Let $T_1,\dots,T_N$ be all the tiles chosen in all charts, with data $(i_j,u_j,H_j,G_j,h_j)$ and volumes $V_j$ from \eqref{eq:V}. By \eqref{eq:discard}
+\begin{equation}\label{eq:missed}
+ \sum_i\Bigl|G_i\setminus\bigcup_{j:\,i_j=i}T_j\Bigr|<2\zeta .
+\end{equation}
+We write $\widehat T_j\subset\partial L$ for the part of the graph of $\varphi_{i_j}$ over $T_j$, and $\widehat T_j^\circ$ for the part over the interior of $T_j$. The sets $\widehat T_j$ are pairwise disjoint, since the $O_i$ are. Hence
+\begin{equation}\label{eq:sumT}
+ \sum_j\vol{T_j}\le S_L .
+\end{equation}
+
+\emph{Step 4.} Let $Z=\partial L\setminus\bigcup_j\widehat T_j^\circ$. It is compact. The boundaries of the tiles and $\partial L\setminus\bigcup O_i$ are null sets. So by \eqref{eq:missed} and \eqref{eq:area}
+\[
+ \Haus^q(Z)<2\sqrt{1+\Lambda^2}\,\zeta=:\zeta' .
+\]
+The compact sets $Z_i=Z\cap\overline{\Gamma_i(r/2)}$ cover $Z$, and the projection of $Z_i$ in the chart $e_i$ has measure at most $\Haus^q(Z_i)<\zeta'$. Lemma~\ref{lem:residual}, applied to each $Z_i$ with $\zeta'$, gives finitely many open boxes $S_1,\dots,S_{N'}$ that cover $Z$ and satisfy
+\begin{equation}\label{eq:rescost}
+ \sum_{l=1}^{N'}\vol{S_l}^b\le C_L\bigl(\zeta^{1-b}+\zeta\bigr).
+\end{equation}
+Here $C_L$ depends on $d$, $m$, $\Lambda$ and the numbers $\mu_i(\Bq_r)$. So it depends on $L$ and the charts, but not on $\zeta,M_0,\lambda,\eta,s$ or the tiles.
+
+\emph{Step 5.} We define finitely many open subsets of $\R^d\times S^q$.
+
+For a regular tile $T_j$ let $\cU_j$ be the set of $(x,N)$ such that, in the chart $e_{i_j}$ and with $\mathbf A=\mathbf A_{u_j,G_j,h_j}$: $N_d<0$; $\mathbf A^{-1}x=(v,w)$ with $v\in D$ and $|w-Q(v)|<\eta^2$; and $|\hg-v|<\eta$, where $g=N'/(-N_d)$ and $\hg=h_j^{-1}G_j^{-1/2}(g-\nabla\varphi_{i_j}(u_j))$.
+
+For a degenerate tile let $\cU_j=S_j'\times S^q$, where $S_j'=\mathbf A\bigl(D\times(-1,1+q/8)\bigr)$ is an open box of volume $(2+q/8)V_j$.
+
+For a residual box let $\cU_l'=S_l\times S^q$.
+
+These sets cover $\cN(L)$. Let $(x,N)\in\cN(L)$. If $x\in Z$, then $x$ belongs to some $S_l$. Otherwise $x\in\widehat T_j^\circ$ for some $j$, so $\mathbf A^{-1}x=(v,\hf(v))$ with $v\in D$. If $T_j$ is degenerate, then $(x,N)\in\cU_j$ by (iii). If $T_j$ is regular, then $|\hf(v)-Q(v)|\le\eta^2/32<\eta^2$. Moreover $N_d<0$ and $g$ is a subgradient of $\varphi_{i_j}$ by Lemma~\ref{lem:charts}(c). So $\hg$ is a subgradient of $\hf$ at $v$, and $|\hg-v|<\eta/2$ by Lemma~\ref{lem:normal}(b). Again $(x,N)\in\cU_j$.
+
+By Lemma~\ref{lem:stable} there is $\delta_0>0$ such that the same finitely many sets cover $\cN(M)$ whenever $d_H(M,L)<\delta_0$.
+
+\emph{Step 6.} For a member $\cU$ of the cover and $k\ge1$ let $I_k(\cU)$ be the volume of the set $E_k(\cU)$ of lists $(x_1,\dots,x_k)$ for which there are $N_i\in S^q$ with $(x_i,N_i)\in\cU$ and $N_i\cdot x_j<N_i\cdot x_i$ for $j\ne i$. This set is open. Put $I_0(\cU)=1$.
+
+Let $\cU=\cU_j$ with $T_j$ regular. Let $(x_1,\dots,x_k)\in E_k(\cU_j)$ with normals $N_i$ and slopes $g_i=N_i'/(-N_{i,d})$, and write $x_i=(y_i,z_i)=\mathbf A(v_i,w_i)$. Dividing $N_i\cdot x_l<N_i\cdot x_i$ by $-N_{i,d}>0$ we get $z_l-z_i>g_i\cdot(y_l-y_i)$. By \eqref{eq:slopes} this means $w_l-w_i>\hg_i\cdot(v_l-v_i)$. So $((v_1,w_1),\dots,(v_k,w_k))\in\cV_k(\eta)$. Hence $I_k(\cU_j)\le V_j^kV_k(\eta)$ and
+\[
+ \limsup_{k\to\infty}k^aI_k(\cU_j)^{1/k}\le\overline c(\eta)\,V_j .
+\]
+
+If $\cU=S\times S^q$ with a box $S$, then $E_k(\cU)\subset\cC_k\cap S^k$, and Proposition~\ref{prop:box} gives $k^aI_k(\cU)^{1/k}\le B_d\vol S$ for all $k\ge1$.
+
+\emph{Step 7.} Let $0<\delta\le\delta_0$ and $(x_1,\dots,x_n)\in\cW_n(L,\delta)$, with $M$ and $N_1,\dots,N_n$ as in Definition~\ref{def:W}. Each pair $(x_i,N_i)\in\cN(M)$ lies in at least one member of the cover. Assign $i$ to one such member. For every member $\cU$ the sublist of the points assigned to it belongs to $E_k(\cU)$, where $k$ is the length of the sublist: the normals are kept, and the strict inequalities between assigned points are among those in \eqref{eq:W}. The number of assignments with given group sizes is a multinomial coefficient. Therefore, with the members of the cover numbered $1,\dots,N''$,
+\[
+ \vol{\cW_n(L,\delta)}\le\sum_{k_1+\dots+k_{N''}=n}\frac{n!}{\prod k_i!}\prod_iI_{k_i}(\cU_i).
+\]
+The cover is finite and does not depend on $n$. Lemma~\ref{lem:allocup} and Step 6 give
+\begin{equation}\label{eq:sumcost}
+ \Bigl(\limsup_{n\to\infty}n^a\vol{\cW_n(L,\delta)}^{1/n}\Bigr)^{b}
+ \le\overline c(\eta)^b\sum_{\text{regular}}V_j^b+C\sum_{\text{degenerate}}V_j^b+C\sum_l\vol{S_l}^b .
+\end{equation}
+
+We estimate the three sums. For a regular tile $G_j=H_j$, and \eqref{eq:Vb} says $V_j^b=\vol{T_j}F_{i_j}(u_j)$. By (ii), \eqref{eq:SL} and \eqref{eq:sumT},
+\[
+ \sum_{\text{regular}}V_j^b\le\sum_j\Bigl(\int_{T_j}F_{i_j}\dd u+s\vol{T_j}\Bigr)\le\Omega(L)+sS_L .
+\]
+For a degenerate tile, $H_j$ has an eigenvalue less than $\lambda$, and $\norm{H_j}\le M_0$. So $G_j=H_j+\lambda I$ has an eigenvalue less than $2\lambda$, and the others are at most $M_0+1$. Hence $\det G_j\le2\lambda(M_0+1)^{q-1}$, and \eqref{eq:Vb} and \eqref{eq:sumT} give
+\[
+ \sum_{\text{degenerate}}V_j^b\le S_L\bigl(2\lambda(M_0+1)^{q-1}\bigr)^{1/(q+2)} .
+\]
+The third sum is estimated by \eqref{eq:rescost}.
+
+\emph{Step 8.} Let $\Xi$ denote the left side of \eqref{eq:upper}. Since $\vol{\cW_n(L,\delta)}$ increases with $\delta$, \eqref{eq:sumcost} for $\delta=\delta_0$ shows
+\begin{equation}\label{eq:Xi}
+ \Xi^b\le\overline c(\eta)^b\bigl(\Omega(L)+sS_L\bigr)+C S_L\bigl(2\lambda(M_0(\zeta)+1)^{q-1}\bigr)^{1/(q+2)}+C_L\bigl(\zeta^{1-b}+\zeta\bigr).
+\end{equation}
+The tiles, the boxes and $\delta_0$ depend on the parameters, but they have disappeared from this inequality. It holds for all $\zeta,\lambda,\eta,s\in(0,1)$, and $\Xi$, $S_L$, $C_L$ do not depend on them. Let first $s\downarrow0$. Then let $\eta\downarrow0$, where $\overline c(\eta)\to c_d$ by Proposition~\ref{prop:constant}. Then let $\lambda\downarrow0$ with $\zeta$, and hence $M_0(\zeta)$, fixed. Finally let $\zeta\downarrow0$. The result is $\Xi^b\le c_d^b\,\Omega(L)$, which is \eqref{eq:upper}.
+\end{proof}
+
+\begin{lemma}\label{lem:vitali}
+Let $G\subset\R^q$ be open and bounded, $E\subset G$ measurable and $\Theta\ge1$. Let $\cT$ be a family of closed sets $T\subset G$ with $0<\diam T<\infty$ and
+\begin{equation}\label{eq:Theta}
+ (\diam T)^q\le\Theta\,\vol T .
+\end{equation}
+Suppose that for every $u\in E$ and every $\eps>0$ there is $T\in\cT$ with $u\in T$ and $\diam T<\eps$. Then for every $\eps'>0$ there are finitely many pairwise disjoint $T_1,\dots,T_m\in\cT$ with $\vol{E\setminus(T_1\cup\dots\cup T_m)}<\eps'$.
+\end{lemma}
+\begin{proof}
+We may assume $\vol E>0$. Choose sets greedily. Suppose that pairwise disjoint $T_1,\dots,T_j\in\cT$ have been chosen ($j\ge0$). If $E\subset T_1\cup\dots\cup T_j$, stop; the lemma holds. Otherwise let
+\[
+ \rho_j=\sup\{\diam T:\ T\in\cT,\ T\cap(T_1\cup\dots\cup T_j)=\emptyset\}.
+\]
+There is a point $u\in E$ outside the closed set $T_1\cup\dots\cup T_j$, and sufficiently small $T\in\cT$ with $u\in T$ do not meet this set. So $0<\rho_j\le\diam G<\infty$. Choose $T_{j+1}\in\cT$ disjoint from $T_1,\dots,T_j$ with $\diam T_{j+1}>\rho_j/2$.
+
+Suppose that the procedure does not stop. The sets $T_j$ are disjoint subsets of $G$. So by \eqref{eq:Theta}
+\begin{equation}\label{eq:vitalisum}
+ \sum_{j\ge1}(\diam T_j)^q\le\Theta\vol G<\infty,
+\end{equation}
+and in particular $\diam T_j\to0$. Fix $m\ge0$ and let $u\in E\setminus(T_1\cup\dots\cup T_m)$. Choose $T\in\cT$ with $u\in T$ and $T$ disjoint from $T_1\cup\dots\cup T_m$. If $T$ were disjoint from all $T_j$, then $\diam T\le\rho_j<2\diam T_{j+1}$ for all $j$, and $\diam T=0$, which is excluded. So there is a smallest index $j$ with $T\cap T_j\ne\emptyset$. Then $j>m$, and $T$ is disjoint from $T_1,\dots,T_{j-1}$. Hence $\diam T\le\rho_{j-1}<2\diam T_j$. Fix a point $y_j\in T_j$ for each $j$, independently of $u$. Then $|u-y_j|\le\diam T+\diam T_j\le3\diam T_j$. We have shown
+\[
+ E\setminus(T_1\cup\dots\cup T_m)\subset\bigcup_{j>m}B(y_j,3\diam T_j),
+\]
+and the measure of the right side is at most $3^q\omega_q\sum_{j>m}(\diam T_j)^q$. This tends to $0$ as $m\to\infty$ by \eqref{eq:vitalisum}.
+\end{proof}
+
+In Step 3 condition \eqref{eq:Theta} holds: by \eqref{eq:ecc}, $\diam T\le\sqrt q\,h\lambda^{-1/2}$ and $\vol T\ge h^q(M_0+1)^{-q/2}$.
+
+\begin{remark}\label{rem:order}
+For given $L$ the choices in the proof are made in the following order. First the charts, which fix $\Lambda$, $S_L$, $C_L$. Then $\zeta$, then $M_0(\zeta)$, then $\lambda,\eta,s$. Then the finite family of tiles, the residual set $Z$, the residual grid and its boxes, and $\delta_0$. Only then does $n$ tend to infinity. The constant $C_L$ does not depend on $M_0$, and therefore the limit $\zeta\downarrow0$ can be taken although $M_0(\zeta)$ may tend to infinity. The limit $\lambda\downarrow0$ is taken while $M_0$ is fixed, so that the degenerate tiles disappear. They cannot be put into the residual set, because they may cover a set of positive area. For a polytope they cover almost all of it.
+\end{remark}
+
+\section{The lower bound}\label{sec:lower}
+
+\begin{proposition}\label{prop:lower}
+Let $L\subset\R^d$ be a convex body. For every $\delta>0$ the set $\cW_n^\circ(L,\delta)$ of lists in $\cW_n(L,\delta)$ with all points in $\inte L$ satisfies
+\[
+ \liminf_{n\to\infty}n^a\,\bigl|\cW_n^\circ(L,\delta)\bigr|^{1/n}\ \ge\ c_d\,\Omega(L)^p .
+\]
+\end{proposition}
+
+The set $\cW_n^\circ(L,\delta)$ is a Borel set by Lemma~\ref{lem:measurable}. We assume $\Omega(L)>0$ and $\delta\le1$, since otherwise there is nothing to prove or we may decrease $\delta$. As before, $o,r,R_0$ and the charts $e_1,\dots,e_m$ are as in Section~\ref{sec:boundary}, and $O_i$, $G_i$ are as in Step 1 of the proof of Proposition~\ref{prop:upper}.
+
+\subsection{Choice of tiles}\label{sec:lowertiles}
+Let $\eps\in(0,1)$ and $\sigma\in(0,\frac14)$, and put
+\begin{equation}\label{eq:etasigma}
+ \eta=\sigma/100 .
+\end{equation}
+For $0<\lambda<M_0<\infty$ let $\cG_i$ be the set of $u\in G_i$ that are second-order points of $\varphi_i$ and Lebesgue points of $F_i$, with $\lambda I\le H_i(u)\le M_0I$. Since $F_i=(\det H_i)^{1/(q+2)}$ vanishes where $H_i$ is singular and $F_i$ is integrable, we can fix $\lambda<1$ and $M_0>1$ with
+\[
+ \sum_i\int_{\cG_i}F_i\dd u>\Omega(L)-\eps .
+\]
+Choose $\bar h\in(0,1)$ with
+\begin{equation}\label{eq:hbar}
+ M_0\bar h^2\le1,\qquad 24\,\bar h^2\le r,\qquad 4\bar h^2R_0\le\tfrac12\delta r .
+\end{equation}
+For $u\in\cG_i$ consider tiles $T=u+hH^{-1/2}\Dc$ with $H=H_i(u)$ and $0<h\le\bar h$ such that (i) $T\subset G_i$ and $u+hH^{-1/2}(2\Dc)\subset\Bq_r$; (ii) $|\hf-Q|\le\eta^2$ on $2\Dc$, with $\hf$ from \eqref{eq:hf} for $G=H$; (iii) $\bigl|\vol TF_i(u)-\int_TF_i\dd y\bigr|\le\eps\vol T$.
+As in Step 2 of the proof of Proposition~\ref{prop:upper}, all small $h$ are allowed. By Lemma~\ref{lem:vitali} and absolute continuity of the integral of $F_i$ we can select finitely many tiles $T_1,\dots,T_N$ with data $(i_j,u_j,H_j,h_j)$, pairwise disjoint within each chart, such that $\sum_i\int_{\cG_i\setminus\bigcup T_j}F_i\dd u<\eps$. With $V_j=h_j^{q+2}/\sqrt{\det H_j}$, \eqref{eq:Vb} and (iii) give
+\begin{equation}\label{eq:lowersum}
+ \sum_{j=1}^NV_j^b=\sum_j\vol{T_j}F_{i_j}(u_j)\ge\sum_j\int_{T_j}F_{i_j}\dd u-\eps\sum_j\vol{T_j}\ge\Omega(L)-(2+S_L)\eps .
+\end{equation}
+Let $\widehat T_j^\circ\subset\partial L$ be the graph of $\varphi_{i_j}$ over the interior of $T_j$, and $\mathbf A_j=\mathbf A_{u_j,H_j,h_j}$, $\hf_j$ the corresponding map and function. The sets $\widehat T_j^\circ$ are pairwise disjoint.
+
+\subsection{Insertion of points}\label{sec:insertion}
+Let $((u_1,z_1),\dots,(u_k,z_k))\in\cV_k(\eta)$ with slopes $g_1,\dots,g_k$. Put
+\begin{equation}\label{eq:insert}
+ v_i=(1-\sigma)u_i,\qquad w_i=(1-\sigma)^2z_i+3\eta^2,\qquad \hg_i=(1-\sigma)g_i .
+\end{equation}
+Then $v_i\in(1-\sigma)D$ and $|\hg_i-v_i|<\eta$. Also $w_i-Q(v_i)=(1-\sigma)^2(z_i-Q(u_i))+3\eta^2$, so
+\begin{equation}\label{eq:heights}
+ 2\eta^2<w_i-Q(v_i)<4\eta^2,\qquad \eta^2<w_i-\hf_j(v_i)<5\eta^2
+\end{equation}
+by (ii). Exposure is preserved:
+\begin{equation}\label{eq:sametile}
+ w_l-w_i-\hg_i\cdot(v_l-v_i)=(1-\sigma)^2\bigl[z_l-z_i-g_i\cdot(u_l-u_i)\bigr]>0\qquad(l\ne i).
+\end{equation}
+The points inserted at tile $j$ are $x_i=\mathbf A_j(v_i,w_i)$. The map from the original list to $(x_1,\dots,x_k)$ is affine, with determinant $\bigl((1-\sigma)^{q+2}V_j\bigr)^k$. All inserted points lie in the region
+\[
+ \mathbf R_j=\mathbf A_j\bigl\{(v,w):v\in(1-\sigma)D,\ \eta^2<w-\hf_j(v)<5\eta^2\bigr\}.
+\]
+We call the closed half-space
+\[
+ \Pi_i=\bigl\{\mathbf A_j(v,w):\ w\le w_i+\hg_i\cdot(v-v_i)\bigr\}
+\]
+the \emph{lower half-space} of $x_i$. Its boundary passes through $x_i$.
+
+\begin{lemma}\label{lem:exclusion}
+Let $x_i$ be a point inserted at tile $j$.
+
+\textup{(a)} $\mathbf R_j\subset\inte L$.
+
+\textup{(b)} If $x\in L\cap\Pi_i$ and $\mathbf A_j^{-1}x=(y,w)$, then $y\in D$, $|y-v_i|\le5\eta$ and $0\le w-\hf_j(y)\le6\eta^2$.
+
+\textup{(c)} Let $x\in L$ and $\mathbf A_j^{-1}x=(y,w)$ with $\dist(y,(1-\sigma)D)\le5\eta$ and $0\le w-\hf_j(y)\le6\eta^2$. Then every point of $\partial L$ nearest to $x$ belongs to $\widehat T_j^\circ$, and the distance is at most $6\bar h^2$.
+
+\textup{(d)} If $j'\ne j$, then $\mathbf R_{j'}\cap\Pi_i=\emptyset$ and $\mathbf R_{j'}\cap\mathbf R_j=\emptyset$.
+\end{lemma}
+\begin{proof}
+(a) A point of $\mathbf R_j$ has chart coordinates $(u',z)$ with $|u'|<r/2$ and
+\[
+ \varphi_{i_j}(u')<z<\varphi_{i_j}(u')+5\eta^2h_j^2<-r+r=0 .
+\]
+Here we used Lemma~\ref{lem:charts}(a) and \eqref{eq:hbar}. It is in $\inte L$ by Lemma~\ref{lem:charts}(b).
+
+(b) Let $\ell(y)=w_i+\hg_i\cdot(y-v_i)$. By (ii), \eqref{eq:heights} and \eqref{eq:quad}, for $y\in2\Dc$,
+\begin{equation}\label{eq:margin}
+\begin{split}
+ \hf_j(y)-\ell(y)&\ge Q(y)-\eta^2-Q(v_i)-4\eta^2-\hg_i\cdot(y-v_i)\\
+ &=\tfrac12|y-v_i|^2-(\hg_i-v_i)\cdot(y-v_i)-5\eta^2\\
+ &\ge\tfrac12|y-v_i|^2-\eta|y-v_i|-5\eta^2 .
+\end{split}
+\end{equation}
+If $y\in\partial D$, then $|y-v_i|\ge\sigma/2=50\eta$, and the last expression is at least $(1250-50-5)\eta^2>0$.
+
+Suppose that $x=\mathbf A_j(y,w)\in L\cap\Pi_i$ with $y\notin D$. Here $y$ may be far from $D$. The segment from $x_i$ to $x$ lies in $L\cap\Pi_i$, since both sets are convex and $x_i$ belongs to both. Its $v$-coordinate moves on a segment from $v_i\in D$ to $y\notin D$, so there is a point $\mathbf A_j(y^*,w^*)$ on it with $y^*\in\partial D$. This point belongs to $L$ and lies over the domain of the chart, so $w^*\ge\hf_j(y^*)$. It belongs to $\Pi_i$, so $w^*\le\ell(y^*)$. This contradicts \eqref{eq:margin}. Hence $y\in D$, and $\hf_j(y)\le w\le\ell(y)$. With $\tau=|y-v_i|$, \eqref{eq:margin} gives $\frac12\tau^2-\eta\tau-5\eta^2\le0$, that is, $\tau\le(1+\sqrt{11})\eta<5\eta$. Further,
+\[
+ w-\hf_j(y)\le\ell(y)-\hf_j(y)\le5\eta^2+\eta\tau-\tfrac12\tau^2\le\tfrac{11}2\eta^2 .
+\]
+
+(c) Let $(u',z)$ be the chart coordinates of $x$. Since $5\eta<\sigma/2$, $y\in D$, so $u'\in T_j$ and $|u'|<r/2$. The point $(u',\varphi(u'))\in\partial L$, $\varphi=\varphi_{i_j}$, has distance at most $\epsilon_0:=6\eta^2h_j^2\le6\bar h^2$ from $x$. Let $x'=(u'',z'')$ be a nearest point of $\partial L$ to $x$. Then $|u''-u'|\le\epsilon_0$ and
+\[
+ z''\le z+\epsilon_0\le\varphi(u')+2\epsilon_0<-r+12\bar h^2<0,\qquad|u''|<\tfrac r2+6\bar h^2<r ,
+\]
+by \eqref{eq:hbar}. By Lemma~\ref{lem:charts}(b), $x'=(u'',\varphi(u''))$. Let $y''$ be the $v$-coordinate of $\mathbf A_j^{-1}x'$. Then $y''-y=h_j^{-1}H_j^{1/2}(u''-u')$, so by \eqref{eq:hbar}
+\[
+ |y''-y|\le h_j^{-1}\sqrt{M_0}\,6\eta^2h_j^2\le6\eta^2\sqrt{M_0}\,\bar h\le6\eta^2<\eta .
+\]
+Hence $\dist(y'',(1-\sigma)D)<6\eta<\sigma/2$, so $y''\in D$ and $x'\in\widehat T_j^\circ$.
+
+(d) Let $x\in\mathbf R_{j'}$. By (c), applied to the tile $j'$ with $y\in(1-\sigma)D$, every nearest boundary point of $x$ is in $\widehat T_{j'}^\circ$. Suppose that also $x\in\Pi_i$. By (a), $x\in L$. So (b), and then (c) for the tile $j$, show that every nearest boundary point of $x$ is in $\widehat T_j^\circ$. There is at least one nearest boundary point, and $\widehat T_j^\circ\cap\widehat T_{j'}^\circ=\emptyset$. This is a contradiction. If $x\in\mathbf R_j\cap\mathbf R_{j'}$, the same contradiction arises from (c) alone.
+\end{proof}
+
+Note that the sizes $h_j$ and $h_{j'}$ of the two tiles do not have to be comparable, and that nothing is assumed about $\partial L$ outside the tiles.
+
+\subsection{Proof of Proposition~\ref{prop:lower}}
+Distribute the labels $1,\dots,n$ to the tiles, with $k_j\ge1$ labels for tile $j$, and insert at each tile $j$ a list in $\cV_{k_j}(\eta)$ by the procedure above. We obtain a list $(x_1,\dots,x_n)$ of points of $\inte L$. Let $\Pi_i$ be the lower half-space of $x_i$, and let $N_i$ be the unit normal vector of $\partial\Pi_i$ that points into $\Pi_i$, so that $\Pi_i=\{x:N_i\cdot x\ge N_i\cdot x_i\}$. We claim that the list belongs to $\cW_n(L,\delta)$.
+
+First, $x_l\notin\Pi_i$ for $l\ne i$. If $x_l$ was inserted at the same tile, this is \eqref{eq:sametile}. Otherwise it is Lemma~\ref{lem:exclusion}(d). In both cases $x_l$ lies strictly on the other side of $\partial\Pi_i$, that is, $N_i\cdot x_l<N_i\cdot x_i$.
+
+Next, let $\Pi_i^-=\{x:N_i\cdot x\le N_i\cdot x_i\}$ and
+\[
+ M=L\cap\Pi_1^-\cap\dots\cap\Pi_n^- .
+\]
+$M$ is compact and convex and contains all $x_l$. As $x_i\in M\subset\Pi_i^-$, we have $h_M(N_i)=N_i\cdot x_i$, that is, $(x_i,N_i)\in\cN(M)$. It remains to estimate $d_H(M,L)$. If $x\in L\setminus M$, then $x\in\Pi_i$ for some $i$, and Lemma~\ref{lem:exclusion}(b),(c) show that $\dist(x,\partial L)\le6\bar h^2$. Let $\vartheta=4\bar h^2/r$, so $\vartheta<1$ by \eqref{eq:hbar}. For $x\in L$ the point $x_\vartheta=(1-\vartheta)x+\vartheta o$ is the center of a ball of radius $2r\vartheta=8\bar h^2$ contained in $L$, by convexity. So $x_\vartheta$ has distance greater than $6\bar h^2$ from $\partial L$, and therefore $x_\vartheta\in M$. Since $|x-x_\vartheta|\le\vartheta R_0\le\delta/2$ by \eqref{eq:hbar}, $d_H(M,L)<\delta$. This proves the claim.
+
+Different distributions of the labels give disjoint sets of lists, because the regions $\mathbf R_j$ are pairwise disjoint by Lemma~\ref{lem:exclusion}(d). Put $m_j=(1-\sigma)^{q+2}V_j$. For every choice of $k_1,\dots,k_N\ge1$ with $\sum k_j=n$ we have shown that
+\[
+ \bigl|\cW^\circ_n(L,\delta)\bigr|\ge\frac{n!}{\prod_jk_j!}\prod_{j=1}^Nm_j^{k_j}V_{k_j}(\eta).
+\]
+Since $\liminf_kk^aV_k(\eta)^{1/k}=\underline c(\eta)\ge c_d$ by Proposition~\ref{prop:constant}, Lemma~\ref{lem:alloclow} gives
+\[
+ \liminf_{n\to\infty}n^a\bigl|\cW_n^\circ(L,\delta)\bigr|^{1/n}\ge c_d\Bigl(\sum_jm_j^b\Bigr)^p
+ \ge c_d\Bigl((1-\sigma)^q\bigl(\Omega(L)-(2+S_L)\eps\bigr)\Bigr)^p ,
+\]
+by \eqref{eq:lowersum} and $b(q+2)=q$, if $\eps$ is so small that the last bracket is positive. The left side does not depend on $\eps$ and $\sigma$. Let $\eps\downarrow0$ and $\sigma\downarrow0$. \qed
+
+\begin{remark}\label{rem:hardwall}
+All points are inserted in $\inte L$. So if $L\subset K$, the list lies in $K^n$, wherever $L$ touches $\partial K$. On the other hand the construction puts no points near the parts of $\partial L$ where the curvature vanishes. Hence the hull of the list need not be close to $L$. It is the larger set $M$ that is close to $L$. This is why $M$ appears in Definition~\ref{def:W}.
+\end{remark}
+
+\section{Proofs of the theorems}\label{sec:proofs}
+
+\subsection{Upper semicontinuity}
+Propositions~\ref{prop:upper} and \ref{prop:lower} contain the following classical fact. In the first part of the statement $\Omega$ is defined through the almost everywhere curvature \eqref{eq:kappa}. Upper semicontinuity of the affine surface area was proved by Lutwak \cite{Lutwak1991} for his extended definition, which agrees with \eqref{eq:kappa} by results of Leichtwei\ss, Sch\"utt, and Dolzmann and Hug; see \cite{DolzmannHug,Schutt1993,Hug1996}. The proof below is independent of these identifications.
+
+\begin{corollary}\label{cor:usc}
+If $L_i,L\in\cK$ and $d_H(L_i,L)\to0$, then $\limsup_i\Omega(L_i)\le\Omega(L)$. In particular $\Omega$ attains its maximum on every nonempty closed subset of $\cK(K)$, for every convex body $K$. Moreover $0<A(K)<\infty$.
+\end{corollary}
+\begin{proof}
+Let $\delta>0$. For large $i$ we have $d_H(L_i,L)<\delta/2$ and therefore $\cW_n(L_i,\delta/2)\subset\cW_n(L,\delta)$ for all $n$. If $\Omega(L_i)>0$, Proposition~\ref{prop:lower} gives
+\begin{equation}\label{eq:uscineq}
+ c_d\,\Omega(L_i)^p\le\liminf_{n}n^a\vol{\cW_n(L_i,\delta/2)}^{1/n}\le\limsup_nn^a\vol{\cW_n(L,\delta)}^{1/n},
+\end{equation}
+and this is trivial if $\Omega(L_i)=0$. Take the limit superior in $i$, then let $\delta\downarrow0$ and use Proposition~\ref{prop:upper}. We get $c_d\limsup_i\Omega(L_i)^p\le c_d\Omega(L)^p$, and $c_d>0$. An upper semicontinuous function with values in $[0,\infty)$ attains its maximum on a nonempty compact set. Finally $A(K)>0$, since $K$ contains a ball, whose affine surface area is positive.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:local}}
+Measurability is Lemma~\ref{lem:measurable}(b). If $\cF=\emptyset$ the probability is $0$. Let $\cF\ne\emptyset$, put $\Omega_\cF=\sup_{L\in\cF}\Omega(L)$, which is finite by Corollary~\ref{cor:usc}, and let $\eps>0$. By Proposition~\ref{prop:upper} there is for every $L\in\cF$ a number $\delta_L>0$ with
+\[
+ \limsup_{n\to\infty}n^a\vol{\cW_n(L,\delta_L)}^{1/n}\le c_d\Omega(L)^p+\eps .
+\]
+$\cF$ is a closed subset of the compact space $\cK(K)$. So there are $L_1,\dots,L_m\in\cF$ such that every $L'\in\cF$ satisfies $d_H(L',L_j)<\delta_{L_j}$ for some $j$. If a list in $K^n$ is in convex position and its hull is in $\cF$, then it belongs to $\cW_n(L_j,\delta_{L_j})$ for some $j$, by \eqref{eq:hullW}. Hence the probability in \eqref{eq:local}, multiplied by $\vol K^n$, is at most $\sum_{j=1}^m\vol{\cW_n(L_j,\delta_{L_j})}$. Since $m$ does not depend on $n$,
+\begin{align*}
+ \limsup_{n\to\infty}n^a\,\vol K\,\Prob(\mathcal E_n(\cF))^{1/n}
+ &\le\max_{1\le j\le m}\limsup_{n\to\infty}n^a\vol{\cW_n(L_j,\delta_{L_j})}^{1/n}\\
+ &\le c_d\Omega_\cF^p+\eps .
+\end{align*}
+Let $\eps\downarrow0$. Recall that $a=\frac2{d-1}$ and $p=\frac{d+1}{d-1}$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:main}}
+The constant $c_d$ is defined in \eqref{eq:cd}. It depends only on $d$ and lies in $(0,\infty)$.
+
+For the upper bound apply Theorem~\ref{thm:local} with $\cF=\cK(K)$. The restriction on the hull is void, and $\sup_\cF\Omega=A(K)$.
+
+For the lower bound let $L\subset K$ be compact and convex with $\Omega(L)=A(K)$, which exists by Corollary~\ref{cor:usc}. As $A(K)>0$, $L$ is a convex body. By Proposition~\ref{prop:lower} with $\delta=1$,
+\[
+ c_dA(K)^p\le\liminf_{n\to\infty}n^a\vol{\cW_n^\circ(L,1)}^{1/n}.
+\]
+Lists in $\cW_n^\circ(L,1)$ are in convex position by Lemma~\ref{lem:exposed}, and their points lie in $\inte L\subset K$. So $\vol{\cW_n^\circ(L,1)}\le\vol K^nP_n(K)$ by \eqref{eq:probvol}. Both bounds together give \eqref{eq:main}. \qed
+
+\begin{remark}
+The right side of \eqref{eq:main} is invariant under invertible affine maps, as it must be. Indeed $\Omega(\Phi L)=\vol{\det\Phi}^{(d-1)/(d+1)}\Omega(L)$, so $A(K)^{(d+1)/(d-1)}$ and $\vol K$ are multiplied by the same factor. This also shows that \eqref{eq:main} for $\vol K=1$ implies the general case.
+\end{remark}
+
+\begin{remark}\label{rem:planar}
+For $d=2$, \eqref{eq:main} and \eqref{eq:planar} give $c_2=e^2/4$. This value is taken from \cite{Barany1999}; we do not derive it from \eqref{eq:cd}. It can also be read off from Valtr's formula for a triangle $\Delta$,
+\[
+ P_n(\Delta)=\frac{2^n(3n-3)!}{((n-1)!)^3(2n)!} .
+\]
+By Stirling's formula $n^2P_n(\Delta)^{1/n}\to\frac{27}2e^2$. The maximal affine perimeter is attained by three arcs of parabolas that are tangent to the sides at their midpoints. An arc of a parabola inscribed in a triangle of area $\tau$, and tangent to two sides at two vertices, has affine length $2\tau^{1/3}$. So $A(\Delta)=3\cdot2(\vol\Delta/4)^{1/3}$ and $A(\Delta)^3/\vol\Delta=54$, which again gives $c_2=e^2/4$.
+\end{remark}
+
+\section*{Acknowledgement} The arguments in this paper were developed and written with extensive use of AI systems under the direction of the author. They have been checked internally, line by line, but have not been refereed. No formal (machine-checked) verification exists; a script that accompanies the manuscript tests several of the identities and inequalities numerically, which is evidence and not proof. Corrections are welcome through the issue tracker of the repository that hosts this manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{ACH} D. Azagra, A. Cappello and P. Haj\l asz, \emph{A geometric approach to second-order differentiability of convex functions}, Proc. Amer. Math. Soc. Ser. B \textbf{10} (2023), 382--397.
+
+\bibitem{Barany1997} I. B\'ar\'any, \emph{Affine perimeter and limit shape}, J. Reine Angew. Math. \textbf{484} (1997), 71--84.
+
+\bibitem{Barany1999} I. B\'ar\'any, \emph{Sylvester's question: the probability that $n$ points are in convex position}, Ann. Probab. \textbf{27} (1999), no.~4, 2020--2034.
+
+\bibitem{Barany2001} I. B\'ar\'any, \emph{A note on Sylvester's four-point problem}, Studia Sci. Math. Hungar. \textbf{38} (2001), 73--77.
+
+\bibitem{Barany2008} I. B\'ar\'any, \emph{Random points and lattice points in convex bodies}, Bull. Amer. Math. Soc. (N.S.) \textbf{45} (2008), no.~3, 339--365.
+
+\bibitem{BBL} I. B\'ar\'any, J. Bureaux and B. Lund, \emph{Convex cones, integral zonotopes, limit shape}, Adv. Math. \textbf{331} (2018), 143--169.
+
+\bibitem{Bronshtein} E. M. Bronshtein, \emph{$\varepsilon$-entropy of convex sets and functions}, Siberian Math. J. \textbf{17} (1976), no.~3, 393--398.
+
+\bibitem{DolzmannHug} G. Dolzmann and D. Hug, \emph{Equality of two representations of extended affine surface area}, Arch. Math. (Basel) \textbf{65} (1995), no.~4, 352--356.
+
+\bibitem{EvansGariepy} L. C. Evans and R. F. Gariepy, \emph{Measure theory and fine properties of functions}, revised ed., CRC Press, Boca Raton, 2015.
+
+\bibitem{GHSW} O. Giladi, H. Huang, C. Sch\"utt and E. M. Werner, \emph{Constrained convex bodies with extremal affine surface areas}, J. Funct. Anal. \textbf{279} (2020), no.~3, 108531.
+
+\bibitem{Gruber1993} P. M. Gruber, \emph{Asymptotic estimates for best and stepwise approximation of convex bodies II}, Forum Math. \textbf{5} (1993), no.~5, 521--538.
+
+\bibitem{Hug1996} D. Hug, \emph{Contributions to affine surface area}, Manuscripta Math. \textbf{91} (1996), no.~3, 283--301.
+
+\bibitem{LudwigReitzner} M. Ludwig and M. Reitzner, \emph{A characterization of affine surface area}, Adv. Math. \textbf{147} (1999), no.~1, 138--172.
+
+\bibitem{Lutwak1991} E. Lutwak, \emph{Extended affine surface area}, Adv. Math. \textbf{85} (1991), no.~1, 39--68.
+
+\bibitem{Marckert2017} J.-F. Marckert, \emph{The probability that $n$ random points in a disk are in convex position}, Braz. J. Probab. Stat. \textbf{31} (2017), no.~2, 320--337.
+
+\bibitem{MarckertMorin} J.-F. Marckert and L. Morin, \emph{The Sylvester question in $\mathbb R^d$: convex sets with a flat floor}, Electron. J. Probab. \textbf{31} (2026), 1--27.
+
+\bibitem{Morin2025} L. Morin, \emph{Probability that $n$ points are in convex position in a regular $\kappa$-gon: asymptotic results}, Adv. in Appl. Probab. \textbf{57} (2025), no.~3, 811--870.
+
+\bibitem{Morin2026} L. Morin, \emph{Probability that $n$ points are in convex position in a general convex polygon: asymptotic results}, J. Appl. Probab. \textbf{63} (2026), no.~3, 969--994.
+
+\bibitem{Schneider} R. Schneider, \emph{Convex bodies: the Brunn--Minkowski theory}, 2nd expanded ed., Encyclopedia of Mathematics and its Applications, vol. 151, Cambridge University Press, Cambridge, 2014.
+
+\bibitem{Schneider2014} R. Schneider, \emph{Affine surface area and convex bodies of elliptic type}, Period. Math. Hungar. \textbf{69} (2014), no.~2, 120--125.
+
+\bibitem{Schutt1993} C. Sch\"utt, \emph{On the affine surface area}, Proc. Amer. Math. Soc. \textbf{118} (1993), no.~4, 1213--1218.
+
+\bibitem{SchuttWerner1990} C. Sch\"utt and E. Werner, \emph{The convex floating body}, Math. Scand. \textbf{66} (1990), 275--290.
+
+\bibitem{STW} W. Sheng, N. S. Trudinger and X.-J. Wang, \emph{Enclosed convex hypersurfaces with maximal affine area}, Math. Z. \textbf{252} (2006), no.~3, 497--510.
+
+\bibitem{TamezHD} D. Tamez, \emph{The convex-position constant in high dimension}, available in the same repository.
+
+\bibitem{TamezUA} D. Tamez, \emph{Uniqueness of the maximal affine body in dimension three, and limit shapes of random points and lattice polytopes}, available in the same repository.
+
+\bibitem{Valtr95} P. Valtr, \emph{Probability that $n$ random points are in convex position}, Discrete Comput. Geom. \textbf{13} (1995), no.~3--4, 637--643.
+
+\bibitem{Valtr96} P. Valtr, \emph{The probability that $n$ random points in a triangle are in convex position}, Combinatorica \textbf{16} (1996), no.~4, 567--573.
+
+\end{thebibliography}
+
+\end{document}

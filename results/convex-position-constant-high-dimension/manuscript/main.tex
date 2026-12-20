@@ -1,0 +1,1049 @@
+\documentclass[11pt,leqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=32mm,top=30mm,bottom=32mm,headsep=9mm]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\parindent}%
+  {1.6\linespacing\@plus\linespacing}{-.6em}{\normalfont\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\parindent}%
+  {.9\linespacing\@plus.5\linespacing}{-.6em}{\normalfont\itshape}}
+\def\@secnumfont{}
+\renewcommand\thesubsection{\normalfont\thesection.\arabic{subsection}}
+\makeatother
+
+\newtheoremstyle{classical}{8pt plus 2pt}{8pt plus 2pt}{\itshape}{\parindent}{\scshape}{.}{.6em}{}
+\newtheoremstyle{classicalup}{8pt plus 2pt}{8pt plus 2pt}{\normalfont}{\parindent}{\scshape}{.}{.6em}{}
+
+\theoremstyle{classical}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{classicalup}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cY}{\mathcal Y}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\Abs}[1]{\left\lvert #1\right\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\avg}{\mathsf A}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\inte}{int}
+\DeclareMathOperator{\dist}{dist}
+\allowdisplaybreaks
+
+\title[The convex-position constant in high dimension]{The convex-position constant in high dimension}
+\author{Diego Tamez}
+\date{20 December 2026}
+\subjclass[2020]{Primary 60D05; Secondary 52A22, 52A23, 60F10}
+\keywords{Convex position, Sylvester's problem, random polytopes, Poisson process, paraboloid, Gordon's inequality}
+
+\begin{document}
+
+\begin{abstract}
+\small
+Let $P_n(K)$ be the probability that $n$ independent uniform random points of a convex body $K\subset\R^d$ are in convex position. The limit law states that $n^{2/(d-1)}P_n(K)^{1/n}$ converges to $c_d\,A(K)^{(d+1)/(d-1)}/\abs K$, where $A(K)$ is the largest affine surface area of a convex set contained in $K$ and $c_d$ depends only on $d$. We determine the behaviour of $c_d$ for large $d$ up to and including the constant term.
+
+With $q=d-1$ and $\gamma$ Euler's constant,
+\begin{equation*}
+\begin{aligned}
+4\pi e\,c_{q+1}
+ &=q+5\log q+\log\frac{\pi}{4}-2\gamma+o(1)\\[-2pt]
+ &\hspace{35mm}(q\to\infty).
+\end{aligned}
+\end{equation*}
+The lower bound samples points in a thin layer above a paraboloid and tilts their supporting hyperplanes, with feasibility controlled by Gordon's Gaussian comparison inequality. The upper bound covers all convex graphs by few thin layers, compares each layer with a Poisson process, and bounds the resulting exponential moment by a change of measure and a local allocation of mass in barycentric coordinates of random simplices.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Background and result}
+
+A finite set of points in $\R^d$ is \emph{in convex position} if every point is a vertex of the convex hull of the set. For a convex body $K\subset\R^d$, that is, a compact convex set with nonempty interior, let $P_n(K)$ be the probability that $n$ independent uniform points of $K$ are in convex position. The study of $P_n(K)$ goes back to Sylvester's four-point problem. Valtr computed $P_n$ exactly for parallelograms and triangles \cite{Valtr95,Valtr96}. B\'ar\'any \cite{Barany99} proved that in the plane
+\begin{equation}\label{eq:planar}
+\lim_{n\to\infty}n^2P_n(K)^{1/n}=\frac{e^2}{4}\,\frac{A(K)^3}{\abs K},
+\end{equation}
+where $A(K)$ is the largest affine perimeter of a convex set contained in $K$. In dimension $d$ he showed \cite{Barany01} that $n^{2/(d-1)}P_n(K)^{1/n}$ stays between two positive constants.
+
+For a convex body $L\subset\R^d$ let $\Omega(L)=\int_{\partial L}\kappa_L^{1/(d+1)}\dd\mathcal H^{d-1}$ be its affine surface area, where $\kappa_L$ is the generalized Gauss curvature, defined almost everywhere on $\partial L$. Put $\Omega(L)=0$ if $L$ is compact and convex with empty interior, and
+\[
+A(K)=\max\{\Omega(L):L\subset K\text{ compact and convex}\}.
+\]
+The limit law of \cite[Theorem~1.1]{CP} says that for every $d\ge2$ there is a constant $c_d\in(0,\infty)$ such that, for every convex body $K\subset\R^d$,
+\begin{equation}\label{eq:limitlaw}
+\lim_{n\to\infty}n^{2/(d-1)}P_n(K)^{1/n}=c_d\,\frac{A(K)^{(d+1)/(d-1)}}{\abs K}.
+\end{equation}
+By \eqref{eq:planar}, $c_2=e^2/4$. No closed form for $c_d$ with $d\ge3$ is known to the author. This paper determines $c_d$ asymptotically for large $d$.
+
+\begin{theorem}\label{thm:main}
+Let $c_d$ be the constant in \eqref{eq:limitlaw} and let $\gamma=0.5772\ldots$ be Euler's constant. With $q=d-1$,
+\begin{equation}\label{eq:main}
+4\pi e\,c_{q+1}=q+5\log q+\log\frac{\pi}{4}-2\gamma+o(1)\qquad(q\to\infty).
+\end{equation}
+\end{theorem}
+
+The order of limits is as follows. The dimension is fixed in the definition of $c_d$: first $n\to\infty$, then a localization parameter tends to zero, and only then $q\to\infty$.
+
+As an illustration we evaluate the limit \eqref{eq:limitlaw} for Euclidean balls. The proof is in Section~\ref{sec:ball}.
+
+\begin{corollary}\label{cor:ball}
+Let $B^d$ be a Euclidean ball in $\R^d$. Then, as $d\to\infty$,
+\[
+\lim_{n\to\infty}n^{2/(d-1)}P_n(B^d)^{1/n}=\frac12\Big(d+5\log d+\log\frac\pi2-2\gamma+o(1)\Big).
+\]
+\end{corollary}
+
+\subsection{Outline of the proof}
+
+The constant $c_{q+1}$ has a local description, quoted in Proposition~\ref{prop:local}. One counts, by Lebesgue volume, lists of $n$ labelled points close to the paraboloid $z=\abs y^2/2$ above a unit cube of $\R^q$, such that each point has a strictly supporting hyperplane with slope close to the base point. Let $\omega_q$ be the volume of the unit ball in $\R^q$. By Stirling's formula, Theorem~\ref{thm:main} is equivalent to
+\begin{equation}\label{eq:introlog}
+\lim_{q\to\infty}\Big[q\log\big(2\omega_q^{2/q}c_{q+1}\big)-4\log q\Big]=-2(\log2+\gamma).
+\end{equation}
+
+\emph{Lower bound} (Section~\ref{sec:lower}). Choose a length $R$ with $n\omega_qR^q=\beta q^2$, take the base points uniformly distributed and put the $i$-th point at height $R^2t_i/q$ above the paraboloid, with independent $t_i$ of density proportional to the Gumbel distribution function $\exp(-e^{-t})$ on $[-T,q/2]$. With the slope equal to the base point, many of these points would fail. We allow each slope to move by $O(R/\sqrt q)$. Finding a good tilt for one point is the problem of finding a vector of the unit ball that satisfies many random linear inequalities. Gordon's inequality reduces this to a sum of independent variables, and the problem is solvable with probability $1-O(q^{-2})$ as long as $2e\beta(1-\exp(-e^T))<1$. The entropy of the heights and the limit of $\beta$ give the constant.
+
+\emph{Upper bound} (Sections~\ref{sec:cover}--\ref{sec:conclusion}). First we cover all admissible lists by $e^{o(n/q)}$ regions of the form $B\le z+\eta\abs y^2/2\le U$ with $B$ convex and $\eta=q^{-2}$. The error $o(n/q)$ is affordable, since the constant term in \eqref{eq:main} lives on the scale $e^{O(n/q)}$. The thickness of these regions is only correct up to a relative error $O((\log q)/q)$, so a simple volume bound would lose a multiple of $\log q$ in \eqref{eq:introlog}. The remaining steps correct this loss. The points of an admissible list are contact points of a convex function between $B$ and $U$. Comparison with a Poisson process bounds the volume of such contact lists by an exponential moment of an integral of a random convex envelope (Section~\ref{sec:poisson}). A change of measure, carried out with triangular maps, bounds this moment by the expected supremum over all convex $f$ in the layer of
+\[
+\lambda\int f-\sum_{(y,t)}h(t)f(y),
+\]
+where the sum is over a Poisson process whose mark density is again a Gumbel distribution function (Section~\ref{sec:transport}). To bound the supremum for all $f$ at once, we write almost every base location as a barycentre of $q+1$ nearby process points, using the simplex below which a suitable paraboloid is empty (Section~\ref{sec:simplex}). Convexity then bounds $f$ at the location by its values at the process points. This works if no process point receives more mass than its coefficient $h(t)$ allows. That the mean load is right is an exact computation. That the load concentrates follows from an exponentially small variance (Section~\ref{sec:allocation}).
+
+\begin{remark}
+We do not give a rate for the term $o(1)$ in \eqref{eq:main}, nor a value or numerical bound for $c_d$ at any fixed $d\ge3$. All statements are for $q\ge q_0$ with an unspecified $q_0$. We do not claim any asymptotic formula for $P_n(K)$ when $d$ and $n$ grow together. We say nothing about fluctuations or about the typical arrangement of the points. The identification of $c_d$ with the local quantity studied here is quoted from \cite{CP} and is used only to pass from Theorem~\ref{thm:log} to Theorem~\ref{thm:main} and to prove Corollary~\ref{cor:ball}.
+\end{remark}
+
+\subsection{Related work}
+
+The squared simplex determinant of Section~\ref{sec:simplex} is the usual weight in the laws of typical cells of Poisson--Delaunay tessellations and their generalizations; see Miles \cite{Miles}, Gusakova, Kabluchko and Th\"ale \cite{GKT}, and Gusakova and in~Wolde-L\"ubke \cite{GW}. We derive the formulas we need, including the marks. The change of measure in Section~\ref{sec:transport} is close in spirit to variational formulas for Poisson functionals such as those in \cite{BDM}; the triangular maps are those of Knothe \cite{Knothe}. Economical coverings of space by balls are due to Rogers \cite{Rogers}. Convex hulls of random points with the dimension tending to infinity, in a different regime, were studied by B\'ar\'any and F\"uredi \cite{BF}.
+
+\section{Notation, normalization and the local formula}\label{sec:local}
+
+\subsection{Notation}
+
+Throughout, $q=d-1$, $r=q/2$, $\omega_q$ is the volume of the Euclidean unit ball in $\R^q$, and
+\[
+D=(-\tfrac12,\tfrac12)^q,\qquad Q(y)=\tfrac12\abs y^2,\qquad g(t)=\exp(-e^{-t}).
+\]
+The function $g$ is the standard Gumbel distribution function. It satisfies $g'(t)=e^{-t}g(t)$. A variable with distribution function $g$ is $-\log$ of a standard exponential variable, so its mean is $-\Gamma'(1)=\gamma$. Hence
+\begin{equation}\label{eq:gumbel}
+\int_\R s\,e^{-s}g(s)\dd s=\gamma,\qquad
+\int_0^\infty(1-g)\dd t-\int_{-\infty}^0g\dd t=\gamma .
+\end{equation}
+
+$B(x,\rho)$ is the closed ball of radius $\rho$ about $x$. We write $\avg_\rho u(x)$ for the mean of $u$ over $B(x,\rho)$ and $\cA_\rho u(x)$ for its mean over the sphere $\partial B(x,\rho)$. Letters $C,c$ denote positive absolute constants that may change from line to line. A subscript as in $C_q$ or $O_q(\cdot)$ indicates dependence on $q$ only. In particular these bounds are uniform in $n$, in the tolerance $\xi\in(0,1]$ and in all codes introduced below. The symbol $o_q(1)$ denotes a quantity bounded in modulus by a function of $q$ alone that tends to $0$ as $q\to\infty$.
+
+\subsection{The local formula}
+
+For $n\ge1$ and $\xi\in(0,1]$ let $\mathcal V_n(\xi)\subset(\R^q\times\R)^n$ be the set of lists $(y_i,z_i)_{i=1}^n$ such that $y_i\in D$, $\abs{z_i-Q(y_i)}<\xi^2$, and for each $i$ there is a vector $w_i\in\R^q$ with
+\begin{equation}\label{eq:witness}
+\abs{w_i-y_i}<\xi,\qquad z_j>z_i+w_i\cdot(y_j-y_i)\quad\text{for all }j\ne i .
+\end{equation}
+This is an open set. Let $V_n(\xi)$ be its Lebesgue measure. The lists are labelled, there is no factor $1/n!$, and no measure is put on the vectors $w_i$, which we call \emph{witnesses}. Clearly $V_n(\xi)$ is nondecreasing in $\xi$.
+
+\begin{proposition}[Local formula, Definition 4.1 and Proposition 4.2 of \cite{CP}]\label{prop:local}
+Definition 4.1 of \cite{CP} uses the same labelled local volume, with
+\(\eta\) in place of \(\xi\). Proposition 4.2 there identifies its constant
+after the \(n\)-limit has been taken. Thus the order here is
+\(n\to\infty\) with \(\xi\) fixed, followed by \(\xi\downarrow0\).
+For every $q\ge1$ the constant $c_{q+1}$ in \eqref{eq:limitlaw} satisfies
+\begin{equation}\label{eq:local}
+c_{q+1}=\lim_{\xi\downarrow0}\limsup_{n\to\infty}n^{2/q}V_n(\xi)^{1/n}
+       =\lim_{\xi\downarrow0}\liminf_{n\to\infty}n^{2/q}V_n(\xi)^{1/n}.
+\end{equation}
+\end{proposition}
+
+We prove the following statement.
+
+\begin{theorem}\label{thm:log}
+Let $\overline c_{q+1}$ and $\underline c_{q+1}$ be the first and the second iterated limit in \eqref{eq:local}. They exist by monotonicity in $\xi$. Both satisfy
+\begin{equation}\label{eq:log}
+\lim_{q\to\infty}\Big[q\log\big(2\omega_q^{2/q}c\big)-4\log q\Big]=-2(\log2+\gamma),\qquad c\in\{\overline c_{q+1},\underline c_{q+1}\}.
+\end{equation}
+\end{theorem}
+
+The proof of Theorem~\ref{thm:log} does not use Proposition~\ref{prop:local}, not even the equality of the two limits.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} from Theorem~\ref{thm:log} and Proposition~\ref{prop:local}]
+We use $\omega_q=\pi^{q/2}/\Gamma(q/2+1)$. Stirling's formula then gives
+\[
+\small
+\begin{aligned}
+\omega_q^{2/q}
+ &=\frac{2\pi e}{q}\\
+ &\qquad{}\times(\pi q)^{-1/q}\big(1+O(q^{-2})\big).
+\end{aligned}
+\]
+By \eqref{eq:log},
+\begin{equation*}
+\begin{aligned}
+c_{q+1}
+ &=\tfrac12\omega_q^{-2/q}
+   \exp\Big(\frac{4\log q-2\log2-2\gamma+o(1)}q\Big)\\
+ &=\frac q{4\pi e}
+   \exp\Big(\frac{5\log q+\log\pi-2\log2-2\gamma+o(1)}q\Big).
+\end{aligned}
+\end{equation*}
+Expanding the exponential, whose quadratic term contributes $O((\log q)^2/q)$ after multiplication by $q$, gives \eqref{eq:main}.
+\end{proof}
+
+\begin{remark}[Check of the normalization]\label{rem:check}
+Both sides of the identification can be compared with the plane. For a triangle $\Delta$, Valtr's formula \cite{Valtr96} is $P_n(\Delta)=2^n(3n-3)!/((n-1)!^3(2n)!)$, so that $n^2P_n(\Delta)^{1/n}\to27e^2/2$. The maximal set is bounded by three parabolic arcs tangent to the sides at their midpoints. Each arc lies in a triangle of area $\abs\Delta/4$ spanned by its end tangents and has affine length $2(\abs\Delta/4)^{1/3}$. Thus $A(\Delta)^3=54\abs\Delta$, and \eqref{eq:limitlaw} gives $c_2=e^2/4$.
+
+The same value comes from a local count. Let $\Delta$ have vertices $a,b,v$. The $n$ labelled points of $\Delta$ which together with $a$ and $b$ form a convex chain have total volume $\abs\Delta^n2^n/(n!(n+1)!)$ by \cite{BRSZ}. The $n$-th root is asymptotic to $2e^2\abs\Delta/n^2$. The limiting parabolic arc has affine length $2\abs\Delta^{1/3}$, whose cube is $8\abs\Delta$. The quotient is again $e^2/4$. This confirms that labelled volume without factorials is the convention under which \eqref{eq:limitlaw} and \eqref{eq:local} have the same constant. Division by $n!$ would change even the power of $n$. This remark is a consistency check and is not used below.
+\end{remark}
+
+\section{The lower bound}\label{sec:lower}
+
+In this section we prove
+\begin{equation}\label{eq:lowergoal}
+\liminf_{q\to\infty}\Big[q\log\big(2\omega_q^{2/q}\underline c_{q+1}\big)-4\log q\Big]\ge-2(\log2+\gamma).
+\end{equation}
+
+\subsection{The random list}
+
+Fix $T>0$ and put
+\[
+m=\int_{-T}^rg(t)\dd t,\qquad A_T=\int_{-T}^\infty e^{-t}g(t)\dd t=1-\exp(-e^T).
+\]
+Fix $0<\beta<1/(2eA_T)$. The numbers $T,\beta$ stay fixed while $q\to\infty$. Implied constants in this section may depend on them. For $n\ge1$ define $R=R(n,q)$ by $n\omega_qR^q=\beta q^2$, so that $R\to0$ as $n\to\infty$ with $q$ fixed. Let $y_1,\dots,y_n$ be uniform in $D$, let $t_1,\dots,t_n$ have density $g/m$ on $[-T,r]$, all independent, and set
+\[
+z_i=Q(y_i)+\frac{R^2}{q}\,t_i .
+\]
+Call the index $i$ \emph{good} if there is $x\in\R^q$ with $\abs x\le1$ such that the witness $w_i=y_i+R\sqrt{2/q}\,x$ satisfies $z_j>z_i+w_i\cdot(y_j-y_i)$ for all $j\neq i$. For fixed $q$ and $\xi$ the bounds $\abs{z_i-Q(y_i)}<\xi^2$ and $\abs{w_i-y_i}<\xi$ hold automatically when $n$ is large.
+
+\begin{proposition}\label{prop:good}
+There are $C$ and $q_1$, depending on $T$ and $\beta$, such that for every $q\ge q_1$
+\[
+\limsup_{n\to\infty}\PP(i\text{ is not good})\le Cq^{-2}.
+\]
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: reduction to linear inequalities.} The probability that $\dist(y_i,\partial D)\le2R$ tends to $0$ as $n\to\infty$ with $q$ fixed. So we fix $y_i$ at distance more than $2R$ from $\partial D$, and fix $t_i$. The other sites remain independent with their original laws. All bounds below are uniform in $y_i$, $t_i$ and $n$.
+
+For $j\ne i$ write $y_j-y_i=Rd_ju_j$ with $d_j>0$, $\abs{u_j}=1$, and let $a_j=r(d_j^2-1)$. Since $Q(y_j)-Q(y_i)-y_i\cdot(y_j-y_i)=\frac12R^2d_j^2$, the inequality for $j$ is, after multiplication by $q/R^2$,
+\[
+rd_j^2+t_j-t_i>\sqrt{2q}\,d_j\,u_j\cdot x .
+\]
+As $t_i\le r$, it suffices that
+\begin{equation}\label{eq:lin}
+\sqrt q\,u_j\cdot x<b_j:=\frac{a_j+t_j}{\sqrt2\,d_j}.
+\end{equation}
+
+The probability that some $d_j<\frac12$ is at most $n\omega_q(R/2)^q=\beta q^22^{-q}$. If $d_j>2$, then $\sqrt2\,b_j\ge(r(d_j^2-1)-T)/d_j$. The right side is increasing in $d_j$ and equals $\frac{3q}4-\frac T2>\sqrt{2q}$ at $d_j=2$ for $q$ large, so \eqref{eq:lin} holds for every $\abs x\le1$. If $\frac12\le d_j\le2$ and $a_j+t_j>3\sqrt q$, then $\sqrt2\,d_j\sqrt q\le2\sqrt2\sqrt q<3\sqrt q$ and \eqref{eq:lin} holds again. Call $j$ \emph{active} if $\frac12\le d_j\le2$ and $a_j+t_j\le3\sqrt q$. Only active indices have to be considered. An active index has $a_j\le3\sqrt q+T$, that is $d_j^2\le1+(3\sqrt q+T)/r$, so the expected number of active indices is at most
+\begin{equation}\label{eq:nactive}
+\beta q^2\Big(1+\frac{3\sqrt q+T}{r}\Big)^{q/2}\le\beta q^2e^{3\sqrt q+T}.
+\end{equation}
+
+\emph{Step 2: a Gaussian matrix.} Since $B(y_i,2R)\subset D$, conditionally on all $d_j$ and $t_j$ the directions $u_j$ of the active indices are independent and uniform on the unit sphere. Enlarging the probability space, write $u_j=g_j/\abs{g_j}$ with independent standard normal vectors $g_j\in\R^q$ that are independent of the $d$'s and $t$'s. Let $s$ be the number of active indices and $\mathbf G$ the $s\times q$ matrix with rows $g_j$. If $s=0$ there is nothing to prove. Put $\delta=q^{-1/8}$. For one row, $\PP(\abs{\abs{g_j}/\sqrt q-1}>\delta)\le2e^{-cq\delta^2}=2e^{-cq^{3/4}}$ by the exponential Chebyshev inequality for chi-square variables. With \eqref{eq:nactive}, the probability that some active row violates $\abs{\abs{g_j}/\sqrt q-1}\le\delta$ is at most $2\beta q^2e^{3\sqrt q+T-cq^{3/4}}=O(q^{-2})$.
+
+Let $h_j=b_j-\delta\abs{b_j}$. If all active rows satisfy the length bound and $g_j\cdot x<h_j$ for all active $j$, then \eqref{eq:lin} holds. Indeed $\sqrt q\,u_j\cdot x=(\sqrt q/\abs{g_j})\,g_j\cdot x$ with $\sqrt q/\abs{g_j}\in[(1+\delta)^{-1},(1-\delta)^{-1}]$. If $b_j\ge0$, then either $g_j\cdot x<0$, and $\sqrt q\,u_j\cdot x<0\le b_j$, or $0\le g_j\cdot x<(1-\delta)b_j$ and $\sqrt q\,u_j\cdot x<b_j$. If $b_j<0$, then $g_j\cdot x<(1+\delta)b_j<0$ and $\sqrt q\,u_j\cdot x<b_j$.
+
+\emph{Step 3: duality.} Let $S_+=\{\zeta\in\R^s:\abs\zeta=1,\ \zeta\ge0\}$ and
+\[
+\Phi=\min_{\zeta\in S_+}\big(\abs{\mathbf G^\top\zeta}+h\cdot\zeta\big)=\min_{\zeta\in S_+}\max_{\abs x=1}\big(\zeta\cdot\mathbf Gx+h\cdot\zeta\big).
+\]
+If $\Phi>0$, there is $\abs x\le1$ with $\mathbf Gx<h$ coordinatewise. Otherwise the compact convex set $\{\mathbf Gx:\abs x\le1\}$ and the open convex set $\{v:v<h\}$ are disjoint. So there is $\zeta\ne0$ with $\zeta\cdot\mathbf Gx\ge\zeta\cdot v$ for all $\abs x\le1$ and $v<h$. Letting a coordinate of $v$ tend to $-\infty$ shows $\zeta\ge0$. Taking the minimum over $x$ and the supremum over $v$ gives $-\abs{\mathbf G^\top\zeta}\ge h\cdot\zeta$. After normalization this contradicts $\Phi>0$.
+
+\emph{Step 4: Gordon's inequality.} Condition on the $d$'s and $t$'s. Let $Z\in\R^q$ and $N\in\R^s$ be independent standard normal vectors. We claim that for every $\ell>0$
+\begin{equation}\label{eq:gordon}
+\PP(\Phi<\ell)\le2\,\PP\Big(\abs Z-\Big(\sum\nolimits_j(N_j-h_j)_+^2\Big)^{1/2}\le\ell\Big).
+\end{equation}
+This is the lower-tail form of Gordon's min-max theorem \cite{Gordon85,Gordon88}; see also \cite{TOH}. Here is the derivation. For $\zeta\in S_+$ and $\abs x=1$ let
+\[
+X_{\zeta,x}=\zeta\cdot\mathbf Gx+\theta,\qquad Y_{\zeta,x}=Z\cdot x+N\cdot\zeta,
+\]
+with $\theta$ standard normal and independent of $\mathbf G$. Both are centred Gaussian with variance $2$, and
+\[
+\EE X_{\zeta,x}X_{\zeta',x'}-\EE Y_{\zeta,x}Y_{\zeta',x'}=(1-\zeta\cdot\zeta')(1-x\cdot x')\ge0,
+\]
+with equality if $\zeta=\zeta'$. Gordon's comparison theorem \cite[Theorem~1.1]{Gordon85} gives, on finite subsets of the index sets and for arbitrary real thresholds $\lambda_{\zeta,x}$,
+\[
+\PP\Big(\bigcap_\zeta\bigcup_x\{X_{\zeta,x}\ge\lambda_{\zeta,x}\}\Big)\ge\PP\Big(\bigcap_\zeta\bigcup_x\{Y_{\zeta,x}\ge\lambda_{\zeta,x}\}\Big).
+\]
+Take $\lambda_{\zeta,x}=\ell-h\cdot\zeta$ and pass to complements. Let the finite sets increase to dense sequences. By compactness and continuity the corresponding minima of maxima converge almost surely. Hence
+\[
+\PP\Big(\min_\zeta\max_x(X_{\zeta,x}+h\cdot\zeta)<\ell\Big)\le\PP\Big(\min_\zeta\max_x(Y_{\zeta,x}+h\cdot\zeta)\le\ell\Big).
+\]
+The left side is at least $\PP(\Phi<\ell,\theta\le0)=\frac12\PP(\Phi<\ell)$. On the right, the minimum of maxima equals $\abs Z+\min_{\zeta\in S_+}(N+h)\cdot\zeta\ge\abs Z-\abs{(-N-h)_+}$. As $-N$ has the law of $N$, this proves \eqref{eq:gordon}.
+
+\emph{Step 5: moments.} Attach an independent standard normal $N_j$ to every $j\ne i$ and set $U_j=\one\{j\text{ active}\}(N_j-h_j)_+^2$. With $y_i,t_i$ fixed, the $U_j$ are independent and identically distributed. For $1\le k\le4$ let $\Psi_k(x)=\EE(N_1-x)_+^{2k}$. In polar coordinates the base $y_j$ contributes $R^qq\omega_qd^{q-1}\dd d$, and $\dd a=qd\dd d$. Therefore
+\begin{equation}\label{eq:moments}
+\sum_{j\ne i}\EE U_j^k=\Big(1-\frac1n\Big)\frac{\beta q^2}m\iint g(t)\,d^{\,q-2}\,\Psi_k\Big(\frac{a+t-\delta\abs{a+t}}{\sqrt2\,d}\Big)\dd a\dd t,
+\end{equation}
+where $d=(1+2a/q)^{1/2}$ and the integral is over $-T\le t\le r$, $\frac12\le d\le2$, $a+t\le3\sqrt q$.
+
+As $q\to\infty$ the integrand, extended by zero, converges pointwise to $g(t)e^a\Psi_k((a+t)/\sqrt2)$ on $t\ge-T$. To dominate it, note that $d^{q-2}=(1+2a/q)^{(q-2)/2}\le e^{a(q-2)/q}$, which for $q\ge4$ is at most $e^a+e^{a/2}$. Let $v=a+t$. If $v<0$, the argument of $\Psi_k$ has modulus at most $3\abs v$, so $\Psi_k\le C(1+\abs v^8)$. If $v\ge0$ and $\delta\le\frac12$, the argument is at least $cv$, and the inequality $\Psi_k(x)\le e^{-x^2/2}\Psi_k(0)$ for $x\ge0$ gives $\Psi_k\le Ce^{-cv^2}$. This inequality follows from $(x+s)^2\ge x^2+s^2$ in $\Psi_k(x)=(2\pi)^{-1/2}\int_0^\infty s^{2k}e^{-(x+s)^2/2}\dd s$. Thus the integrand is at most
+\[
+C\big(e^{v-t}+e^{(v-t)/2}\big)\big((1+\abs v^8)\one_{v<0}+e^{-cv^2}\one_{v\ge0}\big)\one_{t\ge-T},
+\]
+which is integrable in $(v,t)$. Dominated convergence applies.
+
+For $k=1$ the limit is explicit. For $z\in\R$ the substitution $v=\sqrt2z-s$ gives
+\[
+\int_\R e^v\Big(z-\frac v{\sqrt2}\Big)_+^2\dd v=e^{\sqrt2z}\int_0^\infty e^{-s}\frac{s^2}2\dd s=e^{\sqrt2z}.
+\]
+Since $\EE e^{\sqrt2N_1}=e$, we get $\int_\R e^a\Psi_1((a+t)/\sqrt2)\dd a=e^{1-t}$, and the limiting double integral is $eA_T$. As $m\sim q/2$,
+\[
+\sum_j\EE U_j\le(2\beta eA_T+o(1))\,q,\qquad\sum_j\EE U_j^k=O(q)\quad(1\le k\le4),
+\]
+uniformly in $n$. By the choice of $\beta$ there is a fixed $\eta'\in(0,1)$ with $\sum_j\EE U_j\le(1-2\eta')q$ for $q$ large. The fourth central moment of $\sum U_j$ is at most $C\sum_j\EE U_j^4+3(\sum_j\EE U_j^2)^2=O(q^2)$, so $\PP(\sum_jU_j>(1-\eta')q)=O(q^{-2})$. Also $\PP(\abs Z^2<(1-\eta'/2)q)\le e^{-cq}$ with $c=c(\eta')$.
+
+Apply \eqref{eq:gordon} with $\ell=\frac12\big(\sqrt{1-\eta'/2}-\sqrt{1-\eta'}\big)\sqrt q$ and integrate over the conditioning. This gives $\PP(\Phi<\ell)=O(q^{-2})$. We have added the exceptional probabilities of Steps 1 and 2. Gordon's inequality was applied to the unconditioned Gaussian rows, so no conditioning on the row lengths is involved. The proposition follows.
+\end{proof}
+
+\subsection{From good indices to volume}
+
+Put $\rho=q^{-3/2}$, $k=\lfloor(1-\rho)n\rfloor$ and
+\[
+A_{T,q}=\int_{-T}^re^{-t}g(t)\dd t,\qquad h(\rho)=-\rho\log\rho-(1-\rho)\log(1-\rho).
+\]
+By Proposition~\ref{prop:good} and Markov's inequality, the probability that more than $n-k$ indices are not good is at most $2Cq^{-2}/\rho=2Cq^{-1/2}$ for large $n$, hence below $\frac14$ for $q$ large. By the law of large numbers $\sum_ie^{-t_i}\ge n(A_{T,q}/m-\eps)$ with probability at least $\frac34$ for large $n$, for any fixed $\eps>0$. On the intersection, of probability at least $\frac12$, choose $k$ good indices. The sublist with these labels satisfies \eqref{eq:witness}, since each of its points has a witness against the whole list. For $n$ large it belongs to $\mathcal V_k(\xi)$ after relabelling. Moreover the sum of $e^{-t_i}$ over the chosen indices is at least
+\[
+\sigma:=n(A_{T,q}/m-\eps)-(n-k)e^T .
+\]
+The joint density of $k$ prescribed points $(y_i,z_i)$ is $\prod_i\frac{q}{mR^2}g(t_i)=\big(\frac q{mR^2}\big)^k\exp(-\sum_ie^{-t_i})$, because $\dd z_i=(R^2/q)\dd t_i$ for fixed $y_i$. Summing over the $\binom nk$ possible label sets we get
+\[
+\frac12\le\binom nk\Big(\frac q{mR^2}\Big)^ke^{-\sigma}\,V_k(\xi).
+\]
+Now let $n\to\infty$ with $q,\xi,\eps$ fixed. Then $k$ runs through all large integers, $k^{2/q}R^2\to((1-\rho)\beta q^2/\omega_q)^{2/q}$, $n/k\to(1-\rho)^{-1}$ and $\binom nk^{1/k}\to e^{h(\rho)/(1-\rho)}$. For each $k$ use any one $n$ with $\lfloor(1-\rho)n\rfloor=k$. The inequality bounds $\liminf_kk^{2/q}V_k(\xi)^{1/k}$ from below. Letting first $\eps\downarrow0$ and then $\xi\downarrow0$,
+\begin{equation}\label{eq:lowerfinite}
+\underline c_{q+1}\ge\frac mq\Big(\frac{(1-\rho)\beta q^2}{\omega_q}\Big)^{2/q}\exp\Big(\frac{A_{T,q}/m-\rho e^T-h(\rho)}{1-\rho}\Big).
+\end{equation}
+
+\begin{proof}[Proof of \eqref{eq:lowergoal}]
+As $q\to\infty$ with $T,\beta$ fixed, $m=\frac q2+C_T+o(1)$ with $C_T=\int_{-T}^0g+\int_0^\infty(g-1)$. Also $qA_{T,q}/m\to2A_T$, $q\rho\to0$ and $qh(\rho)\to0$. Multiplying the logarithm of \eqref{eq:lowerfinite} by $q$,
+\[
+\liminf_{q\to\infty}\Big[q\log\big(2\omega_q^{2/q}\underline c_{q+1}\big)-4\log q\Big]\ge2C_T+2\log\beta+2A_T .
+\]
+The left side does not depend on $\beta$ or $T$. Let $\beta\uparrow1/(2eA_T)$. The right side becomes $2C_T-2\log2-2-2\log A_T+2A_T$. Let $T\to\infty$. Then $A_T\to1$, and $C_T\to-\gamma$ by \eqref{eq:gumbel}. This gives \eqref{eq:lowergoal}.
+\end{proof}
+
+\section{Upper bound I: covering by thin convex layers}\label{sec:cover}
+
+\subsection{Parameters}
+
+From now on $q\ge4$ is large, $0<\xi\le1$, and for each $n$ we set
+\begin{equation}\label{eq:params}
+n\omega_qR^q=\frac{q^2}{2e},\quad \tau=\frac{R^2}q,\quad \lambda=\frac nr,\quad S=q^{5/q}R,\quad \eta=q^{-2},\quad \epsilon=\frac1{100q^4}.
+\end{equation}
+Here $e=\exp(1)$. We have $S\ge R$ and $(S/R)^2=q^{10/q}=1+O((\log q)/q)$. With $q$ fixed, $R,S\to0$ as $n\to\infty$, and we always assume $n$ so large that $S\le1$. Let $E=\overline D+B(0,2S)$.
+
+For a list in $\mathcal V_n(\xi)$ and a choice of witnesses let
+\[
+F(y)=\max_{i}\big(z_i+w_i\cdot(y-y_i)\big),\qquad y\in\R^q .
+\]
+By \eqref{eq:witness}, $F(y_i)=z_i$. All subgradients of $F$ lie in the convex hull of the $w_i$, hence in $(1+2\xi)\overline D$. On every fixed bounded set $F$ is bounded by a constant depending on $q$ and the set. We call such $F$ \emph{admissible}.
+
+\begin{proposition}\label{prop:cover}
+There are $q_0$ and, for $q\ge q_0$, $\xi\in(0,1]$ and $n\ge n_0(q)$, a finite family $\mathfrak B=\mathfrak B(n,\xi,q)$ of pairs $(B,U)$ of functions, $B:\R^q\to\R$ convex and $U:\overline D\to\R$ continuous, with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For every admissible $F$ there is $(B,U)\in\mathfrak B$ with
+\begin{equation}\label{eq:sandwich}
+B\le F+\eta Q\le U\ \text{ on }\overline D,\qquad 0\le F+\eta Q-B\le5S^2\ \text{ on }E .
+\end{equation}
+\item Every $(B,U)\in\mathfrak B$ satisfies \eqref{eq:sandwich} for some admissible $F$. The function $W=(U-B)/\tau$ satisfies on $\overline D$
+\begin{equation}\label{eq:width}
+0\le W\le Cq,\qquad\int_DW\dd y\le r+C\log q+O_q(\xi+R).
+\end{equation}
+\item For $0\le t\le2S$,
+\begin{equation}\label{eq:sph}
+\int_D(\cA_tB-B)\dd y\le(1+2\xi+\eta)\frac{t^2}2+O_q(S^3).
+\end{equation}
+\item $\displaystyle\limsup_{\xi\downarrow0}\limsup_{n\to\infty}\frac1n\log\#\mathfrak B\le\frac{C(\log q)^2}{q^5}$.
+\end{enumerate}
+\end{proposition}
+
+The rest of this section proves the proposition. We start with the property that fixes the leading term.
+
+\begin{lemma}\label{lem:flux}
+If $F$ is admissible and $t\ge0$, then $\int_D(\cA_tF-F)\dd y\le(1+2\xi)t^2/2$.
+\end{lemma}
+
+\begin{proof}
+Suppose first that $F$ is smooth with $\nabla F\in(1+2\xi)\overline D$. The derivative of $t\mapsto\cA_tF(x)$ is the mean of the outer normal derivative over $\partial B(x,t)$. By the divergence theorem it equals $\frac tq\,\avg_t(\Delta F)(x)$. For every $v\in\R^q$, the integral of $\Delta F$ over $D+v$ is the flux of $\nabla F$ through the faces of a unit cube. The $i$-th component of $\nabla F$ varies by at most $1+2\xi$, so the flux is at most $q(1+2\xi)$. Integrating over $x\in D$ gives $\frac{\mathrm d}{\mathrm dt}\int_D\cA_tF\le(1+2\xi)t$, and the claim follows. In general apply this to convolutions of $F$ with smooth probability densities supported in small balls. Their gradients lie in the same closed convex set, and they converge locally uniformly to $F$.
+\end{proof}
+
+\subsection{Proximal parameters}
+
+Fix an admissible $F$. For $v\in\R^q$ let $Y(v)$ be the unique minimizer of $y\mapsto F(y)+\frac12\abs{y-2v}^2$, and let $W_*(v)=2v-Y(v)$. Then $W_*(v)\in\partial F(Y(v))$. Conversely, if $w\in\partial F(y)$ and $v=(y+w)/2$, then $y=Y(v)$ and $w=W_*(v)$, because the minimized function is strictly convex and $0\in\partial F(y)+y-2v$.
+
+Let $w\in\partial F(y)$ and $w'\in\partial F(y')$, with parameters $v,v'$, and write $\Delta$ for differences. Monotonicity $\Delta w\cdot\Delta y\ge0$ gives $\abs{\Delta y}^2+\abs{\Delta w}^2\le\abs{\Delta y+\Delta w}^2=4\abs{\Delta v}^2$, so
+\begin{equation}\label{eq:lip}
+\abs{\Delta y}\le2\abs{\Delta v},\qquad\abs{\Delta w}\le2\abs{\Delta v}.
+\end{equation}
+The supporting affine function at $(y',w')$ has at $y$ the gap
+\begin{equation}\label{eq:gap}
+0\le F(y)-F(y')-w'\cdot(y-y')\le\Delta w\cdot\Delta y\le\abs{\Delta w}\abs{\Delta y} .
+\end{equation}
+
+If $y\in E$ and $w\in\partial F(y)$, then $v=(y+w)/2$ lies in the cube $\mathcal C=(1+\xi+2S)\overline D$.
+
+\begin{lemma}\label{lem:rogers}
+For $q\ge2$ let $\Theta_q=1+4(1+q\log(8q^{3/2}))$. The cube $\mathcal C$ can be covered by $M$ closed balls of radius $S$, each meeting $\mathcal C$, with
+\[
+M\le\frac{\Theta_q(1+\xi+4S)^q}{\omega_qS^q}.
+\]
+The centres $v_1,\dots,v_M$ are the vertices of a tree whose edges have length at most $2S$.
+\end{lemma}
+
+\begin{proof}
+A better density is due to Rogers \cite{Rogers}. We give a short argument. Consider the flat torus $(\R/4\mathbb Z)^q$. The periodic grid with $\lceil4q^{3/2}\rceil$ equal intervals in each direction has at most $(8q^{3/2})^q$ points, and every point of the torus is within $1/q$ of a grid point. A ball of radius $1-1/q$ about a uniform random centre covers a given grid point with probability $p=\omega_q(1-1/q)^q4^{-q}$. If $M_0=\lceil(1+q\log(8q^{3/2}))/p\rceil$ independent centres are chosen, the expected number of uncovered grid points is at most $(8q^{3/2})^qe^{-pM_0}<1$. So some choice covers the grid, and the concentric unit balls cover the torus. The centres have density $M_04^{-q}\le\Theta_q/\omega_q$ per unit volume, since $(1-1/q)^q\ge\frac14$ and $4^{-q}\omega_q\le1$. Extend periodically and scale by $S$. A ball that meets $\mathcal C$ has its centre in the concentric cube of side $1+\xi+4S$. Averaging over translations, some translate has at most $\Theta_q(1+\xi+4S)^q/(\omega_qS^q)$ centres there. Discard all balls that miss $\mathcal C$.
+
+The sets $\mathcal C\cap B(v_l,S)$ are closed and nonempty and cover the connected set $\mathcal C$. So the graph joining $l$ and $l'$ when these sets intersect is connected. Take a spanning tree.
+\end{proof}
+
+Fix one such cover and rooted tree for each $(n,\xi,q)$, independently of $F$.
+
+\subsection{Rounded supporting functions}
+
+Let $w\in\partial F(y)$ with $y\in\R^q$. Round $y$ and $w$ coordinatewise to the nearest points $P$ and $V$ of the grid of mesh $\epsilon S/\sqrt q$, and round $F(y)+w\cdot(P-y)$ to the nearest multiple $b$ of $\epsilon S^2$. Then $\abs{P-y},\abs{V-w}\le\epsilon S$, and the rounding error of $b$ is at most $\epsilon S^2$. The triple $(P,V,b)$ is the \emph{record} of $(y,w)$. It defines
+\begin{equation}\label{eq:rounded}
+\ell(x)=b+V\cdot(x-P)-2\epsilon S^2-\tfrac\eta2\abs{x-P}^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:rounded}
+Let $\ell_0(x)=F(y)+w\cdot(x-y)$. Then $\ell\le\ell_0\le F$ on $\R^q$, and $\ell\ge\ell_0-(6\epsilon+\frac92\eta)S^2$ on $B(P,3S)$. Moreover $\ell+\eta Q$ is affine.
+\end{lemma}
+
+\begin{proof}
+We have $\ell(x)-\ell_0(x)=[b-\ell_0(P)]+(V-w)\cdot(x-P)-2\epsilon S^2-\frac\eta2\abs{x-P}^2$. Therefore
+\[
+\ell(x)-\ell_0(x)\le-\epsilon S^2+\epsilon S\abs{x-P}-\tfrac\eta2\abs{x-P}^2\le\epsilon S^2\Big(\frac\epsilon{2\eta}-1\Big)\le0,
+\]
+since $\epsilon/(2\eta)=1/(200q^2)$. If $\abs{x-P}\le3S$, the same formula gives the lower bound with loss at most $\epsilon+3\epsilon+2\epsilon+\frac92\eta$ times $S^2$. The last claim is clear from \eqref{eq:rounded}.
+\end{proof}
+
+\begin{lemma}[Prediction]\label{lem:predict}
+Let $(y,w)$ and $(y',w')$ be subgradient pairs of $F$ whose parameters differ by at most $2S$. Given the record of $(y,w)$, there are at most $J_q=(40\sqrt q/\epsilon)^{2q+1}$ possible records of $(y',w')$. In particular $\log J_q\le Cq\log q$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:lip}, $\abs{y-y'},\abs{w-w'}\le4S$. So $P'$ and $V'$ lie within $5S$ of $P$ and $V$. Each coordinate of $P'$ and of $V'$ takes at most $10\sqrt q/\epsilon+1$ values. Let $\ell_0,\ell_0'$ be the supporting functions at the two pairs. By \eqref{eq:gap}, $0\le\ell'_0(y')-\ell_0(y')\le16S^2$, so $\abs{\ell_0'(P')-\ell_0(P')}\le16S^2+4S\cdot\epsilon S$. Also $\abs{b'-\ell_0'(P')}\le\epsilon S^2$ and
+\[
+\abs{\ell_0(P')-b-V\cdot(P'-P)}\le\epsilon S^2+\epsilon S\cdot5S .
+\]
+Hence $b'$ lies within $17S^2$ of a number determined by the old record and $P'$, and it takes at most $34/\epsilon+1$ values.
+\end{proof}
+
+\subsection{Construction of the pairs}
+
+Given $F$, proceed as follows.
+
+\emph{Coarse step.} At each centre $v_l$ take the pair $(Y(v_l),W_*(v_l))$ and its rounded function $\ell_l$. Let $H_0=\max_l\ell_l$. Then $H_0\le F$ everywhere. If $x\in E$ and $w\in\partial F(x)$, some centre is within $S$ of $(x+w)/2$. By \eqref{eq:lip} and \eqref{eq:gap} the corresponding supporting function has gap at most $4S^2$ at $x$, and $\abs{x-P_l}\le2S+\epsilon S\le3S$. By Lemma~\ref{lem:rounded},
+\begin{equation}\label{eq:coarse}
+0\le F-H_0\le5S^2\quad\text{on }E .
+\end{equation}
+
+\emph{Greedy step.} Start with $H=H_0$. As long as there is $y\in\overline D$ with
+\[
+F(y)>\avg_SH(y)+\frac{4S^2}q,
+\]
+take such a $y$ and some $w\in\partial F(y)$, and replace $H$ by $\max(H,\ell)$ with $\ell$ the rounded function of $(y,w)$. On $B(y,S)\subset E\cap B(P,3S)$ we have $\ell\ge\ell_0-(6\epsilon+\frac92\eta)S^2$, and $\avg_S\ell_0(y)=F(y)$. Hence the integral $\int_EH$ increases by at least
+\[
+\int_{B(y,S)}(\ell-H)\dd x\ge\omega_qS^q\,S^2\Big(\frac4q-6\epsilon-\frac92\eta\Big)\ge\frac{\omega_qS^{q+2}}q
+\]
+for $q\ge4$. By \eqref{eq:coarse} and $H\le F$ the total increase is at most $5S^2\abs E\le5S^2(1+4S)^q$. So the procedure stops after at most
+\begin{equation}\label{eq:K}
+K=\Big\lceil\frac{5q(1+4S)^q}{\omega_qS^q}\Big\rceil
+\end{equation}
+additions, with $F\le\avg_SH+4S^2/q$ on $\overline D$. Define
+\[
+B=H+\eta Q,\qquad U=\min\Big(B+5S^2,\ \avg_SB+\frac{4S^2}q\Big)\ \text{ on }\overline D .
+\]
+By Lemma~\ref{lem:rounded} $B$ is a maximum of finitely many affine functions, so it is convex. Since $\avg_SQ\ge Q$, \eqref{eq:sandwich} holds. Let $\mathfrak B$ be the set of all pairs obtained from all admissible $F$. Then (a) and the first claim of (b) hold by construction.
+
+\subsection{Width and number}
+
+\begin{proof}[Proof of \eqref{eq:sph}]
+Choose an admissible $F$ as in (b) and write $B=F+\eta Q-\psi$ with $0\le\psi\le5S^2$ on $E$. Lemma~\ref{lem:flux} bounds the contribution of $F$. Since $\cA_tQ-Q=t^2/2$, the term $\eta Q$ contributes $\eta t^2/2$. By the symmetry of the averaging kernel,
+\[
+\int_D(\cA_t\psi-\psi)\dd y=\int_{\R^q}\psi\,\big(\cA_t\one_D-\one_D\big)\dd y .
+\]
+The bracket is bounded by $1$ and vanishes outside the $t$-neighbourhood of $\partial D$, which lies in $E$ and has volume $O_q(S)$. So this term is $O_q(S^3)$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:width}]
+$W\ge0$ follows from \eqref{eq:sandwich}, and $W\le5S^2/\tau=5q\,q^{10/q}\le Cq$. For the integral, average \eqref{eq:sph} over the law of the distance to the centre in a ball of radius $S$. The mean of $t^2$ is $\frac q{q+2}S^2$. Dividing by $\tau=R^2/q$,
+\[
+\int_DW\le\frac q{R^2}\Big[\frac{(1+2\xi+\eta)q}{2(q+2)}S^2+\frac{4S^2}q+O_q(S^3)\Big]
+\le\Big(\frac S R\Big)^2\big(r+C\big)+O_q(\xi+R).
+\]
+The right side is $r+C\log q+O_q(\xi+R)$, with a new $C$, because $(S/R)^2=1+O((\log q)/q)$.
+\end{proof}
+
+\begin{proof}[Proof of \textup{(d)}]
+A pair is determined by the set of its rounded functions, that is, by the coarse records and the \emph{set} of added records. The order of the additions is irrelevant since only the maximum is used. For the root of the tree, $W_*(v_1)\in(1+2\xi)\overline D$, $Y(v_1)=2v_1-W_*(v_1)$ and $F(Y(v_1))$ are bounded in terms of $q$. So its record takes at most $C_qS^{-C_q}$ values. By Lemma~\ref{lem:predict} each further coarse record costs at most a factor $J_q$. The parameter of an added pair with $y\in\overline D$ lies in $\mathcal C$, hence within $S$ of some centre. So, given the coarse records, all added records belong to a set of at most $MJ_q$ elements. The number of subsets of size at most $K$ of a set of size $L$ is at most $\binom{L+K}K\le(e(1+L/K))^K$. Altogether
+\[
+\log\#\mathfrak B\le C_q(1+\log(1/S))+M\log J_q+K\Big[1+\log\Big(1+\frac{MJ_q}K\Big)\Big].
+\]
+By \eqref{eq:params}, $n\omega_qS^q=q^5\cdot q^2/(2e)=q^7/(2e)$. As $n\to\infty$, $\log(1/S)/n\to0$. Moreover
+\[
+\limsup_n\frac Mn\le\frac{2e\,\Theta_q(1+\xi)^q}{q^7},\qquad\lim_n\frac Kn=\frac{10e}{q^6},\qquad
+\limsup_n\log\Big(1+\frac{MJ_q}K\Big)\le C_{\xi,q},
+\]
+where $C_{\xi,q}=\log(1+\Theta_q(1+\xi)^qJ_q/(5q))$, and $\lim_{\xi\downarrow0}C_{\xi,q}=O(q\log q)$. Since $\Theta_q=O(q\log q)$ and $\log J_q=O(q\log q)$, letting $\xi\downarrow0$ gives (d).
+\end{proof}
+
+\section{Upper bound II: comparison with a Poisson process}\label{sec:poisson}
+
+Fix a pair $(B,U)\in\mathfrak B$ and $W=(U-B)/\tau$. Let
+\[
+\cF=\Big\{f=\frac{G-B}\tau:\ G:D\to\R\text{ convex},\ B\le G\le U\Big\}.
+\]
+Every $f\in\cF$ satisfies $0\le f\le W$.
+
+\begin{lemma}\label{lem:class}
+$0\in\cF$. The class $\cF$ is closed under pointwise suprema of nonempty subfamilies and under $f\mapsto\theta f$ for $\theta\in[0,1]$. It is equicontinuous on compact subsets of $D$ and compact for locally uniform convergence in $D$.
+\end{lemma}
+
+\begin{proof}
+$G=B$ gives $0\in\cF$. Suprema of convex functions below $U$ are convex and below $U$. If $f=(G-B)/\tau$, then $\theta f$ corresponds to $(1-\theta)B+\theta G$. Convex functions with a common bound on $D$ are uniformly Lipschitz on compact subsets of $D$. The Arzel\`a--Ascoli theorem and a diagonal argument give compactness, since convexity and the bounds pass to limits.
+\end{proof}
+
+For a finite or locally finite list $\cX$ of points $(y_i,t_i)\in D\times[0,\infty)$ let
+\[
+f_\cX=\sup\{f\in\cF:\ f(y_i)\le t_i\text{ for all }i\}.
+\]
+By Lemma~\ref{lem:class}, $f_\cX\in\cF$ and $f_\cX(y_i)\le t_i$. Points with $t_i>\sup W$ are irrelevant, so only finitely many points matter.
+
+\begin{lemma}\label{lem:cont}
+For fixed $N$ the map $\cX\mapsto f_\cX$ is continuous from $(D\times(0,\infty))^N$ to $\cF$ with locally uniform convergence. Hence $\cX\mapsto\int_Df_\cX$ is continuous there, and $\cX\mapsto f_\cX(y_i)$ is continuous there.
+\end{lemma}
+
+\begin{proof}
+Let $\cX^{(k)}\to\cX$. By compactness it suffices to consider a subsequence along which $f_{\cX^{(k)}}\to f\in\cF$. Equicontinuity gives $f(y_i)\le t_i$, so $f\le f_\cX$. Let $0<\theta<1$. Then $\theta f_\cX\in\cF$ and $\theta f_\cX(y_i)\le\theta t_i<t_i$. So $\theta f_\cX$ is admissible for $\cX^{(k)}$ when $k$ is large, and $f_{\cX^{(k)}}\ge\theta f_\cX$. Thus $f\ge\theta f_\cX$ for every $\theta<1$, and $f=f_\cX$. The claim on integrals follows by dominated convergence.
+\end{proof}
+
+Call a list $\cX=(y_i,t_i)_{i\le n}$ a \emph{contact list} if $0\le t_i\le W(y_i)$ and $t_i=f_\cX(y_i)$ for all $i$. Let $V_n^B$ be the Lebesgue measure, in the coordinates $(y_i,z_i)$ with
+\begin{equation}\label{eq:heights}
+z_i=B(y_i)-\eta Q(y_i)+\tau t_i,
+\end{equation}
+of the set of $n$-point contact lists. By Lemma~\ref{lem:cont} this set is measurable, up to the null set where some $t_i=0$.
+
+\begin{lemma}\label{lem:contact}
+$V_n(\xi)\le\sum_{(B,U)\in\mathfrak B}V_n^B$.
+\end{lemma}
+
+\begin{proof}
+Take a list in $\mathcal V_n(\xi)$ with an admissible function $F$, and $(B,U)$ as in Proposition~\ref{prop:cover}(a). Let $G=F+\eta Q$ and $f=(G-B)/\tau\in\cF$. Since $F(y_i)=z_i$, the numbers $t_i$ in \eqref{eq:heights} equal $f(y_i)\in[0,W(y_i)]$. So $f$ competes in the definition of $f_\cX$. Hence $t_i=f(y_i)\le f_\cX(y_i)\le t_i$.
+\end{proof}
+
+\begin{proposition}\label{prop:poisson}
+Let $\cP$ be a Poisson process on $D\times[0,\infty)$ with intensity $\lambda\dd y\dd t$. For every $(B,U)\in\mathfrak B$ and $n\ge1$,
+\[
+\frac1{n!}\Big(\frac\lambda\tau\Big)^nV_n^B\le\EE\exp\Big(\lambda\int_Df_\cP\dd y\Big).
+\]
+\end{proposition}
+
+\begin{proof}
+Only the points in $A=\{(y,t):y\in D,\ 0\le t\le W(y)\}$ influence $f_\cP$. The set $A$ has measure $\int_DW$. Therefore the expectation equals
+\[
+e^{-\lambda\int_DW}\sum_{N\ge0}\frac{\lambda^N}{N!}\int_{A^N}\exp\Big(\lambda\int_Df_\cY\Big)\dd\cY .
+\]
+Let $\cX$ be an $n$-point contact list, and let $\cX'$ consist of $k$ further points $(y,t)\in A$ with $t>f_\cX(y)$. Then $f_{\cX\cup\cX'}=f_\cX$: the inequality $\le$ is clear, and $f_\cX$ satisfies the additional constraints. The contact points of $\cX\cup\cX'$ are exactly those of $\cX$. So, for $N=n+k$, different choices of the $n$ labels that carry the contact points give disjoint subsets of $A^N$, up to null sets. Write $\dd\cX$ for Lebesgue measure in $(y_i,t_i)$. The sum over $N\ge n$ is at least
+\[
+\sum_{k\ge0}\frac{\lambda^{n+k}}{(n+k)!}\binom{n+k}n\int_{\text{contact}}\Big(\int_D(W-f_\cX)\Big)^ke^{\lambda\int_Df_\cX}\dd\cX
+=\frac{\lambda^n}{n!}\,e^{\lambda\int_DW}\int_{\text{contact}}\dd\cX .
+\]
+The last integral is $\tau^{-n}V_n^B$ by \eqref{eq:heights}.
+\end{proof}
+
+\section{Upper bound III: a change of measure}\label{sec:transport}
+
+For $a\in\R$ let
+\[
+g_a(t)=g(t-a)=\exp(-e^{a-t}),\qquad h_a(t)=e^{a-t}=-\log g_a(t),\qquad t\ge0 .
+\]
+Then $g_a'=h_ag_a$. Let $\cP_a$ be a Poisson process on $D\times[0,\infty)$ with intensity $\lambda g_a(t)\dd y\dd t$.
+
+\begin{proposition}\label{prop:transport}
+For every $(B,U)\in\mathfrak B$ and $a\in\R$,
+\begin{equation}\label{eq:transport}
+\log\EE\exp\Big(\lambda\int_Df_\cP\Big)\le\lambda\big(1-g_a(0)\big)+\EE\sup_{f\in\cF}\Big[\lambda\int_Df\dd y-\sum_{(y,t)\in\cP_a}h_a(t)f(y)\Big].
+\end{equation}
+\end{proposition}
+
+The supremum is over a compact metrizable class of a function continuous in $f$, apart from the tail of the sum, which is summable almost surely. So it equals the supremum over a countable dense subset and is measurable. It lies in $[0,\lambda\int_DW]$, because $f=0$ is allowed.
+
+\begin{proof}
+\emph{Step 1: finitely many fixed bases.} Let $y_1,\dots,y_N$ be the centres of the cells of a subdivision of $D$ into $N$ equal cubes. Let $L=N/\lambda$. For $t\in(0,L]^N$ put $\Phi(t)=\lambda\int_Df_{\{(y_i,t_i)\}}$. Then $0\le\Phi\le\Lambda:=\lambda\int_DW$. Let
+\[
+Z_N=L^{-N}\int_{[0,L]^N}e^{\Phi(t)}\dd t .
+\]
+Let $\nu$ be the probability measure with density $L^{-N}e^\Phi/Z_N$ on $[0,L]^N$, and $\pi$ the product measure with marginal density $g_a/m$ on $[0,L]$, $m=\int_0^Lg_a$.
+
+Let $p_i(\cdot\mid t_1,\dots,t_{i-1})$ be the conditional density of the $i$-th coordinate under $\nu$, defined everywhere as a quotient of partial integrals of $e^\Phi$. It takes values in $[e^{-\Lambda}/L,e^\Lambda/L]$, and the product of the $p_i$ is the density of $\nu$. Define successively $T_i=T_i(t_1,\dots,t_i)$ by
+\[
+\int_0^{T_i}p_i(u\mid T_1,\dots,T_{i-1})\dd u=\frac1m\int_0^{t_i}g_a(u)\dd u .
+\]
+For fixed $t_1,\dots,t_{i-1}$, the map $t_i\mapsto T_i$ is an increasing bi-Lipschitz bijection of $[0,L]$. For almost every $t_i$ we may differentiate:
+\[
+p_i(T_i\mid T_1,\dots,T_{i-1})\,\partial_iT_i=g_a(t_i)/m .
+\]
+Multiplying over $i$ and taking logarithms gives, for almost every $t$,
+\[
+\log Z_N=\Phi(T)+\sum_{i=1}^N\Big[\log\frac m{Lg_a(t_i)}+\log\partial_iT_i\Big].
+\]
+Integrate with respect to $\pi$. We use $\log u\le u-1$ for $u=\partial_iT_i$. As $T_i$ and $t_i$ agree at $t_i=0$ and $t_i=L$, integration by parts in $t_i$ gives
+\[
+\int_0^L(\partial_iT_i-1)\frac{g_a}m\dd t_i=-\int_0^L(T_i-t_i)\frac{g_a'}m\dd t_i=-\int_0^Lh_a(t_i)(T_i-t_i)\frac{g_a}m\dd t_i .
+\]
+Since $-\log g_a=h_a$, we obtain
+\[
+\log Z_N\le\EE_\pi\Big[\Phi(T)-\sum_ih_a(t_i)T_i\Big]+N\Big[\log\frac mL+\frac1m\int_0^Lg_ah_a(1+t)\dd t\Big].
+\]
+The function $f=f_{\{(y_i,T_i)\}}\in\cF$ satisfies $\Phi(T)=\lambda\int f$ and $f(y_i)\le T_i$. So the first expectation is at most
+\begin{equation}\label{eq:supN}
+\EE_\pi\sup_{f\in\cF}\Big[\lambda\int_Df-\sum_ih_a(t_i)f(y_i)\Big].
+\end{equation}
+
+\emph{Step 2: the constant.} Let $N\to\infty$, so $L\to\infty$. With $J=\int_0^\infty(1-g_a)$ we have $L-m\to J$, hence $N\log(m/L)\to-\lambda J$ and $N/m\to\lambda$. Moreover $\int_0^\infty g_ah_a=1-g_a(0)$ and $\int_0^\infty tg_a'\dd t=\int_0^\infty(1-g_a)\dd t=J$. So the last bracket times $N$ tends to $-\lambda J+\lambda(1-g_a(0)+J)=\lambda(1-g_a(0))$.
+
+\emph{Step 3: the limit of $Z_N$.} Let $M_0>\sup W$. Only points with $t_i\le M_0$ influence $\Phi$. Under the uniform law their number is binomial with parameters $N$ and $M_0/L=\lambda M_0/N$, and converges in law to a Poisson variable of mean $\lambda M_0$. Given that the number is $k$, the bases form a uniform random $k$-subset of the cell centres, and the marks are independent and uniform on $[0,M_0]$. In random order, the $k$ points converge in law to $k$ independent uniform points of $D\times[0,M_0]$. Almost surely the limit points lie in $D\times(0,\infty)$. By Lemma~\ref{lem:cont} and the continuous mapping theorem, the bounded variables $e^\Phi$ converge in law. Hence $Z_N\to\EE\exp(\lambda\int_Df_\cP)$.
+
+\emph{Step 4: the limit of \eqref{eq:supN}.} Let $M_1>0$. Omitting the terms with $t_i>M_1$ increases the supremum. The number of remaining indices is binomial with parameters $N$ and $m^{-1}\int_0^{M_1}g_a$, and converges to a Poisson variable of mean $\lambda\int_0^{M_1}g_a$. Given the number, the bases are again a random subset of the grid and the marks are independent with density proportional to $g_a$ on $[0,M_1]$. For a finite list $\cX$ in $D\times[0,M_1]$ the function $\cX\mapsto\sup_{f\in\cF}[\lambda\int f-\sum h_a(t_i)f(y_i)]$ is continuous, because $(f,y)\mapsto f(y)$ is continuous on the compact class $\cF$ times $D$. It takes values in $[0,\Lambda]$. So the truncated expectations converge, and the upper limit of \eqref{eq:supN} is at most
+\[
+\EE\sup_{f\in\cF}\Big[\lambda\int_Df-\sum_{(y,t)\in\cP_a,\ t\le M_1}h_a(t)f(y)\Big].
+\]
+This exceeds the expectation in \eqref{eq:transport} by at most $\sup W\cdot\lambda\int_{M_1}^\infty h_ag_a\dd t$, which tends to $0$ as $M_1\to\infty$. This completes the proof.
+\end{proof}
+
+\section{The simplex over an empty paraboloid}\label{sec:simplex}
+
+\subsection{Rescaling}
+
+From now on
+\[
+a=2\log q,\qquad \mu=\lambda R^q=\frac q{e\,\omega_q}.
+\]
+The last equality follows from $\lambda=n/r$ and \eqref{eq:params}. Measure base points in units of $R$ and shift the marks by $s=t-a$. Then $g_a(t)=g(s)$ and $h_a(t)=e^{-s}$. The process $\cP_a$ becomes a Poisson process on $R^{-1}D\times[-a,\infty)$. We extend it by an independent process to a Poisson process on $\R^q\times[-a,\infty)$ with intensity $\mu g(s)\dd y\dd s$. Denote the extended process by $\mathsf P$ and its points by $(y_i,s_i)$. To shorten formulas, \emph{in this section and the next we set $g(s)=0$ for $s<-a$.} In the next section we construct weights that write a location $x$ as a barycentre of points of $\mathsf P$. This section describes the simplex that is used.
+
+\subsection{Definition and uniqueness}
+
+Let $x\in\R^q$. An \emph{empty simplex at $x$} is a set of $q+1$ points $(y_i,s_i)$ of $\mathsf P$ such that $x$ is in the interior of the simplex with vertices $y_i$, and there are $c\in\R^q$ and $H\in\R$ with
+\begin{equation}\label{eq:parab}
+s_i=H-r\abs{y_i-c}^2\ \text{ for the }q+1\text{ points},\qquad s_j>H-r\abs{y_j-c}^2\ \text{ for all other points.}
+\end{equation}
+Lift each point to $\hat s_j=s_j+r\abs{y_j}^2$. Condition \eqref{eq:parab} says that the affine function $\phi(y)=H-r\abs c^2+2rc\cdot y$ equals $\hat s_i$ at the vertices and is less than $\hat s_j$ at all other points.
+
+\begin{lemma}\label{lem:unique}
+For each $x$ there is at most one empty simplex, and $c$, $H$ are determined by it.
+\end{lemma}
+
+\begin{proof}
+Let $\phi,\phi'$ belong to two empty simplices at $x$. Write $x$ as a convex combination of the vertices of the first with positive weights. Then $\phi(x)\ge\phi'(x)$, since $\phi'\le\hat s$ at all process points. By symmetry equality holds. So $\phi'=\hat s=\phi$ at all vertices of the first simplex. They are affinely independent, so $\phi'=\phi$. By strictness in \eqref{eq:parab} the vertex sets agree.
+\end{proof}
+
+\subsection{The joint law}
+
+Fix $x=0$. For an empty simplex at $0$ put $u_i=y_i-c$, let $\ell=(\ell_i)$ be the barycentric coordinates of $0$ with respect to the $y_i$, and let $\Delta=\det[(1,u_i)]_{i=0}^q$ be the determinant of the $(q+1)\times(q+1)$ matrix with rows $(1,u_i)$. Define for $H>-a$
+\[
+M(H)=\mu\omega_q\int_{-a}^H\Big(\frac{H-s}r\Big)^rg(s)\dd s .
+\]
+This is the expected number of points with $s\le H-r\abs{y-c}^2$, for any $c$. The function $M$ is continuously differentiable and increases from $0$ to $\infty$, and
+\begin{equation}\label{eq:M}
+M'(H)=\mu\omega_q\int_{-a}^H\Big(\frac{H-s}r\Big)^{r-1}g(s)\dd s .
+\end{equation}
+In polar coordinates with $s=H-r\varrho^2$, $\dd s=-q\varrho\dd\varrho$, we get
+\begin{equation}\label{eq:polar}
+\mu\int_{\R^q}g(H-r\abs u^2)\dd u=M'(H),\qquad\mu\int_{\R^q}\abs u^2g(H-r\abs u^2)\dd u=M(H).
+\end{equation}
+
+\begin{proposition}\label{prop:law}
+Almost surely there is an empty simplex at $0$. If its vertices are numbered in uniformly random order, then
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $M(H)$ has the Gamma distribution with density $e^{-x}x^q/q!$ on $(0,\infty)$;
+\item the vector $\ell$ is uniformly distributed on the probability simplex and independent of $(H,(u_i))$;
+\item given $H$, the marks $s_i=H-r\abs{u_i}^2$ are distributed as follows: an index $i_0$ is uniform in $\{0,\dots,q\}$, the marks are independent given $i_0$, $s_{i_0}$ has density $f_{-1}(\cdot\mid H)$ and the others have density $f_0(\cdot\mid H)$, where
+\begin{equation}\label{eq:fj}
+f_j(s\mid H)=\frac{\mu\omega_q}{D_j(H)}\Big(\frac{H-s}r\Big)^{r+j}g(s)\one_{\{-a\le s\le H\}},\quad D_{-1}=M',\ D_0=M;
+\end{equation}
+\item given $H$ and $b_i=\abs{u_i}^2$ for all $i$, the directions of the $u_i$ have density $\Delta^2/\EE_0\Delta^2$ with respect to the law $\PP_0$ under which they are independent and uniform, and
+\begin{equation}\label{eq:detmoment}
+\EE_0\Delta^2=\frac{q!}{q^q}\sum_{i=0}^q\prod_{j\ne i}b_j .
+\end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For a Poisson process with $\sigma$-finite intensity $\Theta$ and measurable $\Psi\ge0$, the multivariate Mecke formula \cite[Theorem~4.4]{LP} states
+\begin{equation}\label{eq:mecke}
+\EE\sum_{(p_0,\dots,p_q)}\Psi(p_0,\dots,p_q;\mathsf P)=\int\EE\,\Psi\big(p_0,\dots,p_q;\mathsf P\cup\{p_0,\dots,p_q\}\big)\,\Theta(\dd p_0)\cdots\Theta(\dd p_q),
+\end{equation}
+with the sum over ordered $(q+1)$-tuples of distinct points. Apply it to the sum over ordered empty simplices at $0$ of a test function of $(H,(u_i),\ell)$, divided by $(q+1)!$. Given the $q+1$ points, the remaining condition in \eqref{eq:parab} is that $\mathsf P$ has no point with $s\le H-r\abs{y-c}^2$. Its probability is $e^{-M(H)}$.
+
+We change variables. For fixed affinely independent $y_0,\dots,y_q$ the relation $s_i=H-r\abs{y_i-c}^2$ is a bijection between $(s_i)\in\R^{q+1}$ and $(H,c)$, since it says that the affine function $\phi$ interpolates the values $\hat s_i$. The row of derivatives of $s_i$ with respect to $(H,c)$ is $(1,2r(y_i-c))=(1,qu_i)$, so the Jacobian is $q^q\abs\Delta$. Next, for fixed $(H,c)$ replace $y_i$ by $u_i=y_i-c$. Degenerate tuples form a null set. The condition that $0$ is interior to the simplex of the $y_i$ says that $-c$ is interior to the simplex of the $u_i$, which has volume $\abs\Delta/q!$. If $-c$ has the uniform distribution in this simplex, its barycentric coordinates are uniform on the probability simplex, and they are the $\ell_i$. Hence the measure of $(H,(u_i),\ell)$ is the product of the uniform law for $\ell$ and the measure with density
+\begin{equation}\label{eq:density}
+\frac{\mu^{q+1}q^q}{(q+1)!\,q!}\,e^{-M(H)}\,\Delta^2\prod_{i=0}^qg\big(H-r\abs{u_i}^2\big)
+\end{equation}
+with respect to $\dd H\prod_i\dd u_i$.
+
+Next we prove \eqref{eq:detmoment}. Expanding along the first column, $\Delta=\sum_i\Delta_i$, where $\Delta_i$ is the signed minor without row $i$. Under $\PP_0$ the $u_i$ are independent with $\EE_0u_i=0$ and $\EE_0u_iu_i^\top=(b_i/q)\mathrm{Id}$. Replacing $u_i$ by $-u_i$ changes the sign of $\Delta_j$ for $j\ne i$ and not that of $\Delta_i$, so $\EE_0\Delta_i\Delta_j=0$ for $i\ne j$. Expanding the square of a $q\times q$ determinant with independent isotropic rows gives $\EE_0\Delta_i^2=q!\prod_{j\ne i}(b_j/q)$. This proves \eqref{eq:detmoment}.
+
+Integrate \eqref{eq:density} over directions, using \eqref{eq:detmoment}. The resulting density in $H$ and the radii is proportional, for fixed $H$, to $\sum_i\prod_{j\ne i}\abs{u_j}^2\prod_lg(H-r\abs{u_l}^2)$. This is the mixture in (iii), after the substitution $s=H-r\varrho^2$ used in \eqref{eq:polar}. Integrating also over the radii by \eqref{eq:polar}, the density of $H$ is
+\[
+\frac{\mu^{q+1}q^q}{(q+1)!\,q!}\,e^{-M}\,\frac{q!}{q^q}\,(q+1)\,\frac{M'}\mu\Big(\frac M\mu\Big)^q=\frac1{q!}e^{-M(H)}M(H)^qM'(H).
+\]
+Its integral is $1$. So the expected number of empty simplices at $0$ is $1$. By Lemma~\ref{lem:unique} this number is at most one, hence it is one almost surely, and the measures computed above are probability laws. This proves (i)--(iv).
+\end{proof}
+
+\subsection{Estimates for large \texorpdfstring{$q$}{q}}
+
+Consider the events, for the empty simplex at a location $x$,
+\begin{equation}\label{eq:events}
+\begin{aligned}
+\mathcal G_1&:\ \Abs{M(H)/q-1}\le q^{-1/4},\\
+\mathcal G_2&:\ -a\le s_i\le20\log q\ \text{ for all vertices},\\
+\mathcal G_3&:\ \abs{c-x}\le0.01 .
+\end{aligned}
+\end{equation}
+
+\begin{lemma}\label{lem:marks}
+There is $q_0$ such that for $q\ge q_0$ the following holds. On $\mathcal G_1$ we have $H=r+1+O(q^{-1/4})$. If $r\le H\le r+2$, then for $j\in\{-1,0\}$
+\begin{equation}\label{eq:fjapprox}
+f_j(s\mid H)=\Big(1+O\Big(\frac{(\log q)^2}q\Big)\Big)e^{-s}g(s)\quad(-a\le s\le20\log q),
+\end{equation}
+and $f_j(s\mid H)\le Ce^{-s}$ for $s>20\log q$. Moreover $\PP(\mathcal G_1^c)\le Ce^{-c\sqrt q}$ and $\PP(\mathcal G_1\setminus\mathcal G_2)\le Cq^{-19}$.
+\end{lemma}
+
+\begin{proof}
+Let $H=r+z$ with $0\le z\le2$. For $-a\le s\le20\log q$,
+\[
+\Big(\frac{H-s}r\Big)^{r+j}=\exp\Big((r+j)\log\Big(1+\frac{z-s}r\Big)\Big)=e^{z-s}\Big(1+O\Big(\frac{(\log q)^2}q\Big)\Big).
+\]
+For $20\log q<s\le H$ the inequality $\log(1+u)\le u$ gives the bound $\exp((1+j/r)(z-s))\le e\cdot e^{z-s}$, as $0\le s-z\le r$. We have $\int_{-a}^\infty e^{-s}g(s)\dd s=1-\exp(-e^a)=1-\exp(-q^2)$, and $\mu\omega_q=q/e$. Hence $M(H)$ and $M'(H)$ both equal
+\[
+\frac qe\,e^z\Big(1+O\Big(\frac{(\log q)^2}q\Big)\Big).
+\]
+This and the two displays give the claims on $f_j$. Also $M(r)<(1-q^{-1/4})q$ and $M(r+2)>(1+q^{-1/4})q$ for large $q$. Since $M$ is increasing, $\mathcal G_1$ implies $0<z<2$ and then $e^{z-1}=1+O(q^{-1/4})$.
+
+The bound for $\mathcal G_1^c$ is the exponential Chebyshev inequality for the Gamma distribution. Given $H$ with $\mathcal G_1$, each $f_j$ gives mass at most $Cq^{-20}$ to $s>20\log q$. A union bound over $q+1$ vertices gives the last claim.
+\end{proof}
+
+\begin{lemma}\label{lem:centre}
+Let $x=0$. Given $H$ and $(b_l)$,
+\begin{align}
+\EE[u_i\cdot u_j\mid H,(b_l)]&=-\frac2{q\sum_lb_l^{-1}}\qquad(i\ne j),\label{eq:dot}\\
+\EE\big[r\abs c^2\mid H,(b_l)\big]&=\frac q{(q+1)(q+2)}\Big(\sum_lb_l-\frac{q+1}{\sum_lb_l^{-1}}\Big).\label{eq:csq}
+\end{align}
+On $\mathcal G_1\cap\mathcal G_2$ we have $b_l=1+O((\log q)/q)$, and the right side of \eqref{eq:csq} is $1+O((\log q)/q)$. Finally $\PP(\mathcal G_1\cap\mathcal G_2\setminus\mathcal G_3)=O(q^{-4})$.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:law}(iv) the left side of \eqref{eq:dot} is $\EE_0[\Delta^2u_i\cdot u_j]/\EE_0\Delta^2$. Expand $\Delta^2=\sum_{k,l}\Delta_k\Delta_l$. Reversing $u_i$ changes the sign of $u_i\cdot u_j$, and it changes the sign of $\Delta_k\Delta_l$ exactly when one and only one of $k,l$ equals $i$. The same holds for $j$. So only the terms with $\{k,l\}=\{i,j\}$ survive. With all rows other than $i,j$ fixed, the second-order cofactors give one vector $v$ with $\Delta_i=v\cdot u_j$ and $\Delta_j=-v\cdot u_i$; the sign is the antisymmetry of the determinant in rows $i$ and $j$. Averaging over $u_i$ and then $u_j$,
+\[
+\EE_0\big[(v\cdot u_j)(v\cdot u_i)(u_i\cdot u_j)\big]=\frac{b_i}q\EE_0(v\cdot u_j)^2=\frac{b_ib_j}{q^2}\abs v^2 .
+\]
+On the other hand $\EE_0\Delta_i^2=\frac{b_j}q\EE_0\abs v^2=\frac{q!}{q^q}\prod_{k\ne i}b_k$. Therefore
+\[
+\EE_0[\Delta^2u_i\cdot u_j]=-\frac{2b_ib_j}{q^2}\EE_0\abs v^2=-\frac2q\,\frac{q!}{q^q}\prod_kb_k .
+\]
+By \eqref{eq:detmoment}, $\EE_0\Delta^2=\frac{q!}{q^q}\big(\prod_kb_k\big)\sum_lb_l^{-1}$. This proves \eqref{eq:dot}.
+
+Since $0=\sum_i\ell_iy_i=c+\sum_i\ell_iu_i$, we have $c=-\sum_i\ell_iu_i$. The weights $\ell$ are independent of $(H,(u_i))$, and $\EE\ell_i\ell_j=(1+\one_{i=j})/((q+1)(q+2))$. Thus
+\[
+\EE[\abs c^2\mid H,(b_l)]=\frac1{(q+1)(q+2)}\Big(2\sum_lb_l-\frac{2(q+1)q}{q\sum_lb_l^{-1}}\Big),
+\]
+and \eqref{eq:csq} follows. On $\mathcal G_1\cap\mathcal G_2$ we have $b_l=(H-s_l)/r=1+O((\log q)/q)$. So the bracket in \eqref{eq:csq} is $q+O(\log q)$.
+
+For the last claim, fix $H$ and $(b_l)$ with $b_l\le2$. By the Cauchy--Schwarz inequality $\Delta^2\le(q+1)\sum_i\Delta_i^2$, while $\EE_0\Delta^2=\sum_i\EE_0\Delta_i^2$. Hence the law of the directions is at most $q+1$ times a mixture of the laws with densities $\Delta_i^2/\EE_0\Delta_i^2$. Each of these is invariant under independent reversals of the $u_l$. For fixed vectors $a_l=\ell_lu_l$ and independent uniform signs $\eps_l$,
+\[
+\EE\Abs{\sum_l\eps_la_l}^{10}\le945\Big(\sum_l\abs{a_l}^2\Big)^5 .
+\]
+Indeed, expanding the fifth power of $\sum_{k,l}\eps_k\eps_la_k\cdot a_l$ and using $\abs{a_k\cdot a_l}\le\abs{a_k}\abs{a_l}$ reduces this to the scalar Khintchine inequality with constant $9!!=945$. So the tenth moment of $\abs c$ is at most $(q+1)\cdot945\cdot2^5\,\EE(\sum_l\ell_l^2)^5$. By Jensen's inequality $(\sum_l\ell_l^2)^5\le(q+1)^4\sum_l\ell_l^{10}$, and $\EE\ell_l^{10}=10!\,q!/(q+10)!\le Cq^{-10}$. Hence $\EE[\abs c^{10}\mid H,(b_l)]\le Cq^{-4}$, and Markov's inequality gives the claim.
+\end{proof}
+
+\section{A local allocation of mass}\label{sec:allocation}
+
+\begin{proposition}\label{prop:alloc}
+Let $b_0=1.02$. There is $q_0$ such that for $q\ge q_0$ there are nonnegative weights $\alpha_i(x)$, for $x\in\R^q$ and the points $(y_i,s_i)$ of $\mathsf P$, jointly measurable and covariant under translations and rotations of $\R^q$, such that almost surely
+\begin{align}
+&m(x):=\sum_i\alpha_i(x)\in[0,1],\quad\sum_i\alpha_i(x)(y_i-x)=0,\quad\alpha_i(x)=0\text{ if }\abs{y_i-x}>b_0\label{eq:row}
+\intertext{for every $x$, and}
+&\mu\int_{\R^q}\alpha_i(x)\dd x\le e^{-s_i}\quad\text{for every }i.\label{eq:load}
+\end{align}
+Moreover, with $p=\EE m(0)$,
+\begin{equation}\label{eq:cost}
+1-p=O(q^{-1/8}),\qquad\EE\sum_i\alpha_i(0)\,r\abs{y_i}^2\le pr-\gamma+o_q(1).
+\end{equation}
+\end{proposition}
+
+Condition \eqref{eq:load} is what makes the test in \eqref{eq:transport} work for all $f$ simultaneously. The first estimate in \eqref{eq:cost} will be used in the form $1-p=o(1/\log q)$. It is important that the second bound contains $pr$ and not $r$, because $(1-p)r$ need not be small.
+
+\subsection{The preliminary rule}
+
+Say that $x$ is \emph{retained} if there is an empty simplex at $x$ and $\mathcal G_1,\mathcal G_2,\mathcal G_3$ hold. If $x$ is retained, let $\alpha_i^0(x)$ be the barycentric coordinates of $x$ at the vertices of the simplex, and $\alpha_i^0(x)=0$ for all other points. If $x$ is not retained, all $\alpha^0_i(x)$ vanish. The rule is covariant under translations and rotations. It is a measurable function, as a sum over $(q+1)$-tuples of points.
+
+\begin{lemma}[Locality]\label{lem:local}
+For $q$ large, $\alpha^0(x)$ is determined by the points of $\mathsf P$ in
+\(B(x,b_0)\times[-a,r+2]\). Moreover, $\alpha_i^0(x)=0$ if
+$\abs{y_i-x}>b_0$.
+\end{lemma}
+
+\begin{proof}
+Let a $(q+1)$-tuple satisfy the conditions in \eqref{eq:events} for its $c$ and $H$. Then $H\le r+2$ by Lemma~\ref{lem:marks}. Every point $(y,s)$ with $-a\le s\le H-r\abs{y-c}^2$, in particular every vertex, satisfies
+\[
+\abs{y-c}\le\Big(\frac{H+a}r\Big)^{1/2}\le\Big(1+\frac{2+2\log q}r\Big)^{1/2}<1.01
+\]
+for $q$ large. As $\abs{c-x}\le0.01$, we get $\abs{y-x}<b_0$. So both the candidates and the test that no other point lies on or below the paraboloid involve only the stated region.
+\end{proof}
+
+\begin{lemma}\label{lem:p0}
+Let $p_0=\EE\sum_i\alpha^0_i(0)$. Then $p_0=1-O(q^{-4})$ and
+\[
+\EE\sum_i\alpha_i^0(0)\,r\abs{y_i}^2=p_0r-\gamma+o_q(1).
+\]
+\end{lemma}
+
+\begin{proof}
+$p_0$ is the probability that $0$ is retained, so the first claim follows from Proposition~\ref{prop:law} and Lemmas~\ref{lem:marks} and \ref{lem:centre}. On a retained simplex $y_i=c+u_i$ and $\sum_i\ell_iu_i=-c$, hence
+\[
+\sum_i\ell_ir\abs{y_i}^2=\sum_i\ell_i(H-s_i)-2r\abs c^2+r\abs c^2=H-\sum_i\ell_is_i-r\abs c^2 .
+\]
+Let $\mathcal G=\mathcal G_1\cap\mathcal G_2\cap\mathcal G_3$. We take expectations of the three terms on $\mathcal G$.
+
+First, $\EE[H\one_{\mathcal G}]=p_0(r+1)+o_q(1)$ by Lemma~\ref{lem:marks}.
+
+Second, $\ell$ is independent of $(H,(s_i))$ with $\EE\ell_i=1/(q+1)$. By Proposition~\ref{prop:law}(iii), given $H$ the mean of $\sum_i\ell_is_i$ is $\frac1{q+1}\int s f_{-1}\dd s+\frac q{q+1}\int sf_0\dd s$. On $\mathcal G_1$ this is $\gamma+o_q(1)$ by Lemma~\ref{lem:marks} and \eqref{eq:gumbel}, because $\int\abs se^{-s}g(s)\dd s$ converges and the part $s>20\log q$ contributes $O(q^{-19})$. So $\EE[\one_{\mathcal G_1}\sum_i\ell_is_i]=\gamma+o_q(1)$. On $\mathcal G_1$ we have $\abs{s_i}\le Cq$, and $\PP(\mathcal G_1\setminus\mathcal G)=O(q^{-4})$. So replacing $\mathcal G_1$ by $\mathcal G$ changes the expectation by $O(q^{-3})$.
+
+Third, $\EE[\one_{\mathcal G_1\cap\mathcal G_2}r\abs c^2]=1+o_q(1)$ by Lemma~\ref{lem:centre}. There $\abs c\le\max_i\abs{u_i}\le2$, so passing to $\mathcal G$ changes this by $O(q\cdot q^{-4})$.
+
+Altogether the expectation is $p_0(r+1)-\gamma-1+o_q(1)=p_0r-\gamma+o_q(1)$.
+\end{proof}
+
+\subsection{Loads}
+
+For $s\ge-a$ add the point $(0,s)$ to $\mathsf P$, apply the preliminary rule to the enlarged configuration, and let
+\[
+L_s=\mu\int_{\R^q}\alpha^0_{(0,s)}(x)\dd x
+\]
+be the resulting load of the added point. It vanishes if $s>20\log q$.
+
+\begin{lemma}\label{lem:load}
+For $q$ large and almost every $s\in[-a,20\log q]$,
+\[
+\EE L_s\le\Big(1+\frac{C(\log q)^2}q\Big)e^{-s}.
+\]
+For every such $s$, $\Var L_s\le Ce^{-c_1q}$, and moreover $b_0^q\Var L_s\le Ce^{-c_1q}$, with an absolute constant $c_1>0$.
+\end{lemma}
+
+\begin{proof}
+\emph{Mean.} Let $\chi\ge0$ be bounded, measurable and supported in $[-a,20\log q]$. By the Mecke formula \eqref{eq:mecke} for one point and translation covariance,
+\[
+\EE\sum_i\chi(s_i)\alpha_i^0(0)=\mu\int_{\R^q}\int\chi(s)g(s)\,\EE\,\alpha^0_{(0,s)}(-y)\dd s\dd y=\int\chi(s)g(s)\EE L_s\dd s .
+\]
+For an upper bound of the left side keep only the event $\mathcal G_1$. By Proposition~\ref{prop:law}(ii),(iii) and \eqref{eq:fjapprox}, the left side is at most
+\[
+\EE\Big[\one_{\mathcal G_1}\frac1{q+1}\sum_i\chi(s_i)\Big]=\EE\Big[\one_{\mathcal G_1}\int\chi\,\frac{f_{-1}+qf_0}{q+1}\dd s\Big]\le\Big(1+\frac{C(\log q)^2}q\Big)\int\chi(s)g(s)e^{-s}\dd s .
+\]
+Since $\chi$ is arbitrary and $g>0$ on this interval, the first claim follows.
+
+\emph{Variance.} Write $\alpha(x)=\alpha^0_{(0,s)}(x)\in[0,1]$. It vanishes for $\abs x>b_0$. So
+\[
+\Var L_s=\mu^2\int_{B(0,b_0)}\int_{B(0,b_0)}\Cov(\alpha(x),\alpha(x'))\dd x\dd x' .
+\]
+By Lemma~\ref{lem:local}, $\alpha(x)$ is a function of $\mathsf P$ on $B(x,b_0)\times[-a,r+2]$, and similarly for $x'$. Let $\mathsf P_\cap$ be the restriction of $\mathsf P$ to the intersection of the two regions, and let $\tilde{\mathsf P}_\cap$ be an independent copy of it. The product $\EE\alpha(x)\EE\alpha(x')$ equals the expectation of $\alpha(x)\tilde\alpha(x')$, where $\tilde\alpha(x')$ is computed with $\tilde{\mathsf P}_\cap$ in place of $\mathsf P_\cap$. The two versions of $\alpha(x')$ agree if both copies are empty. Therefore $\abs{\Cov(\alpha(x),\alpha(x'))}$ is at most $1$ and at most
+\[
+2\mu(r+2+a)\,\abs{B(x,b_0)\cap B(x',b_0)}\le Cq\mu\,\abs{B(x,b_0)\cap B(x',b_0)} .
+\]
+If $\abs{x-x'}\le0.8$ use the bound $1$. If $\abs{x-x'}>0.8$, the intersection is contained in the ball of radius $(b_0^2-0.4^2)^{1/2}$ about the midpoint, by the parallelogram identity. Hence
+\begin{equation}\label{eq:var}
+\Var L_s\le(\mu\omega_q)^2(0.8\,b_0)^q+Cq(\mu\omega_q)^3\Big(b_0^2\sqrt{b_0^2-0.16}\Big)^q .
+\end{equation}
+Here $\mu\omega_q=q/e$. Multiplying by $b_0^q$ we get the bases
+\[
+0.8\,b_0^2=0.83232,\qquad b_0^3\sqrt{b_0^2-0.16}<0.9958,
+\]
+since $b_0^6(b_0^2-0.16)=1.126162\ldots\times0.8804<0.9915$. Both are less than $1$. The polynomial factors are absorbed by reducing the exponent.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:alloc}}
+
+For a point $(y_i,s_i)$ of $\mathsf P$ let $\Lambda_i=\mu\int\alpha_i^0(x)\dd x$ be its load. Call it \emph{overloaded} if
+\[
+\Lambda_i>\big(1+q^{-1/8}\big)e^{-s_i}.
+\]
+Points with $s_i>20\log q$ have load $0$ and are not overloaded. For $-a\le s\le20\log q$ we have $e^{-s}\ge q^{-20}$. By Lemma~\ref{lem:load} the gap between the threshold and the mean is at least $\frac12q^{-1/8}e^{-s}\ge\frac12q^{-21}$ for $q$ large. Chebyshev's inequality gives, for almost every such $s$,
+\[
+\PP\big(L_s>(1+q^{-1/8})e^{-s}\big)\le4q^{42}\Var L_s .
+\]
+By the Mecke formula the expected number of overloaded points with $\abs{y_i}\le b_0$ is at most
+\[
+\mu\omega_qb_0^q\int_{-a}^{20\log q}g(s)\,\PP\big(L_s>(1+q^{-1/8})e^{-s}\big)\dd s\le Cq^{44}\,b_0^q\sup_s\Var L_s\le Ce^{-cq}
+\]
+for $q$ large. Define
+\[
+\alpha_i(x)=\begin{cases}(1+q^{-1/8})^{-1}\alpha_i^0(x)&\text{if no vertex used at }x\text{ is overloaded},\\0&\text{otherwise.}\end{cases}
+\]
+Whole rows are kept or discarded. So \eqref{eq:row} holds for every $x$, with $m(x)\in\{0,(1+q^{-1/8})^{-1}\}$. If a point is overloaded, its final load is $0$. If not, its final load is at most $(1+q^{-1/8})^{-1}\Lambda_i\le e^{-s_i}$. This is \eqref{eq:load}. Measurability and covariance are inherited from the preliminary rule.
+
+Let $\delta'$ be the probability that $0$ is retained and its row is discarded. All vertices used at $0$ are within $b_0$ of $0$, so $\delta'\le Ce^{-cq}$. Then $p=(p_0-\delta')/(1+q^{-1/8})$, and $1-p=O(q^{-1/8})$. The discarded rows have a nonnegative cost. By Lemma~\ref{lem:p0},
+\[
+\EE\sum_i\alpha_i(0)r\abs{y_i}^2\le\frac{p_0r-\gamma+o_q(1)}{1+q^{-1/8}}=pr+\frac{\delta'r-\gamma+o_q(1)}{1+q^{-1/8}}=pr-\gamma+o_q(1).
+\]
+This proves \eqref{eq:cost}.\qed
+
+\section{Conclusion of the upper bound}\label{sec:conclusion}
+
+\begin{proposition}\label{prop:moment}
+For $q\ge q_0$, uniformly over $\xi\in(0,1]$, $n\ge n_0(q)$ and $(B,U)\in\mathfrak B$,
+\[
+\log\EE\exp\Big(\lambda\int_Df_\cP\Big)\le\lambda\big(r+1-\gamma+o_q(1)+O_q(\xi+R)\big).
+\]
+\end{proposition}
+
+\begin{proof}
+Use Proposition~\ref{prop:transport} with $a=2\log q$. The term $\lambda(1-g_a(0))$ is at most $\lambda$. To bound the supremum, use the process $\mathsf P$ of Section~\ref{sec:simplex} and the weights of Proposition~\ref{prop:alloc}. Let $Y_i=Ry_i$ be the base points in the original scale. Let $D'$ be the set of $y\in D$ with $\dist(y,\partial D)>b_0R$.
+
+Let $f=(G-B)/\tau\in\cF$ and $y\in D'$, and put $x=y/R$. The points $Y_i$ with $\alpha_i(x)>0$ lie in $D$, and $\sum_i\alpha_i(x)(Y_i-y)=0$. Convexity of $G$ gives $m(x)G(y)\le\sum_i\alpha_i(x)G(Y_i)$. Subtract $m(x)B(y)$, divide by $\tau$ and add $(1-m(x))f(y)\le(1-m(x))W(y)$:
+\begin{equation}\label{eq:pointwise}
+f(y)\le\sum_i\alpha_i(x)f(Y_i)+(1-m(x))W(y)+\frac1\tau\sum_i\alpha_i(x)\big(B(Y_i)-B(y)\big).
+\end{equation}
+On $D\setminus D'$ use $f\le W\le Cq$. Multiply by $\lambda$ and integrate over $D$. By \eqref{eq:load} the first term contributes at most
+\[
+\sum_{i:\,Y_i\in D}f(Y_i)\,\lambda\int_{\R^q}\alpha_i(y/R)\dd y=\sum_{i:\,Y_i\in D}f(Y_i)\,\mu\int_{\R^q}\alpha_i(x)\dd x\le\sum_{i:\,Y_i\in D}e^{-s_i}f(Y_i),
+\]
+and this is the sum over $\cP_a$ in \eqref{eq:transport}, because $h_a(t_i)=e^{-s_i}$. The other terms do not depend on $f$. In them we may extend the integration to all of $D$. Indeed $(1-m)W\ge0$, and the last term of \eqref{eq:pointwise} is nonnegative for every $y\in\R^q$ by convexity of $B$ on $\R^q$. Hence
+\begin{multline}\label{eq:three}
+\frac1\lambda\EE\sup_{f\in\cF}\Big[\lambda\int_Df-\sum_{(y,t)\in\cP_a}h_a(t)f(y)\Big]\le Cq\abs{D\setminus D'}\\
++(1-p)\int_DW+\frac1\tau\int_D\EE\sum_i\alpha_i(y/R)\big(B(Y_i)-B(y)\big)\dd y .
+\end{multline}
+We used $\EE m(x)=p$ for all $x$, by stationarity. The first term on the right is $O_q(R)$. By \eqref{eq:width} the second is at most $(1-p)r+C(1-p)\log q+O_q(\xi+R)$, and $(1-p)\log q=o_q(1)$ by \eqref{eq:cost}.
+
+For the third term, consider the measure $A\mapsto\EE\sum_i\alpha_i(x)\one_A(y_i-x)$ on $\R^q$. By covariance it does not depend on $x$ and is invariant under rotations. It has mass $p$ and is carried by $B(0,b_0)$. Let $\vartheta$ be its image under $u\mapsto\abs u$. Then the third term equals
+\[
+\frac1\tau\int_0^{b_0}\int_D\big(\cA_{R\varrho}B-B\big)\dd y\,\vartheta(\mathrm d\varrho).
+\]
+Since $b_0R\le2S$, \eqref{eq:sph} applies, and the third term is at most
+\[
+(1+2\xi+\eta)\int\frac{qR^2\varrho^2}{2R^2}\,\vartheta(\mathrm d\varrho)+O_q(R)=(1+2\xi+\eta)\,\EE\sum_i\alpha_i(0)r\abs{y_i}^2+O_q(R).
+\]
+By \eqref{eq:cost} and $\eta r=1/(2q)$ this is at most $pr-\gamma+o_q(1)+O_q(\xi+R)$. Adding the three terms and the contribution $1$ from $\lambda(1-g_a(0))$, the multiples of $1-p$ combine to $pr+(1-p)r=r$. This proves the proposition.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:log}]
+The lower bound for both constants is \eqref{eq:lowergoal}, since $\underline c_{q+1}\le\overline c_{q+1}$. For the upper bound, Lemma~\ref{lem:contact}, Proposition~\ref{prop:poisson} and Proposition~\ref{prop:moment} give
+\[
+V_n(\xi)\le\#\mathfrak B\cdot n!\,\Big(\frac\tau\lambda\Big)^n\exp\Big(\lambda\big(r+1-\gamma+o_q(1)+O_q(\xi+R)\big)\Big).
+\]
+Take $n$-th roots and multiply by $n^{2/q}$. We have $(n!)^{1/n}\sim n/e$ and $\lambda=n/r$, so
+\[
+n^{2/q}(n!)^{1/n}\,\frac\tau\lambda\sim n^{2/q}\,\frac{r\tau}e=\frac{n^{2/q}R^2}{2e}=\frac1{2e}\Big(\frac{q^2}{2e\,\omega_q}\Big)^{2/q}.
+\]
+Also $\lambda/n=1/r$. Let first $n\to\infty$, so that $R\to0$, and then $\xi\downarrow0$. With Proposition~\ref{prop:cover}(d),
+\[
+\overline c_{q+1}\le\frac1{2e}\Big(\frac{q^2}{2e\,\omega_q}\Big)^{2/q}\exp\Big(1+\frac{1-\gamma+o_q(1)}r+\frac{C(\log q)^2}{q^5}\Big).
+\]
+Therefore
+\[
+q\log\big(2\omega_q^{2/q}\,\overline c_{q+1}\big)\le4\log q-2\log(2e)+2(1-\gamma)+o_q(1)=4\log q-2\log2-2\gamma+o_q(1).
+\]
+Finally let $q\to\infty$. Together with the lower bound this proves \eqref{eq:log}.
+\end{proof}
+
+\begin{remark}[Where uniformity is used]
+All limits in $n$ and $\xi$ are taken at fixed $q$. The terms $O_q(\cdot)$ have constants that may grow in an uncontrolled way with $q$, but they disappear before $q$ increases. The terms that survive are those written $o_q(1)$, $C\log q$ and $C(\log q)^2/q^5$. Their constants are absolute and do not depend on $n$, $\xi$ or the pair $(B,U)$. In the lower bound the constants depend on $T$ and $\beta$, which are fixed while $q\to\infty$ and are optimized afterwards. No interchange of limits is needed.
+\end{remark}
+
+\begin{remark}[Origin of the constant]
+In the upper bound the term $r+1$ is the typical level $H$ of the paraboloid, $-\gamma$ comes from the mean Gumbel mark of a vertex, and $-1$ from the mean of $r\abs c^2$. The last contribution is compensated by the term $\lambda(1-g_a(0))\approx\lambda$ in \eqref{eq:transport}. In the lower bound $\gamma$ appears through the normalization $m=\frac q2-\gamma+o(1)$ of the Gumbel heights, as $T\to\infty$. The base density in the lower bound tends to $n\omega_qR^q=q^2/(2e)$, which is the choice made in \eqref{eq:params}.
+\end{remark}
+
+\section{Euclidean balls}\label{sec:ball}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ball}]
+Both sides of \eqref{eq:limitlaw} are invariant under dilations, so let $B^d$ be the unit ball. We claim $A(B^d)=\Omega(B^d)=d\omega_d$. Let $L\subset B^d$ be a convex body. H\"older's inequality gives
+\[
+\Omega(L)\le\mathcal H^{d-1}(\partial L)^{d/(d+1)}\Big(\int_{\partial L}\kappa_L\dd\mathcal H^{d-1}\Big)^{1/(d+1)} .
+\]
+Surface area is monotone under inclusion of convex bodies, so the first factor is at most $(d\omega_d)^{d/(d+1)}$. The generalized curvature $\kappa_L$ is the density of the absolutely continuous part of the Gauss curvature measure of $L$, whose total mass is $d\omega_d$; see \cite{Hug,Schneider}. So the second factor is at most $(d\omega_d)^{1/(d+1)}$. This proves the claim.
+
+With $q=d-1$, \eqref{eq:limitlaw} and Theorem~\ref{thm:log} with Proposition~\ref{prop:local} give
+\begin{equation*}
+\begin{aligned}
+\lim_{n\to\infty}n^{2/q}P_n(B^d)^{1/n}
+ &=c_{q+1}\frac{(d\omega_d)^{1+2/q}}{\omega_d}\\
+ &=\frac d2\,\Big(d\,\frac{\omega_d}{\omega_q}\Big)^{2/q}
+   \exp\Big(\frac{4\log q-2\log2-2\gamma+o(1)}q\Big).
+\end{aligned}
+\end{equation*}
+We have $\omega_{q+1}/\omega_q=\sqrt\pi\,\Gamma(\frac q2+1)/\Gamma(\frac q2+\frac32)=(2\pi/q)^{1/2}(1+O(1/q))$. So the exponent of the product of the last two factors is
+\[
+\frac1q\Big(2\log d+\log\frac{2\pi}q+4\log q-2\log2-2\gamma+o(1)\Big)=\frac1q\Big(5\log d+\log\frac\pi2-2\gamma+o(1)\Big).
+\]
+Expanding the exponential and using $d/q=1+O(1/d)$ proves the corollary.
+\end{proof}
+
+\begin{remark}
+By the affine isoperimetric inequality, in the generality proved in \cite{Lutwak,Hug}, $\Omega(L)^{d+1}\le d^{d+1}\omega_d^2\abs L^{d-1}$ for every convex body $L\subset\R^d$. Hence ellipsoids maximize the right side of \eqref{eq:limitlaw} among convex bodies $K$, and Corollary~\ref{cor:ball} describes the largest possible value of the limit.
+\end{remark}
+
+\section*{Acknowledgement} The arguments in this paper were developed and written with extensive use of AI systems under the direction of the author. They have been checked internally, line by line, but have not been refereed. No formal verification exists; a script in the repository tests several of the identities numerically, as evidence and not as proof. Corrections are welcome through the issue tracker of the repository that hosts this manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{Barany99} I. B\'ar\'any, Sylvester's question: the probability that $n$ points are in convex position, \emph{Ann. Probab.} \textbf{27} (1999), no.~4, 2020--2034.
+
+\bibitem{Barany01} I. B\'ar\'any, A note on Sylvester's four-point problem, \emph{Studia Sci. Math. Hungar.} \textbf{38} (2001), 73--77.
+
+\bibitem{BF} I. B\'ar\'any and Z. F\"uredi, On the shape of the convex hull of random points, \emph{Probab. Theory Related Fields} \textbf{77} (1988), no.~2, 231--240.
+
+\bibitem{BRSZ} I. B\'ar\'any, G. Rote, W. Steiger and C.-H. Zhang, A central limit theorem for convex chains in the square, \emph{Discrete Comput. Geom.} \textbf{23} (2000), no.~1, 35--50.
+
+\bibitem{BDM} A. Budhiraja, P. Dupuis and V. Maroulas, Variational representations for continuous time processes, \emph{Ann. Inst. Henri Poincar\'e Probab. Stat.} \textbf{47} (2011), no.~3, 725--747.
+
+\bibitem{Gordon85} Y. Gordon, Some inequalities for Gaussian processes and applications, \emph{Israel J. Math.} \textbf{50} (1985), no.~4, 265--289.
+
+\bibitem{Gordon88} Y. Gordon, On Milman's inequality and random subspaces which escape through a mesh in $\mathbb R^n$, in: \emph{Geometric Aspects of Functional Analysis (1986/87)}, Lecture Notes in Math. \textbf{1317}, Springer, 1988, pp.~84--106.
+
+\bibitem{GKT} A. Gusakova, Z. Kabluchko and C. Th\"ale, The $\beta$-Delaunay tessellation: description of the model and geometry of typical cells, \emph{Adv. in Appl. Probab.} \textbf{54} (2022), no.~4, 1252--1290.
+
+\bibitem{GW} A. Gusakova and M. in Wolde-L\"ubke, Poisson--Laguerre tessellations, \emph{Electron. J. Probab.} \textbf{30} (2025), 1--48.
+
+\bibitem{Hug} D. Hug, Contributions to affine surface area, \emph{Manuscripta Math.} \textbf{91} (1996), no.~3, 283--301.
+
+\bibitem{Knothe} H. Knothe, Contributions to the theory of convex bodies, \emph{Michigan Math. J.} \textbf{4} (1957), no.~1, 39--52.
+
+\bibitem{LP} G. Last and M. Penrose, \emph{Lectures on the Poisson Process}, Cambridge University Press, 2017.
+
+\bibitem{Lutwak} E. Lutwak, Extended affine surface area, \emph{Adv. Math.} \textbf{85} (1991), no.~1, 39--68.
+
+\bibitem{Miles} R. E. Miles, Isotropic random simplices, \emph{Adv. in Appl. Probab.} \textbf{3} (1971), no.~2, 353--382.
+
+\bibitem{Rogers} C. A. Rogers, A note on coverings, \emph{Mathematika} \textbf{4} (1957), no.~1, 1--6.
+
+\bibitem{Schneider} R. Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd expanded ed., Encyclopedia of Mathematics and its Applications \textbf{151}, Cambridge University Press, 2014.
+
+\bibitem{CP} D. Tamez, The limit law for random points in convex position, available in the same repository.
+
+\bibitem{TOH} C. Thrampoulidis, S. Oymak and B. Hassibi, Regularized linear regression: a precise analysis of the estimation error, in: \emph{Proceedings of the 28th Conference on Learning Theory}, Proc. Mach. Learn. Res. \textbf{40} (2015), 1683--1709.
+
+\bibitem{Valtr95} P. Valtr, Probability that $n$ random points are in convex position, \emph{Discrete Comput. Geom.} \textbf{13} (1995), no.~3--4, 637--643.
+
+\bibitem{Valtr96} P. Valtr, The probability that $n$ random points in a triangle are in convex position, \emph{Combinatorica} \textbf{16} (1996), no.~4, 567--573.
+
+\end{thebibliography}
+
+\end{document}
