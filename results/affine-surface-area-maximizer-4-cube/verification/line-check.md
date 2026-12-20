@@ -25,6 +25,10 @@ Equation numbers in the first column belong to the [paper](../manuscript/main.te
 
 ## Computational checks
 
-The [reproduction instructions](certificates/) separate a check of the records from a complete rerun. The release checks reproduced the scalar, polynomial and mass calculations and both axis-end implementations. All nine final field files matched their expected SHA-256 digests. A partial rerun produced successful state lines for 24 of the 54 final blocks, including panel 15. The full totals quoted in the manuscript are from the archived computation.
+The [reproduction instructions](certificates/) separate a check of the records from a complete rerun. The release checks reproduced the scalar, polynomial and mass calculations and both axis-end implementations.
+
+A fresh run of [stage 2](certificates/2-trial/run.sh) on arm64 macOS with Python 3.12.16, NumPy 2.2.6 and Apple Clang 21.0.0 passed all sixteen panels. The [complete trial log](certificates/2-trial/recorded/trial.log) matched byte for byte, including the final line `verified 144909 7170 7711 4847226`. Its SHA-256 digest is `42683f6463db9befdcf3203f9b8016c6ab978f8eedbe0f1a1c393e682a9611ff`.
+
+All nine final field files matched their expected SHA-256 digests. A partial rerun produced successful state lines for 24 of the 54 final blocks, including panel 15. The full totals quoted in the manuscript are from the archived computation.
 
 With NumPy and mpmath installed, run `python3 identity_tests.py` and `python3 trial_body_test.py` from this directory. The first passed 24 checks, including the coefficient-dependent mass calculation. The second passed four checks using an independent evaluation on samples. Neither test establishes a uniform interval bound.
