@@ -1,0 +1,412 @@
+% House style: classical journal typesetting, black only.
+\documentclass[11pt,leqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=32mm,top=30mm,bottom=32mm,headsep=9mm]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{4em}
+\makeatletter
+% run-in bold section headings, as in the Annals of Probability
+\renewcommand\section{\@startsection{section}{1}{\parindent}%
+  {1.6\linespacing\@plus\linespacing}{-.6em}{\normalfont\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\parindent}%
+  {.9\linespacing\@plus.5\linespacing}{-.6em}{\normalfont\itshape}}
+\def\@secnumfont{}
+\renewcommand\thesubsection{\normalfont\thesection.\arabic{subsection}}
+\makeatother
+\newtheoremstyle{classical}{8pt plus 2pt}{8pt plus 2pt}{\itshape}{\parindent}{\scshape}{.}{.6em}{}
+\newtheoremstyle{classicalup}{8pt plus 2pt}{8pt plus 2pt}{\normalfont}{\parindent}{\scshape}{.}{.6em}{}
+\theoremstyle{classical}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{classicalup}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ang}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\title[Gaussian points in convex position]{The probability that Gaussian points are in convex position}
+\author{Diego Tamez}
+\date{20 December 2026}
+\subjclass[2020]{Primary 60F05, 52A22; Secondary 60G15, 60D05}
+\keywords{Gaussian points, convex position, random polygons, Laplace method, Gaussian bridges}
+
+\begin{document}
+\begin{abstract}
+Let $P_n$ be the probability that $n$ independent points from a nonsingular Gaussian distribution in the plane are all vertices of their convex hull.  Under a localization hypothesis for the density $\pi^{-1}e^{-|x|^2}$ we obtain
+\[
+ P_n\sim K_*\left(\frac{2e\pi^2}{n^2}\right)^n,
+\]
+where
+\[
+ K_*={1\over\sqrt2(2\pi)^2}\prod_{k=2}^{\infty}{(k^2-1)^2\over k^4-3k^2+6}
+ =0.02233334122253040395217\ldots
+\]
+With the same localization assumption, the support function of
+the hull conditioned on convex position, centered at one and scaled
+by $\sqrt n$, converges to a Gaussian process. Its constant coefficient
+has variance $1/4$. Each real orthonormal coefficient of frequency
+$k\ge1$ has variance $3/(2(k^4-3k^2+6))$. We obtain a candidate
+first correction $b_1=-7.43842358867424533320\ldots$ subject to
+a further uniform expansion of the cumulants.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $X_1,\ldots,X_n$ be independent points in $\R^2$, with common density $f$.  They are in convex position when every $X_i$ is a vertex of $\conv(X_1,\ldots,X_n)$.  Write $P_n(f)$ for the probability of this event.  For points uniform in a fixed convex body, the exponential order of $P_n(f)$ is classical. See Bárány~\cite{Barany99} and the references therein.  The Gaussian case has an additional feature.  The likely polygon is forced into a thin annulus, and the closure of its ordered edge increments remains visible at the first constant and at the first inverse-power correction.
+
+Under the localization estimate below we obtain the equivalent for a standard rotationally invariant Gaussian in the normalization $f(x)=\pi^{-1}e^{-|x|^2}$.  The factor $2e\pi^2$ is part of the exponential scale.  The infinite product is the determinant of the quadratic fluctuation operator after the two translational modes have been separated.  The \href{https://github.com/1Tamez1/mathematical-results/tree/main/results/gaussian-convex-position/supplement}{supplement}
+gives the detailed binning and tail arguments for localization, the reference
+measure and the proposed estimates for the first correction.  We give the ordered-edge calculation and the exact two-dimensional density of the closing sum, and we state explicitly where uniform integrability is used.
+
+\begin{theorem}[Gaussian polygon asymptotic]\label{thm:main}
+Assume the localization estimate in Proposition~\ref{prop:local}. For $n\ge3$, let $P_n$ denote the probability that $n$ independent points with density $\pi^{-1}e^{-|x|^2}$ are in convex position.  Then
+\begin{equation}\label{eq:main}
+ P_n\sim K_*\left({2e\pi^2\over n^2}\right)^n,
+\end{equation}
+where
+\begin{equation}\label{eq:K}
+ K_*={1\over\sqrt2(2\pi)^2}\prod_{k=2}^{\infty}{(k^2-1)^2\over k^4-3k^2+6}
+\end{equation}
+Numerically,
+\[
+0.02233334122253040395217<K_*<0.02233334122253040395218,
+\]
+The same statement holds for every nonsingular Gaussian after an affine change of coordinates.
+\end{theorem}
+
+\begin{theorem}[Conditional fluctuation field]\label{thm:field}
+Assume Proposition~\ref{prop:local}. Condition on convex position and let $h_n$ be the support function of the convex hull.  In coordinates in which the limiting circle has radius one,
+\[
+\sqrt n(h_n-1)\Longrightarrow H
+\]
+uniformly on the circle.  In the real orthonormal Fourier basis, the coefficients of $H$ are independent centered Gaussian variables with variance $1/4$ in frequency zero and variance
+\begin{equation}\label{eq:variance}
+ {3\over 2(k^4-3k^2+6)}
+\end{equation}
+for each sine or cosine coefficient of frequency $k\ge1$.  The corresponding scaled sample points converge to $Hu+H't$, where $u(\theta)=(\cos\theta,\sin\theta)$ and $t=u'(\theta)$.  In particular the scaled Hausdorff distance from the sample to the unit circle converges to $\norm H_\infty$.
+\end{theorem}
+
+\begin{remark}
+The theorem is asymptotic.  It does not assert accuracy for a fixed small $n$.  It also does not claim a result in dimensions greater than two, nor does it identify a second-order expansion for a general non-Gaussian density.
+\end{remark}
+
+\section{Ordered edges and the exact closing constraint}
+Put $T=2\pi$, write $s=\theta/T$, and let $u(\theta)=(\cos\theta,\sin\theta)$ and $t(\theta)=\partial_\theta u(\theta)$.  All primes below mean differentiation with respect to the radian variable $\theta$, while $\dd s=\dd\theta/T$.  A strictly convex polygon can be read from a seam, its successive outward normals, and the positive lengths $r_i$ of its edges.  If the edge with normal $u(\theta_i)$ is written as $r_i t(\theta_i)$, set
+\[
+ x_i={n r_i\over T}.
+\]
+In the reference measure the normals are iid uniform in $s$, and the $x_i$ have density
+\begin{equation}\label{eq:mark}
+ g(x)=4xe^{-2x},\qquad x>0.
+\end{equation}
+The edge increment is $Tx_it(\theta_i)/n$.  The sum of the increments must vanish.  Let
+\[
+ S_n=n^{-1/2}\sum_{i=1}^n x_i t(\theta_i).
+\]
+Write $\rho_n$ for the ordinary Lebesgue density of $S_n$, and use the notation
+\[
+ \E[\delta_0(S_n)F]:=\int F\,\delta_0(S_n)\,d\Prob
+ :=\rho_n(0)\,\E[F\mid S_n=0]
+\]
+for the density-weighted integral.  This is a density notation, not a probability of a zero-measure event.  The seam position is $a/\sqrt n\in\R^2$.
+
+The polar area element, the ordering of the labels and the last edge give the following exact identity, valid also with a bounded polygon observable inserted:
+\begin{equation}\label{eq:exact}
+ {P_n\over (2e\pi^2/n^2)^n}
+={1\over T^2}\int_{\R^2}\E[\delta_0(S_n)W_n(a)]\,\dd a,
+\end{equation}
+where the scaled winning-point path and count process are defined by
+\[
+ Y_n(\theta_i)=\sqrt n\,(z_i-u(\theta_i)),\qquad
+ C_n(\theta)={N_n([0,\theta])-n\theta/T\over\sqrt n},
+\]
+with linear interpolation between the ordered angles, and with the seam chosen at $\theta=0$.  Define the marked signed measure $L_n$ on the circle by
+\[
+ dL_n(\theta)=\sum_i x_i\,\delta_{\theta_i}(d\theta)-{n\over T}\,d\theta.
+\]
+Then $dY_n=t\,dL_n$ in the distributional sense, and put $H_n=Y_n\cdot u$ and $V_n=Y_n\cdot t$.
+With left limits at jumps,
+\begin{equation}\label{eq:weight}
+ \log W_n=-{1\over n}\sum_i|Y_n(\theta_i-)\!|^2-2\int_0^T H_n(\theta)\,dC_n(\theta).
+\end{equation}
+The first term is the Gaussian potential and the second is the ordered-edge Jacobian.  The exact density of $S_n$ follows from
+\[
+\E e^{i\xi\cdot xt}=\left(1+{|\xi|^2\over4}\right)^{-3/2},
+\]
+and Fourier inversion gives
+\begin{equation}\label{eq:closure}
+ \rho_n(0)= {n\over \pi(3n/2-1)}.
+\end{equation}
+
+\begin{lemma}[Ordered-edge change of variables]\label{lem:ordered}
+Away from collinearities, which form a null set, the map from a labelled convex polygon with a distinguished seam to $(a,\theta_1,\ldots,\theta_n,x_1,\ldots,x_n)$ with cyclic order and $\sum_i x_it(\theta_i)=0$ is one-to-one up to the $n!$ label orders.  Its Jacobian, after the last edge is eliminated by the closing equation, is
+\[
+ {T^3e^{2x_i}\over4n^2}\,\dd x_i\dd s_i
+\]
+per integrated edge.  The factor $n!$ from label orders cancels the factorial from sorting the iid angles.  The last edge has no additional integration factor.
+\end{lemma}
+
+\begin{proof}
+Choose the vertex at the seam and write each successive difference as $r_it(\theta_i)$.  The triangular map from the first vertex and the first $n-1$ differences to the labelled points has determinant one.  In polar coordinates for a difference, $d^2(r_it)=r_i\,dr_i\,d\theta_i$.  The closing edge is determined by the two Cartesian equations, so its two-dimensional differential is removed with unit determinant.  Substitute $r_i=Tx_i/n$ and $d\theta_i=T\,ds_i$.  The Gaussian density at the seam vertex contributes $e^{-|z_i|^2}$, while the radial factor and the exponential part of the mark density combine as $e^{2x_i}g(x_i)$.  Multiplication over edges gives the displayed factor.  The supporting-line inequalities are equivalent to strict cyclic ordering of the normals and positivity of all $r_i$.  Conversely these inequalities reconstruct the polygon by projection along each normal.  Thus no configurations are lost except the null degeneracies.
+\end{proof}
+
+\begin{remark}[Why localization is necessary]\label{rem:outlier}
+The likelihood cannot be assigned a global $L^p$ bound.  For every fixed $p>1$, let $\nu_n$ be the reference measure before localization, including the closing density.  The two-spike polygon with endpoints $(\pm Ln,0)$ and a shallow convex chain between them gives
+\[
+ \lim_{n\to\infty}{1\over n^2}\log\int W_n^p\,d\nu_n
+ ={8(p-1)^2\over pT^2}.
+\]
+For the upper bound, use the elementary perimeter inequality
+\[
+ \operatorname{per}(\conv\{z_i\})\le(\sqrt8+T/\sqrt n)\left(\sum_i|z_i|^2\right)^{1/2}
+\]
+for a convex $n$-gon, retain one Gaussian factor, and maximize the resulting quadratic in the perimeter.  For the lower bound, take the two endpoints and the chain
+\(y=-1+x^2/(8Ln)\) with $x\in[-1,1]$, then perturb by $n^{-5}$ to preserve strict convexity.  This proves the displayed rate.  It does not contradict Proposition~\ref{prop:UI}, which is a bound on the fixed localization event.
+\end{remark}
+
+\begin{lemma}[Reference bridge]\label{lem:bridge}
+Under the reference law with the closing density in \eqref{eq:exact}, the cumulative count and marked-edge processes converge jointly to Gaussian bridges.  Put $\langle f\rangle=T^{-1}\int_0^T f(\theta)\,d\theta$.  In every nonconstant real Fourier coordinate the covariance matrix of the count and mark coordinates before closing is
+\[
+ \begin{pmatrix}1&1\\1&3/2\end{pmatrix}.
+\]
+The first marked harmonic is set to zero by the closing constraint.  After the seam variable is included, the limiting path has the form $Y=Hu+H't$ and the limiting exponent in \eqref{eq:weight} is
+\begin{equation}\label{eq:F}
+ F=-\ang{H^2+(H')^2}-2\int_0^T H(\theta)\,d\mathcal C(\theta),
+\end{equation}
+where $\mathcal C$ is the limiting centered count measure.  Equivalently, if $c$ denotes its distributional density in the Fourier pairing, the last term is $-2\langle H,c\rangle$.
+\end{lemma}
+
+\begin{proof}
+The marked empirical process is a triangular array of iid variables with finite exponential moments.  Donsker's theorem and the multivariate central limit theorem give the joint bridge before closure.  To impose $S_n=0$, retain a fixed fraction of the labels and use Fourier inversion for the remaining sum.  The characteristic function in \eqref{eq:closure} is integrable, uniformly on compact fractions of the labels, and its powers have a Gaussian majorant near the origin and a square-integrable majorant away from the origin.  Hence the conditional density ratio converges locally uniformly to the corresponding Gaussian density.  The omitted fraction is uniformly negligible as its size tends to zero.  For step paths, summation by parts gives $\int H\,d\mathcal C=-\int \mathcal C H'\,d\theta$; the boundary term vanishes because both processes are periodic.  This proves the claimed bridge and \eqref{eq:F}.
+\end{proof}
+
+\section{Localization and uniform integrability}
+The reference measure is useful only after the Gaussian potential has forced the polygon close to the unit circle.  We record the needed statement separately.
+
+\begin{proposition}[Fixed-neighborhood localization]\label{prop:local}
+For each fixed $\eta>0$ there are $c_\eta,C_\eta>0$ and a neighborhood $U_\eta$ of the unit circle, in the uniform topology of support functions and the weak topology of normal-angle measures, such that
+\[
+ \Prob(U_\eta^c\mid \text{convex position})\le C_\eta e^{-c_\eta n}.
+\]
+If the angular partition is chosen with mesh $\delta>0$ and $U_\eta$ is intersected with the event that every half-block contains at least $n/(4m)$ normals, then every edge has length at most $d(\delta,\eta)$, with $d(\delta,\eta)\downarrow0$ as $\delta,\eta\downarrow0$.
+\end{proposition}
+
+\begin{proof}
+For a compact disk, write a closed polygon as a cyclic list of normal angles and positive edge lengths.  The ordered-simplex estimate
+\[
+ {\Delta^k\over k!}{L^{2k}\over(2k)!}
+\]
+for $k$ edges in an angular bin, followed by Stirling's formula, gives the exponential variational functional
+\[
+ J_f(\gamma)=\int_0^T f(\gamma(\theta))^{1/3}\rho(\theta)^{2/3}\,d\theta,
+ \qquad \gamma'(\theta)=\rho(\theta)t(\theta),
+\]
+with the closure constraint on a full turn.  The upper bound follows by binning starting points, angles and total lengths.  For the lower bound, take a smooth positive-speed curve in the interior, omit a short terminal angular interval, and use the same simplex estimate with lengths restricted to a small interval around their target values.  Letting the mesh and the omitted interval tend to zero gives the same supremum.  For $f(z)=\pi^{-1}e^{-|z|^2}$, the pointwise inequality
+\[
+ f(\gamma)^{1/3}\rho^{2/3}+{(q-1)^2\over3}\le 1+B',
+ \quad q={\sqrt2h\over\sqrt{1+h^2}},\quad
+ B={2\sqrt2\over3}\arctan {v\over\sqrt{1+h^2}},
+\]
+where $h=\gamma\cdot u$ and $v=\gamma\cdot t$, integrates around the circle and has equality only for the unit circle.  The strict square remainder gives a fixed exponential loss for every fixed neighborhood of that circle.
+
+To remove the compactness restriction, decompose the complement of a disk
+into dyadic shells.  The ordered-simplex bound on a shell of radius $R_j$
+is at most $(C R_j^2\sup f)^k/(k!)^2$.  The cube roots of these bounds are
+summable for the Gaussian tail.  Label allocation and the inequality for
+the sum of cubes preserve the exponential loss.  Weak convergence alone
+does not exclude one distant vertex.  After rotating a subsequence so that
+such a vertex lies on the positive axis, the hull contains a fixed
+neighborhood of that vertex and the limiting inner disk.  Weak convergence
+then forces a sampled point in that neighborhood, contradicting
+extremality.  Thus support convergence upgrades to the asserted Hausdorff
+localization.  A fine angular partition bounds the largest normal gap, and
+radial localization bounds the corresponding chord length.  The compact binning approximation and
+the removal of the Gaussian tail are developed in
+\href{https://github.com/1Tamez1/mathematical-results/blob/main/results/gaussian-convex-position/supplement/localization.md}{the localization supplement},
+Sections 2--6. We retain this estimate as a hypothesis of both theorems.
+\end{proof}
+
+\begin{proposition}[Localized integrability]\label{prop:UI}
+There are constants $c,C,b>0$ and a fixed localization event $G_n$ as in Proposition~\ref{prop:local} such that
+\begin{equation}\label{eq:UI}
+ \int_{G_n}W_n^p e^{b\sup|Y|^2}\,\dd\mu_n\le C
+\end{equation}
+for some $p>1$, uniformly in $n$, where $\mu_n$ is the fixed-count reference measure with the closing density.
+\end{proposition}
+
+\begin{proof}
+Fix $m\ge4$ and split the circle into $m$ equal blocks.  Let $G_n$ require the localization in Proposition~\ref{prop:local}, edge lengths at most $d$, and at least $n/(4m)$ points in each half-block.  Poissonize the reference process with intensity $n\,ds\,g(x)\,dx$, condition at the end on $N(T)=n$, and divide by the Poisson count probability.  This makes the blocks independent before the closing density is inserted.
+
+For a pre-jump point $z$ and a jump $r=Tx/n$, put
+\[
+ D=(1+h^2)^{1/2},\quad q={\sqrt2h\over D},\quad
+ B={2\sqrt2\over3}\arctan(v/D),\quad
+ \lambda={2\sqrt2D\over3(1+|z|^2)},
+\]
+where $h=z\cdot u$ and $v=z\cdot t$.  The exact potential increment defines
+\[
+ R=\exp\{1-|z|^2+2x-(3n/T)[B(h,v+r)-B(h,v)]\}.
+\]
+On the tube $|z-u|\le\delta$ and for $r\le d$, Taylor's theorem with integral remainder gives
+\[
+ \log R=1-|z|^2+(2-3\lambda)x+O_{\delta,d}(x^2/n),
+\]
+and the remainder is dominated by an integrable multiple of $x^2e^{\varepsilon x}$.  The gamma density in \eqref{eq:mark} therefore yields, uniformly on the tube,
+\[
+ \E_gR=e^{1-|z|^2}\left({2\over3\lambda}\right)^2+O_{\delta,d}(n^{-1})
+ \le {2\over D^2}+O_{\delta,d}(n^{-1}).
+\]
+The elementary inequality $e^{1-y}\le4/(1+y)^2$ gives a strict margin after shrinking $\delta,d$.  Summing the exact increments around a block yields
+\[
+\log W_n\le\log M_{1,\mathrm{all}}-c\int H_n^2\dd s+C.
+\]
+For $\alpha\in[1,2]$, the same Taylor estimate gives
+\[
+ \E_g[R^\alpha-1-\alpha(R-1)]
+ \le C(\alpha-1)(|z-u|^2+n^{-2}),\qquad
+ |\E_g[xR^\alpha]-1|\le C(|z-u|+n^{-1}).
+\]
+Now leave one block free in each of the $m$ likelihoods.  Since the sum of their logarithms is $(m-1)\log M_{1,\mathrm{all}}$, the arithmetic-geometric mean inequality gives, for $p>1$ sufficiently close to one and $\alpha=pm/(m-1)\le2$,
+\[
+ W_n^p e^{bU_n^2}\le {C\over m}\sum_{j=1}^m M_{\alpha,J_j}
+ \exp\{-cD_n+[b+C(\alpha-1)]U_n^2\},
+\]
+where $U_n=\sup|Y_n|$ and $D_n=\int H_n^2ds$.  Moving the seam to the start of $J_j$ is a translation in $a$ with Jacobian one.  It does not create an extra determinant, and the omitted block remains free for the closing density.
+
+Under each changed law, the compensated increments on $J_j$ and on the two adjacent half-blocks satisfy
+\[
+ \Prob(Z>r)\le C_m\exp[-c\min(r^2,r\sqrt n)].
+\]
+Indeed, for each signed coordinate the exponential compensator is bounded by $C\beta^2$ for $0\le\beta\le c\sqrt n$, by $e^y-1-y\le y^2e^{|y|}/2$ and the exponential margin in the mark law.  The exponential supermartingale maximal inequality and optimization in $\beta$ give the display.  The same estimate survives the exact closing density.  Reserve one half-block for the density.  Conditional on the remaining variables, its count has point mass at most $C_m/\sqrt n$ and the sum of its marked vectors has density at most $C_m$ after the $n^{-1/2}$ scaling.  This follows by Fourier inversion: the one-vector density is bounded and integrable, its characteristic function is strictly less than one away from zero, and near zero its covariance is positive definite.
+
+Finally, the drift estimate from the second intensity inequality and Gronwall give
+\[
+ U_n^2\le C(|a|^2+Z^2+1),\qquad |a|^2\le C(D_n+Z^2+1).
+\]
+The second bound is by contradiction: after division by $|a|$, a sequence with the right side negligible would converge to a path with zero normal coordinate and, because $dH_n/ds=TV_n$ in integral form, zero tangential coordinate, contradicting its nonzero initial value.  Choose $m$ large, then $p-1$ and $b$ small.  The negative $D_n$ term absorbs the $U_n^2$ term, while the displayed tail integrates $e^{\eta Z^2}$.  Integrating first in $a$ proves \eqref{eq:UI}.  The unrestricted likelihood does not have this property: the two-spike construction in Remark~\ref{rem:outlier} gives exponentially growing higher moments.  Thus every use of uniform integrability below is localized.
+\end{proof}
+
+\section{The Gaussian integral}
+The bridge lemma, the fixed-neighborhood input, and \eqref{eq:UI} permit dominated convergence in \eqref{eq:exact}.  The limit is
+\begin{equation}\label{eq:limitint}
+ {2\over 3\pi T^2}\int_{\R^2}\E_{\rm bridge}e^F\dd a.
+\end{equation}
+Write $H$, the marked noise and the count noise in the real orthonormal
+basis $1,\sqrt2\cos k\theta,\sqrt2\sin k\theta$.  If $h_k,l_k,c_k$
+denote one real coordinate, then $l_k=(1-k^2)h_k$ and the exponent is
+the sum of $-(1+k^2)h_k^2-2h_kc_k$.  For $k\ge2$, completing the square
+with the covariance matrix in Lemma~\ref{lem:bridge} gives, for one real
+coordinate, the square root of the pair ratio
+\begin{equation}\label{eq:ratio}
+ \frac{k^2-1}{\sqrt{k^4-3k^2+6}}.
+\end{equation}
+The two real coordinates at frequency $k$ multiply to the ratio in \eqref{eq:ratio}.  At frequency zero the fixed count removes the count coordinate and contributes $1/\sqrt2$.  For the first harmonic, translation by $a=(a_1,a_2)$ gives $h_{1,c}=a_1/\sqrt2$ and $h_{1,s}=a_2/\sqrt2$, hence $da=2\,dh_{1,c}\,dh_{1,s}$.  After integrating the two count coordinates, the first pair contributes
+\[
+ 2\left(\int_\R e^{-4h^2/3}\,dh\right)^2={3\pi\over2}.
+\]
+Combining this pair contribution with the closure density $2/(3\pi)$ and the zero mode gives
+\[
+ {2\over3\pi T^2}\,{1\over\sqrt2}\,{3\pi\over2}
+ ={1\over\sqrt2 T^2},
+\]
+which is exactly the prefactor in \eqref{eq:K}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Equations \eqref{eq:exact}, \eqref{eq:closure}, Proposition~\ref{prop:local}, Proposition~\ref{prop:UI}, and dominated convergence reduce the normalized probability to \eqref{eq:limitint}.  The mode calculation \eqref{eq:ratio} gives the product \eqref{eq:K}.  Since the ratio is $1+O(k^{-2})$, the product converges absolutely.  This proves the equivalent with error $o(1)$.
+\end{proof}
+
+\begin{remark}
+The leading term depends on the fixed-neighborhood estimate in Proposition~\ref{prop:local}.  Its compact part is the ordered-simplex variational argument written above; the passage from compact support to the Gaussian tail uses the shell estimate there.  No quantitative rate stronger than the fixed-neighborhood exponential bound is used in the dominated-convergence step.
+\end{remark}
+
+\section{The first inverse-power correction}
+The next calculation is included because it is a useful diagnostic for the normalization and for the exact closing constraint.  It is stated conditionally.  The uniform remainder needed to turn the formal cumulant calculation into an asymptotic coefficient has not been independently established here.
+
+Put $D_k=k^4-3k^2+6$ and let $R$ be the even periodic Green function
+\begin{equation}\label{eq:R}
+ R(t)=\sum_{k\in\mathbb Z}{e^{ikt}\over D_k},\qquad R''''+3R''+6R=\delta_0.
+\end{equation}
+All angular brackets in this section denote normalized integration on $[0,2\pi]$.  Let $x,y$ be independent with density \eqref{eq:mark}, and define
+\[
+ B=3R/2,\quad C=R'',\quad E=\delta_0-1/3-2R''-4R,
+\]
+\[
+ H_x=(3x-3)R+xR'',\quad M_x=\delta_0-1+2x/3-2R''-4xR,
+\]
+\[
+ Q_{xy}=[xy-3(x+y)+3]R+[xy-x-y]R''-2xy/3+x+y-1,
+\]
+\[
+ q_x=Q_{xx}(0),\quad L_x=-C(0)(x-1),\quad
+ U_x=-\ang{M_x(H_x^2+(H_x')^2)}.
+\]
+Finally put
+\[
+ V_G=C(0)^2+2\ang{E(B^2+2(B')^2+(B'')^2)}
+ +4\ang{BC^2+2B'CC'+B''(C')^2}.
+\]
+
+\begin{equation}\label{eq:b1}
+\begin{split}
+ b_1={}&-{3\pi^2\over2}+{V_G\over2}+\E[U_x+q_xL_x]
+ +{1\over2}\operatorname{Var}(q_x)-\E\ang{Q_{xy}^2}\\
+ &+\E\left[q_xq_y\ang{Q_{xy}}+{2\over3}\ang{Q_{xy}^3}\right].
+\end{split}
+\end{equation}
+
+\begin{proposition}[Conditional first correction]\label{prop:conditional-correction}
+Assume that, for every fixed Fourier truncation and every fixed polynomial test in the marked, count and second-moment coordinates, the exact density-weighted integral in \eqref{eq:exact} has a cumulant expansion through order $n^{-1}$ with an $o(n^{-1})$ remainder, uniformly after the localization event and after removing the Fourier truncation.  Then
+\[
+ P_n=K_*\left({2e\pi^2\over n^2}\right)^n\left(1+{b_1\over n}+o(n^{-1})\right),
+\]
+where $b_1$ is given by \eqref{eq:b1}.  The deterministic interval calculation gives
+\[
+-7.438423588674245333205<b_1<-7.438423588674245333204.
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\varepsilon=n^{-1/2}$.  Using midpoint values at jumps, the exact exponent has the expansion
+\[
+ \log W_n=F+\varepsilon G-\varepsilon^2(T^2/4)\mu_2-\varepsilon^3(T^2/4)j,
+\]
+where $\mu_2=\E x^2=3/2$, $j$ is the centered empirical second moment, and $G=-\ang{c(H^2+(H')^2)}$ in the Fourier pairing.  Fourier truncate the kernels in \eqref{eq:R}.  Proposition~\ref{prop:UI} supplies the fixed-order moments needed for the terms retained under the assumed expansion.  No all-orders remainder estimate is asserted here.
+
+The exact closing density is then expanded by the cumulant operator of one marked label around the Gaussian vector with the same covariance.  For a smooth test $f$, the expansion is
+\[
+ \E f(Z_1+\cdots+Z_n)=\E f(W)\exp\left\{\sum_{r\ge3}{\varepsilon^{r-2}\over r!}\mathcal K_r\right\},
+\]
+with the density derivative at $S_n=0$ interpreted by smoothing and Fourier inversion.  The assumed expansion is precisely what permits the density slice to be expanded without replacing it by a positive-width window.  Odd total orders vanish by joint sign reversal.  At order $\varepsilon^2$, the contractions are respectively the midpoint term, $V_G/2$, the third-cumulant contribution, the fourth-cumulant contribution and the square of the third-cumulant contribution.  The covariance kernels of support, count, and their mixed term are $B$, $E$, and $C$ in the definitions above.  A one-label shift gives $H_x,M_x$ and a two-label shift gives $Q_{xy}$.  Wick contraction therefore yields exactly the five terms on the right side of \eqref{eq:b1}.  The assumed $o(n^{-1})$ remainder gives the proposition.
+\end{proof}
+
+\section{Fluctuations}
+We now justify the central fluctuation statement, without asserting a moderate-deviation principle.  For a bounded continuous functional $\Phi$ of the interpolated path, the bridge lemma gives convergence of $\E[\Phi(Y_n)e^{F_n}]$ on bounded seam sets.  Proposition~\ref{prop:UI} makes this convergence uniform in the seam and permits the seam integral to be extended to $\R^2$.  The tilted finite-dimensional law is therefore the Gaussian law obtained by completing the squares above.
+
+For tightness, truncate the Fourier series at degree $q$.  The tail of the quadratic form is bounded by
+\[
+ \sum_{k>q}{k^4+1\over6}|h_k|^2,
+\]
+and the Gaussian covariance in \eqref{eq:variance} gives a uniform bound of order $\sum_{k>q}k^{-4}$.  The same estimate for increments uses $|\cos(k\theta)-\cos(k\varphi)|^2\le k^2|\theta-\varphi|^2$ up to $k\le q$ and the tail bound above beyond $q$.  Kolmogorov's criterion followed by $q\to\infty$ yields tightness in the uniform topology.  The first harmonic is exactly the seam translation, with the Jacobian already accounted for in the factor $3\pi/2$.
+
+The interpolated marked path converges to a continuous limit.  Consequently its largest jump is $o_{\Prob}(1)$ after the $\sqrt n$ scaling.  On the localization event, the normal direction of an edge differs from the direction of its adjacent vertex by $o(1)$, and the maximal empty angular interval is $O_{\Prob}(n^{-1/2})$.  The modulus of continuity of the limiting path improves this to an $o_{\Prob}(n^{-1/2})$ error in the radial graph.  Since the hull contains a fixed disk with probability tending to one, every point of the circle is within one edge of a sampled vertex and every sampled vertex is within the radial error of the circle.  The two directed Hausdorff bounds therefore agree and give $\norm H_\infty$.  Here and in Theorem~\ref{thm:field}, the derivative $H'$ is with respect to the radian variable $\theta$.
+
+\section*{Acknowledgement}
+The arguments in this paper were developed and written with extensive use of AI systems under the direction of the author. The manuscript has not been refereed. The arithmetic enclosures
+are reproducible with the accompanying program. The localization and
+remainder estimates require separate analytic review.
+
+\begin{thebibliography}{9}
+\bibitem{Barany99} I. Bárány, \emph{Sylvester's question: the probability that $n$ points are in convex position}, Ann. Probab. \textbf{27} (1999), no. 4, 2020--2034.
+\end{thebibliography}
+\end{document}

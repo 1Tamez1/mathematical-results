@@ -30,6 +30,18 @@ The expansion of the dimension-dependent constant through its additive constant 
 
 [Paper](results/convex-position-constant-high-dimension/manuscript/convex-position-constant-high-dimension.pdf) · [Source and instructions](results/convex-position-constant-high-dimension/) · [Verification](results/convex-position-constant-high-dimension/verification/line-check.md)
 
+### Generic uniqueness of maximal affine bodies
+
+In every dimension $d\ge3$, uniqueness holds on a dense $G_\delta$ set of convex bodies in the Hausdorff metric.
+
+[Paper](results/generic-uniqueness-affine-maximizers/manuscript/generic-uniqueness-affine-maximizers.pdf) · [Source and instructions](results/generic-uniqueness-affine-maximizers/) · [Verification](results/generic-uniqueness-affine-maximizers/verification/line-check.md)
+
+### The probability that Gaussian points are in convex position
+
+A conditional asymptotic formula and fluctuation law for planar Gaussian samples, with numerical enclosures of the leading constant and a proposed first correction.
+
+[Paper](results/gaussian-convex-position/manuscript/gaussian-convex-position.pdf) · [Source and instructions](results/gaussian-convex-position/) · [Verification](results/gaussian-convex-position/verification/line-check.md)
+
 ## Linear algebra and information theory
 
 ### Intervals of binary determinants and inverse entries

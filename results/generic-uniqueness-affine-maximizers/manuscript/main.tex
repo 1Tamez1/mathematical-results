@@ -1,0 +1,251 @@
+\documentclass[11pt,leqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=32mm,top=30mm,bottom=32mm,headsep=9mm]{geometry}
+\usepackage{amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\parindent}{1.6\linespacing\@plus\linespacing}{-.6em}{\normalfont\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\parindent}{.9\linespacing\@plus.5\linespacing}{-.6em}{\normalfont\itshape}}
+\def\@secnumfont{}
+\makeatother
+\newtheoremstyle{classical}{8pt plus 2pt}{8pt plus 2pt}{\itshape}{\parindent}{\scshape}{.}{.6em}{}
+\newtheoremstyle{classicalup}{8pt plus 2pt}{8pt plus 2pt}{\normalfont}{\parindent}{\scshape}{.}{.6em}{}
+\theoremstyle{classical}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{classicalup}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\K}{\mathcal K}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\U}{\mathcal U}
+\newcommand{\Ha}{\mathcal H}
+\newcommand{\inter}{\operatorname{int}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+
+\begin{document}
+\raggedbottom
+\emergencystretch=1em
+\title{Generic uniqueness of maximal affine bodies}
+\author{Diego Tamez}
+\date{20 December 2026}
+\subjclass[2020]{Primary 52A20; Secondary 52A22, 54E52}
+\keywords{Affine surface area, maximal affine body, Hausdorff metric, Baire category}
+\begin{abstract}
+For a convex body $K$, let $A(K)$ be the largest affine surface area of a convex subset of $K$, and let $\MM(K)$ be the compact set of maximizers. We prove, in every dimension $d\ge3$, that the set of bodies for which $\MM(K)$ is a singleton is a dense $G_\delta$ subset of the Hausdorff space of convex bodies. The same holds in any subspace fixed by a prescribed collection of orthogonal reflections. At each uniqueness point the maximizing subset depends continuously on the container. The density argument uses a regularity theorem for free pieces of maximizers and a support-function collar selection.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $d\ge3$ and let $\K$ denote the space of compact convex subsets of $\R^d$ with nonempty interior, equipped with the Hausdorff distance. If $L\in\K$, its affine surface area is
+\[
+ \Omega(L)=\int_{\partial L}\kappa_L^{1/(d+1)}\,d\Ha^{d-1},
+\]
+where $\kappa_L$ is the generalized Gauss curvature. We set $\Omega(L)=0$ for a compact convex set with empty interior. Define
+\[
+\begin{aligned}
+ A(K)&=\max\{\Omega(L):L\subseteq K,\ L\text{ compact and convex}\},\\
+ \MM(K)&=\{L\subseteq K:\Omega(L)=A(K)\}.
+\end{aligned}
+\]
+The maximum exists by Blaschke compactness and upper semicontinuity of affine surface area. We call members of $\MM(K)$ maximal affine bodies.
+
+The uniqueness question is relevant to limit shapes of random convex polytopes. Compactness gives the $G_\delta$ part. The density argument is the main additional point.
+
+\begin{theorem}\label{thm:main}
+The set
+\[
+ \U=\{K\in\K:\MM(K)\text{ consists of one body}\}
+\]
+is a dense $G_\delta$ subset of $\K$. If $K_i\to K\in\U$ and $M_i\in\MM(K_i)$, then $M_i$ converges in the Hausdorff metric to the unique member of $\MM(K)$.
+\end{theorem}
+
+The conclusion also holds within the class of bodies invariant under any prescribed collection of orthogonal reflections in linear hyperplanes.
+
+\section{Affine surface area in a central chart}
+\enlargethispage{4pt}Fix $o\in\inter L$ and write $m=d-1$. In coordinates with origin $o$, put
+\[
+ P_L(x)=\inf\{t>0:x\in tL\},\qquad \phi(y)=P_L(y,1),\qquad x(y)=\frac{(y,1)}{\phi(y)}.
+\]
+The function $\phi$ is convex, and $x$ parametrizes the part of $\partial L$ with positive last coordinate. At almost every point where $\phi$ has a second-order expansion,
+\begin{equation}\label{eq:chart}
+ \kappa_L(x(y))^{1/(m+2)}\,d\Ha^m(x(y))
+ =\phi(y)^{-m}\bigl(\det D^2\phi(y)\bigr)^{1/(m+2)}\,dy .
+\end{equation}
+Indeed, with $N=(\nabla\phi,\phi-y\cdot\nabla\phi)$ one has $N\cdot x=1$, $N\cdot\partial_i x=0$,
+\[
+ \abs{\det(\partial_1x,\ldots,\partial_mx,x)}=\phi^{-m-1},\qquad
+ N\cdot\partial_{ij}x=-\frac{\phi_{ij}}\phi .
+\]
+Thus the area element is $\abs N\phi^{-m-1}dy$, the second fundamental form is $D^2\phi/(\phi\abs N)$, and substitution gives \eqref{eq:chart}. Use the opposite chart for negative last coordinate. The equator is null by the Lipschitz radial parametrization.
+
+\begin{lemma}\label{lem:affinity}
+Let $\mu_i\to\mu$ weakly on an open set $O$, and let $f_i,f$ be the densities of their absolutely continuous parts. Suppose continuous weights $\psi_i\ge0$ converge uniformly to $\psi$ with supports in one compact subset of $O$. Then, with $\theta=1/(m+2)$,
+\[
+ \limsup_i\int\psi_i f_i^\theta\,dy\le\int\psi f^\theta\,dy.
+\]
+\end{lemma}
+\begin{proof}
+For $g>0$, weighted Young's inequality gives $t^\theta\le\theta gt+(1-\theta)g^{-\theta/(1-\theta)}$. Integrating against $\psi_i$ and passing to the limit yields the corresponding bound with $\mu$. Taking the infimum over positive continuous $g$, approximating the measurable minimizer $g=f^{-(1-\theta)}$ on the absolutely continuous part, and letting the truncation bounds tend to zero and infinity gives the asserted integral. For the approximation, prescribe the lower truncation value on a null carrier of the singular part. Approximate the bounded measurable function in $L^1(d\mu+dy)$ on the common compact set by continuous functions, clipped to the same positive interval. Both integrands are Lipschitz on this interval. Letting the lower truncation tend to zero removes the singular contribution.
+\end{proof}
+
+\begin{lemma}\label{lem:usc}
+If $L_i\to L$ in the Hausdorff metric, then $\limsup_i\Omega(L_i)\le\Omega(L)$.
+\end{lemma}
+\begin{proof}
+If $L$ has empty interior, the volume bound $\Omega(Q)\le C_d\abs Q^{(d-1)/(d+1)}$ gives the result. Otherwise choose a common interior point for all sufficiently large $i$. The gauge functions converge locally uniformly, and their Monge--Ampère measures converge weakly \cite{Gutierrez}. Formula \eqref{eq:chart}, Lemma \ref{lem:affinity}, and a continuous cutoff on a fixed ball give an upper bound for the limit superior of the truncated integrals. The tails are uniformly small because $\phi_i(y)\ge c(1+\abs y^2)^{1/2}$ and the total Monge--Ampère masses are uniformly bounded. Indeed the subgradients belong to a fixed ball. Apply H\"older with exponents $1/\theta$ and $1/(1-\theta)$, where $\theta=1/(m+2)$. The tail of $(1+|y|^2)^{-m/(2(1-\theta))}$ is integrable. The opposite chart is identical.
+\end{proof}
+
+The affine covariance formula is
+\begin{equation}\label{eq:cov}
+ \Omega(TL)=\abs{\det T_0}^{(d-1)/(d+1)}\Omega(L)
+\end{equation}
+for an affine map with linear part $T_0$. This follows by transforming the area element and curvature, or directly from \eqref{eq:chart}. The volume estimate in Lemma \ref{lem:usc} follows from the affine isoperimetric inequality \cite{Lutwak}.
+
+\section{Regularity and support collars}
+The longer analytic estimates used in this section are included in
+\href{https://github.com/1Tamez1/mathematical-results/blob/main/results/affine-surface-area-maximizer-4-cube/supplement/Lat-R2-Gauges.md}{the supplement on regularity in arbitrary containers}
+(hereafter R). Its statements R6--R8 apply to the present problem in every
+dimension $d\ge3$.
+We use the following local consequence of the Monge--Ampère equation. A point of $\partial M$ is called free if it belongs to $\inter K$.
+
+\begin{lemma}\label{lem:localMA}
+On every compact subset of a central chart of a maximal affine body, the full Aleksandrov Monge--Ampère measure of the gauge is bounded by a constant times Lebesgue measure.
+\end{lemma}
+\begin{proof}
+This is R6. We recall the construction in R, Sections 2--4. Put $\theta=1/(m+2)$ and $r=1-\theta$. On a ball $D_0$ choose a convex obstacle $v$ equal to the gauge on a smaller ball and equal to a quadratic near $\partial D_0$. Smooth $v$ and the obstacle $h$ with errors tending to zero. Replace the value factor $\phi^{-m}$ by its tangent weight and add a penalty for violating the obstacle. The smooth second-boundary problem is
+\[
+ (\operatorname{cof}D^2u):D^2W=\lambda(\det D^2u)W+F,\qquad
+ W=a(y,u)(\det D^2u)^{-r},
+\]
+with constant boundary data. The maximum principle, the cofactor divergence identity and the Aleksandrov estimate give uniform bounds for $u$, its gradient, and $\det D^2u$ on compact subsets. Leray--Schauder degree, followed by Schauder estimates, supplies smooth strictly convex solutions. Letting the smoothing and penalty parameters tend to their limits, the weighted determinant inequality and weak convergence of Monge--Amp\`ere measures give the claimed bound. The convergence argument in R, Section 4, shows that the limit agrees with the original gauge on the inner ball. This identification is needed for the estimate on the full measure.
+\end{proof}
+
+\begin{proposition}\label{prop:regularity}
+Let $M$ maximize affine surface area among convex subsets of $K$. Suppose that at each contact $X\in\partial M\cap\partial K$ some supporting hyperplane of $K$ gives inward height at least $c_X|Y-X|^2$ for all nearby $Y\in K$, with $c_X>0$. Then $M$ is strictly convex and of class $C^1$. Its free part is real analytic with positive curvature, and $h_M$ is real analytic on every open set on which $h_M<h_K$. If two maximizers have equal support functions on an open neighbourhood of all normals at which one of them meets $h_K$, then the two maximizers are equal.
+\end{proposition}
+\begin{proof}
+Apply R8 at each contact with exponent $p=2$. This is allowed because
+$2<2+1/(m-1)$. The section estimates in R, Sections 5 and 7, imply
+that the supporting face at a contact consists of that point, that the
+normal is unique and that the gauge has two-sided quadratic separation
+there. Consequently the union of exposed faces containing a free point
+is entirely free. R7 now applies on this union. In ordinary graph
+coordinates the free equation reads
+\[
+  \operatorname{cof}(D^2u):D^2[(\det D^2u)^{-(m+1)/(m+2)}]=0.
+\]
+At a positive definite Hessian its principal symbol is a nonzero
+multiple of $(\xi^t(D^2u)^{-1}\xi)^2$. The interior bounds and
+analytic regularity in R, Section 6, give the asserted analyticity.
+The closed normal graph and uniqueness of the normal and supporting
+point give the global $C^1$ and strict convexity assertions. The
+analytic inverse Gauss map gives the regularity of the support.
+
+For the last assertion let $V$ be the open neighborhood of agreement,
+containing the contact normals of both bodies. Each maximizer touches
+the container, since otherwise a small dilation increases its area.
+Thus $V$ is nonempty. The set of directions with a neighborhood of
+agreement is open. At any limit point outside $V$ both supports are
+analytic in a connected neighborhood. They coincide on an open subset
+of it, so they agree on the whole neighborhood. The agreement set is
+therefore also closed in the connected sphere.
+\end{proof}
+
+\begin{proposition}\label{prop:collar}
+Suppose that every contact point of a maximizer in $K$ has quadratic inward separation, as in Proposition \ref{prop:regularity}. Let $o\in\inter K$ and $0<s<1$. There is $M\in\MM(K)$ such that
+\[
+ K_s=\conv\bigl(M\cup[o+s(K-o)]\bigr)
+\]
+has $M$ as its unique maximal affine body. Moreover $A(K_s)=A(K)$.
+\end{proposition}
+\begin{proof}
+Translate $o$ to the origin and write support functions on the unit sphere. Choose $M$ minimizing
+\[
+ J_s(L)=\int_{\mathbb S^{d-1}}\bigl(h_L-sh_K\bigr)_+\,d\sigma
+\]
+over the compact set $\MM(K)$. Since $M\subseteq K_s\subseteq K$, every maximizer $N$ of $K_s$ belongs to $\MM(K)$. The support inequality
+\[
+ h_N\le\max(h_M,sh_K)
+\]
+implies $J_s(N)\le J_s(M)$. By minimality, equality holds. The difference of the two continuous positive parts has fixed sign, so equality of their integrals gives equality everywhere. Thus $h_N=h_M$ on the open set
+\[
+ V=\{u:h_M(u)>s h_K(u)\}.
+\]
+Every contact normal of $M$ or $N$ belongs to $V$, because $h_K>0$ and contact means $h_M=h_K$. Proposition \ref{prop:regularity} now gives $M=N$. Since $M\subseteq K_s\subseteq K$ and $M$ is feasible, $A(K_s)=A(K)$.
+\end{proof}
+
+\section{Compactness of the maximizing correspondence}
+\begin{lemma}\label{lem:semi}
+The function $A$ is positive and continuous on $\K$. For every $K\in\K$, the set $\MM(K)$ is nonempty and compact. If $K_i\to K$ and $M_i\in\MM(K_i)$, then every Hausdorff limit of a subsequence of $(M_i)$ belongs to $\MM(K)$.
+\end{lemma}
+\begin{proof}
+Blaschke's selection theorem makes the family of compact convex subsets of a fixed bounded set compact. Lemma \ref{lem:usc} therefore gives existence and compactness of $\MM(K)$. After translating so that $0\in\inter K$, Hausdorff convergence implies $(1-\eta_i)K\subseteq K_i\subseteq(1+\eta_i)K$ for some $\eta_i\downarrow0$. Monotonicity and \eqref{eq:cov} imply
+\[
+ (1-\eta_i)^{d(d-1)/(d+1)}A(K)\le A(K_i)\le(1+\eta_i)^{d(d-1)/(d+1)}A(K),
+\]
+so $A(K_i)\to A(K)$. If $M_i\to M$, then $M\subseteq K$ and Lemma \ref{lem:usc} gives $\Omega(M)\ge\limsup_i\Omega(M_i)=A(K)$, hence $M\in\MM(K)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+For $K\in\K$, let $\delta(K)$ be the diameter of $\MM(K)$ in the Hausdorff metric. By Lemma \ref{lem:semi}, if $K_i\to K$ and $\delta(K_i)\ge1/r$, choose $M_i,N_i\in\MM(K_i)$ with $d_H(M_i,N_i)\ge1/r$. Subsequence compactness gives $M,N\in\MM(K)$ with $d_H(M,N)\ge1/r$. Thus $\{K:\delta(K)<1/r\}$ is open. Since $\U=\bigcap_{r\ge1}\{K:\delta(K)<1/r\}$, it is $G_\delta$. If $K\in\U$, every convergent subsequence of $M_i$ has the same limit, namely the unique member of $\MM(K)$, so the full sequence converges.
+\end{proof}
+
+\begin{proposition}\label{prop:density}
+The set $\U$ is dense in $\K$. If $G$ is any collection of orthogonal reflections through hyperplanes through the origin, then $\U\cap\K_G$ is dense in the subspace $\K_G$ of $G$-invariant bodies.
+\end{proposition}
+\begin{proof}
+Translate the centroid to the origin. First suppose that $K$ has $C^2$ boundary and positive Gauss curvature. At every boundary point the inward height above the tangent plane is bounded below by $c|Y-X|^2$ locally. Proposition \ref{prop:collar} therefore applies. As $s\uparrow1$, the bodies
+\[
+ K_s=\conv\bigl(M\cup sK\bigr)
+\]
+converge to $K$, since $sK\subseteq K_s\subseteq K$. Each $K_s$ has a unique maximizer.
+
+It remains to approximate an arbitrary body by smooth positively curved ones. Let $h_K$ be the support function. Let $\mu_j$ be smooth probability measures on $O(d)$ invariant under conjugation and supported in a neighbourhood shrinking to the identity, and put
+\[
+ h_j(u)=\int_{O(d)}h_K(Ru)\,d\mu_j(R)+\varepsilon_j,\qquad \varepsilon_j\downarrow0.
+\]
+Each $h_j$ is a support function, because it is a positive average of support functions plus the support function of a ball. It converges uniformly to $h_K$, hence the associated bodies $K_j$ converge to $K$. The spherical Hessian of $h_j$ plus $h_j$ times the identity is positive definite after the ball is added, so $K_j$ is smooth and positively curved. Choose $s_j\uparrow1$ and apply the first paragraph to $K_j$. The resulting unique-maximizer bodies converge to $K$.
+
+For the relative assertion the centroid is fixed by every symmetry.
+The convolution preserves these symmetries by conjugation invariance.
+It suffices to show that every maximizer for a smooth positively curved
+container inherits each of its reflections.
+
+Fix a reflection across \(e^\perp\). We work with an invariant smooth positively curved \(K\) and an arbitrary maximizer \(M\). By R8, \(M\) is strictly convex, \(C^1\), analytic with positive curvature on the free part, and has two-sided quadratic separation at wall contacts. Put \(\theta=1/(m+2)\).
+
+Let \(D\) be the orthogonal projection of \(M\) onto \(e^\perp\). For \(y\) in its interior write the fiber as \([u(y),-v(y)]\), where \(u,v\) are convex. Both functions are locally \(C^1\) since the normal has nonzero vertical component there. Each has positive definite a.e. Hessian and locally absolutely continuous distributional Hessian. Consider first the lower endpoint. On the free part the assertion follows from smooth positive curvature. At any contact \(y_0\) the quadratic bounds in R8 imply
+\[
+ c|y-y_0|^2\le u(y)-u(y_0)-\nabla u(y_0)\cdot(y-y_0)\le C|y-y_0|^2          \tag{4.1}
+\]
+locally, with point-dependent constants. In the normal gauge chart the value excess is comparable to distance from the supporting plane, and the change to this ordinary graph is locally bi-Lipschitz by transversality. This proves (4.1), giving positivity at contact points of second-order expansion. Testing \(\Delta u\) against a smooth nonnegative cutoff equal to one on \(B_\rho(y_0)\), supported on \(B_{2\rho}(y_0)\), with second derivatives \(O(\rho^{-2})\), after subtracting the tangent plane, gives \(\Delta u(B_\rho(y_0))\le C'\rho^m\). Thus \(\Delta u\) charges no null subset of the contacts. For instance group the centers by uniform bounds and radii, take a small open cover of a null set in each group and select disjoint balls inside it whose fivefold dilates cover the set, retaining the bound on those dilates. The matrix measure is positive semidefinite and controlled by its trace. This proves the claimed absolute continuity. The same applies to \(v\).
+
+The part over \(\partial D\) contributes zero area. Its points have horizontal normal. On the free part use the smooth locally invertible Gauss map and the null horizontal equator. At contacts the unique normal also supports \(K\), so use instead the smooth inverse Gauss map of \(K\). The body formed by averaging corresponding endpoints of \(M\) and its reflection, with closure over the interior, is feasible by convexity of \(K\). It has symmetric fibers with lower graph \((u+v)/2\). The two graph contributions of \(M\) are the integrals of \((\det D^2u)^\theta,(\det D^2v)^\theta\) at a.e. expansion points. Strict concavity of \((\det B)^\theta\) on positive definite matrices, from determinant-root concavity with proportionality in equality and \(m\theta<1\), forces \(D^2u=D^2v\) a.e. Otherwise the averaged body improves the sum, even ignoring any edge contribution. Thus the averaged body \(M_*\) also maximizes, and \(\ell=(u-v)/2\) is affine on \({\rm int}\,D\) by absolute continuity of the distributional Hessians. Extend \(\ell\) affinely over the projection plane. On \(M_*\) the two shears \(y+ze\mapsto y+(z\pm\ell(y))e\) both take values in \(K\), by the fibers and closure. Strict convexity of \(K\) therefore forces \(\ell(y)=0\) at every contact of \(M_*\).
+
+The contacts of any maximizing body \(Q\) in \(K\) span the whole affine space. If they lay in \(\{a\cdot X=b_0\}\) with \(|a|=1\), expand by \(S_t X=X+t(a\cdot X-b_0)a\) for \(t>0\). The excess \(\sup_{|n|=1,X\in Q}(n\cdot S_tX-h_K(n))_+\) is \(o(t)\). Indeed every limit of pairs with positive excess is a contact pair on which the coefficient of \(t\) vanishes. Contracting about a fixed interior point of \(K\) by a factor \(1-o(t)\) then fits the image inside \(K\), by its fixed inball. The determinant gain is \(1+t+o(t)\), which strictly increases area by affine covariance \(\Omega(TQ+x)=|\det T|^{(d-1)/(d+1)}\Omega(Q)\), impossible. Applied to \(M_*\) this forces \(\ell=0\). The original maximizer is reflection invariant as claimed, and the construction in Proposition~\ref{prop:collar} preserves every reflection fixing the centroid.
+\end{proof}
+
+\begin{corollary}\label{cor:residual}
+The uniqueness locus is residual in $\K$, and relative to every reflection subspace $\K_G$. At every uniqueness body, maximizers of arbitrary converging containers converge to the unique maximizer.
+\end{corollary}
+\begin{proof}
+Combine Theorem \ref{thm:main} with Proposition \ref{prop:density}. The ambient spaces are Baire spaces.
+\end{proof}
+
+\begin{remark}
+The word residual refers to Baire category in the Hausdorff topology. The theorem does not assert uniqueness for every prescribed nonsmooth body, and it makes no measure-theoretic assertion about random convex bodies.
+\end{remark}
+
+\section*{Acknowledgement}
+The arguments in this paper were developed and written with extensive use of AI systems under the direction of the author. The manuscript has not been refereed. The verification record distinguishes the algebraic checks from the regularity results proved in the supplement.
+
+\begin{thebibliography}{9}
+\bibitem{Gutierrez} C. E. Gutiérrez, \emph{The Monge--Ampère equation}, Birkhäuser, 2001.
+\bibitem{Lutwak} E. Lutwak, \emph{Extended affine surface area}, Adv. Math. \textbf{85} (1991), 39--68.
+\end{thebibliography}
+\end{document}
