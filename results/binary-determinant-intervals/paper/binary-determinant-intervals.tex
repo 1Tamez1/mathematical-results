@@ -1,0 +1,142 @@
+% House style: classical journal typesetting, black only.
+\documentclass[11pt,leqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=32mm,top=30mm,bottom=32mm,headsep=9mm]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\makeatletter
+% run-in bold section headings, as in the Annals of Probability
+\renewcommand\section{\@startsection{section}{1}{\parindent}%
+  {1.6\linespacing\@plus\linespacing}{-.6em}{\normalfont\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\parindent}%
+  {.9\linespacing\@plus.5\linespacing}{-.6em}{\normalfont\itshape}}
+\def\@secnumfont{}
+\renewcommand\thesubsection{\normalfont\thesection.\arabic{subsection}}
+\makeatother
+% small-caps theorem labels, italic statements
+\newtheoremstyle{classical}{8pt plus 2pt}{8pt plus 2pt}{\itshape}{\parindent}{\scshape}{.}{.6em}{}
+\newtheoremstyle{classicalup}{8pt plus 2pt}{8pt plus 2pt}{\normalfont}{\parindent}{\scshape}{.}{.6em}{}
+\theoremstyle{classical}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{classicalup}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\theoremstyle{classical}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\renewcommand\paragraph[1]{\par\smallskip\indent\textit{#1}\enspace\ignorespaces}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\bit}{\{0,1\}}
+\newcommand{\bs}{b_*}
+\newcommand{\ones}{\mathbf{1}}
+\newcommand{\tp}{^{\mathsf T}}
+\newcommand{\pin}[1]{\texttt{\small #1}}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\codim}{codim}
+\newcommand{\ind}[1]{\mathbf 1_{\{#1\}}}
+\newcommand{\blank}{\vphantom{\dfrac{1^a}{2^a}}}
+\begin{document}
+\title{Intervals of binary determinants and inverse entries}
+\author{Diego Tamez}
+\date{20 December 2026}
+\subjclass[2020]{Primary 15A15, 15B36; Secondary 05B20, 60C05}
+\keywords{Binary matrices, maximal determinants, inverse entries, Hadamard matrices}
+\begin{abstract}
+Let \(M(n)\) be the largest absolute determinant of a binary square matrix
+of order \(n\). We prove that every integer of magnitude at most \(M(n)\)
+is an entry of the inverse of a binary matrix of determinant one and order
+\(n+\lceil c\log n\rceil\), with \(c=10^{10}\) and every \(n\ge2\). In
+particular it is the determinant of a binary matrix of that order. We also
+give deterministic constructions of long intervals of determinants and
+compare their endpoints with the Hadamard bound.
+\end{abstract}
+\maketitle
+\section*{Introduction}
+Let \(M(n)\) denote the largest absolute determinant of an \(n\times n\)
+matrix with entries 0 and 1, and let \(b(n)\) be the largest integer such
+that every integer from 0 to \(b(n)\) is a determinant of such a matrix.
+Shitov \cite{Shitov} proved that
+\(\log b(n)\ge\frac n2\log n-7n\log\log n\) for all large \(n\), so that
+\(b(n)\) has the same leading logarithm as \(M(n)\). Here we compare \(b\)
+with \(M\) itself. We show that a logarithmic increase of the order suffices
+to pass from the maximum to the whole interval below it. The proof gives more.
+Every integer in the interval is an entry of the inverse of a binary matrix of
+determinant one. Write \(\bs(n)\) for the endpoint of the corresponding initial
+interval of inverse entries. We prove
+\begin{align*}
+ \bs(n+\lceil c\log n\rceil)&\ge M(n)
+       &&\text{for }n\ge2,\ c=10^{10},\\
+ \log\bs(n)&\ge \tfrac n2\log(n/8)-o(n)
+       &&\text{by mixed radix},\\
+ \log\bs(n)&\ge \tfrac n2\log(n/4)-O(n^{199/200})
+       &&\text{by subsets},\\
+ \log\frac{(n+1)^{(n+1)/2}}{2^n\bs(n)}&=o(n^\varepsilon)
+       &&\text{for each fixed }\varepsilon>0 .
+\end{align*}
+An inverse witness gives a determinant witness of the same order. At the
+original order \(n\ge3\) the number \(M(n)\) itself is never such an inverse
+entry, so some increase of the order is necessary for the first bound.
+The two deterministic constructions do not use a maximizing matrix. The last
+comparison uses Hadamard matrices built from complementary sequences.
+
+The proof of the first bound controls a small random perturbation of a
+maximizing matrix simultaneously over all prime fields. A weighted sum over
+prime divisors then allows a sequence of integer borders of varying heights,
+each of which is converted at once to binary rows and columns. The total cost
+is logarithmic. Sections~\ref{sec:finite}--\ref{sec:budget} contain this
+argument. Sections~\ref{sec:blocks}--\ref{sec:tensor} give the mixed radix
+construction, and Sections~\ref{sec:sign}--\ref{sec:sparse} the comparison with
+the Hadamard bound. The appendices contain a second random perturbation, a proof
+by Fourier inversion, algorithms, the construction by subsets, and a comparison
+with earlier work.
+
+The perturbation alone gives \(c=4\cdot10^{15}\), both for independent flips and
+for the coordinate updates of Appendix~\ref{sec:refresh}. The Fourier proofs of
+Appendix~\ref{sec:original} give \(c=12\cdot2^{360}\). The value \(10^{10}\)
+comes from combining the updates with an explicit dyadic construction at smaller
+orders, in Section~\ref{sec:joint}. A separate computer-checked development in
+Lean, using finite integer certificates, gives \(c=8.9\) for every \(n\ge2\) and
+\(0\le D\le M(n)\). We do not write out the proof of that constant here.
+
+\input{statements}
+\input{finite}
+\input{exposure}
+\input{retention}
+\input{weighted}
+\input{primitive}
+\input{orders}
+\input{blocks}
+\input{dyadic}
+\input{tensor}
+\input{sign}
+\input{sequences}
+\input{sparse}
+\appendix
+\input{refresh}
+\input{original}
+\input{algorithms}
+\input{subset}
+\input{references}
+\end{document}

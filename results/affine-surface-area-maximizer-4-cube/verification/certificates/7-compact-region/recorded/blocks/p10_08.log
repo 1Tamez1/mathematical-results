@@ -1,0 +1,35 @@
+block 10 8
+progress lev4 path 24 ref 1 steps 0 t1.2e-05
+progress lev5 path 48 ref 2 steps 0 t0.00025
+progress lev6 path 96 ref 3 steps 0 t0.000521
+progress lev7 path 192 ref 4 steps 0 t0.000795
+progress lev8 path 384 ref 5 steps 0 t0.00107
+progress lev8 path 385 ref 23258 steps 921094 t27.9
+progress lev7 path 193 ref 30961 steps 1231270 t37.4
+progress lev8 path 386 ref 30962 steps 1231270 t37.4
+progress lev8 path 387 ref 33541 steps 1443570 t43.3
+progress lev6 path 97 ref 40326 steps 1750348 t52.8
+progress lev7 path 194 ref 40327 steps 1750348 t52.8
+progress lev8 path 388 ref 40328 steps 1750348 t52.8
+progress lev8 path 389 ref 69011 steps 2423601 t75.9
+progress lev7 path 195 ref 77136 steps 2659573 t83.7
+progress lev8 path 390 ref 77137 steps 2659573 t83.7
+progress lev8 path 391 ref 79418 steps 2829152 t88.4
+progress lev5 path 49 ref 86245 steps 3060620 t95.5
+progress lev6 path 98 ref 86246 steps 3060620 t95.5
+progress lev7 path 196 ref 86247 steps 3060620 t95.5
+progress lev8 path 392 ref 86248 steps 3060620 t95.5
+progress lev8 path 393 ref 112539 steps 4124706 t128
+progress lev7 path 197 ref 133936 steps 5337335 t164
+progress lev8 path 394 ref 133937 steps 5337335 t164
+progress lev8 path 395 ref 139254 steps 5795927 t177
+progress lev6 path 99 ref 143061 steps 6272361 t191
+progress lev7 path 198 ref 143062 steps 6272361 t191
+progress lev8 path 396 ref 143063 steps 6272361 t191
+progress lev8 path 397 ref 171264 steps 6994876 t215
+progress lev7 path 199 ref 191993 steps 7901083 t244
+progress lev8 path 398 ref 191994 steps 7901083 t244
+progress lev8 path 399 ref 195943 steps 8212997 t253
+panel 10 state 1 refs 198753 out 1453 count 8591129 tests 7476856 passed 4294870 maxList 216 max depths 27,27 time 264.46
+causes 0 10955 41493 0 1209527 3024549 721 0 3017536 125011 172075 6857 627 13789 9 958245
+9:12 10:52 11:128 12:13224 13:56908 14:310859 15:1962482 16:1304874 17:925166 18:1161443 19:788336 20:551388 21:146910 22:139281 23:69176 24:23625 25:8623 26:8318 27:6051 

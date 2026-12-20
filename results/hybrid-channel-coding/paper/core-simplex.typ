@@ -1,0 +1,11 @@
+#import "style.typ": *
+
+== Application to probability vectors <sec-simplex>
+
+Theorem 1 holds on the probability simplex in $[0,1]^(r+1)$ with the same dimension $r$ in the exponents. The uniform probability on the *whole simplex* witnesses the worst-prior lower bound. Every reconstruction may be required to lie in the simplex.
+
+For the upper bound drop coordinate zero and use accuracy $e=epsilon/(r+1)$ on the remaining cube. Use the image prior and pull back the Borel good set. Clip the estimated tail to $y in X_r$, divide it by $max{1,sum_i y_i}$, and restore coordinate zero by subtracting the new sum from one. The true and estimated tail sums differ by at most $r e$ on good readings, so each correction and the final error in coordinate zero are at most $r e$. This Borel operation works at every reading and adds no symbols.
+
+For both lower bounds sort the $r$ cube coordinates, taking successive differences from zero and placing the last gap up to one in coordinate zero. This map to the simplex is $b$-Lipschitz with $b=2(r+1)$, since each order statistic changes by at most the maximum input change. It sends uniform cube volume to uniform simplex probability. Indeed each ordering contributes equal Lebesgue density on the ordered chamber by permutation invariance, with ties null. The running-sum map from tail coordinates to that chamber is triangular with determinant one. Thus the tail density is $r!$ on its simplex.
+
+Precompose a simplex signal with this map and divide by $b$ to preserve speed. Use noise $delta/b$ on the cube, multiply the reading by $b$ before decoding, and append the sorting permutation to the tag with a fixed first choice on ties. Running sums of the decoded tail, inverse permutation and clipping give error at most $min{1,(r+1)epsilon}$ in the cube. This works also at ties. The uniform failure mass is unchanged by pullback, and everywhere success stays everywhere success. The alphabet factor is at most $r!$. In all the rate expressions the relevant nonnegative powers of $N$ and $delta$ are at most $r+k$. For the all-points formula an exponent $r-k<0$ may be discarded under the maximum with one. Thus these fixed scale changes cost only dimensional factors. For $r=0$ the simplex is a singleton. #done

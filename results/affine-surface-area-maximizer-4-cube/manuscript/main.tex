@@ -1,0 +1,804 @@
+% House style: classical journal typesetting, black only.
+\documentclass[11pt,leqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=32mm,top=30mm,bottom=32mm,headsep=9mm]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\makeatletter
+% run-in bold section headings, as in the Annals of Probability
+\renewcommand\section{\@startsection{section}{1}{\parindent}%
+  {1.6\linespacing\@plus\linespacing}{-.6em}{\normalfont\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\parindent}%
+  {.9\linespacing\@plus.5\linespacing}{-.6em}{\normalfont\itshape}}
+\def\@secnumfont{}
+\renewcommand\thesubsection{\normalfont\thesection.\arabic{subsection}}
+\makeatother
+% small-caps theorem labels, italic statements
+\newtheoremstyle{classical}{8pt plus 2pt}{8pt plus 2pt}{\itshape}{\parindent}{\scshape}{.}{.6em}{}
+\newtheoremstyle{classicalup}{8pt plus 2pt}{8pt plus 2pt}{\normalfont}{\parindent}{\scshape}{.}{.6em}{}
+\theoremstyle{classical}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{classicalup}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Om}{\Omega}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dd}{\,d}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\suppnote}[2]{\href{https://github.com/1Tamez1/mathematical-results/blob/main/results/affine-surface-area-maximizer-4-cube/supplement/#1.md}{#2}}
+\newcommand{\Gc}{\mathcal G}
+\newcommand{\Ff}{\mathfrak f}
+\newcommand{\Rc}{\mathcal R}
+\title[The maximal affine body of the four-dimensional cube]{The maximal affine body of the four-dimensional cube}
+\author{Diego Tamez}
+\date{20 December 2026}
+\subjclass[2020]{Primary 52A40, 52A20. Secondary 52A22, 35J35}
+\keywords{Affine surface area, convex position, uniqueness, stability, random polytopes}
+\begin{document}
+\begin{abstract}
+We consider the problem of maximizing affine surface area among the convex
+subsets of the four-dimensional cube. We give a computer-assisted proof
+of uniqueness, a quadratic lower bound for the deficit in terms of
+Hausdorff distance, and an enclosure of the maximum. Uniqueness persists
+for arbitrary convex containers sufficiently close to the cube. The
+argument constructs a stationary body and compares it with a maximizer
+by pairing their logarithmic support functions at a common dual variable.
+\end{abstract}
+\maketitle
+
+\section{The problem}
+For a convex body $L\subset\R^4$ let
+\[
+  \Om(L)=\int_{\partial L}\kappa_L^{1/5}\dd\HH^3 ,
+  \qquad A(H)=\sup_{L\subset H}\Om(L).
+\]
+Here $\kappa_L$ is the generalized Gauss curvature, defined almost
+everywhere with respect to surface area. We admit all nonempty compact
+convex subsets of $H$, assigning value zero to those with empty interior.
+The problem arose in the study of points in convex position
+\cite{Barany}. A closely related question concerns the limit shape of
+a uniformly chosen lattice polytope \cite[Section 6]{BBL}. For either
+model the passage from a family of possible limits to a single body
+requires uniqueness in the variational problem.
+
+Put $K=[-1,1]^4$, with coordinate vectors $e_0,\ldots,e_3$.
+We use Euclidean Hausdorff distance $d_H$ and make no volume constraint.
+
+\begin{theorem}\label{main}
+There is exactly one $M\subset K$ with $\Om(M)=A(K)$. It is invariant
+under signed coordinate permutations and meets the boundary of $K$
+precisely at the eight points $\pm e_i$. Moreover
+\[
+             27.74524626463<A(K)<27.74524626505 .
+\]
+\end{theorem}
+
+\begin{theorem}\label{stability}
+There is a constant $c>0$ such that every nonempty compact convex
+$N\subset K$ satisfies
+\begin{equation}\label{deficit}
+            A(K)-\Om(N)\ge c\,d_H(M,N)^2.
+\end{equation}
+No smaller exponent is possible, even in a neighborhood of $M$.
+\end{theorem}
+
+\begin{theorem}\label{nearby}
+There is $\varepsilon>0$ such that every convex body $H$ in $\R^4$
+with $d_H(H,K)<\varepsilon$ has a unique maximal affine body.
+These maximizers converge to $M$ as $H\to K$.
+\end{theorem}
+
+\begin{corollary}\label{prob}
+Let $H$ be as in Theorem~\ref{nearby}, and write $M_H$ for its maximizer.
+For fixed $\eta>0$, the probability of Hausdorff distance at least
+$\eta$ from $M_H$ is at most $\exp(-c_\eta n)$ for the hull of $n$
+independent uniform points of $H$ conditioned to be in convex position,
+and at most $\exp(-c'_\eta n^{12/5})$ for a uniform nonempty lattice
+polytope with vertices in $H\cap n^{-1}\mathbb Z^4$. The constants are
+positive, may depend on $H$, and the bounds hold for all large $n$.
+\end{corollary}
+
+The proof has two distinct uses for the second variation. A lower
+bound for its negative on invariant perturbations gives an exact
+solution of the free equation close to an explicit trial function.
+A spectral result for the full variation then allows one to pass to
+arbitrary nearby containers. Between these two steps a global inequality
+is needed. We prove it by testing all admissible values of a matrix at
+each pair of weights. This avoids having to bound the distance of an
+unknown maximizer from the trial function.
+
+The longer analytic estimates and the proofs of the interval bounds
+are given in the accompanying \href{https://github.com/1Tamez1/mathematical-results/tree/main/results/affine-surface-area-maximizer-4-cube/supplement}{supplement}.
+References such as \suppnote{F22-FixedRoot}{F22} refer to individual
+notes there, each with its own equation numbers. The proof uses these
+notes and the numerical certificates described in Section~\ref{finite}.
+
+\section{Stationarity and the free equation}\label{free}
+Existence of a maximizer follows from Blaschke selection and upper
+semicontinuity of affine surface area \cite{Lutwak}. An inscribed ball
+has positive area, so a maximizer has interior. Call a body $L\subset H$
+stationary if
+\begin{equation}\label{stat}
+ \limsup_{\substack{N\to L,\ N\ne L\\N\subset H}}
+          \frac{\Om(N)-\Om(L)}{d_H(N,L)}\le0
+\end{equation}
+over compact convex competitors. Each maximizer is stationary.
+
+We recall two analytic results of the supplement. In the cube, a
+stationary body is invariant under the signed coordinate permutations,
+has the eight contacts of Theorem~\ref{main}, and is smooth with positive
+curvature off the contacts. Secondly, every nonnegative spectral
+direction of the second variation of area at such a body, with the
+container held fixed, is invariant. For the first assertion see
+\suppnote{J1-Stationary}{J1}, including its treatment of stationarity
+under variations of the contact set. For the second see
+\suppnote{J2-Critical}{J2}, assertion J1. We shall use the spectral
+assertion only at the solution constructed below.
+
+For a body containing the origin in its interior write $p$ for its
+gauge. In the sector in which a signed coordinate has greatest absolute
+value, restrict $p$ to the plane through the corresponding signed
+coordinate vector perpendicular to it. Write $X\in[-1,1]^3$ for the
+remaining coordinates. In formulas for integrals we sum over the eight
+charts, whose shared boundaries are null. The radial parametrization
+$X\mapsto (1,X)/p(X)$ gives
+\begin{equation}\label{gauge}
+ J(p)=\Om(\{p\le1\})=\int d\mu_p,\qquad
+ d\mu_p=p^{-3}\det(D^2p)^{1/5}\dd X .
+\end{equation}
+For a nonsmooth gauge the Hessian here is the density of its
+absolutely continuous part. The formula follows by the area formula
+at points of second differentiability, as in the supplement, Note S1.
+In the first chart the surface Jacobian is
+$p^{-4}|(p-X\cdot Dp,Dp)|$ and the second fundamental form, with
+positive sign, is $D^2p/(p|(p-X\cdot Dp,Dp)|)$. The factors involving
+$Dp$ therefore cancel in \eqref{gauge}.
+
+Write $H_p=D^2p$ and $D_p h=H_p^{-1/2}D^2h H_p^{-1/2}$. On compact
+free patches differentiation gives
+\begin{align}
+ J'(p)h&=\int \big(\tfrac15\tr D_p h-3h/p\big)\dd\mu_p,\label{first}\\
+ -J''(p)[h,h]&=\int\left\{\tfrac15|D_p h|^2-\tfrac1{25}(\tr D_p h)^2
+ \right.\notag\\[-2pt]
+ &\hspace{30mm}\left.{}+\tfrac65(h/p)\tr D_p h-12(h/p)^2\right\}\dd\mu_p .
+ \label{second}
+\end{align}
+Matrix norms are Frobenius norms. The density of the free part of
+\eqref{first} in a chart is
+\begin{equation}\label{euler}
+ \Rc(p)=\tfrac15\partial_i\partial_j
+ \big(p^{-3}\det(H_p)^{1/5}(H_p^{-1})_{ij}\big)
+       -3p^{-4}\det(H_p)^{1/5},
+\end{equation}
+with repeated indices summed. One must still account for point masses
+at the eight axes when using this equation to infer \eqref{stat}.
+
+\section{The trial gauge}\label{trial}
+Here is a specification of the function used in the computation.
+Its coefficients are integers in the file
+\href{https://github.com/1Tamez1/mathematical-results/blob/main/results/affine-surface-area-maximizer-4-cube/verification/certificates/data/trial-gauge.json}{\texttt{trial-gauge.json}},
+also tabulated in \suppnote{F20-AxisEnd}{F20}, Section 8.
+Put $D=2^{114}$ and $\lambda=9/4$. For each point $y$ of the closed
+probability simplex in four coordinates take
+\begin{equation}\label{section}
+ |U_i|=\sqrt{1-(1-y_i)^\lambda},\qquad
+ q(U)=1+\left(3\prod_{i=0}^3(1-y_i)\right)^\lambda\mathcal P(y).
+\end{equation}
+Use both signs and extend with positive homogeneity of degree one.
+On a ray the sum of $1-(1-U_i^2)^{1/\lambda}$ increases strictly
+from zero to at least one before or at the first face of the cube.
+Thus the section meets each ray once.
+
+For $i>0$ put
+\[
+ L_i(t)=\sum_{d=0}^{2i}(-4)^d\frac{2i}{2i+d}{2i+d\choose2d}t^d,
+ \qquad L_0(t)=1 ,
+\]
+and put
+\[
+ J_{ijn}(t)=\sum_{d=0}^n(-1)^d{n+4j\choose n-d}
+                 {n+4j+4i+d\choose d}t^d .
+\]
+Each row $(i,j,n,v)$ of the polynomial list contributes to
+$\mathcal P$ the sum of
+\[
+ \frac vD (a+b)^{2i}L_i\left(\frac b{a+b}\right)
+ (c+d)^{2j}L_j\left(\frac d{c+d}\right) J_{ijn}(c+d)
+\]
+over the three partitions of the four entries of $y$ into two pairs
+$(a,b),(c,d)$, in both orders of the pairs. The factors extend
+polynomially through a vanishing denominator. The identity
+$L_i(t)=L_i(1-t)$ makes the order within a pair immaterial.
+
+For a probability triple $z$, let
+\[
+ E=3\sum_{i<j}z_i z_j,\qquad T=27z_1z_2z_3 .
+\]
+Index the rows from zero. For row $h$ with coefficients
+$(k_h,l_h,c_{h0},\ldots,c_{hh})$, put
+\[
+ A_h(z)=D^{-1}\sum_{d=0}^h c_{hd}E^{k_d}T^{l_d}.
+\]
+Each of the 353 remaining rows $(m,h,p,r,w,c')$ contributes
+\[
+ \frac{c'}D\sum_{\ell=0}^3(1-y_\ell)^{m/D} y_\ell^p
+ \left(1+\frac{D(1-y_\ell)}w\right)^{-r}
+ A_h\left((y_j/(1-y_\ell))_{j\ne\ell}\right).
+\]
+When $r=0$ the parenthesized power means one. Use the continuous
+extension at the vertices. This completes the definition of $q$.
+
+Set $R=|X|$, $A=9/2$ and
+\[
+    N(h)^2=\int |D_q h|^2\dd\mu_q,\qquad
+    \|h\|_*=\sup_{X\ne0}|D_q h|.
+\]
+For the latter norm take the supremum over all sectors. By the
+energy space we mean the completion in $N$ of the smooth tests
+vanishing near the axes. We first use its invariant subspace.
+
+\begin{lemma}\label{residual}
+The trial gauge is $C^2$ and has positive definite chart Hessian off
+the axes. At the centers it satisfies
+\[
+ q=1+C R^A+O_*(R^{A+1}),\qquad .360634<AC<.360635 ,
+\]
+where the remainder estimate holds under fixed numbers of logarithmic
+radial and angular derivatives. Put
+\[
+ J_0=\frac{32\pi}{7}\left(\frac7{2(AC)^2}\right)^{1/5},\qquad k=12/5 .
+\]
+For invariant free tests $h$ one has
+\begin{equation}\label{weak}
+ |J'(q)h|\le 7.72\cdot10^{-13}N(h),
+ \qquad k|J_0-J(q)|\le 4.85\cdot10^{-10}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The expansion follows by putting $s=1-y_0$ and $y_i=s z_i$ for
+$i>0$ in \eqref{section}, and dividing by $|U_0|$ to return to the
+physical chart. Here $R^2\sim\lambda s$. All the terms in the last
+list vanish at the vertex. The leading coefficient is
+\[
+ AC=\tfrac92(2/3)^{9/2}
+        \big(\tfrac12+3^{9/4}\mathcal P(1,0,0,0)\big).
+\]
+The Hessian bounds and residual estimates use the two certified
+ranges in \suppnote{F20-AxisEnd}{F20} and
+\suppnote{F21-TrialCheck}{F21}. The first treats $s\le2^{-24}$ after
+removal of the leading powers. The second uses sixteen panels to
+enclose the rest. The free pairing is estimated by integrating the
+Euler density twice along rays and applying Cauchy--Schwarz to the
+radial Hessian of the test, as in
+\suppnote{F16-TrialContinuation}{F16}, Section 2. Thus the first
+bound is a dual norm estimate. For the scalar bound the leading
+stress has radial and tangential eigenvalues proportional to
+$(2/7,1,1)/R$. Its double divergence supplies a negative atom at
+each center. The sum of their absolute masses is $kJ_0$. Testing
+the first variation on $q$ gives $-kJ(q)$ by homogeneity. The
+remaining free integral is bounded in F21, equation (1).
+\end{proof}
+
+\section{Construction of the stationary body}\label{root}
+Let $\mathcal X_8$ consist of invariant functions of class $H^8$
+away from the ends, with the following expression on each end,
+where $t=\log(R_0/R)$ and $\theta=X/R$,
+\[
+   u=\ell R^A+R^5 V,\qquad V\in H^8(dt\dd\theta).
+\]
+The coefficient $\ell$ is common to the ends. Take
+\[
+  \mathcal B=\{q+u:u\in\mathcal X_8,\ \|u\|_*\le d\},\qquad d=.001.
+\]
+Integrating twice along a ray gives $|u|\le d(q-1)$, since both
+the value and the gradient of $u$ vanish at the center. Moreover
+$(1-d)H_q\le H_{q+u}\le(1+d)H_q$. Thus each member is a convex
+gauge with unit intercepts, defining a body inside $K$.
+
+\begin{lemma}\label{coerc}
+For every $p\in\mathcal B$ and invariant energy test $h$,
+\begin{equation}\label{coer}
+                 -J''(p)[h,h]\ge .006\,N(h)^2 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give the reduction of the estimate to the pointwise calculation
+in \suppnote{F22-FixedRoot}{F22}, Sections 4--6. Put
+$\zeta=h/q$ and
+\[
+ Z=\int\zeta^2\dd\mu_q,\quad
+ G_1=\int q(D\zeta)^tH_q^{-1}D\zeta\dd\mu_q,\quad
+ T_p=\int\{\tfrac15|D_p h|^2-\tfrac1{25}(\tr D_p h)^2\}\dd\mu_p.
+\]
+By the trace inequality $T_q\ge .08 N(h)^2$. We need to control
+the lower order terms well enough to retain some of this bound.
+
+Use the coordinates $y_i=s z_i$ of Lemma~\ref{residual}, and keep
+$n=(\sqrt{z_i})_{i>0}$ fixed. The range is $0<s<s_*=(1+\max z_i)^{-1}
+\le3/4$. The measure is $s^\lambda b(s,n)\dd\log s\dd n$,
+where $dn$ is sphere area on the octant. Put
+$B_1=(s^{-\lambda}\partial_{\log s}\zeta)^2$.
+The pointwise tests F22 (4) give $3/2\le b\le5/2$ and a lower
+bound $.135(q(D\zeta)^tH_q^{-1}D\zeta+B_1/8)$ for the second
+differential of the comparison at equal data. For a test vanishing
+near zero, Cauchy--Schwarz gives
+\[
+ |\zeta(t,n)|^2\le \frac{t^\lambda}{\lambda}
+        \int_0^t B_1(s,n)s^\lambda\dd\log s.
+\]
+Integration in $t$, followed by reversal of order, yields
+\[
+   Z\le \frac{5(3/4)^{2\lambda}}{6\lambda^2}\int B_1\dd\mu_q
+       \le .05\int B_1\dd\mu_q .
+\]
+The two expressions for the area Hessian in
+\suppnote{F17-RayCoercivity}{F17}, (7)--(8), and the pressure
+error estimates F22 (6)--(8) now give
+\begin{equation}\label{trialcoer}
+       T_q\ge 1.335 G_1+1.50 Z-.00061 N(h)^2 .
+\end{equation}
+In particular the coefficient of $Z$ uses $.135/(8\cdot .05)>.30$.
+
+For clarity, the transfer to $p$ uses the equation only at the trial.
+The density ratio is between $(1-d)^{3/5}(1+d)^{-3}$ and
+$(1+d)^{3/5}(1-d)^{-3}$. Conjugate the Hessian of $h$ by the
+inverse square root of $H_q^{-1/2}H_p H_q^{-1/2}$. Its change in
+Frobenius norm is at most $d|D_q h|/(1-d)$. The quadratic norm
+defining $T_q$ lies between $\sqrt{.08}$ and $\sqrt{.2}$ times the
+Frobenius norm, whence $T_p\ge .993 T_q$. The coefficients in the
+remaining two terms of \eqref{second}, including the measure, have
+relative errors bounded in operator norm by $.0057$. The estimate
+$.012N(h)\sqrt Z\le .08Z+.00045N(h)^2$ for the mixed error and
+F22 (8) give
+\[
+ -J''(p)[h,h]\ge .993T_q-1.2G_1-1.3484Z-(.00045+10^{-7})N(h)^2.
+\]
+Subtract $.9$ times \eqref{trialcoer} from the leading term. The
+coefficient left on $N(h)^2$ is at least
+$.093\cdot.08-.9\cdot.00061-.00045-10^{-7}>.006$.
+The estimates extend by density.
+\end{proof}
+
+\begin{proposition}\label{station}
+There is a unique stationary gauge $p_*$ in $\mathcal B$. It has
+zero positive index and zero nullity on the full energy space. Also
+\begin{align}
+ N(p_*-q)&\le1.287\cdot10^{-10},&
+ 0\le J(p_*)-J(q)&\le5\cdot10^{-23},\label{error}\\
+ J(p_*)-J(p)&\ge .003N(p-p_*)^2 &&(p\in\mathcal B).\label{local}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Consider the free equation
+\begin{equation}\label{continuation}
+        \Rc(q+u)=(1-\tau)\Rc(q),\qquad 0\le\tau\le1 .
+\end{equation}
+The value $\tau=0$ is attained at $u=0$. We detail the continuation
+argument since a small weak residual alone need not produce a solution
+with a pointwise Hessian bound.
+
+The right hand side space $\mathcal Y_4$ is $H^4$ on the core.
+At each end its densities with respect to $dt\dd\theta$ belong
+to $R^{1/2}H^4$. The free operator is analytic from a neighborhood
+of the allowed perturbations in $\mathcal X_8$ into this space.
+Indeed the scaled Hessian $R^{2-A}D^2(q+u)$ is the leading model
+matrix with coefficient $C+\ell$ plus $R^{1/2}H^6$. The leading
+stress has vanishing double divergence off the axis. The Sobolev
+multiplication theorem on cylinder strips gives the stated range
+after two further differentiations.
+
+The a priori estimates needed here are
+\suppnote{F16-TrialContinuation}{F16}, (20)--(21) and Section 6.
+Their numerical hypotheses are collected in
+\suppnote{F19-TrialTolerances}{F19}, assertion F2, and verified in
+F20, F21 and Lemma~\ref{coerc}. For every solution in $\mathcal B$
+they give $\|u\|_*<d$ and a uniform bound in $\mathcal X_8$.
+For the latter estimate one subtracts $(C+\ell)|X|^A$ from the
+rescaled graph on enlarged annuli. The difference solves a uniformly
+elliptic fourth order equation there. The error for an annulus of
+radius $r$ in scaled coordinates is $O(r)$, with the requisite
+derivatives. After multiplication by $r^{-1/2}$ the squared interior
+estimates sum by bounded overlap and the weighted estimate for the
+undifferentiated remainder. Weak compactness in $\mathcal X_8$ and
+compact convergence on free subsets now give closedness of the
+parameter set.
+
+For openness the derivative of \eqref{continuation} is invertible.
+Indeed \eqref{coer} first solves the weak equation on the invariant
+energy space, since the right side acts continuously there. Interior
+regularity gives eight derivatives on the core. On the ends the
+weighted inversion of \suppnote{F15-TrialInverse}{F15}, Section 4,
+as applied in F16, Section 6, starts with the energy factor $R^{9/4}$.
+In the energy normalization the successive weights are
+$0,1/2,1,3/2,2,5/2,11/4$. The only invariant root crossed is the
+simple root $9/4$. Its contribution in the original coordinates is
+$\ell R^{9/2}$, and the final remainder is in $R^5 H^8$. At the
+last weight one uses square integrability of the scaled coefficient
+error after division by $R^{1/2}$. This proves surjectivity onto
+$\mathcal Y_4$. Injectivity follows from \eqref{coer}. The implicit
+function theorem and the strict interior bound prove openness.
+
+At $\tau=1$ the free density vanishes and the stress has eight equal
+negative atoms in the gauge variation. The passage from this stress
+to stationarity for all convex competitors is the boundary variation
+argument in F15, Section 5, and F16, Section 6. Denote the body by $M$.
+Any two members of $\mathcal B$ are joined by a feasible segment.
+The relative bounds on Hessians and gauges justify differentiation
+twice along it. Stationarity gives a nonpositive initial derivative
+at $p_*$, proving \eqref{local} by integration and hence uniqueness
+in the class by interchanging stationary endpoints.
+
+For $h=p_*-q$ the derivative at $p_*$ in direction $h$ is nonnegative.
+Subtract it from $J'(q)h$ and apply \eqref{coer} and \eqref{weak}.
+Thus $.006 N(h)^2\le7.72\cdot10^{-13}N(h)$. Integrating once more
+bounds the gain by the maximum of
+$7.72\cdot10^{-13}x-.003x^2$ for $x\ge0$, proving \eqref{error}.
+Finally any nonnegative spectral direction would be invariant by
+J2, contrary to \eqref{coer}. This proves the assertion about the
+full variation.
+\end{proof}
+
+For the area enclosure observe that one pair in the polynomial list
+at the vertex has sum zero. Consequently
+\begin{align*}
+ D\mathcal P(1,0,0,0)
+ &=3\sum_{(i,j,n,v)}v\big(\mathbf1_{j=0}+(-1)^n\mathbf1_{i=0}\big)\\
+ &=-5443269490638072838341812714235 .
+\end{align*}
+Enclosing the positive radicals by integer powering and $\pi$ by
+the alternating series for $16\arctan(1/5)-4\arctan(1/239)$ gives
+\[
+    27.745246264839506<J_0<27.745246264839507 .
+\]
+By \eqref{weak} and \eqref{error} we have
+$|J(p_*)-J_0|<2.03\cdot10^{-10}$. It remains to show that this
+particular stationary body maximizes area.
+
+\section{Comparison at a common dual variable}\label{compare}
+Let $N$ be any maximizer. In this section bars indicate quantities
+of $N$, and the unbarred quantities refer to $M$. By Section~\ref{free}
+both bodies are unconditional and have unit intercepts. For $w_i>0$,
+$\sum w_i=1$, put
+\[
+ F(w)=\max_{X\in M,\ X_i>0}\sum_i w_i\log X_i,\qquad
+ H(w)=\sum_i w_i\log w_i .
+\]
+Omit label $0$, write $u=(w_1,w_2,w_3)^t$, $e=(1,1,1)^t$,
+$x=u-e/4$ and set
+\[
+ U=F'',\quad G=H'',\quad P=G^{-1}=\diag u-uu^t,\quad
+ a=\tfrac15,\quad B=\tfrac7{10},\quad\delta=\tfrac2{25}.
+\]
+The dual variable $p$ here is independent of the gauge notation.
+Take the Legendre transform in $x$ and put
+\begin{equation}\label{dual}
+ \begin{split}
+ p&=\nabla(F+aH),\qquad \psi=(F+aH)^*,\qquad v=\exp(-k\psi),\\
+ x&=\nabla\psi,\qquad L=\psi''=(U+aG)^{-1},\qquad
+ \xi_i=\frac{\exp(p_i/B)}{\sum_j\exp(p_j/B)},\quad p_0=0 .
+ \end{split}
+\end{equation}
+The same $p$ determines $\bar w$ through the analogous formulas.
+The bounds $0\le U\le G$ and the entropy term make the gradient
+maps locally invertible and onto the dual space. For the stationary
+bodies used here the stronger bounds $cG\le U\le(1-c)G$ hold.
+At a vertex, taking that label as the omitted one and $s_0=1-w_0$,
+one has
+\[
+    \partial_i F=\tfrac12\log u_i-\tfrac5{18}\log s_0+c_M+O_*(s_0^\nu)
+\]
+for some $\nu>0$. The estimates through free faces and vertices
+are given in \suppnote{F14-PressureError}{F14}, Sections 1 and 6.
+
+Choose the largest label as $0$ and order the others increasingly.
+Set $r_i=\bar w_i/w_i$. Symmetry and convexity give for $\xi_i<\xi_j$
+\begin{equation}\label{ratios}
+    (\xi_i/\xi_j)^{7/2}\le\bar w_i/\bar w_j\le(\xi_i/\xi_j)^{7/12}.
+\end{equation}
+Indeed, comparing derivatives at permuted weights for the convex
+functions $\bar F$ and $H-\bar F$ bounds the difference of components
+of $\nabla\bar F$ between $\log(\bar w_i/\bar w_j)$ and zero for
+$\bar w_i<\bar w_j$. Adding $aH$ makes the ordering strict.
+Exponentiation gives the powers $B/a$ and $B/(1+a)$.
+
+Let $\alpha=4/5$, $\beta=1/5$, $Z=(x,L-kxx^t)$, and define
+\[
+ \Phi(Z)=(\det P)^{-\alpha-3a/5}
+       \det(P-aL)^\alpha\det((1+a)L-P)^\beta .
+\]
+Here $P$ is recovered from $x$, and $L$ from the two components of
+$Z$. With $J_u=I-\sqrt u\,\sqrt u{}^t$ and
+$A_u=J_u^{-1/2}\diag(u_i^{-1/2})$, write $C^\#=A_u C A_u^t$.
+Then $P^\#=I$. Define
+\begin{align*}
+ T&=(L^\#)^{-1}-aI,&
+ \Pi&=a(I-T)(aI+T)^{-1},\\
+ f(t)&=t^\beta(1-t)^\alpha,&
+ \Ff(Y)&=\det f(Y),\quad
+ \widehat\Phi=(\textstyle\prod w_i)^\delta\Ff(\Pi).
+\end{align*}
+The ratio $\Phi/\widehat\Phi$ is a positive constant. The target
+has
+\begin{equation}\label{matrix}
+ \bar P^\#=B_*B_*^t,\quad
+ \bar L^\#=B_*\frac{aI+Y}{a(1+a)}B_*^t,\quad 0\le Y\le I ,
+\end{equation}
+where $B_*=J_u^{-1/2}\diag(\sqrt{r_i})_{i>0}J_{\bar u}^{1/2}$.
+Indeed $\bar P/(1+a)\le\bar L\le\bar P/a$. We allow every symmetric
+$Y$ in this interval independently of the weights.
+
+The comparison uses four terms of integral zero. For label $j$,
+change to the chart omitting $j$ and let $L_j=e^t L e$ in that
+chart. Write $s_j=1-w_j$, $d_j=\bar s_j/s_j$. Put
+\begin{align*}
+ \sigma&=2/21,\quad \kappa=3/19,\quad
+ K_1(d)=-\tfrac{152}{875}\big((d^\sigma-1)/\sigma-(d-1)\big),\\
+ c_*&=f(7/19)f(1/7)^2\exp(-3\delta c_M/(a+2/9)),\\
+ A_j&=c_*(\textstyle\prod_i\xi_i)^\delta\xi_j^2(1-\xi_j)^\kappa,\qquad
+ b_j=\big((4\delta+\kappa+2)\xi_j-\delta-2\big)/B .
+\end{align*}
+With the differential of $\log\Phi$ taken in the variable $Z$, set
+\begin{equation}\label{gap}
+\begin{split}
+ \Gc={}&1+d\log\Phi(Z)[\bar Z-Z]-\Phi(\bar Z)/\Phi(Z)\\
+ &+\sum_j\frac{A_j}{\widehat\Phi}
+ \left\{ K_1(d_j)[b_j+k(\bar w_j-1/4)]
+   +d_jK_1'(d_j)\left(\frac{\bar L_j}{\bar s_j}-\frac{L_j}{s_j}\right)
+ \right\}.
+\end{split}
+\end{equation}
+
+\begin{lemma}\label{identity}
+Let $\rho$ denote the normalized area density of $M$ in the simplex.
+Then
+\begin{equation}\label{comparison}
+ \frac{\Om(M)-\Om(N)}{\Om(M)}
+         =\int \rho\,(\bar v/v)\,\Gc\dd u .
+\end{equation}
+For fixed paired weights the dependence on $Y$ has the form
+\begin{equation}\label{affine}
+       \Gc=b+D_1:Y-(\textstyle\prod r_i)^\delta\Ff(Y)/\Ff(\Pi)
+\end{equation}
+with $D_1$ symmetric. The colon denotes the trace inner product.
+\end{lemma}
+
+\begin{proof}
+The logarithmic area formula F14 (6) and \eqref{dual} give
+\[
+ \Om(M)\rho=16e^{k(F-x\cdot\nabla F)}
+       (\det P)^\beta\det U^\alpha\det(G-U)^\beta,\qquad
+ \Om(M)\rho\dd u=16v\Phi\dd p .
+\]
+In particular $\rho>0$. The same substitution for the target
+gives the term containing $\Phi(\bar Z)/\Phi(Z)$. For the linear
+terms use $h=(\bar v/v-1)/k$ on the reference simplex. The variation
+of the density in direction $\bar v-v$ has integral zero by stationarity.
+More explicitly, after division by $\Om(M)$ it is
+\[
+ \rho\{k(h-x\cdot\nabla h)+(\alpha U^{-1}-\beta(G-U)^{-1}):h''\}
+             -\operatorname{div}(\rho L\nabla h) .
+\]
+The first term integrates to zero by the interior pressure equation
+and zero vertex values of $h$. For the second,
+$L\nabla h=-(\bar v/v)(\bar u-u)$. The boundary estimates in F14,
+Section 3, justify both integrations. In particular at a free face
+$w_i=\epsilon$ the flux away from the vertices is
+$O(\epsilon^{7/12-1/2})$, and the additional factor near a vertex
+is bounded by a constant times
+$\int_\epsilon^1 s^{19/54-7/12-1/2}\dd s$, which stays bounded.
+Expanding the derivative of $v\Phi(Z)$ now gives the first line
+of \eqref{gap} with the weight in \eqref{comparison}.
+
+For each additional term, multiplication by $\bar v\widehat\Phi$
+gives exactly $\operatorname{div}_p(\bar v A_j K_1(d_j)e)$ in its
+own chart, since $\partial_e\log A_j=b_j$. The field and its
+divergence are integrable by F14, Section 4. Cutting off at infinity
+therefore gives zero integral. This proves \eqref{comparison}.
+Finally the differential and all added terms are affine in $\bar L$
+at fixed weights. Applying \eqref{matrix} to the determinant ratio
+gives \eqref{affine}.
+\end{proof}
+
+\section{The sign of the comparison}\label{finite}
+Near equal weights the linear terms cancel. We use a separate quadratic estimate there.
+
+\begin{lemma}\label{sign}
+For strictly ordered dual coordinates and positive target weights
+satisfying \eqref{ratios}, one has $\Gc\ge0$ for all $0\le Y\le I$.
+There is $\gamma>0$ such that, if $\max_{i>0}|r_i-1|\le1/64$, then
+\begin{equation}\label{strict}
+   \Gc\ge\gamma\bigg(\sum_{i>0}(r_i-1)^2+|Y-\Pi|^2\bigg).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The strict estimate is \suppnote{F25-EqualWeights}{F25}, (1), which
+bounds the remainder about equality uniformly through the faces.
+The inequalities of \suppnote{F24-ExtremeRatios}{F24}, assertion F2,
+exclude a negative value when any $r_i\ge1024$ or $d_0\le2^{-17}$.
+In the remaining region \suppnote{F26-Harmonic}{F26}, assertion F2,
+excludes $s\le2^{-10}$ in the physical coordinate $s=1-y_0$ of
+Section~\ref{trial}. This coordinate differs from the weight sum
+$s_0=1-w_0$.
+
+For the compact remainder we describe the matrix test and the finite
+covering used in \suppnote{F27-Global}{F27}, Parts A--D. Diagonalize
+$D_1$, with eigenvalues $t_j$. In this basis replacing $Y$ by its
+diagonal preserves the affine part and can only increase $\Ff(Y)$
+by Hadamard's inequality for $Y$ and $I-Y$. Let $y_j$ denote the
+diagonal entries and put $a_I=b+\sum_{j\in I}t_j$ for subsets
+$I\subset\{1,2,3\}$. If $\min_I a_I>0$, write the affine part as
+\[
+ \sum_I a_I\prod_{j\in I}y_j\prod_{j\notin I}(1-y_j).
+\]
+The weighted arithmetic-geometric mean inequality with probabilities
+$\pi_I=\beta^{|I|}\alpha^{3-|I|}$ gives a lower bound
+$\Ff(Y)\prod_I a_I^{\pi_I}/f(\beta)^3$. Each marginal is $\beta$.
+Thus one sufficient test, on taking the 125th power, is
+\begin{equation}\label{product}
+\begin{split}
+ b^{64}\det(bI+D_1)^{16}
+       \det((b+\tr D_1)I-D_1)^4(b+\tr D_1)\\
+ \ge \left(\frac{f(\beta)^3}{\Ff(\Pi)}\right)^{125}
+                 (\textstyle\prod r_i)^{10}.
+\end{split}
+\end{equation}
+This eliminates a continuum of matrices. On a box one may take
+an affine lower bound for $b$ and enclose the slopes of $D_1$.
+After bounding each $\log r_i$ above by a tangent, concavity of
+the log determinants reduces this test to the corners, provided
+positivity has been checked there for all enclosed coefficients.
+F27, Parts A and B, give the additional tests used when this bound
+is insufficient, including the two-dimensional restriction when
+the ratios are far apart.
+
+The reference coordinates in the computation are $(s,u',v')$ with
+$z=(u',(1-u')v',(1-u')(1-v'))$. The nine panels numbered 7 through
+15 cover the remaining range. Starting from the full parameter
+rectangles one can omit boxes wholly satisfying
+\[
+       u'>(1-u')v'\qquad\text{or}\qquad
+       s(1+(1-u')(1-v'))>1 .
+\]
+These are the two ordering exclusions. Shared edges are retained.
+Panels 9, 10 and 11 are each first divided into sixteen blocks,
+giving $3\cdot16+6=54$ checks. On each reference box the initial
+target box is $[0,1024]^3$ in the transverse ratios. It is trimmed
+using \eqref{ratios}, $\sum w_i r_i=1$ and the bounds on $d_0$.
+An unresolved target box is subdivided or passed to both children
+of a subdivided reference box. No depth or step limit constitutes
+a successful exit.
+
+The enclosures use 84 fields for each panel. The polynomial bounds
+include truncation errors and the transfer from $q$ to $p_*$ of
+F27, Part C. The latter is essential because the asserted sign
+concerns $M$. The second stage uses binary64 interval arithmetic
+with relative padding $2^{-46}$ and absolute padding $2^{-970}$,
+rounding to nearest and no contraction or reassociation. The
+logarithm bound, tests at each exit, and compilation assumptions
+are in F27, Part D. The accompanying
+\href{https://github.com/1Tamez1/mathematical-results/tree/main/results/affine-surface-area-maximizer-4-cube/verification/certificates}{certificate files}
+include the input, programs and recorded outputs. All 54 blocks
+report success, with $1\,906\,663$ nonexcluded reference visits,
+$124\,831\,912$ target steps and $62\,327\,271$ terminal checks.
+This completes the sign test.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Since $N$ maximizes area, the left side of \eqref{comparison} is
+nonpositive. The right side is nonnegative by Lemma~\ref{sign}.
+Hence $\Gc=0$ almost everywhere. In a strictly ordered chamber
+the weights depend continuously on the dual point. Wherever the
+transverse ratios are strictly within $1/64$ of one,
+\eqref{strict} and positivity of the density imply agreement of
+the weights almost everywhere there and thus everywhere by continuity.
+
+At $p=0$ both weights are uniform by symmetry. Along any ray $tp$
+in an open chamber the weights therefore agree initially. At a
+finite endpoint of agreement the ratios would again be one, so
+agreement would continue across that endpoint. Taking limits to
+the chamber walls gives agreement throughout dual space. The gradients
+of the Legendre transforms coincide, and the functions $F,\bar F$
+differ by a constant. Both vanish at the vertices by the unit
+intercepts. The coordinatewise logarithms of the positive parts of
+the bodies are convex downward closed sets. They are determined by
+their supports in nonnegative directions by separation. Hence $N=M$.
+Existence and the area enclosure proved above finish the proof.
+\end{proof}
+
+\section{Stability and changes of the container}
+\begin{proof}[Proof of Theorem~\ref{stability}]
+To include nonsmooth competitors we apply \suppnote{J2-Critical}{J2},
+assertion J2, (2), at the original wall. By Proposition~\ref{station}
+there are no moment conditions. The matched gauge in that estimate
+is thus $p_*$ itself. The dimension of a boundary chart is three,
+so the modulus there is $t^2$. The remaining terms are nonnegative,
+including the contact values because every feasible gauge is at
+least one at the signed coordinate vectors. Hence for all sufficiently
+nearby competitors the deficit is at least
+$c_1\|p_N-p_*\|_\infty^2$ on the unit sphere. Common inner and outer
+ball bounds make this norm comparable to Hausdorff distance. Indeed
+an additive Hausdorff inclusion gives a multiplicative inclusion by
+the inner ball bound, and the converse follows from the outer bound.
+
+The complement of a fixed open neighborhood of $M$ in the compact
+space of competitors has area supremum strictly below $A(K)$ by
+upper semicontinuity and Theorem~\ref{main}. Since the Hausdorff
+diameter is bounded, this proves \eqref{deficit}. For sharpness choose
+a nonzero smooth perturbation $h$ supported on a compact free patch
+and extend it homogeneously. For both signs of small $t$, positivity
+of the free Hessian and strict slack in the obstacle keep $p_*+th$
+feasible. The Hausdorff displacement is comparable to $|t|$.
+The first derivative vanishes and the area deficit is $O(t^2)$.
+Dividing by $|t|^b$ for $b<2$ rules out such an exponent.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{nearby}]
+Let $H_i\to K$. For $\epsilon_i=d_H(H_i,K)$ the support function
+inequalities give $(1-\epsilon_i)K\subset H_i\subset(1+\epsilon_i)K$
+for all large $i$, since $K$ contains the unit ball. Any limit
+of maximizers lies in $K$ and has area at least $\Om(M)$ by upper
+semicontinuity and comparison with $(1-\epsilon_i)M$. Thus all
+maximizers converge to $M$.
+
+Suppose along a subsequence that $M_i,N_i$ are distinct maximizers
+in the same $H_i$. Set $t_i=|M_i\triangle N_i|>0$. The coalescence
+theorem \suppnote{L1-Coalescence}{L1}, (1)--(3), applies since the
+two containers have distance zero, hence $O(t_i^2)$. It gives a
+subsequence with
+\[
+ \frac{p_{N_i}-p_{M_i}}{t_i}\longrightarrow v\quad\text{in }L^2(\mathbb S^3),
+ \qquad \int_{\mathbb S^3}p_*^{-5}|v|\dd\omega=1 .
+\]
+The limit lies in the full kernel of $J''(p_*)$. The normalization
+also follows by integrating the difference of radial fourth powers
+in polar coordinates. This contradicts Proposition~\ref{station}.
+No symmetry of $H_i$ was used.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{prob}]
+The family of competitors at distance at least $\eta$ is closed.
+If nonempty it has area supremum $a_\eta<A(H)$ by compactness
+and uniqueness. For uniform points divide the localized upper
+bound of \cite[Theorem 1.2]{CP} by the asymptotic probability in
+\cite[Theorem 1.1]{CP}. The upper limit of the $n$th root of the
+quotient is at most $(a_\eta/A(H))^{5/3}<1$. For lattice polytopes
+apply \cite[Theorem 1.3]{Three}, with its counting inputs given in
+\suppnote{Lat-T1-Transfer}{the lattice supplement}. The speed is
+$n^{d(d-1)/(d+1)}=n^{12/5}$. Both conclusions concern fixed tolerances.
+\end{proof}
+
+\section*{Acknowledgement}
+The arguments and exposition were developed with extensive use of
+AI systems under the direction of the author. The paper has not been
+refereed. The computer-assisted part relies on the interval estimates,
+the arithmetic assumptions and the programs supplied with the paper.
+The verification record distinguishes the archived computations from
+the checks repeated for this edition.
+
+\begin{thebibliography}{9}
+\bibitem{Barany} I. B\'ar\'any, \emph{Sylvester's question: the probability
+that $n$ points are in convex position}, Ann. Probab. \textbf{27}
+(1999), 2020--2034.
+\bibitem{BBL} I. B\'ar\'any, J. Bureaux and B. Lund,
+\emph{Convex cones, integral zonotopes, limit shape}, arXiv:1610.06400.
+\bibitem{Lutwak} E. Lutwak, \emph{Extended affine surface area},
+Adv. Math. \textbf{85} (1991), 39--68.
+\bibitem{CP} D. Tamez, \emph{The limit law for random points in convex
+position}, companion paper in this repository.
+\bibitem{Three} D. Tamez, \emph{Uniqueness of the maximal affine body in
+dimension three, and limit shapes of random points and lattice polytopes},
+companion paper in this repository.
+\end{thebibliography}
+\end{document}

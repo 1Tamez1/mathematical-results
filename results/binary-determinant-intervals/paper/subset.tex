@@ -1,0 +1,344 @@
+\section{A deterministic construction by subsets}\label{sec:subset}
+
+The next result strengthens the asymptotic interval in
+Theorem~\ref{thm:explicit}. It is supplementary. The finite mixed-radix
+construction remains useful for its column bound and for an explicit
+threshold at moderate orders. We give two allocations for the same
+product. The second, in Theorem~\ref{thm:power}, improves the error
+to \(O(n^{199/200})\).
+
+\begin{theorem}\label{thm:cube}
+There are absolute \(K>0\) and \(n_0\ge2\) such that at every order
+\(n\ge n_0\) a deterministic construction gives an integer \(Q\ge1\)
+with
+\[
+  \frac n2\log n-n\log2-K\frac n{\log n}
+     \ \le\ \log Q,\qquad Q\le\bs(n).
+\]
+In particular this construction alone gives
+\(\log H(n)-\log\bs(n)=O(n/\log n)\). It needs no maximizer.
+\end{theorem}
+
+The starting idea of ordering subsets to construct a large inverse
+entry comes from Alon and V\~u \cite{AV}, especially the proof of
+Theorem 2.1.1. They treat sign matrices of power-of-two order there.
+Here we use an integer change of columns, a separate small matrix for
+each subset, and a determinant comparison between two choices of a row.
+An elementary sieve supplies the small matrices.
+
+\subsection{Binary rows and a product of cofactors}
+
+For \(k\ge1\), let \(m=2^k\). List all subsets \(S_0,\ldots,S_{m-1}\)
+of a \(k\)-element set in an order refining inclusion, for instance
+by increasing integer masks. The empty set is first and the full set
+is last. Use \(r\) inner coordinates per subset, designating one of
+them \(b\). Write \(c_{ij}(G)\) for the signed cofactor in row \(i\),
+column \(j\), equivalently the determinant after replacing row \(i\)
+by \(e_j\tp\).
+
+\begin{lemma}\label{lem:cubeproduct}
+Let \(G_0=I_r\). For \(i>0\), suppose \(G_i\) is an integer square of
+order \(r\) with determinant one,
+\((G_i)_{bb}=0\), and entries of magnitude at most \(2^{|S_i|-1}\).
+There is a binary square \(U\) of order \(mr\) with determinant one and
+\begin{equation}\label{eq:cubeproduct}
+ 2^{m-1}\abs{c_{(0,b),(m-1,b)}(U)}
+    \ \ge\ \prod_{i=0}^{m-1}\abs{c_{bb}(G_i)} .
+\end{equation}
+Consequently \(\bs(n)\) is at least the ceiling of the product divided
+by \(2^{m-1}\) whenever
+\(mr+5+4v\le n\) and \(1+mr\le2^v\), \(v\in\N\).
+\end{lemma}
+\begin{proof}
+For each inner column coordinate separately apply the column change
+taking a row function \(f\) to
+\[
+   \widehat f(T)=\sum_{V\subseteq T}(-1)^{|T|-|V|} f(V).
+\]
+It is upper unitriangular in the chosen block order. The monomial
+\(w_P(V)=\ind{P\subseteq V}\) transforms to the unit row at \(P\).
+Indeed the sum vanishes if \(P\not\subseteq T\), and otherwise is
+\((1-1)^{|T\setminus P|}\) with \(0^0=1\).
+If \(f\) depends only on \(V\cap S\), its transform vanishes unless
+\(T\subseteq S\), by pairing terms that differ at one element of
+\(T\setminus S\). At \(T=S\ne\varnothing\) there are \(2^{|S|-1}\)
+terms of each sign. Every integer between the negative and positive
+of that number is achieved by setting a suitable number of bits on
+the desired side. Use the zero function for zero.
+
+Use these functions for each entry of \(G_i\), taking constants for
+\(G_0\). This gives a binary base matrix whose transform is block
+lower triangular with diagonal blocks \(G_i\). In each row \((i,b)\),
+\(i>0\), the entire group of columns with inner coordinate \(b\) is
+zero. Thus we may optionally add \(w_{S_{i-1}}\) in that group. Any
+such additions preserve binarity and the determinant one, since they
+transform strictly below the block diagonal.
+
+To make the choices, first replace every row \((i,b)\) by just the
+preceding monomial in group \(b\), using cyclic indices. Row \((0,b)\)
+is then the ordinary unit row at \((m-1,b)\), already before the
+column change. After the change, cyclically permute the distinguished
+rows so each becomes its own unit row. The matrix is now block lower
+triangular with diagonal blocks \(G_i\) having their \(b\)-rows
+replaced by \(e_b\tp\). Hence the starting absolute determinant is
+the product in \eqref{eq:cubeproduct}.
+
+For each \(i>0\) in turn choose the base row or the base row plus the
+preceding monomial. The determinant for the second choice minus the
+one for the first is the current determinant by linearity in that row.
+The larger magnitude therefore retains at least half the current
+magnitude. At the end restore row \((0,b)\) to its base value. The
+resulting matrix is \(U\), of determinant one as proved above. The
+determinant just before this restoration is exactly the cofactor on
+the left of \eqref{eq:cubeproduct}.
+
+Deleting that row from \(U\) gives a primitive frame because \(U\)
+itself completes it. When the product is positive apply
+Theorem~\ref{thm:finite} with \(N=mr\), \(W=B=1\), no exceptional
+lines and digit parameter \(v\). The indicated maximal minor is
+nonzero. Pad by the identity. For a zero product the claimed bound is
+automatic.
+\end{proof}
+
+\subsection{A short coprime search}
+
+\begin{lemma}\label{lem:window}
+Let \(D\ne0\) and \(a,b\) be integers with \(\gcd(a,D)=1\).
+Suppose \(D\) has at most \(2^\ell-1\) distinct prime divisors,
+where \(\ell\ge2\). For every integer \(L\ge2^{6\ell^2}\) there
+is a \(1\le i\le L\) with \(\gcd(ai+b,D)=1\).
+\end{lemma}
+\begin{proof}
+For a set \(P\) of \(s\) primes put
+\[
+  A(P)=\prod_{p\in P}(1-1/p),\qquad B(P)=\prod_{p\in P}(1+2/p).
+\]
+The \(j\)-th prime in increasing order in \(P\) is at least \(j+1\)
+for \(1\le j\le s\). Hence \(A(P)\ge1/(s+1)\) and
+\(1\le B(P)\le (s+2)(s+3)/6\le(s+1)^2\).
+
+Let \(F(P,u)\) count integers in a fixed interval of \(L\) consecutive
+positive integers which are multiples of \(u\ge1\) and divisible by
+no \(p\in P\), where \(u\) is prime to every \(p\in P\).
+For every integer \(j\ge0\),
+\begin{equation}\label{eq:sieveerror}
+ \left|F(P,u)-\frac L u A(P)\right|
+ \le (s+1)^j+\frac L{u\,2^j} B(P).
+\end{equation}
+For \(P=\varnothing\) use the difference of two floors. At \(j=0\)
+both quantities compared lie between 0 and \(L/u+1\), giving the bound.
+For the induction on \(s\) write \(P=P'\cup\{p\}\) with \(p\notin P'\).
+We have
+\(F(P,u)=F(P',u)-F(P',pu)\).
+The main terms obey the same identity. For \(j\ge1\) use depths \(j\)
+and \(j-1\) on the right. The first errors sum to at most
+\(s^j+s^{j-1}\le(s+1)^j\). The other errors combine with precisely the
+factor \(1+2/p\). This proves \eqref{eq:sieveerror}.
+
+Take \(u=1\), \(P\) the prime divisors of \(D\), \(Y=2^\ell\) and
+\(j=4\ell\). Since \(s+1\le Y\) and
+\(L\ge Y^{6\ell}\ge Y^{4\ell+2}\), the two errors are each at most
+\(L/Y^2\). The main term is at least \(L/Y>2L/Y^2\).
+By B\'ezout, choose \(z\ge0\) with \(az\equiv b\pmod{|D|}\).
+Apply the result to \(z+1,\ldots,z+L\), observing that
+\(ai+b\equiv a(z+i)\pmod{|D|}\).
+\end{proof}
+
+\input{sieve}
+
+\subsection{Inner matrices of determinant one}
+
+\begin{lemma}\label{lem:cubecore}
+Let \(d\ge1\) be a Hadamard order, \(r\ge d+3\), and suppose
+\[
+ d+1\le t\le2^k,\qquad (\min(d,k)+k)d+1\le 2^\ell,\qquad
+ \ell\ge2,\qquad L_\ell\le L<t .
+\]
+There is an integer square \(G\) of order \(r\), with entries bounded
+by \(t\) in magnitude, satisfying
+\[
+ \det G=1,\quad G_{bb}=0,\quad |c_{bb}(G)|\ge(t-L)^d d^{d/2}.
+\]
+For every \(t\ge1\) the weaker lower bound 1 is available with the
+same \(r,d,b\), without the other restrictions on \(t,k,\ell,L\).
+\end{lemma}
+\begin{proof}
+Start with \(A=(t-L)H_d\) for a sign Hadamard matrix \(H_d\). We
+change the diagonal and the two immediately adjacent diagonals, each
+entry at most once by magnitude at most \(L\). Whenever one entry is
+changed choose the direction in which the full absolute determinant
+does not decrease. Such a direction works for all nonnegative steps
+since the determinant is affine in the entry.
+
+Write \(D_i\) for the leading determinant of order \(i\), with
+\(D_0=1\), and temporarily number the rows and columns from 1.
+We arrange successively \(D_i\ne0\) and
+\(\gcd(D_i,D_{i-1})=1\). At \(i=1\) move the first diagonal entry
+by one in the chosen direction if necessary. At \(i\ge2\) first
+consider the two order-\((i-1)\) minors obtained from the leading
+square of order \(i\) by deleting respectively row \(i-1\), column
+\(i\), or row \(i\), column \(i-1\). They depend separately on
+\(A_{i,i-1}\) and \(A_{i-1,i}\), with slopes \(D_{i-2}\) in the
+increasing direction. These slopes are coprime to \(D_{i-1}\),
+including after a sign change. Every nonzero leading determinant
+encountered has magnitude at most
+\(d!t^d\le 2^{(\min(d,k)+k)d}\), by the permutation formula and
+\(d\le\min(2^d,2^k)\). Its distinct prime divisors have product at
+least two to their number. Hence there are at most
+\((\min(d,k)+k)d\) such primes. The search in \eqref{eq:search}
+makes both minors coprime to \(D_{i-1}\) by separate directed changes.
+
+For every prime \(p\mid D_{i-1}\), the leading \((i-1)\)-square
+is singular over \(\F_p\). Its first \(i-1\) rows extended by column
+\(i\) are independent by the second minor. Row \(i\) cannot be in
+their span, since in the first \(i-1\) columns it supplies, by the
+first minor, the rank missing there. Thus \(p\nmid D_i\), independently
+of \(A_{ii}\). Finally \(D_i\) has nonzero slope \(D_{i-1}\) in
+\(A_{ii}\). Leave this entry unchanged if \(D_i\ne0\), and otherwise
+take a single directed step. This completes the induction. In particular
+\[
+ |\det A|\ge(t-L)^d d^{d/2},\qquad
+ \gcd(\det A,c_{dd}(A))=1.
+\]
+
+Put \(F=[A\mid e_d]\). The minors obtained by deleting the last or
+the \(d\)-th column have these coprime magnitudes. Thus \(F\) is
+primitive. The rounding argument in Theorem~\ref{thm:finite} with
+target 1 and the minor \(\det A\) gives a completing row \(u\) of
+height at most \(1+dt\le t^2\) and determinant one.
+Write \(u=u_0+t u_1\) entrywise with \(0\le (u_0)_j<t\), so
+\(|(u_1)_j|\le t\). Take the following matrix with column sizes
+\(d+1,1,1\), and pad with identity to order \(r\).
+\[
+ \begin{pmatrix}
+ F   &0&0\\
+ 0   &-1&-t\\
+ u_0 &1&0\\
+ u_1 &0&1
+ \end{pmatrix}.
+\]
+Use \(b=d+1\). Adding the third block row and \(t\) times the fourth
+to the second gives determinant one. Deleting row and column \(b\)
+leaves determinant \(\det A\). For the weaker bound take \(A=I_d\)
+and \(u=e_{d+1}\tp\) directly. This works even for \(t=1\).
+\end{proof}
+
+\subsection{Allocation, rounding and loss}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cube}]
+For each sufficiently large \(n\), choose the largest \(k\) with
+\(2^k(k^4+1)\le n\). Put \(m=2^k\) and \(r=\floor{n/m}-1\). Then
+\begin{equation}\label{eq:cubespace}
+ k^4\le r\le4(k+1)^4,\qquad m(r+1)\le n<m(r+2).
+\end{equation}
+Indeed maximality gives \(n/m<2((k+1)^4+1)\).
+Here \(k\to\infty\), since each fixed \(k\) eventually fits.
+Apply Section~\ref{sec:sparse} at \(r-3\) with \(p=1\) to choose
+a Hadamard order \(d\) such that
+\[
+ 1\le d\le r-3,\qquad r-d\le3+C\sqrt r
+\]
+for a fixed absolute \(C>0\).
+
+Set
+\[
+  a=1+\floor{\log_2 k},\quad \ell=16a,\quad L=L_\ell\le 2^{6\ell^2}.
+\]
+For \(q=2^a\) we have \(k+1\le q\), \(r\le4q^4\).
+Thus \((d+k)d+1\le 20q^8+1\le2^\ell\), and also
+\(r+2,\,5+8k\le2^\ell\). Since \(\ell=O(\log k)\), eventually
+\(4(\ell+6\ell^2+1)\le k\). In particular
+\[
+ mr+5+8k\le n,\qquad 1+mr\le n\le m^2=2^{2k}.
+\]
+These are the two room conditions in Lemma~\ref{lem:cubeproduct}
+with \(v=2k\).
+
+For a subset of size \(s\) with \(4s\ge k\) take \(t=2^{s-1}\).
+We have
+\[
+ t\ge 2^\ell L\ge(k+1)L,\qquad d+1\le t\le2^k.
+\]
+Use Lemma~\ref{lem:cubecore} with this \(t\), and assign the lower
+bound \(D_S=(t-L)^d d^{d/2}\). For \(0<s<k/4\) use the weaker
+construction with \(t=2^{s-1}\) and \(D_S=1\).
+At the empty set take \(I_r\) and \(D_\varnothing=1\).
+All distinguished indices coincide. Put
+\[
+   P=\prod_S D_S^2,\qquad
+   Q=\ceil{\frac{\prod_S D_S}{2^{m-1}}}
+     =1+\floor{\sqrt{\floor{(P-1)/2^{2(m-1)}}}} .
+\]
+Indeed \(P\) is a positive integer. For a nonnegative integer \(x\),
+the last expression is at most \(x\) exactly when
+\(P\le x^2 2^{2(m-1)}\). Thus the formula includes equality cases
+and requires only integer arithmetic. Lemma~\ref{lem:cubeproduct}
+gives \(1\le Q\le\bs(n)\).
+
+For \(4s\ge k\) we have
+\[
+  \log t-\log(t-L)\le L/(t-L)\le1/k.
+\]
+Use the weight \(w(S)=(6/5)^k2^{-s}\), which is at least one for
+\(4s\le k\) because \((6/5)^4\ge2\). For every subset,
+\begin{equation}\label{eq:maskloss}
+ d(s-1)\log2+\frac d2\log d
+ \ \le\ \log D_S+\frac dk+2dk\,w(S).
+\end{equation}
+For small \(s\) this follows from \(s\le k\) and
+\(\log d\le k\), since \(d\le2^k\). The identity
+\(\sum_S x^{|S|}=(1+x)^k\) and counting the occurrences of each
+element give
+\[
+ \sum_S w(S)=m(9/10)^k,\qquad \sum_S |S|=mk/2.
+\]
+Eventually \(k^2(9/10)^k\le1\), as is seen by taking logarithms.
+Summing \eqref{eq:maskloss} and including the row-choice loss yields
+\begin{equation}\label{eq:masktotal}
+  \log Q\ \ge\ \frac{md}2\log(md)-md\log2-\frac{3md}{k}-m\log2 .
+\end{equation}
+
+For precision put \(u=md\). As \(k^2\le\sqrt r\) and \(mr\le n\),
+\[
+ km\le n,\qquad
+ k^2(n-u)\le mk^2(5+C\sqrt r)\le (5+C)n.
+\]
+Since \(0<u\le n\), we have \(u\log(n/u)\le n-u\).
+Using \(\log n\le 2k\) this gives
+\[
+ \frac n2\log n-\frac u2\log u
+ \le \frac{n-u}{2}(\log n+1)\le2k(n-u).
+\]
+In \eqref{eq:masktotal} the remaining losses are at most \(4n/k\),
+and \(-u\log2\ge-n\log2\). The total error can therefore be taken
+as \((14+2C)n/k\le(28+4C)n/\log n\).
+Finally, \(\log H(n)\le(n/2)\log n-n\log2+\frac12\log n+1\)
+by \(\log(1+1/n)\le1/n\). The extra terms are \(O(n/\log n)\).
+\end{proof}
+
+\paragraph{Effectivity.}
+The search in Section~\ref{sec:sparse} uses only \(r-3\). It tries
+\(O(\log n)\) powers of two, with \(O(\log n)\) subtractions per
+candidate, each requiring a search over \(O((\log n)^2)\) pairs of
+exponents. Construct the array of Lemma~\ref{lem:pieces} only for a
+winning candidate when needed. Its order, all intermediate lengths,
+and all intermediate array dimensions are bounded by \(n\).
+
+The coprime searches use at most \(L\le2^k\le n\) gcd tests per
+entry. The directions and the row choices use exact determinants.
+For squares of order \(O(n)\) and height polynomial in \(n\), the
+permutation formula bounds the bit length of every minor by
+\(O(n\log n)\). In Gaussian elimination with pivoting, every remaining
+entry is a bordered minor divided by the current nonzero pivot minor
+by the Schur formula. Reducing fractions at each operation therefore
+suffices for polynomial bit cost. The initial completing row can use
+B\'ezout on just two coprime minors. Rounding then uses integer
+arithmetic of polynomial bit length as well. There are \(m\le n\)
+subsets, and enumerating the submasks for a row takes at most \(m\)
+steps. The target and the certificate have polynomial bit length.
+This gives a deterministic polynomial-time construction in the
+order \(n\) for the asserted asymptotic range. The complexity
+argument is separate from the formal proof of the inequalities.
+It applies unchanged to the parameters in the next theorem.
+
+\input{power}

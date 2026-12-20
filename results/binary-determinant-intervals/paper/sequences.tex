@@ -1,0 +1,126 @@
+\section{Hadamard matrices from complementary pairs}\label{sec:sequences}
+
+We give all the algebra needed for the supply of orders in
+Theorem~\ref{thm:distance}. Appendix~\ref{sec:prior} discusses sources
+for this approach and the alternative using an external order estimate.
+
+\subsection{Two lengths and multiplication}
+Represent an integer sequence of length \(m\) by the polynomial
+\(a(z)=\sum_{i=0}^{m-1}a_i z^i\), allowing trailing zeros.
+Use the involution \(a^*(z)=a(z^{-1})\) in the Laurent polynomial
+ring. A positive integer \(m\) will be called a complementary length if
+there are sequences \(a,b\) of length \(m\) such that at each index one
+entry is a sign and the other is zero, and
+\begin{equation}\label{eq:gol}
+ aa^*+bb^*=m .
+\end{equation}
+Equivalently for our construction, \(a+b,a-b\) are sign sequences with
+sum of autocorrelations \(2m\) at zero shift and zero at all other
+shifts, using zeros outside the sequences. In the reverse direction
+take half the sum and half the difference. All the displayed identities
+hold after substitution of any unit for \(z\) in a commutative ring.
+
+Lengths one and two follow from \((1,0)\) and \((1,z)\), respectively.
+Here is a pair for length ten, with entries listed from index zero.
+\[
+ \begin{array}{c|rrrrrrrrrr}
+ i &0&1&2&3&4&5&6&7&8&9\\\hline
+ a_i&1&1&-1&1&0&1&0&0&0&0\\
+ b_i&0&0&0&0&-1&0&-1&-1&1&1\\\hline
+ \sum_j a_ja_{j+i}&5&-1&1&0&1&1&0&0&0&0\\
+ \sum_j b_jb_{j+i}&5&1&-1&0&-1&-1&0&0&0&0
+ \end{array}
+\]
+Negative shifts give the same numbers, proving \eqref{eq:gol}.
+
+For pairs \((a,b)\) of length \(m\) and \((c,d)\) of length \(s\)
+let \(A=a(z^s),\,B=b(z^s)\). A pair of length \(ms\) is
+\[
+ Ac+Bz^{s-1}d^*,\qquad Ad-Bz^{s-1}c^*.
+\]
+Indeed the \(i\)-th block of \(s\) coefficients uses either \((c,d)\)
+up to sign, or the reversals of \((d,-c)\) up to sign. In the sum of
+the two products with their stars the mixed terms cancel, leaving
+\((AA^*+BB^*)(cc^*+dd^*)=ms\). Hence every \(2^i10^j\) is a
+complementary length.
+
+\subsection{A cyclic array}
+\begin{lemma}\label{lem:pieces}
+If \(q>0\) is a sum of \(k\) complementary lengths, then
+\(4^{k+1}q\) is a Hadamard order.
+\end{lemma}
+\begin{proof}
+Put \(N=4q\) and \(G=\Z/N\Z\). A sequence on \(G\) will be written
+as a function \(p(x)\), with
+\[
+ \bar p(x)=p(-1-x),\qquad
+ C(p,r)(d)=\sum_{x\in G}p(x)r(x+d).
+\]
+Then \(\overline{\bar p}=p\),
+\(C(\bar p,\bar r)=C(r,p)\) by setting \(y=-1-x-d\), and simultaneous
+translation of the two arguments preserves \(C\).
+Let \(\delta_0(d)=\ind{d=0}\).
+When a complementary sign pair \(u=a+b,\ v=a-b\) of length \(m\le q\)
+is extended by zeros to \(G\),
+\[
+ C(u,u)+C(v,v)=2m\delta_0 .
+\]
+Indeed, reduce the Laurent polynomial identity modulo \(z^N-1\).
+The coefficient at residue \(d\) in \(u(z^{-1})u(z)\) is
+\(\sum_x u(x)u(x+d)\), and likewise for \(v\).
+
+We maintain a square array \(F=(F_{ij})_{i,j\in X}\) of sequences on
+\(G\), a subset \(S\) of \(G\), and a function \(f\) on \(G\) satisfying
+\begin{enumerate}
+\item \(F_{ij}=\overline{F_{ji}}\).
+\item For each \(i,x\), the vector \((F_{ij}(x))_{j\in X}\) has a single
+nonzero entry equal to a sign when \(x\in S\). It is zero otherwise.
+\item \(\sum_j C(F_{ij},F_{lj})=\ind{i=l} f\).
+\end{enumerate}
+The initial array is a single zero, \(S=\varnothing,\ f=0\).
+If \(p\) takes sign values on a reflection-invariant set \(T\) disjoint
+from \(S\), and is zero elsewhere, use the new array
+\begin{equation}\label{eq:array}
+ F'=\begin{pmatrix}F&pI\\\bar p I&-F\end{pmatrix}.
+\end{equation}
+The new data are \(S\cup T,\ f+C(p,p)\).
+The first property follows by reflection, and the second from disjointness
+and invariance of \(T\). The two diagonal blocks of the third property
+follow from \(C(\bar p,\bar p)=C(p,p)\). In the upper off-diagonal
+block the two terms are
+\(C(F_{il},\bar p)-C(p,F_{li})=0\) by the first property.
+The lower block follows by interchanging the rows and reversing the
+shift. This verifies all three properties at every step.
+
+Suppose the lengths already used sum to \(o\), and the next length is
+\(m\le q-o\). Place its sign pair as \(U,V\) on \([o,o+m)\) in the
+first quarter, zero elsewhere. Use \eqref{eq:array} twice, first with
+\(P=U+\bar V\), then with \(Q\) the translate by \(2q\) of \(U-\bar V\).
+The support of \(P\) is the interval in the first quarter and its
+reflection in the fourth. Translation by \(2q\) commutes with reflection
+modulo \(4q\). Thus the support of \(Q\) consists of the translated
+interval in the third quarter and its reflection in the second.
+The four intervals are disjoint, and the successive first-quarter
+intervals partition \([0,q)\), so each extension meets its support
+requirements. The sum added to \(f\) is
+\[
+ C(P,P)+C(Q,Q)=2C(U,U)+2C(\bar V,\bar V)=4m\delta_0.
+\]
+After \(k\) lengths, \(S=G,\ f=N\delta_0,\ |X|=4^k\).
+
+Finally take a Hadamard matrix \(H_0\) of order \(w=|X|\) by doubling
+and reindex it by \(X\). On rows \((a,t)\) and columns \((i,x)\)
+of \(X\times G\) define
+\[
+ K_{(a,t),(i,x)}=\sum_{j\in X}(H_0)_{aj}F_{ij}(t+x).
+\]
+This is a sign by the second property. Summing a column product over
+\(a\) first uses \(H_0\tp H_0=wI\). Summing over \(t\) then gives
+\[
+ (K\tp K)_{(i,x),(l,y)}
+ =w\sum_j C(F_{ij},F_{lj})(y-x)
+ =wN\ind{i=l}\ind{x=y}.
+\]
+Thus \(K\) has the desired order \(wN=4^{k+1}q\).
+\end{proof}
+

@@ -1,0 +1,153 @@
+\section{A comparison with any smaller Hadamard order}\label{sec:sign}
+
+For \(N\ge1\) put \(F(N)=N^{N/2}\) and write \(\Delta(N)\) for
+the largest absolute determinant of a sign matrix of order \(N\).
+We first prove
+\begin{equation}\label{eq:conversion}
+ \Delta(n+1)=2^n M(n),\qquad \Delta(N)\le F(N).
+\end{equation}
+Given a binary \(A\), form the sign matrix
+\(\left(\begin{smallmatrix}1&\ones\tp\\\ones&J-2A\end{smallmatrix}\right)\).
+Subtract the first row from all the others to obtain determinant
+\((-2)^n\det A\). Conversely, multiplying rows by their entries in the
+first column and then columns by their entries in the resulting first
+row normalizes any sign matrix to this form without changing the absolute
+determinant.
+
+For real vectors \(v_1,\ldots,v_k\), their Gram determinant is between
+zero and \(\prod_i\norm{v_i}_2^2\). For the empty list it is one.
+If \(v_1=0\) it vanishes. Otherwise elimination at the first pivot
+\(\norm{v_1}_2^2\) leaves the Gram matrix of
+\(v_i-(v_i\cdot v_1)v_1/\norm{v_1}_2^2\), \(i>1\).
+Each squared norm has decreased by
+\((v_i\cdot v_1)^2/\norm{v_1}_2^2\ge0\), proving the claim by induction.
+For the rows of a sign matrix the Gram determinant is the square of its
+determinant and the product is \(N^N\). At a Hadamard order equality is
+attained by using the orthogonal columns instead. Thus \(M(n)\le H(n)\),
+with equality when \(n+1\) is a Hadamard order.
+
+\begin{lemma}[One more row and column]\label{lem:sign}
+For \(N\ge1\),
+\[
+ \Delta(N+1)\ge \Delta(N)\big(1+\tfrac9{16}\sqrt N\big).
+\]
+\end{lemma}
+\begin{proof}
+For independent uniform random signs \(\xi_i\) and fixed real \(u_i\)
+put \(X=\sum_i u_i\xi_i\), \(T^2=\sum_i u_i^2\), \(T\ge0\).
+All odd multiplicities have expectation zero. Expansion gives
+\[
+ \E X^2=T^2,\qquad
+ \E X^4=\sum_i u_i^4+6\sum_{i<j}u_i^2u_j^2\le3T^4.
+\]
+The following polynomial inequality keeps enough of the constant
+to detect strict growth even in small orders.
+\[
+ 16T^3|X|+X^4-12T^2X^2=|X|(|X|-2T)^2(|X|+4T)\ge0 .
+\]
+Taking expectations gives \(16T^3\E|X|\ge9T^4\), hence
+\(\E|X|\ge9T/16\), also true for \(T=0\).
+
+Choose a maximizing sign matrix \(A\) of order \(N\). It is invertible
+by \eqref{eq:conversion} and \(M(N-1)\ge1\). Each row of \(A^{-1}\)
+has norm at least \(1/\sqrt N\) by Cauchy--Schwarz against the
+corresponding column of \(A\). Summing the preceding expectation
+inequality for these rows gives a sign column \(x\) with
+\(\norm{A^{-1}x}_1\ge 9\sqrt N/16\). Take a sign vector \(y\) with signs
+of \(A^{-1}x\), choosing \(+1\) at zero. Elimination gives
+\[
+ \left|\det\begin{pmatrix}A&x\\ y\tp&-1\end{pmatrix}\right|
+ =|\det A|\,|-1-y\tp A^{-1}x|
+ =\Delta(N)(1+\norm{A^{-1}x}_1).
+\]
+\end{proof}
+
+Since \(\log(1+1/N)\le1/N\),
+\[
+ \log F(N+1)-\log F(N)\le\tfrac12\log N+1.
+\]
+The increment of \(\log\Delta\) is at least
+\(\tfrac12\log N-1\), since \(\log(16/9)\le16/9-1<1\).
+Thus the gap increases by at most two at each step from a positive
+Hadamard order \(h\) to \(N\). At \(h\) it vanishes. Taking \(N=n+1\),
+\eqref{eq:conversion} gives \(\log H(n)-\log M(n)\le2(n+1-h)\).
+Adding \eqref{eq:same} proves \eqref{eq:distance}. It remains to
+construct sufficiently close orders.
+
+
+\begin{cor}[An obstruction at unchanged order]\label{cor:obstruction}
+At every \(n\ge3\), no binary determinant-one matrix of order \(n\)
+has inverse entry \(M(n)\). In fact
+\(\bs(n)\le M(n-1)<M(n)\).
+\end{cor}
+\begin{proof}
+Every such inverse entry is a signed determinant of order \(n-1\).
+By Lemma~\ref{lem:sign} and \eqref{eq:conversion},
+\[
+ M(n)\ge\left(\tfrac12+\tfrac9{32}\sqrt n\right)M(n-1)>M(n-1)
+ \qquad(n\ge4).
+\]
+For \(n=3\) the upper bounds \((2^2 M(2))^2\le3^3\) and
+\((2^3 M(3))^2\le4^4\) give \(M(2)\le1,\ M(3)\le2\) by integrality.
+The identity and the order-three matrix with zero diagonal and ones
+elsewhere attain these respective values. Thus \(\bs(3)=1<2=M(3)\).
+This obstruction concerns inverse entries of unimodular matrices.
+It gives no missing ordinary determinant below the maximum.
+\end{proof}
+
+\subsection{Even one extra place can be insufficient}
+
+\begin{prop}[A forbidden interval at a Hadamard order]\label{prop:missing}
+Let \(N=n+1=4q\) be a Hadamard order, \(q\ge2\), and put \(M=M(n)\).
+For a binary square \(B\) of order \(n\) with \(d=|\det B|<M\) one has
+\[
+  (M-d)N^2>2M .
+\]
+In particular \(M-1\) is missing at order \(n\). Moreover neither sign
+of \(M\) occurs as an inverse entry of a binary determinant-one matrix
+of order \(N\). Thus
+\[
+ b(n)\le M-2,\qquad \bs(n+1)\le M-2 .
+\]
+\end{prop}
+\begin{proof}
+Here \(M=H(n)=2q^{2q}\), so \(2M\ge N^2\) by \(q^{2q}\ge4q^2\),
+and \(M>N\). For any sign matrix of order \(N\) whose rows are not
+pairwise orthogonal, let two distinct rows have nonzero inner product
+\(a\). As \(N\) is even, \(|a|\ge2\). Project the first of these rows
+off the second, preserving the determinant. Its squared norm becomes
+\(N-a^2/N\). The Gram inequality gives squared determinant at most
+\((N^2-4)N^{N-2}\).
+Apply this to the sign matrix obtained from \(B\) in
+\eqref{eq:conversion}. If \(d<M\) the rows cannot be orthogonal. Since
+\(2^{2n}M^2=N^N\), this gives
+\[
+  (M-d)(M+d)N^2\ge4M^2 .
+\]
+Now \(M+d<2M\), proving the strict lower bound on the loss.
+
+For the inverse assertion, suppose \(U\) of order \(N\) has determinant
+one, \(x=U^{-1}e_s\), and \(x_j=D\) with \(|D|=M\). Delete row \(s\)
+and column \(j\) to obtain the binary minor \(B\) of absolute determinant
+\(M\). Write \(y\) for \(x\) with coordinate \(j\) removed, and \(a\)
+for column \(j\) with row \(s\) removed. Then \(By=-Da\).
+If \(CB=tI\) with \(C,t\) integral, every entry of \(ty\) is divisible
+by \(D\). The same holds for \(tx\) since \(x_j=D\).
+Taking the dot product with row \(s\) of \(U\) gives \(D\mid t\).
+
+Apply the sign conversion to \(B^\top\). The resulting rows must be
+orthogonal by the strict inequality for a nonorthogonal pair.
+Write \(S=J-2B^\top\) for the lower right block. The inner product of
+row \(i+1\) with row \(l+1\) minus the first row is \(N\ind{i=l}\),
+where \(i,l\in[n]\). The difference vector has initial entry zero and
+remaining entries \(-2B_{*,l}^\top\). Thus \((-2S)B=NI\).
+We obtain \(M\mid N\), contrary to \(M>N\).
+
+Finally an inverse entry of magnitude \(M-1\) at order \(N\) would
+supply an order-\(n\) minor of that magnitude, excluded above.
+This proves both endpoint bounds.
+\end{proof}
+The family \(N=2^{k+3}\), \(k\ge0\), is available by doubling.
+For example \(M(7)=32\) and 31 is missing at order seven. The argument
+excludes a uniform one-place increase for inverse witnesses. It leaves
+open whether a larger fixed increase suffices.

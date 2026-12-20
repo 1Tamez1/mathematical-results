@@ -1,0 +1,112 @@
+\section{A bounded primitive border}\label{sec:primitive}
+
+The remaining construction needs just two spare coordinates at every
+row-extension step. We retain the full magnitude of a selected minor.
+
+\begin{lemma}[Filling one row]\label{lem:fill}
+Let \(D\) be the nonzero determinant of an integer square \(A\) of order
+\(v\). Some of its rows, called fixed, form a primitive frame. Two other
+rows at distinct indices \(i,j\) are the coordinate rows \(e_i\tp,e_j\tp\).
+Suppose the entries are bounded in magnitude by \(T=2^k\), with
+\begin{equation}\label{eq:boxlarge}
+ T\ge65536,\qquad 64(v+k)v\le T .
+\end{equation}
+One can replace row \(i\) by a row from \(\{0,\ldots,T-1\}^v\), making
+it one more fixed row while retaining primitivity and absolute determinant
+at least \(|D|\).
+\end{lemma}
+\begin{proof}
+Sample \(w\) uniformly from this box. Let \(D_i(w),D_j(w)\) be the
+determinants obtained by replacing just the indicated row of the old
+square by \(w\). In either case dependence of \(w\) on the fixed rows
+modulo \(p\) implies vanishing of the determinant modulo \(p\).
+The fixed rows have codimension at least two. The small-prime probability
+of dependence is at most \(7/8\) by \eqref{eq:sieve}. For \(p>T\)
+dividing \(D\), the total cost is at most
+\((v+k)v/T^2\le1/64\) by \eqref{eq:list}.
+
+Conditional on all coordinates except \(w_i\), the determinant \(D_i\)
+has slope \(D\) in \(w_i\), by linearity and the original unit row.
+At most two integer values give \(|D_i|<|D|\), since the excluded open
+interval has length 2. Thus the loss probability is at most \(2/T\le1/64\).
+Furthermore \(D_i\) is independent of \(w_j\), because a change in that
+coordinate adds a multiple of the still present row \(e_j\tp\).
+
+For the remaining primes expose all coordinates except \(w_j\).
+On \(|D_i|\ge|D|\) the value \(D_i\ne0\) is now fixed, and a dependence
+requires \(p\mid D_i\). It has at most \((v+k)v\) prime divisors.
+If \(p>T\) and \(p\nmid D\) then \(D_j(w)=D w_j+b\) vanishes modulo
+\(p\) for at most one \(w_j\) in the box. Thus this last probability
+is at most \((v+k)v/T\le1/64\). This estimate uses no independence
+between the prime list and the exposed coordinates. The list is fixed
+before the one coordinate used to test it. The sum
+\(7/8+3/64<1\) proves the claim.
+\end{proof}
+
+\begin{prop}[Bounded frame]\label{prop:frame}
+Let \(G\) be a nonsingular binary square of order \(N\) with all
+\(d_p(G)\le h\). Take any \(a\ge\max(2,h+1)\), put \(v=N+a\), and
+suppose \eqref{eq:boxlarge} holds. There is a primitive frame of size
+\((v-1)\times v\) containing \(G\) in its upper left corner, with all
+entries of magnitude at most \(T\), and a maximal minor of absolute value
+at least \(|\det G|\). Its omitted column is one of the new columns.
+\end{prop}
+\begin{proof}
+Append \(a-2\) columns successively. At each step require an increase
+in column rank for every field in which the current column space has
+codimension at least two. Only prime divisors of \(\det G\) are relevant,
+as \(G\) is a submatrix. By sampling in the integer box, failure for
+some \(p\le T\) costs at most \(7/8\). The cost for \(p>T\) is at most
+\(N^2/T^2\le1/64\). Hence such a column always exists, regardless of
+the earlier successful choices. The remaining deficiency is at most one
+everywhere, since \(h\le a-1\).
+Append two more columns simultaneously. For a deficient field both
+would have to lie in the same proper space for rank to stay deficient.
+Independence gives the same squared probability bound. This completes
+a primitive frame \([G\ C]\).
+
+Form the square
+\(\left(\begin{smallmatrix}G&C\\0&I_a\end{smallmatrix}\right)\)
+of determinant \(\det G\), declaring only its top \(N\) rows fixed.
+Reserve one bottom unit row at \(j\). Apply Lemma~\ref{lem:fill} to
+each of the other \(a-1\) unit rows in turn, always using the reserved
+row as the second one. At the end delete row \(j\). The fixed rows are
+primitive and expansion in that deleted unit row identifies the retained
+minor, with the old corner untouched.
+\end{proof}
+
+\begin{cor}[Explicit completion]\label{cor:seven}
+If \(N\ge\max(32,h+10)\), the conclusion holds with exactly \(a=h+10\)
+and height \(N^5\).
+\end{cor}
+\begin{proof}
+More generally assume \(\max(2,h+1)\le a\le N\) and \(N\ge32\).
+Take \(k=4(1+\floor{\log_2 N})\). Then
+\(N^4\le T\le16N^4\le N^5\) and \(k\le4N\).
+As \(v\le2N\), \(64(v+k)v\le768N^2\le N^4\), and \(N^4\ge65536\).
+\end{proof}
+
+\begin{prop}[Arbitrary prescribed row positions]\label{prop:arbitrary}
+For an integer frame \(A\) of \(u<v\) rows and \(v\) columns and any
+injection of its row indices into \([v]\), primitivity is equivalent
+to completion in the prescribed positions to an integer square of
+determinant \(+1\).
+\end{prop}
+\begin{proof}
+A completion gives a basis modulo every prime, hence full rank of
+the prescribed rows. For the converse extend the rows over \(\F_2\)
+to a basis by coordinate rows. Place each added row \(e_j\tp\) at
+index \(j\), using the remaining positions for \(A\) in any order.
+The integer determinant is odd and hence nonzero. Choose \(k\) large
+enough for \eqref{eq:boxlarge} and to bound all entries in magnitude
+by \(2^k\). Such \(k\) exists since \(2^k\) eventually dominates any
+linear function of \(k\). More explicitly one may take
+\(k=16+128v+\max_{i,j}|A_{ij}|\), with empty maximum zero.
+Then \(64(v+k)v\le k^2\le2^k\), the last inequality by induction from
+\(k=4\). Reserve one added row, fill the others by
+Lemma~\ref{lem:fill}, and use the codimension-one gcd argument to set
+the determinant to one. Permute rows to the prescribed positions,
+extending the given matching by a bijection of the equally large
+complements. If the permutation changes the sign, negate one free row.
+This proof includes \(u=0\).
+\end{proof}

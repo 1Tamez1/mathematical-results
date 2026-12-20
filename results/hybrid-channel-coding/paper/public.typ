@@ -1,0 +1,15 @@
+#import "style.typ": *
+
+#include "joint.typ"
+#include "hull.typ"
+#include "transfer.typ"
+#include "integer.typ"
+#include "regular.typ"
+#include "entropy.typ"
+#include "seeds.typ"
+#include "borel.typ"
+#include "receiver.typ"
+#include "pairs.typ"
+#include "fixed.typ"
+#include "policy.typ"
+#include "fair.typ"

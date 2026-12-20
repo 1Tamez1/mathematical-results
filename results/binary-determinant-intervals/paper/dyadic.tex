@@ -1,0 +1,50 @@
+\section{The explicit bound starting at order 1024}\label{sec:dyadic}
+
+For \(k\ge0\), \(0\le m<2^k\), write \(m=\sum_{i\in I}2^i\)
+with \(I\subseteq\{0,\ldots,k-1\}\). One can select these powers
+recursively by comparing the remainder to the next lower power of two,
+starting at \(2^{k-1}\) if \(k>0\). Select a block of radix \(2^i\)
+for each \(i\in I\). Its Hadamard order \(4\cdot2^i\) is available by
+doubling. The total block cost is at most \(8m\), and \(V=2^e\) where
+\[
+ e=\sum_{i\in I}i(4\cdot2^i-2).
+\]
+The following finite estimate will also be used for a remainder.
+\begin{equation}\label{eq:dyad}
+ 4km-e\le 4\sum_{0\le i<k}(k-i)2^i+2\sum_{0\le i<k}i
+ \le 8\cdot2^k+k^2 .
+\end{equation}
+The first inequality adds nonnegative summands. For the second,
+\(\sum_{i<k}(k-i)2^i=2^{k+1}-k-2\), by induction from the empty
+sum, and \(2\sum_{i<k}i=k(k-1)\). No estimate of the number of
+summands by a real logarithm is needed here.
+
+Now fix \(n\ge1024\), \(k=\floor{\log_2 n}-2\) and
+\(m=\floor{(n-3-2k)/8}\). Then \(k\ge8\),
+\(4\cdot2^k\le n<8\cdot2^k\), and \(3+2k\le n\).
+Hence \(m<2^k\) and the dimension in \eqref{eq:capacity} is at most
+\(3+2k+8m\le n\). The division remainder gives
+\(n\le8m+10+2k\). For all \(k\ge8\),
+\[
+ 4k^2+10k\le4\cdot2^k.
+\]
+At \(8\) this is \(336\le1024\), and replacing \(k\) by \(k+1\)
+at most doubles the left side since \(4k^2+2k-14\ge0\).
+Using \eqref{eq:dyad},
+\[
+ 2e\ge kn-4k^2-10k-16\cdot2^k
+     \ge kn-20\cdot2^k\ge(k-5)n .
+\]
+For a nonnegative integer \(D\),
+\[
+ D\le\floor{n^{n/2}2^{-4n}}\quad\Longleftrightarrow\quad
+ D^2 2^{8n}\le n^n.
+\]
+Both sides of the comparison before squaring are nonnegative. In
+particular this equivalence also holds for odd \(n\).
+The strict upper inequality in \(n<8\cdot2^k\) now gives
+\[
+ D^2 2^{8n}\le n^n<2^{(k+3)n}\le 2^{2e+8n}.
+\]
+It follows that \(D<2^e=V\), including the exact floor endpoint.
+The finite construction proves \eqref{eq:floor}.

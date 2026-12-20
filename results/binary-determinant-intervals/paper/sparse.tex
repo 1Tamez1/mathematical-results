@@ -1,0 +1,78 @@
+\section{Hadamard orders close to every integer}\label{sec:sparse}
+
+The construction in Lemma~\ref{lem:pieces} pays a factor four per
+summand. We show that this is small enough by fixing an approximation
+quality before taking the limit.
+
+\begin{lemma}\label{lem:sparse}
+Starting with \(q\ge1\), repeatedly subtract the largest \(2^i10^j\)
+at most the positive remainder, where \(i,j\) are nonnegative integers.
+This expresses \(q\) as a sum of \(k\) complementary lengths. For
+each integer \(J\ge1\) there is an integer \(N_0\ge1\) such that,
+uniformly for this same greedy rule,
+\[
+ 2^{Jk}\le 2^{JN_0}q .
+\]
+\end{lemma}
+\begin{proof}
+All these products are complementary lengths by Section~\ref{sec:sequences}.
+Each exponent is at most \(\floor{\log_2 q}\). At a positive
+remainder the largest power of two below or equal to it is available,
+so each subtraction leaves less than half. At most
+\(1+\floor{\log_2 q}\) steps suffice.
+
+Use Lemma~\ref{lem:gen} with \(g=10,\ \eta=2^{-J}\) for the products
+\(2^i10^j\), taking \(N_0\) at least its threshold. For \(q\le N_0\)
+we have \(k\le q\le N_0\). For larger \(q\) the largest product
+\(m\le q\) satisfies \(q\le(1+2^{-J})m\), since some such product
+does. Then \(r=q-m<q\), \(2^Jr\le m\le q\).
+If \(r=0\) use the single summand \(m\). Otherwise use induction at
+\(r\) to obtain \(k'\) summands. Appending \(m\) gives
+\(2^{J(k'+1)}\le 2^{JN_0}2^Jr\le2^{JN_0}q\).
+\end{proof}
+
+Fix any positive integer \(p\). Apply Lemma~\ref{lem:sparse} with
+\(J=2p\), and put \(C=2p(N_0+1)\). By Lemma~\ref{lem:pieces}, for
+every positive \(q\) there is an integer \(i=2k+2\) such that
+\begin{equation}\label{eq:multiples}
+ 2^i q\ \text{is a Hadamard order},\qquad (2^i)^p\le 2^C q .
+\end{equation}
+All higher powers of two times \(q\) are available by tensoring.
+
+Here is a single search for \(N\ge1\), independent of \(p,C,N_0\).
+Start with the candidate \(2^{\floor{\log_2 N}}\).
+For each \(T=2^t\le N\) with \(t\ge0\), set \(q=\floor{N/T}\)
+and run the greedy rule. If \(2k+2\le t\), also admit \(Tq\).
+Return the largest candidate. Every candidate is a positive Hadamard
+order at most \(N\).
+
+To estimate the error put \(a=\floor{\log_2 N}\),
+\(t=C+\floor{a/(p+1)}+1\), \(T=2^t\). The floor bounds give
+\[
+ 2^C N\le T^{p+1},\qquad T\le 2^{C+1} N^{1/(p+1)}.
+\]
+Let \(h\) denote the returned order. If \(N<T\), then \(N-h<T\).
+Otherwise let
+\(q=\floor{N/T}\ge1\). From \eqref{eq:multiples},
+\[
+ (2^i)^p T\le 2^C q T\le2^C N\le T^{p+1}.
+\]
+Thus \(i\le t\), so \(Tq\) is admitted and \(N-h\le N-Tq<T\).
+In both cases
+\[
+ 1\le h\le N,\qquad 0\le N-h<T\le 2^{C+1}N^{1/(p+1)} .
+\]
+The bound is uniform in \(N\). Its constant may depend on \(p\).
+Consequently this integer search has error \(o(N^\varepsilon)\)
+for every fixed \(\varepsilon>0\).
+
+Take \(N=n+1\) in \eqref{eq:distance}. For every \(a>0\),
+\((\log n)^2=o(n^a)\), for instance by putting \(x=\log n\) and
+using \(e^{ax}\ge (ax)^3/6\) for \(x\ge0\). Since \(n+1\le2n\),
+the resulting gap is \(O_p(n^{1/(p+1)})\).
+Taking \(p=5\) gives the claimed \(O(n^{1/6})\). For any fixed
+\(\varepsilon>0\), choose \(p\) with \(1/(p+1)<\varepsilon\) to get
+\(o(n^\varepsilon)\). The same conclusions hold with \(b(n)\) by
+\(\bs(n)\le b(n)\le M(n)\le H(n)\).
+This proves Theorem~\ref{thm:distance} unconditionally.
+

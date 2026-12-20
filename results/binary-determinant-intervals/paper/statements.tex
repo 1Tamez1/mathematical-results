@@ -1,0 +1,111 @@
+\section{Statements and conventions}\label{sec:statements}
+
+All matrices are over the integers unless a field is specified. We call
+a matrix binary if every entry belongs to \(\bit\), and a sign matrix if
+every entry belongs to \(\{-1,1\}\). An order \(n\) matrix is square,
+with both indices in \([n]=\{0,\ldots,n-1\}\). A simultaneous relabelling
+of rows and columns by a bijection preserves the determinant and transports
+the corresponding entries of the inverse. This lets us use disjoint unions
+of index sets in block constructions. Write \(e_i\) for the corresponding
+unit column and \(A[s\gets z]\) for replacing row \(s\) by the row \(z\).
+All logarithms are natural unless a base is indicated. All asymptotics
+are for integral \(n\) tending to infinity.
+
+Set
+\[
+ M(n)=\max_{A\in\bit^{n\times n}}\abs{\det A}.
+\]
+The maximum exists by finiteness and is at least one by the identity.
+Use \(\det\varnothing=1\), in particular \(M(0)=1\).
+For \(n\ge2\), let \(b(n)\) be the largest \(b\in\N\) such that, for
+each integer \(0\le D\le b\), some binary matrix of order \(n\) has
+determinant \(D\). Define \(\bs(n)\) by replacing this last requirement by
+\begin{equation}\label{eq:witness}
+ \exists U\in\bit^{n\times n}\ \exists s,j\in[n]\qquad
+ \det U=1,\qquad (U^{-1})_{js}=D .
+\end{equation}
+The matrix and the two indices can depend on \(D\). The inverse in
+\eqref{eq:witness} is integral since it is the adjugate. The identity
+supplies inverse entries 0 and 1 when \(n\ge2\). At order one the only
+determinant-one matrix is \((1)\), so no inverse interval starting at zero
+is attained there. The code returns a default zero for an empty set of
+eligible endpoints. All statements using the interval interpretation of
+\(\bs\) are restricted to \(n\ge2\).
+
+Cofactor expansion along row \(s\) gives
+\begin{equation}\label{eq:replace}
+ \det U[s\gets e_j\tp]=(\adj U)_{js}=(U^{-1})_{js}.
+\end{equation}
+In particular the replaced matrix is binary, and
+\[
+ 1\le \bs(n)\le b(n)\le M(n).
+\]
+Thus both endpoints exist. Identity padding preserves every witness and
+proves monotonicity on the stated domain. Changing the sign of a nonzero
+determinant is possible at order \(n\ge2\) by interchanging two rows.
+
+\begin{mainthm}[Transfer of a maximum]\label{thm:interval}
+There is a single absolute \(c>0\) such that for every \(n\ge2\) and every
+integer \(0\le D\le M(n)\), \eqref{eq:witness} holds with order
+\(n+\lceil c\log n\rceil\). One may take \(c=4\cdot10^{15}\) using the
+perturbation alone, or \(c=10^{10}\) by combining the two
+constructions. Both constants also allow \(-M(n)\le D<0\).
+At a common order \(n\ge2\),
+\begin{equation}\label{eq:same}
+0\le\log M(n)-\log b(n)
+\le\log M(n)-\log\bs(n)
+\le (c+2)(\log n)^2 .
+\end{equation}
+\end{mainthm}
+
+\begin{mainthm}[Constructive interval]\label{thm:explicit}
+Fix \(k\in\N\) and a finite list \(q_i\in\{1,\ldots,2^k\}\). Suppose
+each \(B_i=4q_i\) admits a Hadamard matrix, a sign matrix \(H_i\)
+with \(H_i\tp H_i=B_i I\). Put
+\begin{equation}\label{eq:capacity}
+ N=3+2k+\sum_i(8q_i-1),\qquad V=\prod_i q_i^{\,4q_i-2}.
+\end{equation}
+For all \(n\ge N\) and \(0\le D<V\), one can construct
+\eqref{eq:witness} with \(s\ne j\), \(U_{s,*}=e_s\tp\) and
+\(\big(\adj(U[s\gets e_j\tp])\big)_{ss}=1\).
+If all \(q_i\ge2\) one also has
+\begin{equation}\label{eq:mass}
+ \sum_{i\ne j}|(U^{-1})_{is}|\le 6D+2^{k+1}.
+\end{equation}
+Without any existence hypothesis, for every \(n\ge1024\),
+\begin{equation}\label{eq:floor}
+ \bs(n)\ge \floor{n^{n/2}2^{-4n}}.
+\end{equation}
+There is an explicit sequence of achieved endpoints \(E_n\) for all
+sufficiently large \(n\) with
+\[
+ 0\le \tfrac n2\log(n/8)-\log E_n=o(n).
+\]
+In particular \(\log\bs(n)\ge \tfrac n2\log n-\tfrac32n\log 2-o(n)\).
+\end{mainthm}
+
+\begin{mainthm}[Distance to the Hadamard bound]\label{thm:distance}
+Put \(H(n)=(n+1)^{(n+1)/2}/2^n\). Then \(M(n)\le H(n)\).
+For every \(n\ge2\) and every positive Hadamard order \(h\le n+1\),
+\begin{equation}\label{eq:distance}
+ 0\le\log H(n)-\log\bs(n)
+ \le 2(n+1-h)+(c+2)(\log n)^2.
+\end{equation}
+In particular the gap is \(O((\log n)^2)\) when \(n+1\) is a Hadamard
+order. Unconditionally the gap is \(O(n^{1/6})\) and even
+\(o(n^\varepsilon)\) for every fixed real \(\varepsilon>0\).
+\end{mainthm}
+
+\paragraph{Dependencies.}
+Theorem~\ref{thm:interval} uses a finite primitive-frame reduction, an
+independent-entry perturbation, and a reduction of modular deficiencies
+with a weighted sum. The latter takes the place of a real-distance and
+Fourier argument. Appendix~\ref{sec:original} also proves
+the transfer using the Fourier estimates, retaining the determinant
+either by a distance condition or by choosing one pivot
+bit per row. Theorem~\ref{thm:explicit} uses a
+different construction, sharing only elementary devices such as
+\eqref{eq:replace} and the binary system for signed integers below.
+Theorem~\ref{thm:distance} uses \eqref{eq:same}. Its proof constructs
+enough Hadamard orders directly. We identify the alternative external
+inputs in Appendix~\ref{sec:prior}.

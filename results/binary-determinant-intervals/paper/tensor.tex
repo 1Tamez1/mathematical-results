@@ -1,0 +1,141 @@
+\section{Tensor orders and the cost of the remainder}\label{sec:tensor}
+
+\begin{lemma}[Two generators]\label{lem:gen}
+Let a multiplicatively closed set \(P\) of positive integers contain
+\(1,2,g\) where \(g\) has an odd prime divisor. For every \(\eta>0\)
+there is \(S_0\) such that each real \(S\ge S_0\) admits
+\(d\in P\) with \(d\le S\le(1+\eta)d\). In particular
+\(\max(P\cap[1,S])/S\to1\).
+\end{lemma}
+\begin{proof}
+The numbers \(u_i=g^i/2^{\floor{\log_2(g^i)}}\) lie in \([1,2)\).
+They are distinct, since equality at two indices would, after cancelling
+the lower power of \(g\), force an odd prime to divide a power of two.
+Two of them must lie in the same interval
+\([j\eta,(j+1)\eta)\), since just finitely many of the intervals meet
+\([1,2)\). The ratio of the larger one to the smaller one is at most
+\(1+\eta\). Multiply both by the product of their denominators. This
+gives \(a,b\in P\) with \(a<b\le(1+\eta)a\).
+
+Choose \(k\) with \(b^k>2a^k\), for instance by
+\((1+x)^k\ge1+kx\) applied to \(x=b/a-1>0\). For \(S\ge a^k\)
+choose \(t\ge0\) with \(2^t a^k\le S<2^{t+1}a^k\). The increasing list
+\[
+ 2^t a^{k-i}b^i\qquad (0\le i\le k)
+\]
+starts at or below \(S\) and ends above it. Its last term at most \(S\)
+has the required property. Taking the maximum only improves the ratio,
+which lies between \(1/(1+\eta)\) and 1 for every sufficiently large \(S\).
+\end{proof}
+
+\subsection{An integer allocation}
+Apply the lemma to \(P=\{2^a12^b:a,b\in\N\}\) with \(g=12\).
+For \(s>0\) let \(k(s)=1+\floor{\log_2 s}\), and put \(k(0)=1\).
+Use the following list, described in terms of radices.
+For large \(n\), set
+\[
+ k=k(n),\quad m=\floor{(n-3-2k)/8},\qquad
+ d=\max(P\cap[1,m]),\quad r=m-d,\quad l=k(r).
+\]
+Here \(m\to\infty\), and we use the recipe whenever \(m\ge2\).
+The maximum is a finite integer search over \(a,b<k(m)\), since
+\(2^a,2^b\le 2^a12^b\). Start with \(d\) and follow it by the distinct
+dyadic summands of \(r\) in decreasing order. Every radix \(q\) has
+Hadamard order \(4q\) by tensoring. Each is at most \(m<2^k\).
+The sum of the radices is \(m\), so the dimension is at most
+\(3+2k+8m\le n\). By \eqref{eq:dyad} the achieved endpoint is
+\begin{align}
+ E_n&=V-1,\qquad V=d^{4d-2}2^e,\label{eq:recipe}\\
+ 4lr&\le e+8\cdot2^l+l^2,\qquad
+ r<2^l\le2(r+1),\qquad l\le k.\notag
+\end{align}
+The convention for \(l\) makes these inequalities valid even when
+\(r=0\) and \(e=0\). A unit radix can simply be deleted. It contributes
+a factor of one and omitting it allows \eqref{eq:mass} to be used.
+
+\subsection{A bound uniform in the size of the remainder}
+Write \(L_n=(n/2)\log(n/8)\). All radices lie in \([1,n/8]\).
+Consequently \(\log E_n\le\log V\le4m\log(n/8)\le L_n\).
+For any real \(C\ge1\), first fix \(C\) and then take \(n\) large
+enough for Lemma~\ref{lem:gen} with \(\eta=C^{-2}\) at \(m\).
+Thus \(r\le d/C^2\), in particular \(rC\le n/C\).
+We claim
+\begin{equation}\label{eq:tensorloss}
+ 0\le L_n-\log E_n\le 25n/C+150(\log n)^2 .
+\end{equation}
+
+Indeed, \(8(d+r)\le n\le8(d+r)+10+2k\) by integer division. Hence
+\begin{align*}
+ L_n&\le 4d\log(n/8)+4r\log(n/8)+(k+5)\log n,\\
+ 4d\log(n/8)&\le 4d\log d+4r+k+5,\\
+ 4r\log(n/8)&\le 4r\log(2^l)+4rC+n/(2C).
+\end{align*}
+The second line uses \(\log x\le x-1\) at \(x=n/(8d)\).
+For the third line apply the same bound at \(x=n/(8\cdot 2^l C)\),
+use \(\log C\le C\) and \(r<2^l\). This estimate avoids division by \(r\).
+The dyadic estimate and \(d\ge2\), hence \(2\le V\le2E_n\), give
+\begin{align*}
+ 4r\log(2^l)&\le e\log 2+16(r+1)+k^2,\\
+ 4d\log d+e\log 2&\le \log E_n+1+2\log n .
+\end{align*}
+Together \(20r+4rC+n/(2C)\le25n/C\). The remaining error is at most
+\((k+7)\log n+k^2+k+22\le150(\log n)^2\) by
+\(k\le4\log n\), \(\log n\ge1/2\).
+This proves \eqref{eq:tensorloss}. Given \(\varepsilon>0\), take
+\(C=1+50/\varepsilon\) and then \(n\) sufficiently large that
+\(150(\log n)^2\le\varepsilon n/2\). This proves the claimed little-oh
+estimate for the explicit sequence itself and completes
+Theorem~\ref{thm:explicit}.
+
+\subsection{The full-order allocation}
+One can maximize the Hadamard order itself. This can change the
+list, since a generated full order divided by four need not be
+generated. For example order 12 has radix 3. Both searches are
+formalized.
+
+For \(n\ge32\) reserve \(k=1+\floor{\log_2 n}=\ceil{\log_2(n+1)}\)
+and put
+\[
+  S=\floor{(n-3-2k)/2},\qquad B=\max(P\cap[1,S]),\qquad R=S-B .
+\]
+Here \(m=\floor{S/4}\ge2\). Indeed, writing \(a=\floor{\log_2 n}\),
+one has \(21+2a\le2^a\le n\) by induction from \(a=5\).
+Hence \(B\ge8\). Every generated order above two is divisible by
+four. Use \(d'=B/4\) and the radices obtained by dividing the distinct
+dyadic summands of \(R\) of size at least eight by four. Equivalently,
+take the dyadic summands of
+\[
+ r'=\floor{R/4}=m-d'
+\]
+and discard a possible unit. This equivalence follows by shifting
+the binary digits two places. Removing that last unit leaves the
+volume unchanged.
+
+All selected orders are at most \(B\) by its maximality. Thus the
+least usable digit parameter is \(k'=\ceil{\log_2 d'}\le k\).
+If \(S'\) is the sum of retained orders, then \(0\le S-S'<8\),
+so \(2S'+3+2k\le n\le2S'+18+2k\). The construction fits, including
+with \(k'\), and \(S'=n/2-O(\log n)\). All radices are at least two,
+so \eqref{eq:mass} holds with \(k'\).
+
+For the loss bound, the original \(d\) has \(4d\in P\) and \(4d\le S\).
+Consequently \(d'\ge d\), and \(r'\le r\). The entire proof of
+\eqref{eq:tensorloss} now applies with \(d',r'\) and \(l=k(r')\),
+using the reserved \(k\) for the cost bound. This proves the
+two-sided little-oh estimate for \(V-1\) for this
+allocation as well. This argument compares the two remainders only.
+
+For a direct check of the split in full orders, \(B/S\to1\), so
+\(R=o(n)\). The splitting cost \(B\log(S/B)\) is at most \(R\).
+For \(R>0\) put \(j=\floor{\log_2 R}\).
+The remaining cost is at most
+\[
+ R\log(S/R)+
+ \sum_{i=0}^j 2^i(j+1-i)\log 2
+ \le R\log(S/R)+4R\log 2 .
+\]
+This is \(o(n)\) since \(x\log(1/x)\to0\) as \(x\downarrow0\).
+For \(R=0\) both costs vanish. The loss of two steps per order is
+\(O((\log n)^2)\) because there are \(O(\log n)\) orders.
+Finally \(S'\log(S/4)=L_n+O((\log n)^2)\), and changing \(V\) to \(V-1\)
+costs at most \(\log 2\) once \(V\ge2\).

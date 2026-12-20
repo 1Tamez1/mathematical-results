@@ -1,0 +1,775 @@
+% House style: classical journal typesetting, black only.
+\documentclass[11pt,leqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,hmargin=32mm,top=30mm,bottom=32mm,headsep=9mm]{geometry}
+\usepackage{amssymb,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\makeatletter
+% run-in bold section headings, as in the Annals of Probability
+\renewcommand\section{\@startsection{section}{1}{\parindent}%
+  {1.6\linespacing\@plus\linespacing}{-.6em}{\normalfont\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\parindent}%
+  {.9\linespacing\@plus.5\linespacing}{-.6em}{\normalfont\itshape}}
+\def\@secnumfont{}
+\renewcommand\thesubsection{\normalfont\thesection.\arabic{subsection}}
+\makeatother
+% small-caps theorem labels, italic statements
+\newtheoremstyle{classical}{8pt plus 2pt}{8pt plus 2pt}{\itshape}{\parindent}{\scshape}{.}{.6em}{}
+\newtheoremstyle{classicalup}{8pt plus 2pt}{8pt plus 2pt}{\normalfont}{\parindent}{\scshape}{.}{.6em}{}
+\theoremstyle{classical}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{classicalup}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+% paper-specific packages and macros
+\usepackage{enumitem}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{3em}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Sp}{\mathbb S}
+\newcommand{\BB}{\mathbb B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\dH}{d_{\mathrm H}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\inte}{int}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\card}{card}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\Nor}{Nor}
+
+\title[Maximal affine bodies in dimension three and limit shapes]{Uniqueness of the maximal affine body in dimension three, and limit shapes of random points and lattice polytopes}
+\author{Diego Tamez}
+\date{20 December 2026}
+\subjclass[2020]{Primary 52A38, 52B20; Secondary 52A15, 52A22, 60D05, 37A17}
+\keywords{affine surface area, fibre combination, limit shape, lattice polytope, convex position, equidistribution}
+
+\begin{document}
+
+\begin{abstract}
+Let $\Omega$ denote affine surface area. Every convex body $K\subset\R^d$ contains a compact convex set of largest affine surface area; we call such a set a maximal affine body of $K$. In the plane it is unique, by a theorem of B\'ar\'any. We prove that it is unique for every convex body in $\R^3$. The proof interpolates between two convex bodies by adding parallel sections at equal relative height. In dimension three, $\Omega$ divided by the square root of the width is concave along this interpolation. We also obtain a quantitative stability estimate and a Brunn--Minkowski inequality for the enclosed maximum.
+
+ We then turn to limit shapes in every dimension $d\ge2$. Conditioned on convex position, the hull of $n$ uniform random points of $K$ concentrates on the set of maximal affine bodies of $K$. We prove the analogous logarithmic law for uniformly chosen lattice polytopes. Hence both models have a limit shape for every convex body in $\R^3$. The lattice proof uses a local lattice-counting constant and expanding-horosphere equidistribution.
+\end{abstract}
+
+\maketitle
+\section{Introduction}\label{sec:intro}
+
+A \emph{convex body} is a compact convex subset of $\R^d$ with nonempty interior. For a convex body $L$ let
+\begin{equation}\label{eq:Omega}
+ \Omega(L)=\int_{\partial L}\kappa_L(x)^{1/(d+1)}\,d\cH^{d-1}(x)
+\end{equation}
+be its affine surface area, where $\kappa_L$ is the generalized Gauss curvature. It is defined at almost every boundary point; see Section~\ref{sec:prelim}. Put $\Omega(L)=0$ if $L$ is compact and convex with empty interior. For a convex body $K$ let
+\begin{equation}\label{eq:A}
+ A(K)=\max\{\Omega(L):L\subset K\ \text{compact and convex}\}.
+\end{equation}
+The maximum exists because $\Omega$ is upper semicontinuous for the Hausdorff distance $\dH$, and it is positive because $K$ contains a ball. We call a maximizer a \emph{maximal affine body} of $K$ and write $\cM(K)$ for the set of maximizers.
+
+The functional $\Omega$ is not monotone under inclusion. Polytopes have affine surface area zero, and a maximal affine body of a polytope is never the polytope itself. In the plane B\'ar\'any \cite{Ba97} proved that there is exactly one maximal affine body and that it is a limit shape for random points. Schneider \cite{Sch14} proved uniqueness when $K$ itself is of elliptic type. Sheng, Trudinger and Wang \cite{STW06} proved $C^{1,\alpha}$ regularity of every maximizer in $\R^3$, and $C^{1,1}$ regularity when $K$ is uniformly convex. Giladi, Huang, Sch\"utt and Werner \cite{GHSW} estimated $A(K)$ in terms of volume. Our first result settles uniqueness in space.
+
+\begin{theorem}\label{thm:unique}
+Every convex body in $\R^3$ contains exactly one maximal affine body.
+\end{theorem}
+
+No regularity of $K$ is assumed, and none of its maximizers is used in the proof.
+
+Let $X_1,\dots,X_n$ be independent uniform random points of a convex body $K\subset\R^d$. They are \emph{in convex position} if each of them is a vertex of $\conv\{X_1,\dots,X_n\}$. Write $P_n(K)$ for the probability of this event. The companion paper \cite{CP} contains the asymptotic law of $P_n(K)$ and a localized upper bound, quoted in Section~\ref{sec:random}. Combined with a short compactness argument they give the following.
+
+\begin{theorem}\label{thm:random}
+Let $d\ge2$, let $K\subset\R^d$ be a convex body and let $\eps>0$. Put
+\[
+ a_\eps=\max\{\Omega(L): L\subset K\text{ compact convex},\ \dH(L,\cM(K))\ge\eps\},
+\]
+with $a_\eps=0$ if the family is empty. Then $a_\eps<A(K)$ and
+\begin{equation}\label{eq:random}
+ \limsup_{n\to\infty}\PP\big(\dH(\conv\{X_1,\dots,X_n\},\cM(K))\ge\eps\ \big|\ \text{convex position}\big)^{1/n}
+ \le\Big(\frac{a_\eps}{A(K)}\Big)^{\frac{d+1}{d-1}}<1 .
+\end{equation}
+\end{theorem}
+
+Here $\dH(L,\cM(K))=\min_{M\in\cM(K)}\dH(L,M)$. For $d=2$ convergence to the unique maximizer is a theorem of B\'ar\'any \cite[Theorem~2]{Ba99}.
+
+\begin{theorem}\label{thm:lattice}
+Let $\mathcal P(K,n)$ be all nonempty convex polytopes with vertices in
+$K\cap n^{-1}\mathbb Z^d$, and let $P_n$ be uniform on this finite set. Put
+$\tau=d(d-1)/(d+1)$. There is a constant $0<\pi_d<\infty$ depending only on $d$ such that
+\[
+\lim_{n\to\infty}n^{-\tau}\log\#\mathcal P(K,n)=\pi_dA(K).
+\]
+Moreover, for every $\eps>0$,
+\[
+\limsup_{n\to\infty}n^{-\tau}\log
+\mathbb P\big(d_{\mathrm H}(P_n,\mathcal M(K))\ge\eps\big)
+\le-\pi_d\big(A(K)-a_\eps\big)<0.
+\]
+The same statements hold after restricting to full-dimensional polytopes.
+\end{theorem}
+
+\begin{corollary}\label{cor:shape}
+Let $K\subset\R^3$ be a convex body and let $M(K)$ be its unique maximal affine body. For every $\eps>0$, conditioned on convex position, the hull of $n$ uniform random points of $K$ converges in probability to $M(K)$, with error probability exponentially small in $n$. If $P_n$ is uniform on the lattice polytopes with vertices in $K\cap n^{-1}\mathbb Z^3$, then
+\[
+\mathbb P\big(d_{\mathrm H}(P_n,M(K))>\eps\big)\le \exp(-c(K,\eps)n^{3/2})
+\]
+for all sufficiently large $n$.
+\end{corollary}
+
+The method of proof of Theorem~\ref{thm:unique} also gives quantitative information.
+
+\begin{theorem}\label{thm:stability}
+Let $\BB$ be the Euclidean unit ball of $\R^3$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $r\BB\subset K\subset R\BB$ and $L\subset K$ is compact, convex and nonempty, then
+\[
+ \dH(L,M(K))\le18000\,\frac{R^2}{r}\Big(1-\frac{\Omega(L)}{A(K)}\Big)^{1/4}.
+\]
+\item If $K_0,K_1$ are convex bodies in $\R^3$ and $0\le t\le1$, then
+\[
+ A\big((1-t)K_0+tK_1\big)^{2/3}\ge(1-t)A(K_0)^{2/3}+tA(K_1)^{2/3}.
+\]
+\item If convex bodies $K_j$ converge to a convex body $K$ in $\dH$, then $M(K_j)\to M(K)$. If $T$ is an invertible affine map, then $M(TK)=TM(K)$.
+\end{enumerate}
+\end{theorem}
+
+We do not claim that the constant or the exponent in (i) is optimal. With (i), the number $a_\eps$ in \eqref{eq:random} can be bounded explicitly for $d=3$: one has $a_\eps\le A(K)\big(1-(r\eps/(18000R^2))^4\big)$.
+
+We describe the method. Let $L_0,L_1$ be maximal affine bodies of $K$. We look for an interpolation $Q\subset K$ between them along which $\Omega$ behaves concavely. In the plane Minkowski addition works. In space we fix a direction $e$ and cut each $L_i$ by planes orthogonal to $e$. We add the planar section of $L_0$ and the planar section of $L_1$ that sit at the \emph{same relative height}. This is, after normalizing the heights affinely, the fibre combination introduced by McMullen \cite{McM}; related affine-area inequalities for a different combination, along line segments over a common planar projection, were proved by Hoehner and Xing \cite{HX}. The result $Q$ lies in the Minkowski mean of $L_0$ and $L_1$, hence in $K$. If $\ell$ is the width of $L$ in direction $e$ and $h(s,\theta)$ is the support function of the section at relative height $s$, we show for smooth bodies that
+\begin{equation}\label{eq:introformula}
+ \frac{\Omega(L)}{\sqrt\ell}=\int_0^1\!\!\int_0^{2\pi}(-h_{ss})^{1/4}\,(h+h_{\theta\theta})^{3/4}\,d\theta\,ds .
+\end{equation}
+The function $h$ depends linearly on the interpolation, and $x^{1/4}y^{3/4}$ is concave. So $\Omega/\sqrt\ell$ is concave. The map $\ell\mapsto\ell^{-1/2}$ is strictly convex, and this forces $L_0$ and $L_1$ to have the same width in direction $e$. Since $e$ is arbitrary, all maximizers have the same widths in all directions, and $Q$ is one of them. As $Q$ is contained in the Minkowski mean, which also has these widths, $Q$ \emph{equals} the Minkowski mean, for every $e$. This says that support points of $L_0$ and $L_1$ in a common direction sit at the same relative height, for every choice of $e$, and so $L_1$ is a translate of $L_0$. A nontrivial translation is excluded by a stretching argument.
+
+The exponents $1/4+3/4=1$ match only for $d=3$. In $\R^d$ the integrand in \eqref{eq:introformula} becomes $(-h_{ss})^{1/(d+1)}\det(\nabla^2h+h\,\mathrm{Id})^{d/(d+1)}$ with a determinant of size $d-2$. It is homogeneous of degree $(d-1)^2/(d+1)$, which exceeds one for $d\ge4$, so the argument does not extend. For generic convex bodies in every dimension, and for the four-dimensional cube, uniqueness is treated by other methods in the companion papers \cite{GU,FC}.
+
+\begin{remark}\label{rem:limits}
+We do not prove uniqueness of maximal affine bodies in dimension $d\ge4$. The tolerance $\eps$ in the two concentration statements is fixed as $n\to\infty$, and nothing is said about shrinking tolerances or fluctuations. The random-point statement depends on the two theorems quoted from \cite{CP} in Section~\ref{sec:random}. The lattice statement depends on the local counting and equidistribution inputs stated in Section~\ref{sec:lattice}.
+\end{remark}
+
+Section~\ref{sec:prelim} collects facts on affine surface area. Section~\ref{sec:sections} contains the section interpolation and its concavity inequality. Uniqueness is proved in Section~\ref{sec:uniqueness} and Theorem~\ref{thm:stability} in Section~\ref{sec:stability}. Section~\ref{sec:random} treats random points and Section~\ref{sec:lattice} treats lattice polytopes.
+
+\section{Notation and preliminaries}\label{sec:prelim}
+
+\subsection{Convex sets}
+We write $|\cdot|$ for Lebesgue measure and also for the Euclidean norm, $\BB=\BB^d$ for the closed unit ball, $\omega_d=|\BB^d|$, and $\cH^k$ for Hausdorff measure. The support function of a nonempty compact convex set $L$ is $h_L(u)=\max_{x\in L}u\cdot x$, $u\in\R^d$. It is convex and positively homogeneous, and $h_{aL+bM}=ah_L+bh_M$ for $a,b\ge0$. One has $L\subset M$ if and only if $h_L\le h_M$, and
+\[
+ \dH(L,M)=\max_{|u|=1}|h_L(u)-h_M(u)|.
+\]
+The \emph{width} of $L$ in direction $u\in\Sp^{d-1}$ is $w_L(u)=h_L(u)+h_L(-u)$. If $h_L$ is differentiable at $u\ne0$, then $\nabla h_L(u)$ is the only point of $L$ at which $x\mapsto u\cdot x$ attains its maximum over $L$. As $h_L$ is Lipschitz and homogeneous, this is the case for $\cH^{d-1}$-almost every $u\in\Sp^{d-1}$. See \cite[Sections~1.7 and~1.8]{SchBook}.
+
+For a convex body $K$ let $\cK(K)$ be the set of nonempty compact convex subsets of $K$ with the metric $\dH$. It is compact by Blaschke's selection theorem. If $\cF\subset\cK(K)$ is closed and nonempty, $\dH(\cdot,\cF)$ denotes the distance to $\cF$; it is $1$-Lipschitz.
+
+\subsection{Generalized curvature}
+Let $L\subset\R^d$ be a convex body and $q=d-1$. A point $x\in\partial L$ is called \emph{normal} if $L$ has only one outer unit normal $\nu$ at $x$ and if near $x$ the boundary is given by
+\[
+ x+\xi-\eta(\xi)\nu,\qquad \xi\in\nu^\perp,\qquad \eta(\xi)=\tfrac12\mathrm{II}_x(\xi,\xi)+o(|\xi|^2)\quad(\xi\to0)
+\]
+with a positive semidefinite quadratic form $\mathrm{II}_x$ on $\nu^\perp$. Put $\kappa_L(x)=\det\mathrm{II}_x$. At points where $\partial L$ is of class $C^2$ this is the classical Gauss curvature. By Alexandrov's theorem \cite{Al39}, see \cite[Theorem~1.1]{ACH}, a convex function on $\R^q$ has a second order expansion at almost every point. Since $\partial L$ is locally a Lipschitz graph of a convex function, $\cH^{q}$-almost every boundary point is normal. We shall use the expansion in two forms.
+
+First, suppose that a relatively open part of $\partial L$ is, in orthonormal coordinates $(u,z)\in\R^q\times\R$, the graph of a convex function $\varphi$ with $L$ lying above it, and that
+\begin{equation}\label{eq:alex}
+ \varphi(u+y)=\varphi(u)+p\cdot y+\tfrac12y^{\mathsf T}Hy+o(|y|^2),\qquad p=\nabla\varphi(u),\ H=H(u)\ge0 .
+\end{equation}
+Then $(u,\varphi(u))$ is normal. In the parameter $y$ the metric is $I+pp^{\mathsf T}$, with determinant $1+|p|^2$, and the second fundamental form is $H/\sqrt{1+|p|^2}$. Hence $\kappa_L=\det H\,(1+|p|^2)^{-(q+2)/2}$. As $d\cH^q=\sqrt{1+|p|^2}\,du$ and $(q+2)/(d+1)=1$, we get
+\begin{equation}\label{eq:graphOmega}
+ \kappa_L^{1/(d+1)}\,d\cH^q=(\det H(u))^{1/(d+1)}\,du .
+\end{equation}
+
+Secondly, suppose that $0\in\inte L$, let $P(x)=\min\{\lambda\ge0:x\in\lambda L\}$ be the gauge of $L$, and suppose that $P$ has at $x\in\partial L$ a second order expansion with gradient $g$ and Hessian $H$. By homogeneity $g\cdot x=P(x)=1$, so $g\ne0$. Inserting $x+\xi-\eta g/|g|$, $\xi\perp g$, into $P=1$ gives $\eta=\xi^{\mathsf T}H\xi/(2|g|)+o(|\xi|^2)$. So $x$ is normal, $\nu=g/|g|$, and
+\begin{equation}\label{eq:levelkappa}
+ \kappa_L(x)=|g|^{-(d-1)}\det\big(H|_{g^\perp}\big).
+\end{equation}
+The same formula holds for a level set of a smooth function with gradient $g\neq0$ and Hessian $H$.
+
+\subsection{Three facts on affine surface area}
+\begin{lemma}\label{lem:affine}
+If $Tx=T_0x+c$ is an invertible affine map of $\R^d$ and $L$ is a convex body, then $\Omega(TL)=|\det T_0|^{(d-1)/(d+1)}\,\Omega(L)$. In particular $\Omega(\lambda L)=\lambda^{d(d-1)/(d+1)}\Omega(L)$ for $\lambda>0$.
+\end{lemma}
+\begin{proof}
+This is well known. Let $x$ be a normal point of $L$ with normal $\nu$ and put $\lambda=|T_0^{-\mathsf T}\nu|$. The outer unit normal of $TL$ at $Tx$ is $\nu'=T_0^{-\mathsf T}\nu/\lambda$. For $y=x+\xi-\eta\nu\in\partial L$ the height of $Ty$ below the tangent hyperplane of $TL$ at $Tx$ is $\eta'=\nu'\cdot T_0(x-y)=\eta/\lambda$, and the tangential component of $Ty-Tx$ is $\xi'=T_0\xi+O(\eta)$. Let $T_1$ be the restriction of $T_0$ to $\nu^\perp$, a linear bijection onto $\nu'^\perp$. Then $\eta'=\frac1{2\lambda}\mathrm{II}_x(T_1^{-1}\xi',T_1^{-1}\xi')+o(|\xi'|^2)$. Hence $Tx$ is normal for $TL$ and $\kappa_{TL}(Tx)=\lambda^{-(d-1)}|\det T_1|^{-2}\kappa_L(x)$. Comparing the volume of a prism over a set in $\nu^\perp$ with that of its image gives $|\det T_1|=\lambda|\det T_0|$. Thus $\kappa_{TL}(Tx)=|\det T_0|^{-2}\lambda^{-(d+1)}\kappa_L(x)$. The surface measure is multiplied by $|\det T_1|=\lambda|\det T_0|$, so $\kappa^{1/(d+1)}d\cH^{d-1}$ is multiplied by $|\det T_0|^{1-2/(d+1)}$. Integrate.
+\end{proof}
+
+
+\begin{proposition}\label{prop:usc}
+Let $K\subset\R^d$ be a convex body. The functional $\Omega$ is finite and upper semicontinuous on $(\cK(K),\dH)$.
+\end{proposition}
+\begin{proof}
+On convex bodies this is due to Lutwak \cite{Lu91}; see also Ludwig \cite{Ludwig}. Lutwak's extended affine surface area agrees with \eqref{eq:Omega} by Dolzmann and Hug \cite{DH95}; compare Sch\"utt and Werner \cite{SW90}, and Hug \cite{Hug96}. It remains to consider $L_k\to L$ with $\inte L=\varnothing$. We may assume that all $L_k$ are convex bodies. The affine isoperimetric inequality $\Omega(L_k)^{d+1}\le d^{d+1}\omega_d^2|L_k|^{d-1}$, valid for all convex bodies \cite{Lu91,Hug96}, and the continuity of volume give $\Omega(L_k)\to0=\Omega(L)$.
+\end{proof}
+
+\begin{corollary}\label{cor:exist}
+Let $K\subset\R^d$ be a convex body. Then $0<A(K)<\infty$, the set $\cM(K)$ is nonempty and compact, and each of its elements has nonempty interior. For $\eps>0$ the number $a_\eps$ of Theorem~\ref{thm:random} satisfies $a_\eps<A(K)$.
+\end{corollary}
+\begin{proof}
+An upper semicontinuous function on a compact space attains its maximum, and the set of maximizers is closed. A ball in $K$ has positive affine surface area. So $A(K)>0$, and sets without interior are not maximizers. The family $\{L\in\cK(K):\dH(L,\cM(K))\ge\eps\}$ is compact. If it is nonempty, then $\Omega$ attains its maximum $a_\eps$ on it at some $L\notin\cM(K)$. Thus $a_\eps=\Omega(L)<A(K)$.
+\end{proof}
+
+\section{Adding sections at equal relative height}\label{sec:sections}
+
+In this section $d=3$. We say that a convex body is of class $C^\infty_+$ if its boundary is a $C^\infty$ surface with everywhere positive Gauss curvature.
+
+\subsection{The interpolation}
+Fix $e\in\Sp^2$. For a convex body $L\subset\R^3$ let
+\[
+ a=a_L(e)=\min_{x\in L}x\cdot e,\qquad \ell=w_L(e)>0,
+\]
+and for $0\le s\le1$ let
+\[
+ D_L(s)=\{y\in e^\perp:(a+\ell s)e+y\in L\}
+\]
+be the section of $L$ at \emph{relative height} $s$. It is a nonempty compact convex subset of the plane $e^\perp$, and it has nonempty interior in $e^\perp$ for $0<s<1$.
+
+\begin{definition}\label{def:Q}
+Let $L_0,L_1$ be convex bodies in $\R^3$ with lowest heights $a_0,a_1$ and widths $\ell_0,\ell_1$ in direction $e$. Call $(x_0,x_1)\in L_0\times L_1$ a \emph{matched pair} if
+\[
+ \frac{x_0\cdot e-a_0}{\ell_0}=\frac{x_1\cdot e-a_1}{\ell_1}.
+\]
+For $0\le t\le1$ let $Q=Q_{e,t}(L_0,L_1)=\{(1-t)x_0+tx_1:(x_0,x_1)\text{ a matched pair}\}$.
+\end{definition}
+
+Put $a_t=(1-t)a_0+ta_1$ and $\ell_t=(1-t)\ell_0+t\ell_1$.
+
+\begin{lemma}\label{lem:Qbasic}
+The set $Q$ is a convex body with lowest height $a_t$ and width $\ell_t$ in direction $e$. Its sections are
+\begin{equation}\label{eq:Qsections}
+ D_Q(s)=(1-t)D_{L_0}(s)+tD_{L_1}(s)\qquad(0\le s\le1),
+\end{equation}
+and $Q\subset(1-t)L_0+tL_1$. In particular, if $L_0$ and $L_1$ are contained in a convex set $K$, then $Q\subset K$.
+\end{lemma}
+\begin{proof}
+The matched pairs form the intersection of $L_0\times L_1$ with a hyperplane of $\R^6$, which is compact and convex. Its image $Q$ under a linear map is compact and convex. If the common relative height of a matched pair is $s$, then the point $(1-t)x_0+tx_1$ has height $a_t+\ell_ts$. This gives \eqref{eq:Qsections} and the statement on heights. For $0<s<1$ the right-hand side of \eqref{eq:Qsections} has nonempty interior in $e^\perp$. So $Q$ is not contained in a plane and has interior points. The inclusions are clear from the definition.
+\end{proof}
+
+\begin{remark}
+Let $\Phi_i(x)=x+\big(\frac{x\cdot e-a_i}{\ell_i}-x\cdot e\big)e$. Then $\Phi_i(L_i)$ has heights in $[0,1]$, and $Q$ is, up to rescaling heights, the fibre combination of $\Phi_0(L_0)$ and $\Phi_1(L_1)$ with respect to the decomposition $\R^3=e^\perp\oplus\R e$, in the sense of McMullen \cite{McM}; see \cite[(1.3)]{HX}.
+\end{remark}
+
+\begin{lemma}\label{lem:Qcont}
+Let $L_i^{(k)}\to L_i$ be convex bodies converging to convex bodies in $\dH$, $i=0,1$. Then $Q_{e,t}(L_0^{(k)},L_1^{(k)})\to Q_{e,t}(L_0,L_1)$ in $\dH$.
+\end{lemma}
+\begin{proof}
+All sets lie in a fixed ball, and the lowest heights and widths converge, the limits of the widths being positive. Write $Q^{(k)}$ and $Q$ for the interpolants. It suffices to prove two statements.
+
+(a) \emph{Every limit point of a sequence $z^{(k)}\in Q^{(k)}$ is in $Q$.} Write $z^{(k)}=(1-t)x_0^{(k)}+tx_1^{(k)}$ with matched pairs. Along a subsequence $x_i^{(k)}\to x_i\in L_i$, and the matching equation passes to the limit.
+
+(b) \emph{Every $z\in Q$ is the limit of some $z^{(k)}\in Q^{(k)}$.} The set of such $z$ is closed. Every $z\in Q$ is a limit of points of $Q$ with relative height in $(0,1)$: move $z$ along a segment to an interior point of $Q$. So let $z=(1-t)x_0+tx_1$ with a matched pair of relative height $s\in(0,1)$. Choose $x_i^{(k)}\in L_i^{(k)}$ with $x_i^{(k)}\to x_i$. The relative height $s_i^{(k)}$ of $x_i^{(k)}$ in $L_i^{(k)}$ tends to $s$. If $s_i^{(k)}<s$, let $y_i^{(k)}$ be the point of relative height $s$ on the segment from $x_i^{(k)}$ to a highest point of $L_i^{(k)}$. If $s_i^{(k)}>s$, use a lowest point instead. If $s_i^{(k)}=s$, put $y_i^{(k)}=x_i^{(k)}$. The segment is divided in the ratio $(s-s_i^{(k)})/(1-s_i^{(k)})$ or $(s_i^{(k)}-s)/s_i^{(k)}$, which tends to zero because $0<s<1$. Hence $y_i^{(k)}\to x_i$. The pair $(y_0^{(k)},y_1^{(k)})$ is matched, and $(1-t)y_0^{(k)}+ty_1^{(k)}\to z$.
+\end{proof}
+
+\subsection{The section formula}
+Choose an orthonormal basis of $e^\perp$, oriented together with $e$. Write $n(\theta)$ for the unit vector of $e^\perp$ at angle $\theta$ and $\tau(\theta)=n'(\theta)$. For a convex body $L$ let
+\begin{equation}\label{eq:h}
+ h(s,\theta)=h_L(s,\theta)=\max_{y\in D_L(s)}y\cdot n(\theta),\qquad 0<s<1,\ \theta\in\R/2\pi\Z .
+\end{equation}
+
+\begin{lemma}\label{lem:formula}
+\textup{(a)} Let $L$ be a convex body of class $C^\infty_+$. Then $h$ is $C^\infty$ on $(0,1)\times\R/2\pi\Z$, and $-h_{ss}>0$, $J:=h+h_{\theta\theta}>0$ there.
+
+\textup{(b)} Let $L$ be a convex body whose sections $D_L(0)$, $D_L(1)$ are single points and whose function $h$ has the properties stated in \textup{(a)}. Then
+\begin{equation}\label{eq:formula}
+ \frac{\Omega(L)}{\sqrt{\ell}}=\int_0^1\int_0^{2\pi}(-h_{ss})^{1/4}\,(h+h_{\theta\theta})^{3/4}\,d\theta\,ds .
+\end{equation}
+\end{lemma}
+\begin{proof}
+(b) For fixed $s$ the function $h(s,\cdot)$ is the support function of $D_L(s)$. Since it is smooth with $J>0$, the relative boundary of $D_L(s)$ is a smooth strictly convex curve, parametrized bijectively by $\theta\mapsto hn+h_\theta\tau$. Points of relative height $s\in(0,1)$ in $\partial L$ are exactly the relative boundary points of the section at that height: a relative interior point of the section is an interior point of $L$, since $L$ has points strictly above and strictly below. Hence
+\begin{equation}\label{eq:X}
+ X(s,\theta)=(a+\ell s)e+h\,n+h_\theta\,\tau
+\end{equation}
+is a smooth bijection from $(0,1)\times\R/2\pi\Z$ onto $\partial L$ minus two points. Its derivatives are
+\[
+ X_s=\ell e+h_sn+h_{s\theta}\tau,\qquad X_\theta=J\tau .
+\]
+Put $W=\sqrt{1+(h_s/\ell)^2}$. The unit vector $N=(n-(h_s/\ell)e)/W$ is orthogonal to $X_s$ and $X_\theta$, and it points outwards since $N\cdot n>0$. The area element is
+\[
+ |X_s\times X_\theta|=J\,|(\ell e+h_sn)\times\tau|=J\ell W>0 .
+\]
+So $X$ is an immersion, $\partial L$ is a smooth surface away from the two end points, and generalized curvature is classical curvature there. Next,
+\[
+ X_{ss}=h_{ss}n+h_{ss\theta}\tau,\qquad X_{s\theta}=J_s\tau,\qquad X_{\theta\theta}=J_\theta\tau-Jn .
+\]
+Therefore the matrix of second derivatives in the inner normal direction is
+\[
+ \big(-N\cdot X_{ij}\big)=\frac1W\begin{pmatrix}-h_{ss}&0\\0&J\end{pmatrix}.
+\]
+The Gauss curvature is the quotient of the determinants of the second and first fundamental forms,
+\[
+ \kappa_L=\frac{-h_{ss}J/W^2}{\ell^2J^2W^2}=\frac{-h_{ss}}{\ell^2JW^4}.
+\]
+Thus $\kappa_L^{1/4}$ times the area element is $(-h_{ss})^{1/4}\ell^{-1/2}J^{-1/4}W^{-1}\cdot\ell JW=\sqrt\ell\,(-h_{ss})^{1/4}J^{3/4}$. The two end points have zero area. Integrate.
+
+(a) Let $N:\partial L\to\Sp^2$ be the Gauss map, a smooth diffeomorphism. Since $L$ is strictly convex, its highest and lowest points are unique; call them $x^\pm$. Let $x\in\partial L$ have relative height $s\in(0,1)$. The plane through $x$ orthogonal to $e$ meets $\inte L$, so it is not the tangent plane, and $N(x)\ne\pm e$. Hence the plane is transversal to $\partial L$ along the section, whose relative boundary is a smooth closed curve. Let $c$ be an arclength parametrization of it, $\bar n$ its outer normal in the plane and $k$ its curvature, so that $c''=-k\bar n$. The vector $\bar n$ is the normalized projection of $N$ to $e^\perp$, so $N\cdot\bar n>0$. From $-N\cdot c''=\mathrm{II}(c',c')>0$ we get $k>0$.
+
+Consider the smooth map $\Psi:\partial L\setminus\{x^\pm\}\to(0,1)\times\R/2\pi\Z$ that sends $x$ to its relative height and the angle of $\bar n(x)$. It is bijective, because each section has a smooth boundary curve of positive curvature. Its differential is injective: a tangent vector in the kernel has zero height component, so it is a multiple of $c'$, and the angle of $\bar n$ changes along $c$ at rate $k>0$. So $\Psi$ is a diffeomorphism. Let $X=\Psi^{-1}$. Then $h(s,\theta)=X(s,\theta)\cdot n(\theta)$ is smooth. By the theory of plane support functions $J$ is the radius of curvature of the section, so $J=1/k>0$. Now the computation in (b) applies and shows $\kappa_L=-h_{ss}/(\ell^2JW^4)$, so $-h_{ss}>0$.
+\end{proof}
+
+\subsection{The concavity inequality for smooth bodies}
+
+\begin{proposition}\label{prop:smooth}
+Let $L_0,L_1$ be convex bodies in $\R^3$ of class $C^\infty_+$, $e\in\Sp^2$, $0\le t\le1$, and $Q=Q_{e,t}(L_0,L_1)$. Then
+\begin{equation}\label{eq:concave}
+ \frac{\Omega(Q)}{\sqrt{\ell_t}}\ge(1-t)\frac{\Omega(L_0)}{\sqrt{\ell_0}}+t\,\frac{\Omega(L_1)}{\sqrt{\ell_1}} .
+\end{equation}
+\end{proposition}
+\begin{proof}
+Let $h_0,h_1$ be the functions \eqref{eq:h} for $L_0,L_1$. By \eqref{eq:Qsections} and the additivity of support functions, the function \eqref{eq:h} for $Q$ is $h_t=(1-t)h_0+th_1$. It is smooth on $(0,1)\times\R/2\pi\Z$, and
+\[
+ -(h_t)_{ss}=(1-t)(-h_{0,ss})+t(-h_{1,ss})>0,\qquad J_t=(1-t)J_0+tJ_1>0 .
+\]
+The end sections $D_Q(0)$ and $D_Q(1)$ are sums of single points, hence single points. So Lemma~\ref{lem:formula}(b) applies to $Q$. No statement about the smoothness of $Q$ at its highest and lowest points is needed.
+
+The function $f(x,y)=x^{1/4}y^{3/4}$ on $(0,\infty)^2$ is positively homogeneous of degree one, and by H\"older's inequality for two summands
+\[
+ x_0^{1/4}y_0^{3/4}+x_1^{1/4}y_1^{3/4}\le(x_0+x_1)^{1/4}(y_0+y_1)^{3/4}.
+\]
+Hence $f$ is concave. Therefore, pointwise on $(0,1)\times\R/2\pi\Z$,
+\[
+ f(-(h_t)_{ss},J_t)\ge(1-t)f(-h_{0,ss},J_0)+tf(-h_{1,ss},J_1).
+\]
+Integrate and use \eqref{eq:formula} three times.
+\end{proof}
+
+\subsection{Approximation of general bodies}
+Inequality \eqref{eq:concave} will be extended to all convex bodies by approximation. For the right-hand side we need smooth approximations that do not lose affine surface area. Polytopes, for instance, would be useless.
+
+\begin{lemma}\label{lem:approx}
+Let $L\subset\R^3$ be a convex body. There are convex bodies $L_k$ of class $C^\infty_+$ with $L_k\to L$ in $\dH$ and $\liminf_k\Omega(L_k)\ge\Omega(L)$.
+\end{lemma}
+\begin{proof}
+Translate so that $r\BB\subset L\subset R\BB$ with $0<r\le R$. Let $P$ be the gauge of $L$. Then
+\begin{equation}\label{eq:gaugebounds}
+ |x|/R\le P(x)\le|x|/r,\qquad |P(x)-P(y)|\le|x-y|/r .
+\end{equation}
+Let $\rho\ge0$ be an even $C^\infty$ function supported in $\BB$ with $\int\rho=1$. Put $\rho_\eps(x)=\eps^{-3}\rho(x/\eps)$ and
+\[
+ G_\eps=P*\rho_\eps+\eps|x|^2,\qquad L_\eps=\{G_\eps\le1\},\qquad0<\eps<r .
+\]
+The function $G_\eps$ is smooth with $D^2G_\eps\ge2\eps I$. As $P$ is convex and $\rho$ is even, Jensen's inequality gives $P*\rho_\eps\ge P$. With \eqref{eq:gaugebounds} we get
+\begin{equation}\label{eq:Gbounds}
+ P\le G_\eps\le P+\eps/r+\eps|x|^2 .
+\end{equation}
+In particular $L_\eps\subset L$ is compact and convex, and $G_\eps(0)\le\eps/r<1$. Since $G_\eps$ is convex and takes a value less than $1$, its gradient does not vanish on $\{G_\eps=1\}$. So $\partial L_\eps$ is a smooth surface. By \eqref{eq:levelkappa} it has positive curvature, because $D^2G_\eps$ is positive definite. Thus $L_\eps$ is of class $C^\infty_+$.
+
+For $v\in\Sp^2$ let $\rho_L(v)v$ and $\rho_{L_\eps}(v)v$ be the boundary points of $L$ and $L_\eps$ on the ray through $v$. Put $c=1/r+R^2$. From \eqref{eq:Gbounds} at $x=\rho_{L_\eps}(v)v$ we get $\rho_{L_\eps}(v)P(v)\ge1-c\eps$, and $\rho_L(v)=1/P(v)\le R$. Hence
+\begin{equation}\label{eq:radial}
+ 0\le\rho_L(v)-\rho_{L_\eps}(v)\le cR\eps\qquad(v\in\Sp^2).
+\end{equation}
+So $\dH(L_\eps,L)\le cR\eps\to0$.
+
+By Alexandrov's theorem, $P$ has a second order expansion at almost every point of $\R^3$. By homogeneity, the set of such points is invariant under dilations. Using polar coordinates, for almost every $v\in\Sp^2$ the function $P$ has a second order expansion at $x=\rho_L(v)v$. Fix such a $v$, let $g$, $H$ be the gradient and the Hessian of the expansion and put $x_\eps=\rho_{L_\eps}(v)v$. We claim that
+\begin{equation}\label{eq:secondorder}
+ \nabla G_\eps(x_\eps)\to g,\qquad D^2G_\eps(x_\eps)\to H\qquad(\eps\to0).
+\end{equation}
+Write $P=T+E$, where $T$ is the quadratic Taylor polynomial at $x$ and $|E(y)|\le\omega(|y-x|)|y-x|^2$ with a nondecreasing function $\omega$, $\omega(0+)=0$. Since $\rho$ is even, $T*\rho_\eps-T$ is constant. Therefore $D^2(T*\rho_\eps)=H$ and $\nabla(T*\rho_\eps)(x_\eps)=g+H(x_\eps-x)\to g$. By \eqref{eq:radial} the points $y$ with $|y-x_\eps|\le\eps$ satisfy $|y-x|\le(1+cR)\eps$. For a multiindex $\alpha$ of order $j\in\{1,2\}$,
+\[
+ |\partial^\alpha(E*\rho_\eps)(x_\eps)|\le\sup_{|y-x_\eps|\le\eps}|E(y)|\cdot\|\partial^\alpha\rho_\eps\|_{L^1}
+ \le\omega((1+cR)\eps)\,(1+cR)^2\eps^2\cdot C_\rho\,\eps^{-j}\to0 .
+\]
+The derivatives of $\eps|x|^2$ tend to zero. This proves \eqref{eq:secondorder}.
+
+Let $N_L(v)$ denote the outer unit normal of $L$ at $\rho_L(v)v$. The radial map $v\mapsto\rho_L(v)v$ is bi-Lipschitz, and the area formula gives
+\[
+ \Omega(L)=\int_{\Sp^2}\kappa_L(\rho_L(v)v)^{1/4}\,\frac{\rho_L(v)^2}{N_L(v)\cdot v}\,d\cH^2(v),
+\]
+and similarly for $L_\eps$. For almost every $v$ we have $N_L(v)=g/|g|$ and $N_{L_\eps}(v)=\nabla G_\eps(x_\eps)/|\nabla G_\eps(x_\eps)|$, with $g\cdot x=1$, so $N_L(v)\cdot v>0$. By \eqref{eq:levelkappa}, \eqref{eq:radial} and \eqref{eq:secondorder} the nonnegative integrands for $L_\eps$ converge to the integrand for $L$ for almost every $v$. Fatou's lemma yields $\liminf_{\eps\to0}\Omega(L_\eps)\ge\Omega(L)$. Take $L_k=L_{\eps_k}$ with $\eps_k\to0$ and undo the translation.
+\end{proof}
+
+\subsection{The concavity inequality for all bodies}
+
+\begin{theorem}\label{thm:concave}
+Let $L_0,L_1$ be convex bodies in $\R^3$, $e\in\Sp^2$ and $0\le t\le1$. Then $Q=Q_{e,t}(L_0,L_1)$ satisfies \eqref{eq:concave}.
+\end{theorem}
+\begin{proof}
+Let $L_i^{(k)}$ be the approximations of $L_i$ given by Lemma~\ref{lem:approx}, and $Q^{(k)}=Q_{e,t}(L_0^{(k)},L_1^{(k)})$. Let $\ell_i^{(k)}$ and $\ell_t^{(k)}$ be the widths. They converge to $\ell_i$ and $\ell_t$. By Lemma~\ref{lem:Qcont}, $Q^{(k)}\to Q$. All bodies lie in a fixed ball, so by Proposition~\ref{prop:usc}, Proposition~\ref{prop:smooth} and Lemma~\ref{lem:approx}
+\begin{align*}
+ \frac{\Omega(Q)}{\sqrt{\ell_t}}
+ &\ge\limsup_{k\to\infty}\frac{\Omega(Q^{(k)})}{\sqrt{\ell_t^{(k)}}}\\
+ &\ge\liminf_{k\to\infty}\Big((1-t)\frac{\Omega(L_0^{(k)})}{\sqrt{\ell_0^{(k)}}}
+       +t\frac{\Omega(L_1^{(k)})}{\sqrt{\ell_1^{(k)}}}\Big)\\
+ &\ge(1-t)\frac{\Omega(L_0)}{\sqrt{\ell_0}}
+       +t\frac{\Omega(L_1)}{\sqrt{\ell_1}} .\qedhere
+\end{align*}
+\end{proof}
+
+\begin{remark}\label{rem:caps}
+A general convex body may have flat faces at its top or bottom in direction $e$, and a face of $L_0$ may be added to a vertex of $L_1$. These end caps cause no difficulty. The approximating bodies are strictly convex, their end sections are points, and Lemma~\ref{lem:Qcont} covers the passage to the limit. Flat end faces contribute nothing to $\Omega$ in any case, as their curvature vanishes.
+\end{remark}
+
+\section{Uniqueness}\label{sec:uniqueness}
+
+We prove Theorem~\ref{thm:unique} in four steps. In Step~1 we show that all maximizers have equal widths, in Step~2 that the interpolants of Section~\ref{sec:sections} coincide with the Minkowski mean, in Step~3 that the maximizers are translates of each other, and in Step~4 that the translation is trivial. Let $K\subset\R^3$ be a convex body and let $L_0,L_1\in\cM(K)$. By Corollary~\ref{cor:exist} both are convex bodies. Put $A=A(K)>0$ and $\bar L=\frac12(L_0+L_1)\subset K$.
+
+\emph{Step 1.} Fix $e\in\Sp^2$ and let $Q=Q_{e,1/2}(L_0,L_1)$. By Lemma~\ref{lem:Qbasic}, $Q\subset K$, so $\Omega(Q)\le A$. With $\ell=\frac12(\ell_0+\ell_1)$, Theorem~\ref{thm:concave} gives
+\begin{equation}\label{eq:widthchain}
+ A\ge\Omega(Q)\ge\sqrt{\ell}\;\frac{\ell_0^{-1/2}+\ell_1^{-1/2}}2\;A\ge A .
+\end{equation}
+The last inequality is Jensen's inequality for the strictly convex function $x\mapsto x^{-1/2}$. Equality must hold throughout, and the case of equality in Jensen's inequality gives $\ell_0=\ell_1$. Moreover $\Omega(Q)=A$. Since $e$ was arbitrary, we have shown:
+\begin{equation}\label{eq:equalwidths}
+ \text{any two elements of }\cM(K)\text{ have the same width in every direction,}
+\end{equation}
+\begin{equation}\label{eq:Qmax}
+ Q_{e,1/2}(L_0,L_1)\in\cM(K)\qquad\text{for every }e\in\Sp^2 .
+\end{equation}
+No analysis of the case of equality in the pointwise inequality of Proposition~\ref{prop:smooth} is needed. The strictness comes from the widths alone.
+
+\emph{Step 2.} Fix $e$ again. By \eqref{eq:equalwidths} and \eqref{eq:Qmax} the bodies $L_0$, $L_1$ and $Q=Q_{e,1/2}(L_0,L_1)$ have the same width function $w$, in all directions and not only in direction $e$. The width is additive, so $\bar L$ has width function $w$ as well. Since $Q\subset\bar L$, we have $h_Q\le h_{\bar L}$. For every $u\in\Sp^2$,
+\[
+ \big(h_{\bar L}(u)-h_Q(u)\big)+\big(h_{\bar L}(-u)-h_Q(-u)\big)=w(u)-w(u)=0 ,
+\]
+and both terms are nonnegative. Hence $h_Q=h_{\bar L}$, that is,
+\begin{equation}\label{eq:QequalsMean}
+ Q_{e,1/2}(L_0,L_1)=\tfrac12(L_0+L_1)\qquad\text{for every }e\in\Sp^2 .
+\end{equation}
+
+\emph{Step 3.} Let $u\in\Sp^2$ be a direction at which $h_{L_0}$ and $h_{L_1}$ are both differentiable. This holds for almost every $u$. Let $x_i(u)$ be the unique point of $L_i$ with $u\cdot x_i(u)=h_{L_i}(u)$. Fix $e$. By \eqref{eq:QequalsMean} there is a point $\frac12(y_0+y_1)\in Q_{e,1/2}(L_0,L_1)$, with $(y_0,y_1)$ a matched pair, such that
+\[
+ \tfrac12u\cdot(y_0+y_1)=h_{\bar L}(u)=\tfrac12\big(h_{L_0}(u)+h_{L_1}(u)\big).
+\]
+As $u\cdot y_i\le h_{L_i}(u)$, equality holds for $i=0,1$, and so $y_i=x_i(u)$. The pair $(x_0(u),x_1(u))$ is therefore matched. Since $\ell_0=\ell_1$, this means
+\begin{equation}\label{eq:heights}
+ (x_0(u)-x_1(u))\cdot e=a_{L_0}(e)-a_{L_1}(e).
+\end{equation}
+The right-hand side does not depend on $u$. Apply \eqref{eq:heights} with $e$ equal to each of the three vectors of an orthonormal basis. We find a vector $v\in\R^3$ with $x_0(u)-x_1(u)=v$ for almost every $u\in\Sp^2$. Taking the inner product with $u$ gives $h_{L_0}(u)-h_{L_1}(u)=u\cdot v$ for almost every $u$, and by continuity for every $u$. Hence $L_0=L_1+v$.
+
+\emph{Step 4.} Suppose $v\ne0$. Since $K$ is convex and contains $L_1$ and $L_1+v$, it contains $L_1+[0,v]$, where $[0,v]=\{\lambda v:0\le\lambda\le1\}$. Translate the coordinates so that $K\subset R\BB$ for some $R>0$, and put $e'=v/|v|$ and
+\begin{equation}\label{eq:stretch}
+ \Phi(x)=x+\Big(\frac12+\frac{x\cdot e'}{2R}\Big)v .
+\end{equation}
+For $x\in L_1$ the coefficient of $v$ is in $[0,1]$. Hence $\Phi(L_1)\subset L_1+[0,v]\subset K$. The linear part of $\Phi$ is $I+\frac1{2R}v\otimes e'$, with determinant $1+|v|/(2R)$. By Lemma~\ref{lem:affine} with $d=3$,
+\[
+ \Omega(\Phi(L_1))=\Big(1+\frac{|v|}{2R}\Big)^{1/2}\Omega(L_1)>A ,
+\]
+which contradicts the definition of $A$. So $v=0$ and $L_0=L_1$. This completes the proof of Theorem~\ref{thm:unique}.\hfill\qedsymbol
+
+\begin{remark}
+Bodies of equal widths need not be translates, as a ball and a nonspherical body of constant width show. In Step~2 we use that $Q$ is again a maximizer, so that Step~1 applies to $Q$ itself.
+\end{remark}
+
+\section{Stability, Brunn--Minkowski inequality and continuity}\label{sec:stability}
+
+We prove Theorem~\ref{thm:stability}. Recall that $\Omega$ and $A$ are homogeneous of degree $3/2$ in $\R^3$.
+
+\emph{Proof of} (i). Let $r\BB\subset K\subset R\BB$ and $A=A(K)$. Note that $r\le R$. Let $L_0,L_1\in\cK(K)$ satisfy
+\[
+ \Omega(L_i)\ge(1-\delta)A,\qquad 0<\delta\le\tfrac12 .
+\]
+Both are convex bodies. We claim that
+\begin{equation}\label{eq:stab}
+ \dH(L_0,L_1)\le18000\,\frac{R^2}r\,\delta^{1/4}.
+\end{equation}
+
+Fix $e$, let $\ell=\frac12(\ell_0+\ell_1)$ and $\ell_0=\ell(1+x)$, $\ell_1=\ell(1-x)$, $|x|<1$. Let $Q=Q_{e,1/2}(L_0,L_1)\subset K$. Theorem~\ref{thm:concave} gives
+\[
+ \frac1{1-\delta}\ge\frac{(1+x)^{-1/2}+(1-x)^{-1/2}}2\ge1+\frac38x^2 .
+\]
+The last inequality holds because the even part of the binomial series of $(1+x)^{-1/2}$ has nonnegative coefficients and starts with $1+\frac38x^2$. So $\frac38x^2\le\delta/(1-\delta)\le2\delta$. Since $\ell\le2R$, we get $|\ell_0-\ell_1|=2\ell|x|\le4R\sqrt{16\delta/3}$, that is,
+\begin{equation}\label{eq:widthstab}
+ |w_{L_0}(e)-w_{L_1}(e)|\le10R\sqrt\delta\qquad(e\in\Sp^2).
+\end{equation}
+As in \eqref{eq:widthchain}, $\Omega(Q)\ge(1-\delta)A$. Hence \eqref{eq:widthstab} may also be applied to the pairs $(Q,L_0)$ and $(Q,L_1)$. With $\bar L=\frac12(L_0+L_1)$ this gives $|w_{\bar L}-w_Q|\le10R\sqrt\delta$ in every direction. Since $h_{\bar L}-h_Q\ge0$, we conclude
+\begin{equation}\label{eq:supportdeficit}
+ 0\le h_{\bar L}(u)-h_Q(u)\le10R\sqrt\delta\qquad(|u|\le1).
+\end{equation}
+
+We next show that almost support points can be matched. Write $h_i=h_{L_i}$, $f=h_0-h_1$, $D=20R\sqrt\delta$ and $a_i=a_{L_i}(e)$. Let $|u|\le1$. Choose a matched pair $(y_0,y_1)$ for the direction $e$ with $\frac12u\cdot(y_0+y_1)=h_Q(u)$. The two numbers $h_i(u)-u\cdot y_i$ are nonnegative, and their mean is $h_{\bar L}(u)-h_Q(u)$. So
+\begin{equation}\label{eq:almostsupport}
+ 0\le h_i(u)-u\cdot y_i\le D\quad(i=0,1),\qquad |(y_0-y_1)\cdot e-(a_0-a_1)|\le10R\sqrt\delta .
+\end{equation}
+The second estimate follows from \eqref{eq:widthstab}, since $y_i\cdot e=a_i+\ell_i\sigma$ with a common $\sigma\in[0,1]$.
+
+For real $\lambda$ put $\Delta_\lambda^2h_i(u)=h_i(u+\lambda e)+h_i(u-\lambda e)-2h_i(u)\ge0$ and
+\[
+ g_i(\lambda)=h_i(u+\lambda e)-h_i(u)-\lambda\,e\cdot y_i .
+\]
+Since $h_i(u+\lambda e)\ge(u+\lambda e)\cdot y_i\ge h_i(u)-D+\lambda e\cdot y_i$, we have $g_i(\lambda)\ge-D$. As $g_i(\lambda)+g_i(-\lambda)=\Delta^2_\lambda h_i(u)$, also $g_i(\lambda)\le\Delta^2_\lambda h_i(u)+D$. Subtracting the two functions $g_0$, $g_1$ and using \eqref{eq:almostsupport},
+\begin{equation}\label{eq:fd}
+ |f(u+\lambda e)-f(u)-\lambda(a_0-a_1)|\le\Delta^2_\lambda(h_0+h_1)(u)+2D+10R\sqrt\delta\,|\lambda| .
+\end{equation}
+
+Let $e_1,e_2,e_3$ be an orthonormal basis and let $v$ be the vector with $v\cdot e_j=a_{L_0}(e_j)-a_{L_1}(e_j)$. Let $u\in\Sp^2$. Go from $0$ to $u$ by adding the three coordinates one after the other. Divide the $j$th segment into $N=\lceil\delta^{-1/4}\rceil$ steps $\lambda e_j$ with $\lambda=(u\cdot e_j)/N$. All division points have norm at most one. Apply \eqref{eq:fd} with $e=e_j$ at the initial point of each step. If $p_0,\dots,p_N$ are the division points of the segment and $p_{-1}=p_0-\lambda e_j$, the second differences telescope,
+\[
+ \sum_{k=0}^{N-1}\Delta_\lambda^2h_i(p_k)=\big(h_i(p_N)-h_i(p_{N-1})\big)-\big(h_i(p_0)-h_i(p_{-1})\big)\le2R|\lambda| ,
+\]
+because $h_i$ is $R$-Lipschitz. The total error on one segment is at most
+\[
+ \frac{4R}N+40R\sqrt\delta\,N+10R\sqrt\delta\le4R\delta^{1/4}+80R\delta^{1/4}+10R\delta^{1/4}=94R\delta^{1/4},
+\]
+as $\delta^{-1/4}\le N\le2\delta^{-1/4}$. Summing over the three segments and using $f(0)=0$ we get $|f(u)-u\cdot v|\le300R\delta^{1/4}$ for all $u\in\Sp^2$, that is,
+\begin{equation}\label{eq:almosttranslate}
+ \dH(L_0,L_1+v)\le\eta:=300R\delta^{1/4}.
+\end{equation}
+
+It remains to bound $v$. If $\eta\ge r$, then $\dH(L_0,L_1)\le2R\le2R\eta/r=600(R^2/r)\delta^{1/4}$, and \eqref{eq:stab} holds. Suppose $\eta<r$. Since $r\BB\subset K$, we have $L_1+v\subset K+\eta\BB\subset(1+\eta/r)K$, and also $L_1\subset(1+\eta/r)K$. So $L_1+[0,v]\subset(1+\eta/r)K$. If $v\ne0$, the map \eqref{eq:stretch} sends $L_1\subset R\BB$ into this set. By Lemma~\ref{lem:affine},
+\[
+ \Big(1+\frac{|v|}{2R}\Big)^{1/2}(1-\delta)A\le\Omega(\Phi(L_1))\le\Big(1+\frac\eta r\Big)^{3/2}A .
+\]
+With $y=\eta/r\in[0,1]$ we use $(1+y)^3\le1+7y$, and $(1-\delta)^{-2}\le\min\{1+8\delta,4\}$ for $0<\delta\le\frac12$. Then
+\[
+ 1+\frac{|v|}{2R}\le(1+7y)(1-\delta)^{-2}\le1+8\delta+28y .
+\]
+This is trivially true also for $v=0$. Hence $|v|\le56R\eta/r+16R\delta$, and by \eqref{eq:almosttranslate}
+\[
+ \dH(L_0,L_1)\le\eta+|v|\le\Big(300R+16800\frac{R^2}r+16R\Big)\delta^{1/4}\le18000\frac{R^2}r\delta^{1/4}.
+\]
+This proves \eqref{eq:stab}.
+
+Now let $L\in\cK(K)$, $L_1=M(K)$ and $\delta=1-\Omega(L)/A$. If $\delta=0$, then $L=M(K)$ by Theorem~\ref{thm:unique}. If $0<\delta\le\frac12$, use \eqref{eq:stab} with $L_0=L$. If $\delta>\frac12$, then $\dH(L,M(K))\le2R\le18000(R^2/r)\delta^{1/4}$. This proves (i).
+
+\emph{Proof of} (ii). Let $L_i=M(K_i)$, with widths $\ell_i$ in some fixed direction $e$, and $Q=Q_{e,t}(L_0,L_1)$. Put $t_0=1-t$, $t_1=t$ and $A_i=A(K_i)$. By H\"older's inequality with exponents $3$ and $3/2$, and Theorem~\ref{thm:concave},
+\[
+ \sum_it_iA_i^{2/3}=\sum_it_i\,\ell_i^{1/3}\Big(\frac{A_i}{\sqrt{\ell_i}}\Big)^{2/3}
+ \le\ell_t^{1/3}\Big(\sum_it_i\frac{A_i}{\sqrt{\ell_i}}\Big)^{2/3}\le\ell_t^{1/3}\Big(\frac{\Omega(Q)}{\sqrt{\ell_t}}\Big)^{2/3}=\Omega(Q)^{2/3}.
+\]
+By Lemma~\ref{lem:Qbasic}, $Q\subset(1-t)L_0+tL_1\subset(1-t)K_0+tK_1$. So $\Omega(Q)\le A((1-t)K_0+tK_1)$.
+
+\emph{Proof of} (iii). The second assertion follows from Lemma~\ref{lem:affine} and uniqueness. For the first, translate so that $r\BB\subset K$ for some $r>0$, and let $\eps_j=\dH(K_j,K)/r\to0$. For $\eps_j<1$ comparison of support functions gives $(1-\eps_j)K\subset K_j\subset(1+\eps_j)K$. Hence $(1-\eps_j)^{3/2}A(K)\le A(K_j)\le(1+\eps_j)^{3/2}A(K)$. Let $M$ be a limit of a subsequence of $M(K_j)$. Then $M\subset K$, and by Proposition~\ref{prop:usc} $\Omega(M)\ge\limsup A(K_j)=A(K)$. So $M=M(K)$. By compactness the whole sequence converges.\hfill\qedsymbol
+
+\section{Random points in convex position}\label{sec:random}
+
+We quote two theorems from the companion paper \cite{CP}. Let $K\subset\R^d$ be a convex body, $d\ge2$, let $X_1,X_2,\dots$ be independent uniform points of $K$, and $H_n=\conv\{X_1,\dots,X_n\}$. Let $E_n$ be the event that $X_1,\dots,X_n$ are in convex position, so $P_n(K)=\PP(E_n)$.
+
+\begin{theorem}[{\cite[Theorem~1.1]{CP}}]\label{thm:CP1}
+There is a constant $c_d\in(0,\infty)$ depending only on $d$ such that for every convex body $K\subset\R^d$
+\[
+ \lim_{n\to\infty}n^{\frac2{d-1}}P_n(K)^{1/n}=c_d\,\frac{A(K)^{\frac{d+1}{d-1}}}{|K|}.
+\]
+\end{theorem}
+
+\begin{theorem}[{\cite[Theorem~1.2]{CP}}]\label{thm:CP2}
+For every closed subset $\cF$ of $(\cK(K),\dH)$
+\[
+ \limsup_{n\to\infty}n^{\frac2{d-1}}\PP(E_n\cap\{H_n\in\cF\})^{1/n}\le c_d\,\frac{\big(\sup_{L\in\cF}\Omega(L)\big)^{\frac{d+1}{d-1}}}{|K|},
+\]
+where the supremum of the empty set is $0$.
+\end{theorem}
+
+For $d=2$ the first theorem is due to B\'ar\'any \cite[Theorem~1]{Ba99}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:random}]
+By Corollary~\ref{cor:exist}, $a_\eps<A(K)$. The family $\cF_\eps=\{L\in\cK(K):\dH(L,\cM(K))\ge\eps\}$ is closed. By Theorem~\ref{thm:CP1}, $P_n(K)>0$ for large $n$. The conditional probability in \eqref{eq:random} equals $\PP(E_n\cap\{H_n\in\cF_\eps\})/P_n(K)$. Take $n$th roots and multiply numerator and denominator by $n^{2/(d-1)}$. Theorem~\ref{thm:CP2} bounds the limsup of the numerator by $c_da_\eps^{(d+1)/(d-1)}/|K|$. The denominator converges to the positive number $c_dA(K)^{(d+1)/(d-1)}/|K|$ by Theorem~\ref{thm:CP1}. The quotient is the right-hand side of \eqref{eq:random}.
+\end{proof}
+
+% The recovered draft did not contain the lattice-polytope proof.  Keep the
+% incomplete source out of the public compilation until it has been checked.
+
+\section{Lattice polytopes}\label{sec:lattice}
+We give the counting argument for the standard grid. Put \(q=d-1\),
+\(b=q/(d+1)\), \(\beta=1/(d+1)\) and \(\tau=db\).
+In a family of compact convex subsets of \(K\) we count distinct nonempty
+polytopes with vertices in \(K\cap n^{-1}\mathbb Z^d\), retaining their
+placements. A normalized logarithm of a count means its logarithm divided
+by \(n^\tau\), with \(\log 0=-\infty\).
+
+\subsection{Local counting at a paraboloid}
+
+\begin{lemma}\label{lem:localpressure}
+Write \(D=(-1/2,1/2)^q,\ Q(x)=|x|^2/2\). For a translate \(a+N^{-1}\Lambda\) of a scaled unimodular lattice in \(\mathbb R^d\), let \(F_\eta(N,\Lambda,a)\) be \(N^{-\tau}\) times the log number of finite subsets, empty allowed, satisfying the following condition at every point \((x,z)\) in the subset
+\[
+ x\in D,\quad |z-Q(x)|<\eta^2,\quad
+ \exists g,\ |g-x|<\eta,\quad w-z>g\cdot(y-x)
+ \ \text{for all other points }(y,w).                                    \tag{7.1}
+\]
+Here \(0<\eta<1\). These sets are convexly independent. \(N>0\) can be real. For every nonempty compact family of initial lattices and unrestricted translates one has
+\[
+ \lim_{\eta\downarrow0}\limsup_{N\to\infty}\sup_{\Lambda,a}F_\eta
+ =
+ \lim_{\eta\downarrow0}\liminf_{N\to\infty}\inf_{\Lambda,a}F_\eta
+ =\pi_d.                                                                  \tag{7.2}
+\]
+Only the lower inequality at fixed \(\eta\) and the upper inequality after shrinking \(\eta\) will be used.
+
+\end{lemma}
+
+\begin{proof}
+ In any fixed bounded convex box of volume \(V>0\), the logarithmic count of convexly independent subsets divided by \(N^\tau\) has limsup at most \(C_d V^b\), uniformly for the compact family and all translates. Indeed, an affine map of determinant magnitude \(N^d\) takes the affine lattice to \(\mathbb Z^d\). There are \(O(N^d)\) candidate sites and a spanning set for all large \(N\) by the shortest vector and covering radius bounds on the compact family (use finitely many bounded basis charts). Integer-coordinate volumes of full-dimensional hulls are in \((1/d!)\mathbb N\) by triangulation and at most \(N^d V\). B\'ar\'any and Vershik \cite[Theorem 1]{BV92} bound the logarithmic count of affine lattice equivalence classes at fixed positive volume \(W\) by \(C_d(1+W^b)\). Sum over polynomially many volumes. The locations of \(d+1\) designated affinely independent vertices of a representative determine any embedded copy, giving a polynomial factor in \(N\). Extend a thin nonempty convexly independent set by at most \(d\) successive pyramid apices among the sites. The extra sites can be deleted in polynomially many ways. Include the empty set separately. The log cost of all polynomial factors vanishes after normalization. The coefficient is independent of the family and box. The threshold may depend on both.
+
+Let \(X_d\) denote unimodular lattices with invariant probability \(\omega\). Set
+\[
+ B_t=\operatorname{diag}(t^{1/d}I_q,t^{-q/d}),\qquad S_x(y,w)=(y,w-x\cdot y).
+\]
+For every bounded measurable \(U\subset\mathbb R^q\) and \(\omega\)-continuity set \(E\subset X_d\),
+\[
+ \int_U1_E(B_tS_x\Lambda)\,dx\ \longrightarrow\ |U|\,\omega(E) \quad(t\downarrow0)                 \tag{7.3}
+\]
+uniformly on compact sets of starting lattices. Use Kleinbock and Margulis \cite[Theorem 1.2]{KM} with the last coordinate first, block sizes \(1,q\), row \(-x^T\), positive exponent \(s=(q/d)\log(1/t)\), and \(q\) negative exponents \(-s/q\). All required absolute exponents tend to infinity. Coordinate permutation preserves the law, by conjugation on the group and on the integer subgroup even for negative determinant. The base density is integrable. For positive \(|U|\), convergence on compactly supported continuous tests for the normalized pushforward implies weak convergence since the limiting mass is one. Apply this to any sequence of initial states in the given compact set to get uniformity for the fixed continuity set. The zero-measure case is immediate. The conjugation \(B_t S_x B_t^{-1}=S_{x/t}\) checks the expansion direction.
+
+For a child centered at \(x\) of side \(t\), the map
+\[
+  (y,w)\longmapsto (x+ty,Q(x)+t x\cdot y+t^2 w)
+\]
+takes slope \(g\) to \(x+tg\) and scales height errors by \(t^2\). Its inverse has linear part \(\operatorname{diag}(t^{-1}I_q,t^{-2})S_x\). Hence the child lattice is translated, with
+\[
+ M=Nt^{(d+1)/d},\quad \Lambda'=B_tS_x\Lambda,\quad M^\tau=N^\tau t^q.       \tag{7.4}
+\]
+The shift is the full inverse affine image of \(a\), modulo \(M^{-1}\Lambda'\).
+
+Fix small \(\epsilon,\delta>0\), say \(<1/10\). Partition all but \(\delta\) in \(\omega\)-mass into finitely many disjoint relatively compact Borel continuity cells \(E_j\) such that any two lattices in one cell are related by a determinant-one map \(A\) with \(\|A-I\|\le c_d\epsilon^2\). Here \(c_d>0\) can be as small as needed. Cover a large compact set by small basis chart balls with null boundaries and take successive differences. Write \(E_0\) for the remainder. For nonempty cells \(j>0\) put
+\[
+ w_j(M)=\sup_{\Lambda'\in E_j,\ a'} F_\epsilon(M,\Lambda',a'),\qquad
+ A_{\epsilon,\delta}=\limsup_{M\to\infty}\sum_{j>0}\omega(E_j)w_j(M).
+\]
+These quantities eventually lie in \([0,C]\), with \(C\) depending only on \(d\), by the coarse count in a common bounding box.
+
+Every target lattice of parameter \(M\), arbitrary shift, in cell \(j>0\), admits logarithmic count at least \(M^\tau w_j(M)\) in the enlarged base \((1+\epsilon)D\) with tolerance \(2\epsilon\), for all sufficiently large \(M\). Indeed transform a source by \(A\), then translate it to the desired coset by a vector of length \(O(1/M)\) using the common covering-radius bound. This single map transfers every source set injectively. On the bounding box the displacement is \(O_d(c_d\epsilon^2)+O(1/M)\). The exposing covector \((g,-1)\) transforms by \(A^{-T}\), with slope change \(O_d(c_d\epsilon^2)\) after normalization because the slopes are bounded. All strict inequalities survive exactly. The displacement and the bounded local Lipschitz constant of \(Q\) give the enlarged tolerances by choosing \(c_d\) small then \(M\) large. Take the supremum over sources. No selection of a measurable maximizing shift is required.
+
+Denote the left side in (7.2) by \(U_*\). At fixed \(0<t<1/4,\ \eta\le t\epsilon\), cut \(D\) by a grid of side \(t\) with common uniform offset in its period cell. For each fixed parent lattice almost every offset avoids all possible parent points on the grid faces. Retain the full cubes meeting \(D\). Each restriction of a parent set is allowed in the child by (7.4). The tuple determines the parent by union, so one may multiply the upper counts. At this fixed \(t\) all child states for centers in \(2D\) stay in a compact set. For large \(N\), charge the same universal \(C\) (enlarged once) in \(E_0\) by the coarse count. The threshold may depend on \(t\). Averaging the resulting upper bound over the offset gives
+\[
+ F_\eta\le\int_{(1+t)D}\left(C1_{E_0}+\sum_{j>0}w_j(M)1_{E_j}\right)(B_t S_x\Lambda)\,dx .
+\]
+Indeed integrating the sum over centers per period and dividing by period volume converts it to the spatial integral times \(t^{-q}\), canceled by (7.4). The strip outside \(D\) costs \(O_d(Ct)\). On \(D\), (7.3) incurs error bounded by \(C\) times the sum of the finitely many absolute mass errors, uniformly in the varying bounded coefficients. Take \(N\to\infty\) first at fixed \(t\), then \(\eta\downarrow0\), then \(t\downarrow0\). Thus \(U_*\le A_{\epsilon,\delta}+C\delta\).
+
+Denote the second iterated limit in (7.2) by \(L_*\), possibly with another initial compact family. Fix a sufficiently large real \(M\) first. Take \(t=(M/N)^{d/(d+1)}\) and grid spacing \(t(1+9\epsilon)\), keeping enlarged bases \(x+t(1+\epsilon)D\) contained in \(D\). Fill only \(j>0\) cells using the transferred families, others empty. Errors in the parent slope and height are bounded by \(2t\epsilon,4t^2\epsilon^2\), so any fixed parent tolerance works eventually. At horizontal separation \(r\ge8t\epsilon\) the gap above a certificate from another child is at least \(r^2/2-2t\epsilon r-8t^2\epsilon^2>0\). The unions are injectively encoded because the bases are disjoint. The lower log bound holds at every offset. Averaging gives the normalized lower bound
+\[
+ (1+9\epsilon)^{-q}\int_{(1-t(1+\epsilon))D}
+        \sum_{j>0} w_j(M)1_{E_j}(B_t S_x\Lambda)\,dx
+\]
+(up to null choices of centers). Use (7.3) now as \(N\to\infty\) at fixed \(M\), losing a vanishing strip. Let the parent tolerance decrease. The result holds for every sufficiently large \(M\), so \(L_*\ge(1+9\epsilon)^{-q} A_{\epsilon,\delta}\). Consequently \(U_*\le(1+9\epsilon)^qL_*+C\delta\), and sending both parameters down proves (7.2) since the compact families were independent. Positivity follows already at a single fixed large \(M\) before taking its limsup, by shifting a source to contain the origin and using the empty and singleton choices. Finiteness follows from the coarse count.
+
+\end{proof}
+
+\subsection{Boundary charts and choice of scales}
+
+For a fixed body \(L\), cover its boundary by finitely many patches compactly buffered in lower convex graph charts \(z=\varphi(u)\) in orthonormal coordinates. At each center choose the vertical axis toward an interior ball center. Over a small projected disk the ball supplies uniform upward margin above the lower graph. Convexity gives local Lipschitz bounds, and every supporting unit outer normal there is proportional to \((p,-1)\) for a bounded subgradient \(p\). Split up to surface area zero into disjoint relatively open pieces inside these charts by a fine generically translated ambient cubical grid. The grid faces can be taken null by averaging. Retain also a finite cover by closed subpatches for the residual estimate below.
+
+By Alexandrov's theorem \cite[Theorem 1.1]{ACH}, almost everywhere in each piece
+\[
+ \varphi(u+y)=T_u(u+y)+\tfrac12 y^THy+o(|y|^2),\qquad H\ge0 .
+\]
+For the global version of that theorem extend the function from a smaller disk by the supremum of its bounded supporting planes there. Here \(T_u\) is the tangent and \(p=\nabla\varphi(u)\). The graph metric \(I+pp^T\) and the normal quadratic form \(H/\sqrt{1+|p|^2}\) give curvature \(\det H/(1+|p|^2)^{(q+2)/2}\). Thus the graph area formula gives \(\kappa^\beta\,d\mathcal H^q=f\,du\), with \(f=(\det H)^\beta\). It is integrable on the buffered pieces. Indeed \(\mu=\Delta\varphi\) is a locally finite nonnegative measure by convexity, \(\operatorname{tr}H\,du\le\mu\) by Fatou on coordinate second differences tested against nonnegative smooth functions, and \(f\le(\operatorname{tr}H/q)^b\).
+
+Use tiles
+\[
+ u'=u+hG^{-1/2}v,\qquad z=T_u(u')+h^2w,\qquad v\in\overline D .
+\]
+For positive definite \(G\), write \(P=h^q/\sqrt{\det G}\), \(V=h^{d+1}/\sqrt{\det G}\) for the base volume and affine Jacobian. Then \(V^b=P(\det G)^\beta\). The transformed lattice has parameter \(N=n V^{1/d}\) and state
+\[
+ D_G B_h S_p\Lambda^0,\qquad
+ D_G=(\det G)^{-1/(2d)}\operatorname{diag}(G^{1/2},1),                      \tag{7.5}
+\]
+where \(\Lambda^0\) is the fixed grid rotated into the chart. This follows by multiplying the inverse linear tile map by \(V^{1/d}\). The shift may depend on \(n\), as allowed by (7.2).
+
+To apply the upper half of (7.2) at arbitrarily small regular scales, fix a compact continuity set \(\mathcal B\subset X_d\) of positive probability. For a.e. slope in the chart range, \(B_{2^{-j}} S_p\Lambda^0\in\mathcal B\) for infinitely many positive integers \(j\). Indeed the bounded set of slopes with only finitely many visits is measurable. In (7.3) take this set as \(U\) and \(\mathcal B\) as \(E\). Dominated convergence would give zero, forcing \(|U|=0\).
+
+We check that the exceptional slopes have a null inverse image at the required points. At second-order points with \(H\ge rI,\ r>0\), the graph lies above its tangent by at least \(r|y|^2/4\) for sufficiently small \(y\). Group by a common radius \(1/k\) where this estimate holds and cut into countably many sets of diameter less than \(1/k\). For two points \(u,v\) in one such set, add the two tangent inequalities to get
+\[
+ (\nabla\varphi(v)-\nabla\varphi(u))\cdot(v-u)\ge (r/2)|v-u|^2.
+\]
+The inverse gradient on the image of each set is \(2/r\)-Lipschitz. It takes slope-null sets to base-null sets by the ball covering definition of outer measure. Thus the good scales give a fine family at almost every required regular base point, without any requirement on individual rational slopes.
+
+At fixed \(0<r<1<M_0\), all \(D_G\mathcal B\) for \(rI\le G\le M_0 I\) lie in one compact set. Choose the upper tolerance \(\eta\) of (7.2) for this set before choosing the fine return scales \(h=2^{-j}\) in (7.5).
+
+All projected closed tiles used within a piece have bounded eccentricity at fixed cutoffs. Choose them inside the piece and with doubled base within the chart. These form a fine cover of the desired centers. A disjoint family covering them up to base measure zero can be selected by decreasing dyadic diameter classes, greedily taking maximal disjoint closed tiles compatible with earlier choices in each class. Each class contributes finitely many by its positive volume lower bound. If a desired center is missed, it is at positive distance from any finite initial segment. An arbitrarily small eligible tile there must meet a chosen one of at least half its diameter, necessarily in the tail for sufficiently small tiles. Hence the missed centers lie in the union of balls of radii a fixed multiple of the selected diameters from every tail. Their total volume tends to zero by disjointness and bounded eccentricity. Across pieces the graph traces are disjoint. Boundaries are null. A finite subfamily suffices for any positive missed area or integrable mass budget. No resizing of a selected return scale is necessary.
+
+Suppose a compact residual set has surface area at most \(c\zeta\). Intersect with the fixed closed subpatches and project. In each chart cover the compact projection by grid cubes \(U\) of side \(l\) meeting it, of total volume \(O(\zeta)\) at sufficiently small \(l\). For \(w\) the graph minus a supporting plane at the cube center \(x\), \(w\ge0,\ w(x)=0\), and
+\[
+ \sup_U w\le C_q l^{2-q}\mu(C_q U).                                       \tag{7.6}
+\]
+In fact take \(R=2\sqrt q\,l\). Jensen averaging on balls of radius \(R/2\) centered in the cube bounds the supremum by \(2^q\) times the mean on \(B(x,R)\), itself at most the spherical mean at \(R\) by even convexity of the radial mean. For a mollification of \(w\), that spherical mean is bounded by the value at zero radius plus \(R\) times its derivative at \(R\). By the divergence theorem the derivative is the integral of the mollified Laplacian over the ball divided by sphere area. Bound the integral by \(\mu(B(x,2R))\) for sufficiently small mollifier, then pass to the limit. The calculation includes \(q=1\). The resulting sheared graph boxes have volume at most \(C l^2\mu(C_q U)\). The sum of their \(b\)-powers is \(O_L(\zeta^{1-b})\) by Hölder, bounded overlap of the uniformly enlarged grid cubes and \(q(1-b)=2b\). Pad the finite boxes to be open, with additional cost at most \(\zeta\), including zero-height cases. Constants depend on the fixed charts, independently of Hessian cutoffs. This controls singular trace even on null sets.
+
+\subsection{Upper bound near a prescribed hull}
+
+For every \(L\) and \(e>0\) there is a Hausdorff neighborhood with upper normalized logarithmic count at most \(\pi_d\Omega(L)+e\) in limsup. For thin \(L\), enclose it in an open box of arbitrarily small positive volume and use the coarse count. Otherwise discard the null exceptions in the chart calculations, non-Lebesgue points of \(f\), and points with \(\|H\|>M_0\), losing less than \(\zeta\) area by taking \(M_0\) large.
+
+At retained points with \(H\ge rI\) take \(G=H\) and good return scales. On \(2\overline D\) the scaled graph differs from \(Q\) by arbitrarily small \(\xi\), by the expansion. Every scaled subgradient at \(v\in\overline D\) differs from \(v\) by at most \(l/2+2\xi/l\), by the subgradient inequalities at \(v\pm l a\) for all unit \(a\) and \(0<l<1/2\). Make the graph and slope errors strictly smaller than \(\eta^2,\eta\). Thus all supporting pairs above the tile interior satisfy the open conditions on point and normal from (7.1), transforming covectors by the transpose of the tile map and normalizing the last component to \(-1\). Ensure also \(|P f(u)-\int_{\text{base}} f|\le sP\) at these centers by bounded eccentricity and differentiation. Choose \(\eta\) for upper coefficient at most \(\pi_d+s\) in (7.2); the normalized cost per tile is at most \((\pi_d+s)V^b\).
+
+At the remaining retained points use \(G=H+rI\). The scaled quadratic has operator norm at most one, so for small \(h\) an open box of volume \(C_d V\) in physical coordinates covers the graph trace. The coarse cost is at most
+\[
+ C_d P\big[2r(M_0+1)^{q-1}\big]^\beta
+\]
+since one eigenvalue of \(H\) is less than \(r\). No return condition is used here.
+
+Select finitely many disjoint closed graph tiles of both kinds as above. The complement of their relative interiors is compact of area \(O(\zeta)\). Apply (7.6) and the coarse count there. The open good pair conditions and open boxes (all normals allowed) now cover every supporting pair \((x,\nu)\) of \(L\), \(|\nu|=1\). They cover all supporting pairs of every sufficiently close hull, since a convergent sequence of supporting pairs passes to a supporting pair of the limiting hull by uniform convergence of support functions. Choose a strict exposing normal for each vertex and deterministically assign it to an eligible region. The tuple of restricted vertex sets determines the original hull. Each good restriction satisfies (7.1) and the others are convexly independent. The product of counts suffices with no assignment factor.
+
+Summing, since \(\sum P\le\mathcal H^q(\partial L)\), the limsup is bounded by
+\[
+ (\pi_d+s)(\Omega(L)+s\mathcal H^q(\partial L))
+ +C_{L} [2r(M_0+1)^{q-1}]^\beta+C_L(\zeta^{1-b}+\zeta).
+\]
+Choose \(\zeta\) then \(M_0\), then \(r,s\), then the compact family, tolerance, scales, finite selections and neighborhood, all before the mesh limit. This proves the claimed local upper bound.
+
+\subsection{Lower bound in a Hausdorff neighborhood}
+
+If \(L\) is thin or \(\Omega(L)=0\), a finite net in \(L\) contracted slightly towards an interior point of \(K\) and rounded to the lattice supplies at least one nearby hull for all sufficiently large \(n\). Now assume positive mass. Fix the neighborhood. Choose a finite set in the interior of \(L\) whose hull is strictly within the given tolerance of \(L\), by contracting a sufficiently fine net. Round these inner sites for large \(n\); their distance to \(\partial L\) remains at least some \(a>0\). Their being vertices is unnecessary.
+
+Retain almost all the affine area on Lebesgue and expansion points with \(rI\le H\le M_0 I\), using suitable cutoffs. Take \(G=H\) and the same finite disjoint tile selection and integral approximations. No compact returns are needed here. Fix \(0<\sigma<1/4,\ 0<\eta<\sigma/100\). On twice each base require graph errors below \(\eta^2\). Within each scaled tile apply
+\[
+ (v,w)\mapsto ((1-\sigma)v,(1-\sigma)^2w+3\eta^2)
+\]
+to a set satisfying (7.1). Use the inverse image of the actual lattice under the entire composed map as the input lattice. For each fixed tile the normalized input shape is fixed, and the arbitrary shift is allowed. All resulting sites lie in \(L\) by the column margin for small \(h\), at scaled heights \(2\eta^2\) to \(4\eta^2\) above \(Q\), with slope errors below \(\eta\).
+
+For a resulting point with scaled base \(v\), a certificate plane \(\ell\) and any \(y\in\overline D\), the scaled graph minus \(\ell(y)\) is at least
+\[
+ |y-v|^2/2-\eta|y-v|-5\eta^2 .
+\]
+This is positive on \(\partial D\) because \(v\in(1-\sigma)D\). A point of \(L\) on or below the plane cannot project outside the tile, by intersecting the segment from the certificate point to it with a base boundary column. Inside the tile such a point has \(|y-v|<5\eta\) and lies vertically within \(6\eta^2 h^2\) of the physical graph (maximize the negative of the last display). Every nearest boundary point is therefore in the same chart by its buffer, and in the tile interior since its scaled horizontal shift is at most \(6\sqrt{M_0}\eta^2 h\). These conditions, and \(6\eta^2 h^2<a\), can be imposed for all eligible tiles before selection. This applies also to the certificate point itself.
+
+It follows that distinct tile regions are disjoint and no point from another tile violates a chosen certificate, since every nearest boundary point would have to belong to two disjoint traces. The rounded inner sites violate none by their depth. Thus every selected tile point remains a strict vertex. Taking the hull with the fixed inner sites gives an injection of tuples into the requested neighborhood, since the tile vertices can be recovered and the hull lies between the inner hull and \(L\). By (7.2) at fixed tolerance, the normalized liminf from each tile is at least \(\pi_d (1-\sigma)^q V^b\), using the extra Jacobian \((1-\sigma)^{d+1}\). Multiply counts for finitely many fixed tiles, then let missed mass, integral error and \(\sigma\) tend to zero. This yields the local lower bound \(\pi_d\Omega(L)\).
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:lattice} and Corollary~\ref{cor:shape}]
+Let \(\mathcal F\) be a nonempty closed family and \(e>0\). For every
+\(L\in\mathcal F\) choose a neighborhood with upper normalized logarithm at
+most \(\pi_d\Omega(L)+e\) in the limit superior. Blaschke compactness gives
+a finite subcover. Summing the finitely many counts and letting \(e\) decrease
+to zero gives the upper bound \(\pi_d\sup_{\mathcal F}\Omega\).
+Take first the whole space and then the closed family at distance at least
+\(\eps\) from \(\mathcal M(K)\). The resulting bounds are
+\(\pi_d A(K)\) and \(\pi_d a_\eps\), respectively.
+The lower bound at any maximizer gives \(\pi_d A(K)\) for the whole
+space. In that construction the fixed inner sites can include an affinely
+independent set. These sites retain affine independence under small
+rounding errors, so the same lower bound holds for full-dimensional hulls.
+Subtracting the normalized logarithm of the total count proves the
+probability bound, whose right side is strictly negative by
+Corollary~\ref{cor:exist}. An empty exceptional family has probability zero.
+For \(d=3\) we have \(\tau=3/2\) and a unique maximizer by
+Theorem~\ref{thm:unique}. This and Theorem~\ref{thm:random} give the two
+limit shapes.
+\end{proof}
+
+\section*{Acknowledgement}
+The arguments in this paper were developed and written with extensive use of AI systems under the direction of the author. The manuscript has not been refereed. The accompanying verification record identifies the analytic inputs and the identities checked numerically. The argument has not been formalized in a proof assistant. Corrections are welcome through the issue tracker of the repository that hosts this manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{ACH} D. Azagra, A. Cappello and P. Haj\l asz, \emph{A geometric approach to second-order differentiability of convex functions}, Proc. Amer. Math. Soc. Ser. B \textbf{10} (2023), 382--397.
+\bibitem{Al39} A. D. Aleksandrov, \emph{Almost everywhere existence of the second differential of a convex function and some properties of convex surfaces connected with it}, Leningrad State Univ. Ann. Math. Ser. \textbf{6} (1939), 3--35.
+\bibitem{Ba97} I. B\'ar\'any, \emph{Affine perimeter and limit shape}, J. Reine Angew. Math. \textbf{484} (1997), 71--84.
+\bibitem{Ba99} I. B\'ar\'any, \emph{Sylvester's question: the probability that $n$ points are in convex position}, Ann. Probab. \textbf{27} (1999), no.~4, 2020--2034.
+\bibitem{BV92} I. B\'ar\'any and A. M. Vershik, \emph{On the number of convex lattice polytopes}, Geom. Funct. Anal. \textbf{2} (1992), no.~4, 381--393.
+\bibitem{CP} D. Tamez, \emph{The limit law for random points in convex position}, available in the same repository.
+\bibitem{DH95} G. Dolzmann and D. Hug, \emph{Equality of two representations of extended affine surface area}, Arch. Math. (Basel) \textbf{65} (1995), no.~4, 352--356.
+\bibitem{FC} D. Tamez, \emph{The maximal affine body of the four-dimensional cube}, available in the same repository.
+\bibitem{GHSW} O. Giladi, H. Huang, C. Sch\"utt and E. M. Werner, \emph{Constrained convex bodies with extremal affine surface areas}, J. Funct. Anal. \textbf{279} (2020), no.~3, 108531.
+\bibitem{GU} D. Tamez, \emph{Generic uniqueness of maximal affine bodies}, available in the same repository.
+\bibitem{Hug96} D. Hug, \emph{Contributions to affine surface area}, Manuscripta Math. \textbf{91} (1996), no.~3, 283--301.
+\bibitem{HX} S. Hoehner and S. Xing, \emph{New fiber and graph combinations of convex bodies}, Mathematika \textbf{71} (2025), e70043. DOI: 10.1112/mtk.70043.
+\bibitem{Lu91} E. Lutwak, \emph{Extended affine surface area}, Adv. Math. \textbf{85} (1991), no.~1, 39--68.
+\bibitem{KM} D. Y. Kleinbock and G. A. Margulis, \emph{On effective equidistribution of expanding translates of certain orbits in the space of lattices}, \href{https://arxiv.org/abs/math/0702433}{arXiv:math/0702433v4}.
+\bibitem{Ludwig} M. Ludwig, \emph{Affine surface area}, Math. Nachr. \textbf{233--235} (2002), 144--155.
+\bibitem{McM} P. McMullen, \emph{New combinations of convex sets}, Geom. Dedicata \textbf{78} (1999), no.~1, 1--19.
+\bibitem{Sch14} R. Schneider, \emph{Affine surface area and convex bodies of elliptic type}, Period. Math. Hungar. \textbf{69} (2014), no.~2, 120--125.
+\bibitem{SchBook} R. Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd expanded ed., Cambridge University Press, 2014.
+\bibitem{STW06} W. Sheng, N. S. Trudinger and X.-J. Wang, \emph{Enclosed convex hypersurfaces with maximal affine area}, Math. Z. \textbf{252} (2006), no.~3, 497--510.
+\bibitem{SW90} C. Sch\"utt and E. Werner, \emph{The convex floating body}, Math. Scand. \textbf{66} (1990), 275--290.
+\end{thebibliography}
+
+\end{document}

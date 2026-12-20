@@ -1,0 +1,70 @@
+\subsection{Polynomial length in the number of primes}
+
+The preceding bound suffices for Theorem~\ref{thm:cube}. To give
+more room to the inner matrices we refine it. The key is to pay
+for the relative error from primes above the square root of the
+\emph{number} of primes, regardless of their actual size.
+
+\begin{lemma}\label{lem:polywindow}
+In the notation of Lemma~\ref{lem:window}, put \(S=1+|P|\).
+For every integer \(a\ge0\), uniformly in the initial interval and
+the permitted multiplier \(u\),
+\begin{equation}\label{eq:polyerror}
+ \left|F(P,u)-\frac{L}{u}A(P)\right|
+ \le S^{2a+40}+\frac{L}{u\,2^a}A(P).
+\end{equation}
+In particular \(L\ge S^{45}\) suffices for an integer avoiding \(P\).
+For \(P\) the prime divisors of \(D\), the same length suffices in
+the affine search of Lemma~\ref{lem:window}.
+\end{lemma}
+\begin{proof}
+Induct on \(|P|\) for all accuracies \(a\) and multipliers \(u\).
+If \(P=\varnothing\), the difference of the floors has error at most
+one. Otherwise split \(P=P_0\sqcup Q\), with \(P_0\) the primes at
+most \(\sqrt S\). Then \(S_0=1+|P_0|\le\floor{\sqrt S}<S\).
+No two primes in \(Q\) have a common positive multiple at most \(S\).
+Hence
+\[
+  S\sum_{p\in Q}\frac1p
+  \le \sum_{p\in Q}\floor{S/p}+|Q|\le 2S,\qquad
+  B(Q)\le e^6 A(Q)\le 2^9 A(Q).
+\]
+For the product bound use \(1+2x\le(1-x)e^{3x}\) at \(x=1/p\).
+Indeed, for \(0\le x\le1/2\), replacing the exponential by its cubic
+Taylor polynomial still leaves a surplus
+\(3x^2/2-9x^4/2\ge0\). Also
+\(e^{-2/3}\ge(23/24)^{16}\ge1/2\).
+
+Apply induction to \(P_0\) at accuracy \(j_0=a+10\).
+Keep the absolute error \(E=S_0^{2j_0+40}\) fixed. We claim, for
+\(T\subseteq Q\), \(0\le j\le j_0\), and \(u\) prime to all of
+\(P_0\cup T\), that
+\[
+ \left|F(P_0\cup T,u)-\frac{L}{u}A(P_0\cup T)\right|
+ \le E(1+|T|)^j+\frac{2L}{u\,2^j} A(P_0)B(T).
+\]
+For \(T=\varnothing\) this follows by weakening the accuracy.
+At \(j=0\), the count lies between 0 and
+\(F(P_0,u)\le E+2L A(P_0)/u\), and the main term lies between 0
+and \(L A(P_0)/u\). Now induct on \(|T|\), using the two depths
+\(j,j-1\) for the removal of \(p\in T\), exactly as in
+\eqref{eq:sieveerror}. The multipliers \(u,pu\) are both permitted
+for the remaining primes. The first errors combine by
+\(|T|^j+|T|^{j-1}\le(1+|T|)^j\), and the second ones by the factor
+\(1+2/p\).
+
+Take \(T=Q\), \(j=j_0\). The first term is at most
+\(S^{a+30}S^{a+10}=S^{2a+40}\). For the second, \(2\cdot 2^9=2^{10}\)
+pays exactly for the loss in accuracy, proving \eqref{eq:polyerror}.
+For \(S\ge2,\ L\ge S^{45}\), set \(u=a=1\). Since
+\(S^{42}<L/(2S)\le L A(P)/2\), the count is strictly positive.
+The empty set costs just one test. The affine assertion follows
+by the same B\'ezout translation as before.
+\end{proof}
+
+From now on use the integer search length
+\begin{equation}\label{eq:search}
+ L_\ell=2^{\min(6\ell^2,45\ell)}\qquad(\ell\ge2).
+\end{equation}
+For \(S\le 2^\ell\), one of the two lemmas applies at this length.
+The construction tests gcds directly and requires no prime list.

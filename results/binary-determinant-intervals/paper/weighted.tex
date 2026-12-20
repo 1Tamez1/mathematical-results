@@ -1,0 +1,171 @@
+\section{Reducing all deficiencies to four}\label{sec:weighted}
+
+The difficulty with adding
+one row and one column repeatedly is that each new determinant can bring
+in new prime divisors. We assign a large weight to a large deficiency,
+and use a different box size at each stage. The weights handle new primes.
+Changing the box size controls the sum of the binary encoding costs.
+
+\subsection{Integer samples}
+For integers \(T\ge65536\), take every coordinate independently and
+uniformly in \(\{0,\ldots,T-1\}\). A given residue modulo \(p\) has
+probability at most
+\[
+ a_p=(\floor{T/p}+1)/T\le 1/p+1/T,\qquad
+ a_p=1/T\quad(p>T).
+\]
+For a fixed subspace of codimension at least \(d\) over \(\F_p\),
+the probability of membership is at most \(a_p^d\).
+Indeed choose \(d\) coordinate vectors independent in the quotient by
+the space. They exist since the axes span. Fix the remaining coordinates.
+Two successful choices of the selected coordinates have the same residues
+by independence in the quotient. The bound follows from independence
+of the sampled coordinates.
+
+We will use the uniform inequality
+\begin{equation}\label{eq:sieve}
+ \sum_{p\le T} a_p^2\le \frac78 .
+\end{equation}
+For integers \(2\le i\le T\) we have
+\[
+ (1/i+1/T)^2\le(17/16)^2/i^2+(17/T)^2.
+\]
+Use the first term if \(1/T\le1/(16i)\), otherwise use the second.
+Moreover \(i^{-2}\le 2/(2i-1)-2/(2i+1)\), so the sum of \(i^{-2}\)
+is at most \(2/3\). Summing over all the integers gives at most
+\((17/16)^2(2/3)+289/T<7/8\).
+
+\subsection{One enlargement}
+Fix integers \(r\ge2,\ k\ge16\) and for the moment keep them fixed. Set
+\[
+ T=2^{4k},\quad R=2^{kr},\quad T^r=R^4,\quad R\ge64.
+\]
+Let \(A\) be a nonsingular binary square. Write \(d_p=d_p(A)\) and
+\[
+ \Phi(A)=\sum_{\substack{p>T\\p\mid\det A}}R^{2d_p}.
+\]
+A prime is called active at this step if \(d_p\ge r\). For the new row
+\(x\tp\) we want its restriction to the old columns to avoid the old
+row span at every active \(p\le T\). By \eqref{eq:sieve} the probability
+of violating this requirement is at most \(7/8\).
+For \(p>T\) charge \(R^{2d_p}\) if \(p\) is active and the sampled row
+belongs to that span, zero otherwise. The expected total charge is at most
+\(\Phi(A)/T^r=\Phi(A)/R^4\). Consequently with probability at least
+\(1/16\) the small-prime requirement holds and the charge is at most
+\(16\Phi(A)/R^4\). Indeed a nonnegative quantity exceeds 16 times a
+positive upper bound on its mean with probability at most \(1/16\), by
+summing over the exceeding outcomes. If the upper bound is zero, the
+charge is identically zero. Choose \(y\) by the same argument for the
+column space, again testing against the old square.
+
+Adjoin both lines, giving
+\[
+ F_z=\begin{pmatrix}A&y\\ x\tp&z\end{pmatrix}.
+\]
+The two determinants for \(z=0,1\) differ by \(\det A\). Hence choose
+one with \(\abs{\det F_z}\ge\abs{\det A}/2\). For every \(p\) the new
+deficiency is at most \(d_p+1\), since the old matrix is a submatrix.
+If both row and column avoid their respective spans, the new rank
+is at least \(\rank_p A+2\). Indeed \([A\ y]\) has rank
+\(\rank_p A+1\), since \(y\) is outside the old column space.
+Projecting its row space onto the old coordinates gives exactly the
+row space of \(A\). The new row projects to \(x\tp\) outside that
+space, so it adds one more dimension. In particular this improvement
+holds independently of \(z\).
+
+Immediately encode both new lines by Lemma~\ref{lem:code} with parameter
+\(4k\). The binary square \(A'\) has the determinant of \(F_z\), and
+the deficiency bounds just proved hold over every prime field. The
+increase in order is
+\begin{equation}\label{eq:cost}
+ 1+2(2+8k)=5+16k.
+\end{equation}
+In particular the square used to count prime divisors at the next step
+has entries of absolute value at most one.
+
+\begin{lemma}[Contraction]\label{lem:contract}
+If both orders are at most \(N\), then
+\[
+ \Phi(A')\le N^2 R^{2r}+\Phi(A)/R .
+\]
+For \(p\le T\), either \(d_p(A')\le r\) or
+\(d_p(A')\le d_p(A)-1\).
+\end{lemma}
+\begin{proof}
+The second assertion follows directly from the two rank bounds.
+For the first, any prime above \(T\) that divides the new determinant
+and was inactive has \(d_p(A')\le r\). This includes every new prime,
+since nondivisibility meant \(d_p(A)=0\). There are at most \(N^2\)
+prime divisors in all by \eqref{eq:list}. For an active \(p>T\), let
+\(I_p,J_p\) indicate a failure of the row and column conditions.
+The new weight, if present, is at most
+\[
+ R^{2d_p}\big(R^{-2}+R^2(I_p+J_p)\big).
+\]
+If both conditions hold this follows from a decrease by one. Otherwise
+it uses the worst possible increase by one. Summing and applying the
+two charge bounds gives at most
+\(\Phi(A)(R^{-2}+32R^{-2})\le\Phi(A)/R\)
+from these primes. All sums are over finite divisor lists.
+\end{proof}
+
+\subsection{One stage and its cost}
+
+Suppose \(d_p(A)\le4r\) everywhere. Carry out \(6r\) steps with the
+same \(r,k\), with all orders at most \(N\). Initially
+\(\Phi\le N^2R^{8r}\). After \(i\le6r\) steps it is at most
+\[
+ 2N^2R^{2r}+N^2R^{8r-i}
+\]
+by Lemma~\ref{lem:contract} and \(1+2/R\le2\). At the end it is at
+most \(3N^2R^{2r}\). Thus, provided
+\begin{equation}\label{eq:weightroom}
+ 3N^2<R^{2r},
+\end{equation}
+no large prime can have deficiency above \(2r\), since just its weight
+would be at least \(R^{4r}\). For small primes the deficiency either
+decreases at each step or reaches \(\le r\) and stays there. This cuts the
+uniform bound from \(4r\) to \(2r\), with a total determinant loss factor
+at most \(2^{6r}\).
+
+\begin{prop}[A logarithmic budget]\label{prop:reduce}
+Let \(n,t\) be positive integers satisfying
+\begin{equation}\label{eq:scale}
+ t\ge10^6,\qquad 10^4t\le n,\qquad n\le e^{t/10^6}.
+\end{equation}
+For any nonsingular binary \(B\) of order \(n\) with all \(d_p(B)\le4t\)
+there is a nonsingular binary square \(G\) of order at most \(n+8320t\)
+with
+\[
+ |\det B|\le 2^{24t}|\det G|,\qquad d_p(G)\le4
+ \quad\text{for all primes }p.
+\]
+\end{prop}
+\begin{proof}
+Use \(N=2n\) as the common order bound. For each stage at \(r\) set
+\[
+ k=16+\floor{t/r^2}.
+\]
+Then \(kr^2>t\), and \(n^2\le e^{2t/10^6}\le 2^t\) by
+\(\log2\ge1/2\). Thus
+\(3N^2=12n^2<2^{2t}<2^{2kr^2}=R^{2r}\).
+Start at \(r_0=2^{1+\floor{\log_2 t}}\), so \(t<r_0\le2t\).
+Use \(r=r_0,r_0/2,\ldots,2\), reducing the bound to \(4\).
+The number of steps is \(6\sum r<12 r_0\le24t\).
+This gives the determinant bound.
+
+For completeness the order increase at stage \(r\) is
+\[
+ 6r(5+16k)\le1566r+96\floor{t/r}.
+\]
+Here \(r\floor{t/r^2}\le\floor{t/r}\).
+The sum of the \(r\)'s is less than \(2r_0\), and
+\(\sum \floor{t/r}\le t\sum_{j\ge1}2^{-j}=t\).
+Thus the total is even less than \(6360t\), within the stated
+\(8320t\). Equivalently the code uses the integral reserve
+\(4096r+128(t-\floor{t/r})\). Its drop from \(2r\) to \(r\) pays
+for the stage at \(2r\), since
+\(\floor{t/r}\ge2\floor{t/(2r)}\). Its initial value is at most
+\(8320t\). These a priori size bounds put every intermediate order below
+\(2n\), justifying the common \(N\) used in \eqref{eq:weightroom}.
+\end{proof}

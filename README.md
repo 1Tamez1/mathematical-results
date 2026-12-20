@@ -6,6 +6,18 @@ The papers below are preprints. Each entry links to the manuscript, its source a
 
 ## Convex geometry and probability
 
+### Uniqueness of the maximal affine body in dimension three, and limit shapes of random points and lattice polytopes
+
+Every convex body in three dimensions has a unique convex subset of largest affine surface area. This gives a common limit shape for two models of random polytopes.
+
+[Paper](results/affine-surface-area-maximizer-3d/manuscript/affine-surface-area-maximizer-3d.pdf) · [Source and instructions](results/affine-surface-area-maximizer-3d/) · [Verification](results/affine-surface-area-maximizer-3d/verification/line-check.md)
+
+### The maximal affine body of the four-dimensional cube
+
+A computer-assisted argument for uniqueness in the four-dimensional cube and all sufficiently close convex containers. In the cube the area deficit has a sharp quadratic lower bound.
+
+[Paper](results/affine-surface-area-maximizer-4-cube/manuscript/affine-surface-area-maximizer-4-cube.pdf) · [Source and instructions](results/affine-surface-area-maximizer-4-cube/) · [Verification](results/affine-surface-area-maximizer-4-cube/verification/line-check.md) · [Supplement](results/affine-surface-area-maximizer-4-cube/supplement/) · [Certificates](results/affine-surface-area-maximizer-4-cube/verification/certificates/)
+
 ### The limit law for random points in convex position
 
 An asymptotic formula for the probability that every point of a uniform sample is a vertex, in every fixed dimension $d\ge 2$.
@@ -17,6 +29,20 @@ An asymptotic formula for the probability that every point of a uniform sample i
 The expansion of the dimension-dependent constant through its additive constant term.
 
 [Paper](results/convex-position-constant-high-dimension/manuscript/convex-position-constant-high-dimension.pdf) · [Source and instructions](results/convex-position-constant-high-dimension/) · [Verification](results/convex-position-constant-high-dimension/verification/line-check.md)
+
+## Linear algebra and information theory
+
+### Intervals of binary determinants and inverse entries
+
+Every integer up to the maximum absolute determinant in either sign is realized after a logarithmic increase in matrix order.
+
+[Paper](results/binary-determinant-intervals/binary-determinant-intervals.pdf) · [Source and instructions](results/binary-determinant-intervals/) · [Verification](results/binary-determinant-intervals/verification/line-check.md) · [Lean declarations](results/binary-determinant-intervals/DECLARATIONS.md)
+
+### Sending a probability vector through noisy coordinates
+
+The minimum digital alphabet for recovery with bounded disturbances and a prescribed exceptional mass.
+
+[Paper](results/hybrid-channel-coding/noisy-coordinates-full.pdf) · [Source and instructions](results/hybrid-channel-coding/) · [Verification](results/hybrid-channel-coding/verification/line-check.md) · [Lean declarations](results/hybrid-channel-coding/DECLARATIONS.md)
 
 ## Verification and corrections
 

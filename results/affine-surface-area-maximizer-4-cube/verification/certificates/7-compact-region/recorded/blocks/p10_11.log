@@ -1,0 +1,35 @@
+block 10 11
+progress lev4 path 27 ref 1 steps 0 t1.1e-05
+progress lev5 path 54 ref 2 steps 0 t0.000322
+progress lev6 path 108 ref 3 steps 0 t0.000691
+progress lev7 path 216 ref 4 steps 0 t0.00103
+progress lev8 path 432 ref 5 steps 0 t0.00138
+progress lev8 path 433 ref 2952 steps 269466 t7.7
+progress lev7 path 217 ref 4519 steps 521724 t14.8
+progress lev8 path 434 ref 4520 steps 521724 t14.8
+progress lev8 path 435 ref 6343 steps 734059 t21
+progress lev6 path 109 ref 7370 steps 944798 t26.7
+progress lev7 path 218 ref 7371 steps 944798 t26.7
+progress lev8 path 436 ref 7372 steps 944798 t26.7
+progress lev8 path 437 ref 12121 steps 1254480 t36.3
+progress lev7 path 219 ref 14712 steps 1560158 t45.3
+progress lev8 path 438 ref 14713 steps 1560158 t45.3
+progress lev8 path 439 ref 18112 steps 1812440 t52.7
+progress lev5 path 55 ref 19223 steps 2070030 t60.2
+progress lev6 path 110 ref 19224 steps 2070030 t60.2
+progress lev7 path 220 ref 19225 steps 2070030 t60.2
+progress lev8 path 440 ref 19226 steps 2070030 t60.2
+progress lev8 path 441 ref 20517 steps 2289396 t66.2
+progress lev7 path 221 ref 22064 steps 2437908 t70.4
+progress lev8 path 442 ref 22065 steps 2437908 t70.4
+progress lev8 path 443 ref 23088 steps 2624027 t75.4
+progress lev6 path 111 ref 24793 steps 2748130 t78.9
+progress lev7 path 222 ref 24794 steps 2748130 t78.9
+progress lev8 path 444 ref 24795 steps 2748130 t78.9
+progress lev8 path 445 ref 26118 steps 3026304 t86.6
+progress lev7 path 223 ref 27811 steps 3225843 t92.5
+progress lev8 path 446 ref 27812 steps 3225843 t92.5
+progress lev8 path 447 ref 28971 steps 3461225 t98.9
+panel 10 state 1 refs 31049 out 650 count 3626464 tests 3277265 passed 1812921 maxList 395 max depths 20,25 time 103.93
+causes 0 909 44688 0 516401 1251369 21 0 1449570 104105 14307 5645 28 10467 1 228777
+8:4 9:32 10:864 11:7086 12:22252 13:150386 14:1579428 15:619167 16:562013 17:318884 18:8674 19:4986 20:3489 

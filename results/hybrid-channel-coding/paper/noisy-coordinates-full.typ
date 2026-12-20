@@ -1,0 +1,36 @@
+#import "style.typ": *
+#show: template
+#include "opening.typ"
+#include "model.typ"
+#include "elementary.typ"
+#include "overlap.typ"
+#include "converse.typ"
+#pagebreak()
+#include "slots.typ"
+#include "poly.typ"
+#include "arithmetic.typ"
+#include "expansion.typ"
+#include "torus.typ"
+#include "lift.typ"
+#include "zero.typ"
+#include "waist.typ"
+#include "crossing.typ"
+#include "equal.typ"
+#include "harper.typ"
+#include "scalar-test.typ"
+#include "small.typ"
+#include "saturation.typ"
+#include "phases.typ"
+#include "minimal.typ"
+#include "public.typ"
+#pagebreak()
+#include "modulus.typ"
+#include "gauges.typ"
+#include "scalar-seed.typ"
+#pagebreak()
+#include "rank.typ"
+#pagebreak()
+#include "simplex.typ"
+#include "skeleton.typ"
+#include "sources.typ"
+#include "index.typ"

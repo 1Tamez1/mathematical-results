@@ -1,0 +1,201 @@
+\section{Algorithms and the role of the witnesses}\label{sec:algorithms}
+
+\subsection{Effective constructions}
+The following are bit-complexity arguments for the mathematical
+constructions. The Lean results concern existence, arithmetic correctness
+and dimensions. No complexity model is built into them.
+
+\paragraph{Mixed radix.}
+When the Hadamard matrices are supplied or are the indicated tensor
+products, the construction is deterministic and polynomial in the output
+order. In the dyadic and tensor allocations the choices of powers and
+the back substitution for the digits use only integer arithmetic.
+There are \(O(n)\) steps, each radix is at most \(n\), and
+\(\log_2 V=O(n\log n)\). The tensor search has \(O((1+\log n)^2)\)
+exponent pairs. The entries of each needed Hadamard matrix are products
+of signs from its factors. Equations \eqref{eq:dummy}--\eqref{eq:operation}
+and the signed digit construction then specify each entry of the
+\(n\)-by-\(n\) output. For the finite theorem with arbitrary orders,
+a list of order numbers alone is an existence hypothesis. No algorithm
+for finding a Hadamard matrix of every admissible order is assumed.
+
+\paragraph{Given a primitive frame.}
+Compute the signed minors and a completing row by successive extended
+Euclidean algorithms. Compute \(P^{-1}\) via its integer adjugate.
+The divisions and subset selections in Section~\ref{sec:finite} are
+then explicit. This is polynomial in the input bit length and output
+order, allowing \(k\) to be given in binary. Here are bounds justifying
+exact arithmetic. A minor of an \(N\)-rowed integer array with magnitudes
+bounded by \(B\ge1\) has at most
+\(O(1+N\log(N+1)+N\log(B+1))\) bits by the permutation bound.
+During rational elimination, after permuting pivots to the top left,
+a surviving entry is a bordered pivot minor divided by the nonzero
+pivot minor, by the same block elimination used in Lemma~\ref{lem:code}.
+If a pivot cannot be found, the remaining submatrix is zero. Reducing
+fractions after each operation thus keeps all bit lengths polynomial,
+including one-step products and sums. There are polynomially many
+arithmetic operations. In Euclidean division the positive remainder
+decreases by at least a factor two every two steps. The number of
+quotients and their bit lengths are therefore polynomial. Updating
+the retained coefficients by these quotients adds at most the sum of
+their bit lengths plus a constant per step to the bit length bound.
+These bounds also apply after forming the completing row.
+
+\paragraph{Given a maximizing matrix.}
+For a bit implementation of the maximum transfer, use
+Appendix~\ref{sec:refresh} with \(t=10^6(1+\floor{\log_2 n})\), for
+\(n\ge10^{15}\). Since \(1/2\le\log 2\le1\), we have
+\(10^6\log n\le t\le4\cdot10^6\log n\), and \eqref{eq:logn} implies
+\(10^4t\le n\). Sample uniform finite choices by rejection from the next
+power of two, with expected fewer than two attempts per choice.
+Use the block sizes of Proposition~\ref{prop:reduce}. Sample both
+lines of each step independently given the old matrix, select the better
+of the two corners by determinant magnitude, and encode. Finally sample
+the additional columns and rows of Proposition~\ref{prop:frame}
+with \(a=5\) and \(T=2^{16t}\).
+
+Use the final frame as the acceptance test. Retain the reserved unit
+row at \(j\) in the bookkeeping square \(C\) of order \(v\). Check its
+location among the five added indices, the order bound
+\(v\le n+8320t+5\), and the height and binary conditions guaranteed by
+the construction. Compute the gcd of the \(v\) maximal minors after
+row \(j\) is omitted. Require gcd one, \(\det C\ne0\) and
+\(2^{30t}|\det C|\ge|\det A|\), where \(A\) is the supplied maximizer.
+Only this one designated minor needs the size test. No test involving
+all primes or weighted charges has to be implemented.
+
+On acceptance Theorem~\ref{thm:finite} applies to every target in
+the range. As in Section~\ref{sec:budget}, even the extra place for a
+negative target fits, since
+\(9300t+1\le\ceil{4\cdot10^{10}\log n}\).
+This schedule uses a larger coefficient than the best existence
+bound in Theorem~\ref{thm:interval}.
+
+In fact the good perturbation has probability at least
+\(e^{-2t}/2\) by Appendix~\ref{sec:refresh}. Given good past choices,
+each of the fewer than \(24t\) enlargement steps has both lines good
+with probability at least \(16^{-2}\). The final three single columns,
+one column pair and four row extensions each have success probability
+at least \(1/16\) by the displayed bounds of Section~\ref{sec:primitive}.
+With a fresh finite sample after each observation, the weight of a pair
+of histories is the product of the first weight and the conditional
+second weight. Summing over the good prefixes shows that the conditional
+lower bounds multiply. The argument allows every deterministic choice of
+binary encoding satisfying the dimension, determinant and rank guarantees
+in the proof of Proposition~\ref{prop:reduce}. The trial's probability
+\(p\) of acceptance thus satisfies
+\[
+ p\ge\tfrac12 e^{-2t}\,16^{-48t-8}
+ \ge e^{-230t}\ge n^{-10^9}.
+\]
+Indeed \(e\ge2\), \(194t+33\le230t\), and \(230t\le10^9\log n\).
+Independently restarting, the probability of missing on the first \(m\)
+trials is \((1-p)^m\), including value 1 for \(m=0\). These probabilities
+tend to zero and their sum from \(m=0\) is \(1/p\le n^{10^9}\), the
+expected number of trials. These assertions and the acceptance
+implication are formalized in \pin{BD.Trial.sampled}.
+
+Every trial takes expected polynomial time by the exact arithmetic
+bounds and logarithmic total order increase. The cost of the next trial
+is independent of the event that the preceding trials all failed.
+Summing expected costs over trials reached gives the expected single-trial
+cost divided by \(p\). This proves the claimed bit-complexity bound
+given the maximizer. The constants are very large. Finding a maximizer
+is outside this guarantee. The integer update count also avoids any
+need to sample a transcendental flip probability exactly.
+
+\input{flip-algorithm}
+
+\subsection{Smallest order}
+For \(D\ge2\) let \(m_D\) be the least \(n\) with \(M(n)\ge D\),
+\(s_D\) the least order attaining determinant \(D\), and \(u_D\)
+the least order attaining \(D\) in \eqref{eq:witness}.
+All exist by \eqref{eq:floor}. Then
+\[
+ m_D\le s_D\le u_D\le m_D+\ceil{c\log m_D}.
+\]
+The lower bound uses the maximum, and the other inequalities follow
+from \eqref{eq:replace} and Theorem~\ref{thm:interval}.
+In particular all three are asymptotic to \(2\log D/\log\log D\).
+To see this directly set \(x=\log D\) and for fixed \(0<\eta<2\)
+round \((2\pm\eta)x/\log x\) to adjacent integers \(n_\pm\),
+outwards. Their logarithms are \((1+o(1))\log x\). Thus
+\(\log H(n_-)=(1-\eta/2+o(1))x<x\), and
+\(\tfrac{n_+}2\log n_+-4n_+\log2=(1+\eta/2+o(1))x>x\).
+The upper bound on \(M\), its monotonicity and \eqref{eq:floor}
+now squeeze all three orders. These conclusions concern asymptotic
+orders. The first missing determinant is not identified.
+
+\subsection{The kernel and an auxiliary prescribed-total application}
+For the mixed-radix construction put \(v=U^{-1}e_s\), so \(v_s=1\).
+Delete row \(s\). The integer solutions of the surviving homogeneous
+equations are precisely \(z=z_s v\), since \(Uz=z_s e_s\).
+Also \(M_D v=D e_s\) for the replaced matrix in
+Section~\ref{sec:blocks}. At \(D=0\) the vector \(v\) therefore spans
+the kernel of \(M_D\), and its unit coordinate makes it primitive.
+
+\begin{cor}[Prescribed total]\label{cor:total}
+Under the finite hypotheses of Theorem~\ref{thm:explicit}, for every
+integer \(1\le Q<32V\) there is a homogeneous system with entries
+in \(\{-1,0,1\}\), at most \(n+49\) columns and fewer than \(n+49\) rows,
+each column of one weak sign. Its kernel is generated by a strictly
+positive primitive integer vector of total \(Q\), with a unit coordinate.
+After passage to any commutative ring the solutions are still precisely
+the multiples of the image of this vector.
+\end{cor}
+\begin{proof}
+A binary determinant-one system with unit source row and integral
+solution vector \(v\) for right-hand side \(e_s\) has the kernel
+description above over any commutative ring, by the inverse identity.
+Adding a coordinate defined as the negative sum of a subset of old
+coordinates preserves these properties, by block triangularity.
+
+First discard unit radices, preserving \(V\) and only decreasing
+the order cost. Consider
+\[
+ 32\cdot 2^{k+1}\le Q<32V,\qquad D=\floor{Q/32},\qquad r=Q-32D.
+\]
+Write the positive and negative parts of the old column
+as sums \(P\) and \(-R\), where \(P,R\ge0\). Then
+\(P+R\le7D+2^{k+1}\le8D\).
+Adjoin the following coordinates by binary equations, each solving for
+one new variable with coefficient one.
+\begin{enumerate}
+\item Add eight copies of \(-D\) by negating the terminal coordinate,
+then eight copies of \(D\) by negating one of those copies.
+\item Add \(8D-P\) as the negative sum of the old positive entries and
+the eight negative copies. Add \(R-8D\) as the negative sum of the old
+negative entries and the eight positive copies.
+\item Add \(r\le31\) copies of \(-1\) by negating the source.
+\end{enumerate}
+The enlarged kernel is still generated by the extended \(v\), and
+the total absolute value is
+\(P+R+16D+(8D-P)+(8D-R)+r=Q\).
+
+For smaller totals, \(1\le Q<2^{k+6}\), take a one-coordinate unit
+system if \(Q=1\). Otherwise choose \(a\ge0\) with
+\(2^{a+1}\le Q<2^{a+2}\), so \(a\le k+4\).
+Use Lemma~\ref{lem:bank} at \(a\), of mass \(2^{a+1}\).
+Write \(Q-2^{a+1}=u+w\) with \(0\le u,w\le2^a\), taking \(u\) as
+large as possible. Append two coordinates by using subset sums
+\(-u,-w\). This costs in all \(2a+4\le2k+12\le n+49\) coordinates.
+
+In either case delete the source equation, then delete the coordinates
+zero over the integers and their columns. Every solution of the reduced
+system extends by zeros to a solution of the previous one, and the
+generator restricts to a solution. Change each remaining column's sign
+when its generator coordinate is negative. The resulting generator is
+strictly positive and retains its unit coordinate. Both deletion and
+sign changes preserve the description after passing to any ring, since
+the deleted coordinates are zero in the image of the generator and
+the signs remain units.
+\end{proof}
+Such a system can
+also be read as equalities of subset sums with a common reference set,
+the set of negative columns. Toggle precisely the nonzero positions
+of each row in that set. Subtracting the reference sum gives the
+indicated homogeneous equation. This application uses signed columns.
+A binary matrix with a strictly positive null vector would have to
+vanish. No conclusion about a table of joint events or a specified
+threshold is needed for either determinant theorem.
+

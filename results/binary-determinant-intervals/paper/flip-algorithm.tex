@@ -1,0 +1,165 @@
+\subsection{Trials with the independent flip law}\label{sec:trial}
+
+Here the initial input is a binary square \(A\) of order \(n\ge2^{360}\)
+with \(\det A=M(n)\). An absolute maximizer can be oriented this way by
+swapping two rows. All the intermediate modular conditions below are used
+to estimate probabilities. The only divisibility test required of the
+algorithm is a gcd test at the end.
+
+Retain \(C=10^9\) and \(K=\ceil{128\log n}\). Write
+\(a=\floor{\log_2 n}\). Take either of the two widths
+\[
+  k=16(K+C+1),\qquad k'=16(128(a+1)+C+1).
+\]
+Call the selected width \(j\), and set
+\begin{gather*}
+ N=n+j,\quad v=N+250,\quad W=n^{13\,000\,000\,001},\\
+ b=\min\{i\in\N:2^i\ge W+vN^5\},\qquad
+ s=N+251+501(2+2b).
+\end{gather*}
+Using \(k'\) permits the width to be calculated by integer arithmetic.
+
+\begin{prop}[Acceptance with the distance test]\label{prop:ind-trial}
+There is a trial with success probability at least
+\(1/F(n)\), where \(F(n)=16^{499}n^{3C}\). Every accepted report gives,
+for each integer \(0\le D\le M(n)\), an inverse witness
+\eqref{eq:witness} of order \(s\le n+\ceil{10^{14}\log n}\).
+Independent restarts terminate almost surely and take at most \(F(n)\)
+trials in expectation.
+\end{prop}
+\begin{proof}
+First, \(k'\ge k\) since \(\log n\le a+1\).
+The estimates \eqref{eq:fairscale} hold for \(k'\) as well.
+Indeed \(a+1\le4\log n\), so \(k'\le5\cdot10^9\log n\) by
+\(\log n\ge4\). Also \(a+1\le4(1+\floor{a/4})\).
+Since \(\floor{a/4}\ge90\), substitution gives
+\(k'\le2^{28}(1+\floor{a/4})\), the bound used to prove
+\eqref{eq:fairscale}. Thus the fair-column estimates of
+Appendix~\ref{sec:original} apply with either \(j\), and so do the
+distance and determinant estimates.
+
+Flip the entries independently with probability \(\alpha=C\log n/n\).
+Reject a singular result. Otherwise append the \(j\) fair columns.
+Choose each of the \(j\) new rows by drawing independent fair rows
+until the distance from the preceding span is at least \(1/4\).
+The prefix has full real row rank throughout. The test compares
+successive integer Gram determinants with ratio at least \(1/16\).
+For a fixed prefix let \(P\) denote acceptance of a row and let
+\(p=\Prob(P)\ge 1/12\). For any row event \(Q\), the probability
+of \(r\) rejections followed by an accepted row in \(Q\) is
+\((1-p)^r\Prob(P\cap Q)\). Summing over \(r\ge0\) gives
+\(\Prob(P\cap Q)/p\), exactly the row law used in the proof.
+The expected number of draws, including the accepted one, is
+\(\sum_{r\ge0}(1-p)^r=1/p\le12\).
+Thus the finite conditional model in the formalization gives the
+same probabilities as sampling by rejection.
+
+Use Corollary~\ref{cor:seven}, with \(h=240\) and hence 250 new columns,
+sampling the box of size \(T=2^{4(1+\floor{\log_2 N})}\) once per
+line. There are 248 single columns, one pair and 249 row extensions.
+Keep the reserved unit row, producing a square \(Z\) of order \(v\).
+Test the indicated size and height, binarity off the 250 exceptional
+rows and columns, and the reserved unit row at its own added index.
+Require gcd one for the maximal minors after deleting that row, and
+\[
+   \det Z\ne0,\qquad W|\det Z|\ge|\det A| .
+\]
+Expansion in the reserved row gives the selected minor. Thus every
+accepted output meets Theorem~\ref{thm:finite} with 249 exceptional
+rows after deletion, 250 exceptional columns and \(b\) bits.
+The height is at most \(N^5\). As at the end of
+Appendix~\ref{sec:original}, \(b\le40t,\ j\le6t\) for
+\(t=C+\ceil{C\log n}\), so
+\(s\le n+50000t\le n+\ceil{10^{14}\log n}\).
+
+The initial good event of Proposition~\ref{prop:flip} has probability
+at least \(n^{-3C}/4\). Conditional on this event the two initial
+fair-column requirements hold jointly with probability at least
+\(1/2\) by the bounds in Appendix~\ref{sec:original}.
+The conditioned-row argument then gives probability at least \(1/2\)
+of deficiency at most 240 simultaneously for all primes, with
+\(W|\det G|\ge M(n)\). The final 498 box choices or pairs each have
+conditional success probability at least \(1/16\) by the proof of
+Proposition~\ref{prop:frame}. On this event primitivity holds and
+\(|\det Z|\ge|\det G|\). Multiplying these lower bounds gives
+\[
+ \tfrac14 n^{-3C}\cdot\tfrac12\cdot\tfrac12\cdot16^{-498}
+ =16^{-499}n^{-3C}.
+\]
+The same geometric calculation now applies to entire trials.
+\end{proof}
+
+\paragraph{Exact fair-bit implementation.}
+For a rational \(1\le x\le2\) put \(y=(x-1)/(x+1)\) and
+\[
+ P_l(x)=2\sum_{i=0}^{l-1}\frac{y^{2i+1}}{2i+1}.
+\]
+Integrating the finite geometric expansion of \(2/(1-z^2)\) from zero
+to \(y\) gives
+\[
+ 0\le\log x-P_l(x)\le\frac{2y^{2l+1}}{1-y^2}\le\frac34\,9^{-l}.
+\]
+One can also bound the tail by summing \((2/3)9^{-i}\) for \(i\ge l\).
+The rational numbers
+\[
+ L_l=\frac Cn\big(aP_l(2)+P_l(n/2^a)\big),\qquad U_l=L_l+9^{-l}
+\]
+satisfy \(0\le L_l\le\alpha\le L_l+(3/4)9^{-l}\le U_l\).
+Indeed \(C(a+1)/n\le1\) by \eqref{eq:logn} and \(a+1\le4\log n\).
+The lower bounds are nondecreasing. The upper bounds
+decrease since \(3/4+1/9<1\).
+
+Read one fresh binary expansion, bit by bit. At depth \(l\), the first
+\(l\) bits give an integer \(i\) uniform on \([2^l]\), with the oldest
+bit most significant. Appending a bit \(b'\) changes \(i\) to \(2i+b'\).
+Set
+\[
+ A_l=\floor{2^l L_l},\qquad B_l=\min(2^l,\ceil{2^l U_l}).
+\]
+Flip if \(i<A_l\), keep the bit if \(i\ge B_l\), and continue otherwise.
+Indeed \(A_l\le2^l\alpha\le B_l\). The inequalities
+\(2A_l\le A_{l+1}\), \(B_{l+1}\le2B_l\) show that a decision persists
+under every extension. Moreover \(B_l-A_l<2+(2/9)^l\le3\), so at most
+two words remain undecided. The probability of still needing bits is
+at most \(\min(1,2^{1-l})\). Its sum over \(l\ge0\) is at most three.
+The probabilities of deciding to flip and to keep by depth \(l\) are
+\(A_l/2^l\) and \(1-B_l/2^l\), tending to \(\alpha\) and \(1-\alpha\).
+
+Use independent words at different entries. For every fixed flip mask
+the probability of producing it by depth \(l\) is the product of the
+corresponding \(n^2\) decision probabilities. These converge to the
+exact product law. The mask space is finite, so this also proves
+convergence after weighting each mask by any subsequent acceptance
+probability. The argument includes early stops by persistence.
+
+\begin{prop}[A fixed precision suffices]\label{prop:truncated}
+Give each entry \(l=2+3(a+1)\) independent fair bits. Reject the
+whole trial if any entry is undecided. With width \(k'\), the same
+soundness and order bound hold, and the expected number of trials is
+at most \(2F(n)\).
+\end{prop}
+\begin{proof}
+Each of the two decision probabilities falls short of its limiting
+value by at most \(2^{1-l}\le1/(2n^3)\). Both limiting values are at
+least \(1/n\), since \(1\le C\log n\) and \(\alpha\le1/2\). Thus each
+decision probability retains a factor of at least \(1-1/(2n^2)\).
+Every mask retains a factor of at least
+\((1-1/(2n^2))^{n^2}\ge1/2\) by the binomial inequality
+\((1-x)^m\ge1-mx\) on \(0\le x\le1\), proved by induction on \(m\).
+Weight these inequalities by the nonnegative conditional acceptance
+probabilities and sum. The previous trial bound and acceptance test
+give the result.
+\end{proof}
+
+\paragraph{Cost and verification.}
+Rational powers and sums at depth \(l\) have bit lengths polynomial in
+\(l+\log n\), even using products of denominators. The geometric tail
+gives polynomial expected cost per flip in the exact version, and the
+fixed version has a deterministic limit on this part of each trial.
+For either implementation use \(k'\), and sample the power-of-two
+boxes with fair bits. The earlier exact elimination bounds and the two
+geometric sums prove expected polynomial time given the maximizer.
+Lean verifies both propositions, the conditional rejection law, the
+rational bounds and the finite-word and limiting probabilities. The
+bit-operation counts and the practical implementation of exact
+arithmetic are outside the kernel proof.

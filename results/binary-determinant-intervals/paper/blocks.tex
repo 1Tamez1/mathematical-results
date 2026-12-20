@@ -1,0 +1,127 @@
+\section{Balanced binary columns and mixed radix}\label{sec:blocks}
+
+We turn to an independent construction. It needs no estimates on random
+matrices or on \(M(n)\).
+
+\subsection{One block}
+Let \(B=4q\) be a Hadamard order with \(q\ge1\). Multiply each row
+of a Hadamard matrix by its sign in a distinguished column to make this
+column all ones. This preserves column inner products. Delete that
+column and change each remaining sign \(h\) to \((1+h)/2\).
+The resulting \(B\times(B-1)\) binary matrix \(A\) satisfies
+\[
+ A\tp A=q(I+J)
+\]
+where \(J\) is the all-ones matrix. In fact each retained sign column has
+sum zero. Each binary column therefore has \(2q\) ones. For distinct
+columns \(h,h'\) the sum of \((1+h_i)(1+h'_i)/4\) is \(B/4=q\).
+In particular any two binary columns differ in \(2q\) positions.
+
+Put \(a=B-2\). Index the binary columns by \(0,\ldots,a-1,*\).
+A prefix variable \(x_0\) is already present. The new variables are
+\(x_1,\ldots,x_a\), one dummy \(z\), and \(B\) entries of \(y\).
+Write \(w=(x_0,\ldots,x_{a-1},z)\tp\). With the signed digit variables
+\(v\) of Lemma~\ref{lem:bank} already present, impose
+\begin{align}
+ z+\sum_{j<a}x_j&=0,\qquad y+Aw=0,\label{eq:dummy}\\
+ x_{j+1}+A_{*,j}\tp y + t_j v&=0\qquad (0\le j<a).\label{eq:operation}
+\end{align}
+In \(A_{*,j}\) the star in the first position means the full column.
+For a digit \(0\le d_j<q\le 2^k\), choose the binary row \(t_j\)
+so that \(t_jv=-d_j\). The three groups in each equation are on
+distinct variables. Each displayed system is binary before elimination.
+
+Since \(\ones\tp w=0\), we have \(A\tp y=-q w\).
+Consequently \eqref{eq:operation} is exactly the recurrence
+\begin{equation}\label{eq:horner}
+ x_{j+1}=q x_j+d_j.
+\end{equation}
+This substitution does not presume that the intermediate prefixes have
+already been computed. First eliminate the dummy by its unit coefficient
+in \eqref{eq:dummy}, then eliminate \(y\) by its identity block. These
+row operations result, as linear forms on the remaining variables,
+in \(x_{j+1}-q x_j+t_jv=0\). The determinant contribution of the
+eliminated pivots is one. The order increase is exactly
+\(a+1+B=2B-1\).
+
+\subsection{Simultaneous solution and determinant}
+Start with the \(2+2k\) signed digit variables and one initial
+prefix, defined to be zero by its own unit equation. Use each block's
+terminal prefix as the first one for the next block. In the complete
+list of steps let \(p_i\) be the radix at step \(i\), \(0\le i<b\)
+where \(b=\sum_j(B_j-2)\). The product of these radices is the \(V\)
+in \eqref{eq:capacity}. Divide \(D\) successively by the \(p_i\)
+in reverse order, storing the nonnegative remainders. Inductively the
+quotient after removing a suffix is the floor of \(D\) divided by the
+product of the radices in that suffix. It is zero at the end since
+\(D<V\). Reading the digits forwards in \eqref{eq:horner} then gives
+precisely \(D\). A radix of one has only digit zero and leaves the prefix
+unchanged. For an empty list \(V=1\) and the initial zero is the output.
+
+Order the equations by the variables they define. A simultaneous
+reordering of equations and unknowns puts the dummy and \(y\) pivots
+first, then the signed digit system and the prefix equations in
+order. It preserves determinant. After elimination the last two groups
+together are lower unit triangular, so the full coefficient matrix \(U\)
+has determinant \(+1\). The right-hand side is \(e_s\), where \(s\)
+is the source index of the signed digits. The solution is \(U^{-1}e_s\)
+and its terminal prefix at \(j\ne s\) is \(D\). The source row is
+\(e_s\tp\). Hence for \(M_D=U[s\gets e_j\tp]\),
+\[
+ \det M_D=D,\qquad (\adj M_D)_{ss}=\det M_D[s\gets e_s\tp]=1.
+\]
+The dimension is exactly \eqref{eq:capacity}, and padding by an identity
+also preserves this cofactor. This proves the finite construction in
+Theorem~\ref{thm:explicit}.
+
+\paragraph{Example.}
+With \(q=2,\ B=8,\ k=1\) a single block has six binary steps and
+costs 15 variables beyond the initial five. The achieved interval is
+\(0,\ldots,63\). For \(D=45\) the digits are \(1,0,1,1,0,1\).
+The prefixes are \(0,1,2,5,11,22,45\), and \(z=-41\).
+The output order here is 20.
+
+\subsection{Total size of the other entries}
+Assume all radices are at least two. Write the successive nonnegative
+prefixes \(x_0,\ldots,x_b\) with \(x_0=0,\ x_b=D\).
+Let \(S=\sum_{i<b}x_i\). Since \(2x_i\le p_ix_i\le x_{i+1}\),
+\[
+ 2S\le\sum_{i<b}x_{i+1}=S+D,\qquad S\le D.
+\]
+The sum of the magnitudes of all dummies is \(S\). Within each block,
+eliminating its dummy gives
+\[
+ y_r=-\sum_{j<a}(A_{rj}-A_{r*})x_j
+\]
+using local prefix indices. The two columns differ in \(2q\) places,
+so the total absolute contribution of all \(y\)'s is at most
+\(2\sum_{i<b}p_i x_i\le2(S+D)\). Excluding \(x_b\), the prefixes,
+dummies and auxiliary \(y\)'s thus cost at most \(4S+2D\le6D\).
+Lemma~\ref{lem:bank} adds exactly \(2^{k+1}\), and every padding
+coordinate is zero. This proves \eqref{eq:mass}, including the case
+\(D=0\) and optional padding.
+
+\subsection{The small Hadamard matrices}
+Use the two rows \((1,1),(1,-1)\) for order two.
+For order twelve put ones in the first row and column. Label the remaining
+rows and columns by \(\Z/11\Z\), and put \(+1\) at \((i,j)\) precisely
+when \(i-j\) lies in \(S=\{1,3,4,5,9\}\), using \(-1\) elsewhere.
+For completeness the following table gives the four nonzero differences
+\(s-t\pmod {11}\) for each \(s\in S\), \(t\in S\setminus\{s\}\).
+\[
+ \begin{array}{c|rrrr}
+ s&\multicolumn{4}{c}{s-t}\\\hline
+ 1&9&8&7&3\\
+ 3&2&10&9&5\\
+ 4&3&1&10&6\\
+ 5&4&2&1&7\\
+ 9&8&6&5&4
+ \end{array}
+\]
+Every nonzero difference occurs twice. Two distinct translates therefore
+have symmetric difference \(5+5-2\cdot2=6\). The corresponding columns
+are orthogonal in twelve positions, and each is orthogonal to the first
+column since it has six \(+1\)'s. Finally tensor products multiply column
+inner products, so they give Hadamard matrices of orders \(2^a12^b\),
+including the empty product of order one. Every such order divisible
+by four is available in the construction.

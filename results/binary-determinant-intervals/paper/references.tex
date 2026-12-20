@@ -1,0 +1,132 @@
+\section{Sources and scope of the comparison}\label{sec:prior}
+
+\paragraph{The earlier interval bound.}
+Write \(X_n=\exp(\tfrac12n\log n-7n\log\log n)\).
+Yaroslav Shitov's November 2025 preprint \cite{Shitov},
+Theorem 1 on p.~1, covers every integer from 0 through
+\(\floor{X_n}\) by binary determinants of order \(n\) for all sufficiently
+large \(n\). His Theorem 2 on p.~2 expresses the lower bound in terms
+of \(b(n)\) and the cardinality of the set \(\sigma(n)\) of positive
+values. In particular \(|\sigma(n)|\ge b(n)\ge\floor{X_n}\).
+Here we quote the common integer consequence, using Theorem 1 for the
+rounding convention. Including zero in the definition of \(b(n)\)
+does not change that endpoint for \(n\ge1\). His proof invokes an
+Alon--V\~u inverse-entry construction, as stated there in Theorem 3 and
+Corollary 4. A single large inverse entry and an interval of prescribed
+inverse entries are different assertions.
+
+Thus the leading coefficient \(1/2\) for a consecutive interval of
+determinants is already in \cite{Shitov}. The deterministic estimate
+here has linear loss from \((n/2)\log n\), and also gives inverse
+witnesses. The maximum transfer controls the difference from \(\log M(n)\)
+itself at a common order. Neither a maximum transfer nor a full interval
+of inverse entries is stated in Shitov's Theorems 1 and 2. This
+comparison is limited to the specified results.
+
+\paragraph{An alternative route to Theorem~\ref{thm:distance}.}
+In \cite{BOS}, equations (16)--(17) on pp.~14--15 and Lemma 13 relate
+the largest consecutive Hadamard gap to a power-of-two existence
+estimate. They give a downward distance \(d=O(N^{1/6})\) to a Hadamard
+order, using the construction of \cite{Liv}. Theorem 6 on p.~31 gives
+\[
+ \Delta(N)/N^{N/2}\ \ge\ (2/(\pi e))^{d/2}
+\]
+for all sufficiently large \(N\) when \(d\) is the smallest such
+nonnegative distance. Combining these two quoted inputs with
+\eqref{eq:conversion} and \eqref{eq:same} proves the
+\(O(n^{1/6})\) estimate in Theorem~\ref{thm:distance}. At \(d=0\) the elementary equality case suffices.
+
+To isolate the order-existence input, Theorem 5.5 of \cite{Liv}
+gives for odd \(q>1\) a Hadamard order \(2^t q\) with
+\(t\le\frac15\log_2((q-1)/2)+13\). Exponentiating gives
+\((2^t)^5\le 2^{64}(q-1)\). This is the proposition
+\pin{BD.Livinskyi}. The formal conditional implication
+\pin{BD.corollary\_of\_livinskyi} takes it as an explicit assumption.
+For instance one can factor the power of two out of a general multiplier
+\(q\), use the odd-part estimate and double back, treating odd part one
+by doubling alone. This yields \eqref{eq:multiples} at \(p=5\) with
+\(C=64\), sufficient by Section~\ref{sec:sparse}.
+The unconditional proof of Theorem~\ref{thm:distance} uses neither this
+assumption nor the determinant estimate in \cite{BOS}.
+
+\paragraph{Complementary sequences and sparse sums.}
+The use of complementary sequences for Hadamard orders belongs to the
+literature on Golay pairs and signed groups. See
+\cite{Golay,Turyn,Craigen}, and compare the formulation
+of Craigen's construction in \cite{Liv}, Theorem 3.10.
+There the order is \(4^{k+1}(2q+1)\) for \(k\) pairs of total pair
+length \(q\). Lemma~\ref{lem:pieces} proves directly the variant
+\(4^{k+1}q\) used here. The idea of using sparse sums of lengths
+\(2^i10^j\) for the asymptotic comparison was suggested by \cite{Mark}.
+That preprint states quantitative sparse decomposition, exponent and
+gap bounds in Theorems 3.2, 4.2 and 6.1, respectively. In particular,
+its last bound is stronger than the qualitative order-gap estimate needed
+here. Lemmas~\ref{lem:gen}, \ref{lem:pieces} and \ref{lem:sparse} give
+the full arguments used in this paper without invoking a quantitative
+approximation theorem or importing a proof from that preprint.
+
+\section*{Acknowledgement and verification}
+The arguments in this paper were developed and written with extensive use
+of AI systems under the direction of the author. They have been checked
+internally but have not been refereed. The principal statements are proved
+in the accompanying Lean~4.24.0 project, which pins the Mathlib revision
+in its manifest. The file \pin{lean/Statement.lean} restates
+the transfer theorem using Mathlib definitions only and prints the axioms
+it uses, which are \pin{propext}, \pin{Classical.choice} and
+\pin{Quot.sound}. The file \pin{lean/tests/Examples.lean}
+spells out the orders, matrices and quantifiers of the principal
+conclusions. For a numerical check of \eqref{eq:floor},
+\pin{examples/threshold.py} constructs an order-1024 witness for
+\(2^{1024}\) and verifies it by integer elimination. Corrections are
+welcome through the issue tracker of the repository that hosts this paper.
+
+\begingroup
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\bibitem{Shitov}
+Y.~Shitov.
+\href{https://www.researchgate.net/publication/397595060_The_range_of_0-1_determinants_is_large}
+{\emph{The range of 0--1 determinants is large}}.
+Preprint dated November 2025, available under
+\href{https://doi.org/10.13140/RG.2.2.32216.35842}{DOI 10.13140/RG.2.2.32216.35842}.
+Theorems 1--3 and Corollary 4, pp.~1--2.
+\bibitem{AV}
+N.~Alon and V.~H. V\~u.
+\href{https://web.math.princeton.edu/~nalon/PDFS/av1.pdf}{\emph{Anti-Hadamard
+matrices, coin weighing, threshold gates and indecomposable hypergraphs}}.
+Author version dated 22 February 2002. See pp.~4--5, in particular
+\S2.1, Theorem 2.1.1 and the ordered-subset construction on p.~5.
+\bibitem{BOS}
+R.~P. Brent, J.-a.~H. Osborn and W.~D. Smith.
+\href{https://arxiv.org/pdf/1402.6817v6}{\emph{Lower bounds on maximal
+determinants of binary matrices via the probabilistic method}}.
+arXiv:1402.6817v6, \S6, pp.~14--15 and Theorem 6, p.~31.
+\bibitem{Liv}
+I.~Livinskyi.
+\href{https://mspace.lib.umanitoba.ca/server/api/core/bitstreams/46d98169-d70f-4d13-b3c7-a657d0ce68e2/content}
+{\emph{Asymptotic existence of Hadamard matrices}}.
+University of Manitoba, 2012, Theorem 3.10 and Theorem 5.5, the latter
+on p.~47 (PDF page 49).
+\bibitem{Golay}
+M.~J.~E. Golay.
+\href{https://doi.org/10.1109/TIT.1961.1057620}{Complementary series}.
+\emph{IRE Transactions on Information Theory} \textbf{7} (1961), 82--87.
+\bibitem{Turyn}
+R.~J. Turyn.
+\href{https://doi.org/10.1016/0097-3165(74)90056-9}{Hadamard matrices,
+Baumert--Hall units, four-symbol sequences, pulse compression, and
+surface wave encodings}.
+\emph{J. Combin. Theory Ser. A} \textbf{16} (1974), 313--333.
+\bibitem{Craigen}
+R.~Craigen.
+\href{https://doi.org/10.1016/0097-3165(95)90002-0}{Signed groups,
+sequences, and the asymptotic existence of Hadamard matrices}.
+\emph{J. Combin. Theory Ser. A} \textbf{71} (1995), 241--254.
+\bibitem{Mark}
+J.~Mark.
+\href{https://aixiv.online/pdf/2611.00465}{\emph{Sparse Multi-Base
+Representations and Asymptotic Existence of Hadamard Matrices}}.
+Preprint dated 4 November 2026, Theorems 3.2, 4.2 and 6.1,
+pp.~5, 6 and 9.
+\end{thebibliography}
+\endgroup

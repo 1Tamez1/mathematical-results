@@ -1,0 +1,35 @@
+block 11 8
+progress lev4 path 24 ref 1 steps 0 t1.1e-05
+progress lev5 path 48 ref 2 steps 0 t0.000337
+progress lev6 path 96 ref 3 steps 0 t0.000757
+progress lev7 path 192 ref 4 steps 0 t0.00117
+progress lev8 path 384 ref 5 steps 0 t0.0016
+progress lev8 path 385 ref 18904 steps 1491824 t46.4
+progress lev7 path 193 ref 25025 steps 2128035 t66.5
+progress lev8 path 386 ref 25026 steps 2128035 t66.5
+progress lev8 path 387 ref 50649 steps 3736557 t120
+progress lev6 path 97 ref 55620 steps 4449222 t142
+progress lev7 path 194 ref 55621 steps 4449222 t142
+progress lev8 path 388 ref 55622 steps 4449222 t142
+progress lev8 path 389 ref 71857 steps 5797211 t185
+progress lev7 path 195 ref 78984 steps 6436466 t205
+progress lev8 path 390 ref 78985 steps 6436466 t205
+progress lev8 path 391 ref 100060 steps 8091788 t259
+progress lev5 path 49 ref 105647 steps 8901866 t284
+progress lev6 path 98 ref 105648 steps 8901866 t284
+progress lev7 path 196 ref 105649 steps 8901866 t284
+progress lev8 path 392 ref 105650 steps 8901866 t284
+progress lev8 path 393 ref 109951 steps 9349006 t297
+progress lev7 path 197 ref 114280 steps 9882670 t313
+progress lev8 path 394 ref 114281 steps 9882670 t313
+progress lev8 path 395 ref 118486 steps 10393527 t329
+progress lev6 path 99 ref 122589 steps 11001488 t347
+progress lev7 path 198 ref 122590 steps 11001488 t347
+progress lev8 path 396 ref 122591 steps 11001488 t347
+progress lev8 path 397 ref 126780 steps 11458894 t361
+progress lev7 path 199 ref 130843 steps 12082592 t380
+progress lev8 path 398 ref 130844 steps 12082592 t380
+progress lev8 path 399 ref 134779 steps 12739791 t399
+panel 11 state 1 refs 138847 out 3776 count 13394177 tests 12961747 passed 6695240 maxList 446 max depths 32,31 time 418.61
+causes 0 1824 25024 0 916649 5753897 598 0 5935931 243735 327824 38 76188 1047 1365 108514
+9:5 10:334 11:1812 12:6137 13:72729 14:337008 15:2866471 16:4567659 17:1847782 18:890292 19:1013862 20:1044303 21:110228 22:98756 23:41767 24:35260 25:9497 26:4468 27:6244 28:4301 29:458 30:784 31:796 32:794 

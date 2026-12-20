@@ -1,0 +1,110 @@
+\section{Paying for the order increase}\label{sec:budget}
+\subsection{The common final step}
+Assume \eqref{eq:scale} and suppose a binary square \(B\) of order \(n\)
+has nonzero determinant with
+\[
+  M(n)\le2^{6t}|\det B|,\qquad d_p(B)\le4t\quad\text{for all }p .
+\]
+Proposition~\ref{prop:reduce} produces a binary \(G\) of order
+\(N\le n+8320t\), all deficiencies at most 4, with
+\(M(n)\le2^{30t}|\det G|\). Put \(a=5,\ v=N+5\le2n\).
+For \(T=2^{16t}\) the box conditions \eqref{eq:boxlarge} hold, since
+\[
+ 64(v+16t)v\le384n^2\le2^{9+t}\le2^{16t}.
+\]
+Thus Proposition~\ref{prop:frame} gives a primitive frame of height
+\(T\), with maximal minor of absolute value \(a_0\ge|\det G|\).
+There are four new rows and five new columns. We may budget for five
+exceptional rows, as the square representation in Lean counts the
+reserved placeholder too.
+
+Apply Theorem~\ref{thm:finite} with \(W=2^{30t}\) and \(k=40t\).
+Since \(v\le2n\le2^{t+1}\) and \(t\ge10^6\),
+\[
+ W+vT\le2^{30t}+2^{17t+1}\le2^{40t}.
+\]
+As \(W a_0\ge M(n)\) and
+\[
+ v+1+12(2+80t)\le n+9280t+30\le n+9300t ,
+\]
+identity padding proves
+\begin{equation}\label{eq:scaled}
+ \bs(n+10000t)\ge M(n).
+\end{equation}
+
+\subsection{Choice of scale, ceiling and finite exceptions}
+For \(n\ge n_0=10^{15}\) use Proposition~\ref{prop:flip} and choose
+\[
+ t=10^9+\ceil{10^9\log n}=C+\ceil{u}.
+\]
+Then \(C+u\le t\le 2\cdot10^9\log n\). By \eqref{eq:logn},
+\(10^4t\le n\), and \eqref{eq:scale} follows. We have
+\(K+C\le4t\) and
+\(2e^{3u}\le e^{1+3u}\le e^{3t}\le2^{6t}\).
+This verifies both hypotheses on \(B\) needed for \eqref{eq:scaled}.
+The resulting order is at most \(n+2\cdot10^{13}\log n\).
+Appendix~\ref{sec:refresh} also gives the smaller large-order coefficient
+\(4\cdot10^{10}\).
+
+Set \(c=4\cdot10^{15}\). For \(2\le n\le n_0\), pad a maximizer
+to see \(M(n)\le M(n_0)\), and use \eqref{eq:scaled} at \(n_0\).
+The resulting order is at most \(2n_0\).
+Since \(\log n\ge1/2\), we have
+\(2n_0\le \ceil{c\log n}\). Thus in every case we can pad to
+exactly \(n+\ceil{c\log n}\), proving the first assertion of
+Theorem~\ref{thm:interval} for all the required integers simultaneously
+in the sense of the quantifiers in Section~\ref{sec:statements}.
+
+\paragraph{An extension to negative targets.}
+The same \(c\) works for \(-M(n)\le D<0\). Construct \(U\) for \(-D\)
+before the final padding and take
+\[
+ \begin{pmatrix}U&0\\ e_j\tp&1\end{pmatrix}.
+\]
+It has determinant one, and its inverse has last entry \(D\) in
+column \(s\) by the last equation. This costs just one place.
+When \(n\ge n_0\) the unused allowance is at least
+\((c-2\cdot10^{13})\log n>1\), and for \(n\le n_0\) at least \(n\)
+places are free. The signed conclusion then follows by padding.
+The code \pin{BD.signed\_interval} uses the smaller large-order
+coefficient from Appendix~\ref{sec:refresh}.
+
+\subsection{Combining the two constructions}\label{sec:joint}
+The independent proof of \eqref{eq:floor} below and the finite
+experiment of Appendix~\ref{sec:refresh} improve the uniform coefficient
+to \(c=10^{10}\). We allow one unused place for a sign change. For
+\(n\ge2^{20}\) put \(t=\ceil{10^6\log n}\). If \(10000t\le n\),
+all conditions in \eqref{eq:scale} hold, including \(t\ge10^6\).
+The refresh experiment, followed by the common final step, needs
+only \(n+9300t\) places. Since
+\(9300t+1\le 10^{10}\log n\), we have the promised spare place.
+
+For the other case we first record a deterministic inequality, valid
+for \emph{every} \(n\ge2^{20}\). Let \(u=2n-10001\).
+By the Gram bound proved in Section~\ref{sec:sign}, a binary square
+of order \(n\) has determinant squared at most \(n^n\), since each
+squared row norm is at most \(n\). As \(20(u-n)\ge8u\),
+\[
+ M(n)^2 2^{8u}\le n^n (2^{20})^{u-n}\le n^u\le u^u .
+\]
+Thus \eqref{eq:floor} applies at order \(u\). When \(n<10000t\),
+\(u+1\le n+\ceil{10^{10}\log n}\) by the definition of \(t\).
+Finally, for \(2\le n<2^{20}\) use this deterministic inequality
+at \(2^{20}\), since \(2^{21}\le10^{10}\log n\) and \(M\) is
+nondecreasing. This proves the improvement without changing the order
+of any target within a given interval.
+
+\subsection{A bound at the same order}
+For every \(k\ge1\), expansion in any row of a binary maximizer gives
+\(M(k)\le k M(k-1)\) by the triangle inequality. Put
+\(r=\ceil{c\log n}\), \(m=\max(0,n-r)\).
+When \(m\ge2\), the order \(m+\ceil{c\log m}\) is at most \(n\), so
+\(M(m)\le\bs(n)\). When \(m=0,1\), use \(M(m)=1\le\bs(n)\) instead.
+At most \(r\) expansions give
+\[
+ M(n)\le n^r M(m)\le n^r\bs(n).
+\]
+Since \(r\le c\log n+1\le(c+2)\log n\) when \(n\ge2\),
+taking logarithms yields \eqref{eq:same}. Both gaps are therefore
+\(O((\log n)^2)\) with the explicit common constant and threshold 2.
+This completes Theorem~\ref{thm:interval}.

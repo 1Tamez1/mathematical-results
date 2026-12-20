@@ -1,0 +1,178 @@
+\section{Independent flips over all prime fields}\label{sec:exposure}
+
+Let \(A\) be any fixed binary square of order \(n\), and flip its entries
+independently with probability \(\alpha\in[0,1/2]\), producing \(B\).
+The biases can therefore depend on both indices. We first give finite
+bounds. The determinant of \(A\) will only matter in
+Section~\ref{sec:retention}.
+
+\subsection{Finite conditioning and visible coordinates}
+All expectations in this proof are finite sums. For a finite law of mass
+\(\mu(x)\ge0\), \(\sum_x\mu(x)=1\), sample independent copies \(w_i\).
+The mass of \(w\) is \(\prod_i\mu(w_i)\). For any real \(g\) and fixed
+\(i\),
+\begin{equation}\label{eq:resample}
+  \E_w g(w)=\E_w\E_{x\sim\mu}g(w[i\gets x]).
+\end{equation}
+Indeed, swapping \(w_i\) and \(x\) on the joint product is a bijection
+preserving mass. If each of \(a\) specified tests sees only the past and
+its own row, and its chance over its own row for every past is at most
+\(u\), the probability all pass is at most \(u^a\). Apply
+\eqref{eq:resample} to the last specified row and induct. We can expose
+any fixed disjoint set first, and a test can require a condition on its
+past, returning false if that condition fails. In particular there is no
+conditioning on a future successful outcome.
+
+Over a field \(K\), write \(e_i\) also for the coordinate vector in \(K^n\).
+For a subspace \(V\le K^n\) put \(S(V)=\{i:e_i\notin V\}\). Then
+\(\abs{S(V)}\ge\codim V\), since adjoining those axes spans the whole
+space. Say that \(V\) satisfies \(P(m,l)\) if
+\begin{equation}\label{eq:spread}
+ V\subseteq W,\quad \dim W<\dim V+l
+ \quad\Longrightarrow\quad \abs{S(W)}\ge m .
+\end{equation}
+Here \(m,l\) are nonnegative integers. The property is vacuous for \(l=0\).
+If \(P(m,l+1)\) holds, then adjoining any one vector gives a space
+satisfying \(P(m,l)\).
+
+\begin{lemma}[A row in an affine space]\label{lem:affine}
+Let \(\xi\) be one independently perturbed prescribed binary row, viewed
+in \(K^n\). If \(V\) satisfies \(P(m,l)\), then for every \(y\in K^n\)
+\begin{equation}\label{eq:blur}
+ \Prob(\xi+y\in V)\le H_l(m),\qquad
+ H_l(d)=2^{-l}+(1-2^{-l})(1-\alpha)^d .
+\end{equation}
+For a single nonzero linear form with \(s\) nonzero coefficients one
+has, for any specified value,
+\begin{equation}\label{eq:onormal}
+ \Prob(\text{specified value})\le\tfrac12(1+(1-2\alpha)^s)
+ \le \exp\big(-\tfrac25\min(\alpha s,1)\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a set \(J\) of positions forced to their original bits. We show the
+bound \(H_l(d)\) whenever \(|J|+d\le m\). The cases \(d=0\) or \(l=0\)
+cost at most one. Otherwise choose \(i\in S(V)\setminus J\), using only
+\(V,J\). With all other bits fixed let \(I_0,I_1\) indicate the event with
+bit \(i\) unchanged or flipped. The two tested vectors differ by
+\(\pm e_i\), nonzero also in characteristic two. They cannot both belong
+to \(V\). If either does, the unchanged vector belongs to
+\(V'=V+K e_i\). Thus
+\[
+ (1-\alpha)I_0+\alpha I_1
+ =(1-2\alpha)I_0+\alpha(I_0+I_1)
+ \le (1-2\alpha)I_0+\alpha I_{V'},
+\]
+where \(I_{V'}\) uses the unchanged vector. Average over the other bits.
+Both remaining tests now have \(J\cup\{i\}\) fixed. Induction on \(d\)
+gives the bound
+\((1-2\alpha)H_l(d-1)+\alpha H_{l-1}(d-1)\).
+Subtracting it from \(H_l(d)\) leaves
+\(2^{-l}\alpha(1-\alpha)^{d-1}\ge0\). Start with \(J=\varnothing,\ d=m\).
+
+For the kernel of a form, \(S(V)\) is precisely the support and
+\(P(s,1)\) holds. The same induction with \(H_0=1\) and the equality
+\(G(d)=(1-2\alpha)G(d-1)+\alpha,\ G(0)=1\) yields the first inequality
+in \eqref{eq:onormal}. A translate gives any specified right-hand side.
+For \(x\ge0\), \(1-e^{-2x}\ge(1-e^{-2})\min(x,1)\) by concavity on
+\([0,1]\) and monotonicity afterwards. Since
+\(e^2\ge(1+1/2)^4>5\), the second inequality follows from
+\(1-u\le e^{-u}\).
+\end{proof}
+
+\subsection{How to make a finite list of primes}
+For any collection of binary rows of width \(n\), possibly including
+coordinate rows, choose a rational basis from them and extend it to a
+basis of \(\Q^n\) by coordinate rows. Make these choices by fixed rules.
+The determinant \(\Delta\) of this binary square is a nonzero integer.
+If the original collection has strictly smaller rank modulo a prime,
+the completed square is singular there, so \(p\mid\Delta\).
+Conversely rank modulo a prime can never exceed rational rank.
+For example, select a basis and complete by coordinate axes over that
+prime field. The resulting integer determinant is nonzero modulo the
+prime, hence nonzero over \(\Q\). This proves the claimed inequality.
+
+For any nonsingular integer square of order \(u\ge1\) with entries of
+absolute value at most \(2^k\), its determinant has at most
+\begin{equation}\label{eq:list}
+ (u+k)u
+\end{equation}
+distinct prime factors. Indeed its absolute value is at most
+\(u!\,2^{ku}\le 2^{(u+k)u}\) by the permutation expansion and
+\(u\le 2^u\). A product of \(r\) distinct primes is at least \(2^r\).
+With binary rows a list of \(n^2+1\) positions therefore accommodates
+\(\Q\) and all the prime fields at which the rank drops. Unused positions
+may repeat \(\Q\). The list depends only on the indicated collection.
+
+\subsection{A certificate for short relations}
+Let \(P\) denote any fixed set of row indices. Write \(V_K(P)\) for
+the span of these rows of \(B\) in \(K^n\). For \(S\subseteq[n]\) let
+\[
+ W_K(S,P)=V_K(P)+\spn_K\{e_j:j\notin S\}.
+\]
+Call \(S\) hidden over \(K\) if \(e_i\notin W_K(S,P)\) for all \(i\in S\).
+Two facts explain the definition. The support of any vector annihilated
+by the rows in \(P\) is hidden, since all the generators are perpendicular
+to it. Also the union of two hidden sets in the same field is hidden,
+as enlarging \(S\) can only shrink \(W_K(S,P)\).
+
+\begin{lemma}[Certificate]\label{lem:cert}
+Suppose \(S\) is hidden for \(\Q\) or some prime field, and \(|S|=s>0\).
+There exist \(R\subseteq P\), \(|R|\le s\), and a field \(K\) in the
+list determined by the rows of \(R\) together with the axes outside
+\(S\), such that \(S\) is hidden over \(K\) and
+\(W_K(S,R)=W_K(S,P)\).
+\end{lemma}
+\begin{proof}
+If \(S\) is hidden over \(\Q\), take a rational basis modulo the
+\(n-s\) outside axes. At most \(s-1\) rows suffice, since some axis
+is missing. Use the rational position of the list.
+
+Otherwise take a field \(\F_p\) witnessing the assertion. Some
+\(e_i\), \(i\in S\), belongs to \(W_{\Q}(S,P)\). Adjoining it increases
+rank in \(\F_p\) and leaves rational rank fixed. Applying the rank
+inequality to the enlarged collection proves
+\(\dim W_{\F_p}(S,P)<\dim W_\Q(S,P)\).
+Choose at most \(s-1\) pivot rows over \(\F_p\) modulo the outside axes.
+If their collection with the axes already has lower rank in \(\F_p\),
+the list detects \(p\). Otherwise one more row from \(P\) increases
+rational rank while modular rank is fixed. Include this row in \(R\).
+The final list detects \(p\) in either case.
+\end{proof}
+
+Fix \(S,R\) and one list position in advance. Expose exactly the rows in
+\(R\). The field and the space \(W_K(S,R)\) are now fixed. Require that
+at least \(s\) axes are missing, or declare the test false. Every row
+in \(P\setminus R\) must then fall in this space at a cost at most
+\(H_1(s)\) per row by Lemma~\ref{lem:affine}. We may sum this bound over
+sets and positions. In particular the row witnessing rational rank,
+if needed, was counted among the exposed rows. This step avoids an
+infinite union bound.
+
+\subsection{From short relations to later prefixes}
+For \(0<L\), \(2L\le m\), suppose there is no hidden set of size in
+\([L,m)\) over \(\Q\) or any prime field. In a fixed field take a
+largest hidden set of size less than \(m\), allowing the empty set. It
+has size less than \(L\). Its union with any other hidden set of size
+below \(m\) remains hidden and has size \(<2L\le m\). Maximality
+therefore puts every such set inside it. Consequently the span of
+all null vectors with support size less than \(m\) has dimension
+less than \(L\). In fact their entire union of supports has size
+less than \(L\), separately in each field.
+
+For the next argument the dimension assertion alone suffices.
+If \(W\supseteq V_K(P)\), \(\codim W\ge L\), then \(|S(W)|\ge m\).
+Otherwise every vector perpendicular to \(W\) would vanish outside
+\(S(W)\). This would give at least \(L\) independent short null vectors
+of the rows in \(P\). The dimension here is plain rank-nullity for the
+matrix whose rows form a basis of \(W\), valid over every field.
+
+Take \(P\) to be the first \(\floor{n/2}\) rows. At the row with
+zero-based index \(i\), let \(V\) be the span of the preceding rows.
+If \(m+l\le\floor{n/2}\) and \(i+l+L\le n\), then \(P(m,l)\)
+holds for \(V\) whenever the short-span assertion holds once the
+first half is available. Indeed \(\dim V\le i\). Before halfway the
+dimension bound alone forces at least \(m\) missing axes in any
+\(W\) in \eqref{eq:spread}. Afterwards \(W\) contains the half-prefix
+and has codimension at least \(L\), so use the preceding paragraph.
+This is a test of the past only.

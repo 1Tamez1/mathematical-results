@@ -1,0 +1,145 @@
+\section{Simultaneous rank and signed determinant}\label{sec:retention}
+
+We now fix the parameters. Put
+\begin{gather*}
+ n_0=10^{15},\quad n\ge n_0,\quad x=\log n,\quad C=10^9,\quad u=Cx,
+ \quad \alpha=u/n,\\
+ L=200,\quad m=1+\floor{n/10000},\quad
+ K=\ceil{128x},\quad l=\floor{K/2},\quad q=\floor{n/3}.
+\end{gather*}
+Here \(K\) is a number of rows to be set aside. A short relation has
+support of size \(<m\), exactly the cutoff \(10^{-4}n\) with the
+inequality inclusive. We use
+\begin{equation}\label{eq:logn}
+ x\ge4,\qquad 2\cdot10^{13}x\le n.
+\end{equation}
+For the lower bound use \(n\ge2^8\) and \(\log 2\ge1/2\), the latter
+from \(\log(1/2)\le-1/2\). For the upper bound,
+\(e^3\ge(3/2)^6>10\), hence
+\(x\le n/10^{15}-1+15\log10\le n/10^{15}+44\).
+These estimates give \(4000u\le n\), \(60x\le l\le128x+1\),
+\(l+L\le K\), \(2L\le m\), \(m+l\le\floor{n/2}\),
+\(q+m\le\floor{n/2}\), and \(q\ge n/4\).
+For instance \(l\ge64x-1\), \(K\ge512\), and \(8l\le n\).
+In particular \(\alpha\le1/4000\).
+
+\subsection{Uniform short-support bound}
+Take the first half \(P\) as in the previous section. Let \(\mathcal E\)
+be the event that some hidden set of size \(L\le s<m\) occurs, over
+\(\Q\) or any prime field. For each size \(s\) and number \(v\le s\)
+of exposed rows in Lemma~\ref{lem:cert}, at least \(q\) rows remain.
+Leaving the \(n^2+1\) list positions aside, the total for this pair of
+sizes is at most
+\begin{equation}\label{eq:shortcost}
+ \binom ns\binom nv H_1(s)^q\le e^{-8u}.
+\end{equation}
+Here and below we overcount choices of the exposed rows by allowing
+indices from the whole matrix. In fact
+\[
+ H_1(s)\le \tfrac12(1+e^{-\alpha s})
+ \le \exp\big(-\tfrac14\min(\alpha s,1)\big).
+\]
+The second inequality follows from \(1-e^{-z}\ge\min(z,1)/2\) for \(z\ge0\),
+by \(e^z\ge1+z\). If \(\alpha s\le1\), the logarithm in
+\eqref{eq:shortcost} is at most \(2sx-us/16\le-8u\), using
+\(s\ge200\) and \(u=10^9x\). Otherwise use, for \(0\le j\le n\),
+\[
+ \binom nj\le 1000^j(1+1/1000)^n\le\exp(10j+n/1000).
+\]
+The first bound keeps one summand in the binomial theorem and the second
+uses \(1000\le2^{10}\le e^{10}\). The logarithm is now at most
+\(2n/1000+20s-n/16\le-8u\), since \(10000s\le n\).
+Summing over the sizes and list positions gives
+\begin{equation}\label{eq:exception1}
+ \Prob(\mathcal E)\le n^2(n^2+1)e^{-8u}\le e^{-6u}.
+\end{equation}
+The last step uses \(n^2(n^2+1)\le2n^4\).
+In particular, except with this probability, \emph{for every prime}
+the span of the short relations has dimension below \(L\), and each
+prime even has a common supporting set of size below \(L\). The error
+is \(n^{-6C}=o(n^{-4C})\).
+
+\subsection{A first failure determines a finite list}
+Call a row a failure at \(p\) if it belongs to the span of its
+predecessors over \(\F_p\). Its conditional failure probability, under
+the hypotheses at the end of Section~\ref{sec:exposure}, is at most
+\[
+ H_l(m)\le 2^{-l}+e^{-\alpha m}
+ \le 2e^{-20x}\le n^{-10}.
+\]
+Indeed \(l\ge60x\), \(\log2\ge1/2\), and
+\(\alpha m\ge u/10000\). This proves Lemma 5 for every specified prefix
+with \(i+K\le n\). It applies as well up to \(i+l+L\le n\).
+
+For a square \(B\) put \(d_p(B)=n-\rank_{\F_p} B\), the number of row
+failures. Suppose \(\det B\ne0\) and \(d_p(B)>l+L+C\).
+Discarding the final \(l+L\) rows still leaves at least \(C+1\) failures.
+Let \(i\) be the first. The prefix through \(i\) has full rational row
+rank and lower modular rank, so \(p\) appears on the list obtained from
+that prefix. There are \(C\) later failure positions before the discarded
+rows.
+
+For the probability calculation fix \(i\), a list position, and \(C\)
+later positions. Form the list from the prefix through \(i\) on
+\emph{all} outcomes. At each specified later position test that the
+previous span has \(P(m,l)\) in the field of that list position and
+that the current row lies in the span. These tests are functions only of
+the prefix up to the tested row. They cost at most \(n^{-10C}\) jointly
+by \eqref{eq:resample}. On \(\mathcal E^c\) the space condition is
+guaranteed, including for rational list positions. We have used
+nonsingularity only to show that a bad outcome is covered by the union.
+We have imposed neither nonsingularity nor a future short-support
+condition on the probability law.
+
+The remaining union costs at most
+\[
+ n(n^2+1)\binom nC n^{-10C}\le n(n^2+1)e^{-9u}\le e^{-6u}.
+\]
+Together with \eqref{eq:exception1}, and using \(l+L\le K\), this proves
+the following form of Lemma 6. Write \(\mathcal B\) for failure of the
+short-span condition or for the simultaneous occurrence of
+\(\det B\ne0\) and \(d_p(B)>K+C\) for some prime. Then
+\begin{equation}\label{eq:bad}
+ \Prob(\mathcal B)\le 2e^{-6u}\le e^{-5u}=o(n^{-4C}).
+\end{equation}
+
+\subsection{Retaining a signed determinant}
+Choose \(A\) with \(\det A=M(n)\), swapping two rows if necessary.
+For each index \(i\) let \(A_i=A[i\gets\ones\tp]\), where \(\ones\)
+has every coordinate one. The matrix with just row \(i\) complemented
+is binary and has determinant \(\det A_i-\det A\). Thus
+\(\det A_i\ge0\). The mean row of the perturbation is
+\((1-2\alpha)A_{i,*}+\alpha\ones\tp\). Independence and row
+multilinearity give
+\begin{align*}
+ \E\det B
+ &=(1-2\alpha)^n M(n)
+   +\alpha(1-2\alpha)^{n-1}\sum_i\det A_i\\
+ &\ge e^{-3u}M(n).
+\end{align*}
+Terms with two constant rows vanish. The last inequality follows from
+\(e^{3\alpha}(1-2\alpha)\ge(1+3\alpha)(1-2\alpha)\ge1\)
+for \(0\le\alpha\le1/6\).
+
+\begin{prop}[Independent perturbation]\label{prop:flip}
+For every \(n\ge10^{15}\), with probability at least \(e^{-3u}/4\)
+the independently flipped matrix has the short-span property and
+\begin{equation}\label{eq:nine}
+ \det B\ge\tfrac12 e^{-3u} M(n)>0,\qquad d_p(B)\le K+C
+ \quad\text{for every prime }p .
+\end{equation}
+\end{prop}
+\begin{proof}
+Let \(\mathcal G\) be the asserted success event. Pointwise
+\[
+ \frac{\det B}{M(n)}
+ \le \tfrac12 e^{-3u}+\ind{\mathcal B}+\ind{\mathcal G}.
+\]
+Indeed a singular draw gives zero, and every binary determinant is
+bounded above by \(M(n)\). Take expectations and use
+\(e^{-5u}\le e^{-3u}/4\) in \eqref{eq:bad}. This gives the claimed
+probability, without asserting a near-maximal determinant on typical draws.
+\end{proof}
+The conclusion is precisely the simultaneous existence needed
+below. The rest of the proof uses only nonsingularity, the
+lower bound on absolute determinant and the bound on \(d_p\).

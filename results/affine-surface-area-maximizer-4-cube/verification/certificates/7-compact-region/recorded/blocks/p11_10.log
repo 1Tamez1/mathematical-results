@@ -1,0 +1,35 @@
+block 11 10
+progress lev4 path 26 ref 1 steps 0 t1e-05
+progress lev5 path 52 ref 2 steps 0 t0.000349
+progress lev6 path 104 ref 3 steps 0 t0.000802
+progress lev7 path 208 ref 4 steps 0 t0.00128
+progress lev8 path 416 ref 5 steps 0 t0.00179
+progress lev8 path 417 ref 12594 steps 875761 t28.1
+progress lev7 path 209 ref 20901 steps 1356491 t43.7
+progress lev8 path 418 ref 20902 steps 1356491 t43.7
+progress lev8 path 419 ref 35961 steps 2245902 t71.7
+progress lev6 path 105 ref 41240 steps 2733037 t86.5
+progress lev7 path 210 ref 41241 steps 2733037 t86.5
+progress lev8 path 420 ref 41242 steps 2733037 t86.5
+progress lev8 path 421 ref 53047 steps 3312863 t104
+progress lev7 path 211 ref 61030 steps 3630436 t115
+progress lev8 path 422 ref 61031 steps 3630436 t115
+progress lev8 path 423 ref 73318 steps 4113048 t131
+progress lev5 path 53 ref 78019 steps 4383213 t139
+progress lev6 path 106 ref 78020 steps 4383213 t139
+progress lev7 path 212 ref 78021 steps 4383213 t139
+progress lev8 path 424 ref 78022 steps 4383213 t139
+progress lev8 path 425 ref 82523 steps 4852292 t153
+progress lev7 path 213 ref 86918 steps 5222534 t164
+progress lev8 path 426 ref 86919 steps 5222534 t164
+progress lev8 path 427 ref 90788 steps 5779768 t180
+progress lev6 path 107 ref 94969 steps 6162678 t192
+progress lev7 path 214 ref 94970 steps 6162678 t192
+progress lev8 path 428 ref 94971 steps 6162678 t192
+progress lev8 path 429 ref 102960 steps 6472378 t202
+progress lev7 path 215 ref 114249 steps 6737451 t212
+progress lev8 path 430 ref 114250 steps 6737451 t212
+progress lev8 path 431 ref 119687 steps 7007262 t221
+panel 11 state 1 refs 131205 out 6451 count 7230297 tests 6958105 passed 3611959 maxList 397 max depths 31,29 time 230.49
+causes 0 587 9235 0 370400 3235493 349 0 3211718 252402 130323 1844 3851 0 8837 2635
+9:32 10:1198 11:2172 12:7105 13:112914 14:283126 15:1756104 16:2130749 17:833979 18:577962 19:755582 20:347355 21:82848 22:21807 23:18574 24:18354 25:1291 26:1876 27:2280 28:2675 29:60 30:60 31:2 

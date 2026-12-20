@@ -1,0 +1,89 @@
+\subsection{An explicit allocation with a power saving}
+
+The polynomial search in Lemma~\ref{lem:polywindow} lets us take a
+small fixed power of \(n\) for the inner order. We use the same
+product, including the integer ceiling. The following threshold is
+chosen for simple estimates.
+
+\begin{theorem}\label{thm:power}
+For \(n\ge2^{320000}\) put
+\[
+ \begin{aligned}
+ w&=\floor{\log_2 n}, & h&=\floor{w/10000}, & W&=2^h,\\
+ k&=w-52h-1, & m&=2^k, & r&=\floor{n/m}-1 .
+ \end{aligned}
+\]
+Use the order \(d\) returned by Section~\ref{sec:sparse} at \(r-3\).
+Take \(\ell=53h\), \(L=L_\ell\) in \eqref{eq:search}, and define
+\(D_S,P,Q\) as in the proof of Theorem~\ref{thm:cube}. Then
+\(1\le Q\le\bs(n)\). With an absolute constant \(K>0\),
+\[
+ \frac n2\log n-n\log2-Kn^{199/200}\le\log Q,\qquad
+ 0\le\log H(n)-\log Q\le K n^{199/200}.
+\]
+The same deterministic procedure constructs a witness for every
+integer from 0 to \(Q\).
+\end{theorem}
+\begin{proof}
+We first check all dimensions. Since \(h\ge32\),
+\[
+ 9947h\le k\le10000(h+1),\qquad 16k\le W .
+\]
+Indeed \(160000(h+1)\le 2^h\) follows by induction from 32.
+Dividing \(2^w\le n<2^{w+1}\) by \(m\) gives
+\[
+ W^{52}\le r\le4W^{52},\qquad m(r+1)\le n<m(r+2).
+\]
+Here \(5+8k\le 2^k\), for instance by induction from \(k=6\).
+Also \(n\le2^{10000(h+1)}\le 2^{2k}\) since \(10000(h+1)\le2k\).
+This gives \(mr+5+8k\le n\) and \(1+mr\le2^{2k}\), as needed
+for Lemma~\ref{lem:cubeproduct} with \(v=2k\).
+
+By the bound of Section~\ref{sec:sparse} with \(p=51\), the selected
+order satisfies
+\[
+ 1\le d\le r-3,\qquad r-d\le3+C r^{1/52}
+\]
+for an absolute \(C>0\). There is space for the searches, since
+\[
+ (\min(d,k)+k)d\le 8kW^{52}<W^{53}=2^\ell,\qquad
+ 4(46\ell+1)\le k .
+\]
+In fact \(4\cdot46\cdot53=9752<9947\).
+Set \(R=W^{50}\). At a subset size \(s\) with \(4s\ge k\),
+\(s-1\ge46\ell\), so
+\[
+ t=2^{s-1}\ge 2^\ell L\ge (R+1)L,\qquad d+1\le 2^\ell\le t\le 2^k.
+\]
+Thus Lemma~\ref{lem:cubecore} applies. As before the small subsets
+cost no extra dimensions, and \(1\le Q\le\bs(n)\).
+
+In \eqref{eq:maskloss} the term \(d/k\) can now be replaced by \(d/R\)
+since \(L/(t-L)\le1/R\). Moreover
+\[
+ kR(9/10)^k\le W^{51}(1/2)^{51h}=1
+\]
+by \(k\le W\), \(k\ge7\cdot51h\), and \((9/10)^7\le1/2\).
+Summation gives, for \(u=md\),
+\[
+ \log Q\ge\frac u2\log u-u\log2-\frac{3u}{R}-m\log2 .
+\]
+Raising to the 52nd power gives \(W^{51}r^{1/52}\le r\)
+from \(W^{52}\le r\). In particular
+\[
+ Rm\le n,\qquad
+ Rk(n-u)\le mW^{51}(r+2-d)\le(5+C)mr\le(5+C)n.
+\]
+Using \(n\le 2^{2k}\) and the same increment bound as before,
+\[
+ R\left(\frac n2\log n-n\log2-\log Q\right)
+ \le 2Rk(n-u)+3u+Rm\log2\le(14+2C)n.
+\]
+For \(H(n)\) the additional term is bounded by
+\(R(\tfrac12\log n+1)\le2W^{51}\le2n\).
+Finally \(n^{1/200}\le 2^{50}R\) by the bound
+\(n\le2^{10000(h+1)}\). Thus \(K=2^{50}(16+2C)\) works.
+The lower bound on the gap follows from \(Q\le\bs(n)\le H(n)\).
+All choices use the preceding finite searches. Neither \(C\) nor \(K\)
+is an input to the construction.
+\end{proof}

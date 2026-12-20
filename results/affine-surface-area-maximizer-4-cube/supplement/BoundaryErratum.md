@@ -1,0 +1,7 @@
+# Note BoundaryErratum. Measurability in the compact upper bound
+
+This correction applies to [Note Boundary](Boundary.md), §1 after (B3).
+
+Read the statement about arbitrary witness subfamilies with the following qualification. (B3) remains true for **outer integrals** for every restriction on the witness M, by domination by the measurable unrestricted event. For **ordinary integrals** take measurable events. In particular closed restrictions on M in the Hausdorff space keep the proof by compact projection valid, as do countable unions of closed restrictions. All uses in (B1), Escape (E4)–(E6) and Joint (J4)–(J5) use the unrestricted local bound or closed families covered by those neighborhoods. Their conclusions are unchanged.
+
+The distinction matters. In a small family of n-gons with normals fixed, restrict one facet height to a nonmeasurable subset of an interval, keeping the others in intervals near their original values. In small product neighborhoods of the respective facet centers, the normal coordinates of a list determine exactly these heights. Every other facet inequality is strict. The restricted event is then nonmeasurable by taking sections. The arbitrary restriction does not acquire measurability from the local upper bound. Reproduce this example with any regular polygon of at least three sides, allowing small enough facet changes. There is no numerical or formal input.

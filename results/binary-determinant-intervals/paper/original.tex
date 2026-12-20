@@ -1,0 +1,317 @@
+\section{The binary border and Fourier proof}\label{sec:original}
+
+This appendix gives a second reduction from logarithmic to constant
+deficiency. We give both a
+distance argument and a shorter way of keeping a large real determinant
+by fixing one bit. Each gives a complete Lean proof, using the
+same fair columns, Fourier estimates and first-failure argument.
+Neither depends on Section~\ref{sec:weighted}.
+
+Start with any \(B\) satisfying Proposition~\ref{prop:flip}, including
+the short-span conclusion. Use \(n,C,K,L\) as in
+Section~\ref{sec:retention}, and put
+\[
+ \delta=10^{-4},\quad D_0=K+C,\quad k=16(D_0+1),\quad N=n+k.
+\]
+We work for all sufficiently large \(n\). In particular \(k=O(\log n)\)
+since \(C\) is fixed, and \(N\le2n\).
+
+\subsection{The initial fair columns}
+Append \(k\) independent fair binary columns, giving \(T=[B\ F]\).
+Only primes dividing the nonzero integer \(\det B\) could witness lack
+of full row rank. Let \(r\) be the current column
+codimension at one such prime. If \(r>0\), the conditional probability
+that the next column increases rank is at least \(1/2\). Indeed, fix all
+bits except one with nonzero coefficient in a normal to the current
+column space. The quantity \(2^r-1\) either stays fixed or falls to
+\(2^{r-1}-1\), less than half its old value. Its conditional expectation
+therefore contracts by a factor at most \(3/4\), also when \(r=0\).
+Initially \(r\le D_0\). At the end, \(2^r-1\) dominates the indicator
+of failure. Successive averaging gives
+\[
+ \Prob(\text{rank still deficient})
+ \le 2^{D_0}(3/4)^k\le e^{-k/16}.
+\]
+Indeed \(D_0<k/16,\ \log 2\le1,\ \log(3/4)\le-1/4\).
+The union costs at most \(n^2 e^{-k/16}=o(1)\) since \(K\ge128\log n\).
+
+We also exclude any nonzero relation with support size
+\(s\le\delta n\) involving at least one new column. Its support is
+hidden. Apply Lemma~\ref{lem:cert} in width \(N\) to the \(n\) rows,
+allowing every old entry to be fixed in advance. Condition on the
+chosen \(v\le s\) rows of \(F\). At the chosen field position require
+that the axis of a specified new column in the support be missing
+from the span with the outside axes. If this condition fails the
+certificate is impossible. Otherwise each remaining row belongs to the
+span with probability at most \(1/2\), by varying its bit at that new
+column. Choose the first new column in the support to avoid any extra
+factor. Thus the total cost is at most
+\[
+ (N^2+1)\sum_{1\le s\le\delta n}\sum_{v=0}^{s}
+ \binom Ns\binom nv 2^{-(n-v)}=o(1).
+\]
+For example, the binomial bounds from Section~\ref{sec:retention} put
+the logarithm of each summand inside the sums at most
+\(3n/1000+20\delta n-(1-\delta)n/2<-0.48n\). This includes \(s=1\).
+Even if we count both sets inside an \(N\)-element set, the cost is at most
+\(1/n\) for \(n\ge10^{15}\). In fact each sum of binomial coefficients
+through \(\floor{\delta n}\) is at most \(n e^{n/200}\le e^{n/100}\).
+The fresh tests cost at most \(e^{-n/4}\), and \(N^2+1\le n^3\).
+Use \eqref{eq:logn} to multiply these bounds. The primitivity failure
+bound is also at most \(1/n\).
+
+The remaining short relations use only old columns and are annihilated
+by \(B\), hence by its first half. Their span has dimension below \(L\)
+in each field. Both required properties thus hold together with
+probability \(1-o(1)\), uniformly in \(B\). Fix any such \(T\).
+
+\subsection{Real row volume}
+Until a square is reached append a fair binary row conditioned on
+distance at least \(1/4\) from the current real row space. For any
+proper real subspace, fix a unit normal \(u\). Its inner product with
+a fair row is \(Z=a+\frac12\sum_j u_j\xi_j\), where
+\(a=\frac12\sum_j u_j\) and the \(\xi_j\)'s are independent fair signs.
+With \(b=\E Z^2=a^2+1/4\), the moment calculation of
+Lemma~\ref{lem:sign} and symmetry of the centered part give
+\(\E Z^4\le a^4+6a^2/4+3/16\le3b^2\).
+If \(E=\{Z^2\ge b/2\}\) then
+\[
+ b/2\le\E(Z^2\ind{E})\le\sqrt{\E Z^4\,\Prob(E)},
+\]
+where \(\ind{E}\) denotes the indicator of \(E\). Thus \(\Prob(E)\ge1/12\).
+On \(E\), the distance is at least \(|Z|\ge\sqrt{1/8}>1/4\).
+Consequently conditioning costs at most a factor of 12 for each
+one-row probability, uniformly for every realized prefix.
+
+There is a finite product model for the entire adaptive process.
+Let \(\Omega=\bit^N\). At each step take a fresh independent seed \(w\)
+consisting of a uniform selection \(w(S)\in S\) for each nonempty
+\(S\subseteq\Omega\), with the coordinates independent. For a fixed
+prefix let \(S\) be its acceptance set, which is nonempty by the bound
+just proved. Output \(w(S)\). To check the law, take a further independent
+uniform \(x\in\Omega\). Exchange \(w(S)\) and \(x\) when \(x\in S\),
+doing nothing otherwise. This is an involution of the uniform product.
+It maps the event \(x\in S,\ w(S)\in Q\) onto \(x\in S\cap Q\). Thus
+\(\Prob(w(S)\in Q)\Prob(x\in S)=\Prob(x\in S\cap Q)\) for any test \(Q\).
+Changing any later seed leaves this prefix fixed. This finite model is
+useful for proofs. An implementation can simply reject and resample.
+
+For independent rows \(P\), write \(V(P)^2=\det(PP\tp)>0\).
+For a proposed row \(x\tp\), set \(a=(PP\tp)^{-1}Px\). Then
+\(x-P\tp a\) is perpendicular to every old row. Block elimination on
+the enlarged Gram matrix gives
+\[
+ V([P;x\tp])^2=V(P)^2(x\tp x-x\tp P\tp a)
+              =V(P)^2\|x-P\tp a\|^2 .
+\]
+The last norm is the distance from the old span by orthogonality.
+Initially, completing \(T\) by the unit rows \([0\ I_k]\) gives
+determinant \(\det B\), so its prefixes are independent. The distances
+of those unit rows are at most one, proving \(V(T)\ge|\det B|\).
+Each accepted row multiplies volume by at least \(1/4\). Thus every
+accepted prefix has full row rank over \(\R\), hence over \(\Q\) by
+nonvanishing of an integer minor. The final determinant has magnitude
+at least \(4^{-k}|\det B|\).
+
+\subsection{Choosing a single pivot bit}\label{sec:pivot}
+There is a simpler way to control the determinant at every step.
+Complete \(T\) temporarily by adjoining the rows \([0\ I_k]\).
+The determinant is \(\det B\). Replace the \(k\) temporary rows in
+order. At a row \(i\) still equal to \(e_i\tp\), expose fresh fair
+bits in all positions other than \(i\). Let \(D_1,D_0'\) be the two
+possible new determinants for bit 1 and bit 0 at \(i\), respectively.
+Row linearity gives \(D_1-D_0'=D\), the old determinant. Choose bit 1
+if \(|D_1|\ge |D|/2\), and bit 0 otherwise. Thus the new determinant
+has magnitude at least \(|D|/2\), and the final one at least
+\(2^{-k}|\det B|\).
+
+For any fixed event on one row, conditional on the prefix, its indicator
+at the chosen bit is at most the sum of its two indicators. Averaging over
+the other bits shows that the new probability is at most twice that for
+an unconditioned fair row. One may sample a full fresh row at every step
+and ignore its pivot bit. The entire square through a given step,
+including the surviving placeholders, is unchanged when any later seed
+is resampled. The previously accepted rows are independent over \(\Q\)
+in the linear-algebraic sense, since the current square is nonsingular.
+In the modular tests below the span includes only actual rows.
+
+\subsection{Two concentration estimates}
+Let \(q\) further rows, including the next, remain to reach a square.
+The row space modulo \(p\) has codimension at least \(q\).
+The subspace generated by its normals of support at most \(\delta n\)
+has dimension below \(L\), by restriction to \(T\). If \(q>L\),
+complete a basis of that subspace to a basis of the normal space and
+take \(l=q-L\) of the additional vectors as rows of \(Q\).
+Every nonzero linear combination of these rows has support \(>\delta n\).
+
+Let \(\xi\) be an unconditioned fair row, here viewed as a column, and
+\(\zeta=e^{2\pi\mathrm i/p}\). For \(y\in\F_p^l\) the sum
+\(p^{-l}\sum_{a\in\F_p^l}\zeta^{a\tp y}\) equals \(\ind{y=0}\) by
+factoring the finite geometric sums. Independence gives
+\[
+ \Prob(Q\xi=0)=p^{-l}\sum_{a\in\F_p^l}
+          \prod_{j=1}^N \frac{1+\zeta^{(a\tp Q)_j}}2 .
+\]
+For a residue with least absolute representative of magnitude \(b\le p/2\),
+the factor in absolute value is \(\cos(\pi b/p)\le e^{-2b^2/p^2}\).
+Indeed \(1-\cos x=2\sin^2(x/2)\ge2x^2/\pi^2\) for \(0\le x\le\pi/2\)
+by the chord bound for the concave sine. This includes \(p=2\).
+The zero frequency contributes \(p^{-l}\). All others have more
+than \(\delta n\) nontrivial factors, so
+\begin{equation}\label{eq:fourier}
+ \Prob(Q\xi=0)\le p^{-l}+\exp(-2\delta n/p^2).
+\end{equation}
+
+For one nonzero normal \(v\) with \(m\) nonzero entries, at each
+frequency apply the arithmetic--geometric mean inequality to the
+\(m\)-th powers of the \(m\) absolute factors. Each coefficient of \(v\)
+in the support permutes the frequencies, so
+\begin{align}
+ \Prob(v\tp\xi=0)&\le p^{-1}\sum_{a=0}^{p-1}|\cos(\pi a/p)|^m\notag\\
+ &\le p^{-1}+(2/p)\sum_{b\ge1}e^{-2mb^2/p^2}
+ \le p^{-1}+4/\sqrt m .\label{eq:fourierone}
+\end{align}
+For the last bound, take \(h=\sqrt m/p\). For \(x\ge0\), the inequality
+\(e^{2y^2}\ge1+2y^2\ge(1+y)^2/2\) at \(y=x+h\) gives
+\[
+ e^{-2(x+h)^2}\le\frac{2}{(1+x+h)^2}
+ \le\frac2h\left(\frac1{1+x}-\frac1{1+x+h}\right).
+\]
+Sum at \(x=0,h,\ldots\). Every finite sum is bounded by \(2/h\).
+The factor two in the frequency sum allows both residues of each
+magnitude, including an overcount when \(p=2\). These are the
+two Fourier estimates before row conditioning.
+
+\subsection{Recording the first prime and finishing}
+Consider \(q>L+20\), so \(l\ge21\). For all primes \(p\le n^{1/4}\)
+the total probability of any failure, using \eqref{eq:fourier} and
+conditioning, is bounded by
+\[
+ 12\sum_{j=2}^\infty\sum_{l=21}^\infty j^{-l}
+       +12 k n^{1/4} e^{-2\delta\sqrt n}<1/4
+\]
+eventually. In fact the first term is at most
+\(24(2^{-21}+\int_2^\infty x^{-21}\,dx)<1/8\), and the second tends
+to zero. Each \(l\) arises only once.
+
+For \(p>n^{1/4}\), use one of the normals above and
+\eqref{eq:fourierone}. The conditional failure probability at each
+considered step is at most \(A n^{-1/4}\), with
+\(A=12(1+4/\sqrt\delta)\). Initially \(T\) has full row rank in every
+prime field. At a first failure the enlarged prefix has lower rank
+than over \(\Q\). Use a deterministic nonzero minor of full row size
+to list at most \(N^2\) candidate primes by \eqref{eq:list}.
+Fix a time, list position and 20 later times. At the recorded time
+determine the prime, rejecting empty positions and small primes.
+At every specified later time use the bound for the actual conditional
+law at that prefix. Iterating conditional expectations, without requiring
+independence between accepted rows, bounds the chance of any such record
+by a total of
+\[
+ k N^2 k^{20}(A n^{-1/4})^{20}
+       =O((\log n)^{21}n^{-3})=o(1).
+\]
+In particular no union over infinitely many independently selected primes
+is needed. Hence with probability bounded away from zero there are at
+most 20 failures per prime in these steps. Allow all \(L+20\) last rows
+to fail. The final binary square \(G\) then has
+\[
+ d_p(G)\le L+40,\qquad
+ |\det G|\ge4^{-k}|\det B|\ge\tfrac12\,4^{-k}n^{-3C}M(n).
+\]
+This proves (12) with an absolute exponent, for example
+\(A_0=3C+1+32(130+C)\), since \(k\le16(130+C)\log n\)
+for \(\log n\ge1\). Apply Corollary~\ref{cor:seven} and
+Theorem~\ref{thm:finite} with \(W=n^{A_0}\). The frame has
+\(L+50\) new columns and one fewer new rows, polynomial height and an
+adequate minor. Thus the number of bits and the order increase are both
+\(O(\log n)\). The finite-exception argument of Section~\ref{sec:budget}
+also works here after increasing the cutoff and the absolute constant.
+
+\subsection{Explicit estimates for both row laws}\label{sec:fairnumerics}
+Here we give the precise finite estimates used in the Fourier formalization.
+Put \(n_1=2^{360}\), assume \(n\ge n_1\) and set
+\(R=\floor{n^{1/4}}\). We have
+\begin{equation}\label{eq:fairscale}
+  k\le 5\cdot10^9\log n,\qquad
+  10^6 k^2\le R,\qquad R^4\le n\le(2R)^4.
+\end{equation}
+The first inequality follows from \(K\le128\log n+1\) and \(\log n\ge4\).
+For the second, put \(a=\floor{\log_2 n/4}\ge90\). Then
+\(\log n\le4(a+1)\), so \(k\le2^{28}(a+1)\) by its definition.
+At \(a=90\), \(10^6(2^{28}(a+1))^2\le2^a\) by integer arithmetic.
+Subsequent left sides grow by factors
+\((a+2)^2/(a+1)^2\le2\). Thus \(10^6 k^2\le2^a\le R\).
+The remaining bounds follow from the definition of \(R\).
+
+Let \(m_0=\floor{\delta n}+1\), so \(10^4m_0\ge R^4\).
+For a tested row write \(e=q-L-20\ge1\). There is at most one tested
+row for each \(e\). At \(p\le R\), use \(m_0\) in place of
+\(\delta n\) in \eqref{eq:fourier}, as every nonzero combination
+touches at least \(m_0\) coordinates. With the factor two from
+Section~\ref{sec:pivot}, its contribution is at most
+\[
+  2p^{-e-20}+2\exp(-2m_0/p^2)
+  \le 2^{-e}p^{-2}/1024+2/R^3 .
+\]
+Indeed \(2m_0/p^2\ge R^2/5000\ge3R\ge3\log R\).
+Summing over \(p\) and rows costs at most
+\(2/1024+2k/R^2\le1/4\), using
+\(\sum_{j=2}^R j^{-2}\le\sum_{j=2}^R 1/(j(j-1))\le1\).
+
+At \(p>R\) the conditional probability is at most
+\(2(1/p+4/\sqrt{m_0})\le4/R\), since \(\sqrt{m_0}\ge4R\).
+A failure puts the new row in the span of earlier genuine rows, so
+the square with placeholders is singular modulo \(p\). The nonzero
+determinant of this very square lists the prime at that step.
+Use \(N^2+1\) slots, filling extras with the small prime 2.
+The joint probability for any specified 20 later times and recorded
+slot is at most \((4/R)^{20}\) by successive resampling of the last
+remaining tested row. Hence the union costs at most
+\[
+ k(N^2+1)\binom k{20}(4/R)^{20}
+ \le k\cdot2048 R^8\cdot k^{20}(4/R)^{20}\le1/4.
+\]
+Here \(N\le32R^4\), \(k\le R\), \(k^{20}\le(R/10^6)^{10}\) and
+\(4\cdot2048\cdot4^{20}\le(10^6)^{10}\).
+For each fixed frame having both initial properties,
+the pivot process therefore succeeds with probability at least \(1/2\).
+A prime causing more than \(L+40\) total failures would have at least
+21 in the tested rows, contradicting one of the two bounds on the
+chosen successful outcome.
+
+For distance conditioning, multiply both one-step probability bounds
+by six. The small-prime sum is at most \(6(2/1024+2k/R^2)<1/4\),
+since \(2k/R^2\le1/100\). At a first failure the prefix has full real
+rank by the volume estimate. Use the list from a maximal nonzero minor
+of that prefix, which depends only on rows already exposed. In the
+large-prime sum replace \(4/R\) by \(24/R\). The same proof works since
+\(4\cdot2048\cdot24^{20}\le(10^6)^{10}\). This also gives success
+probability at least \(1/2\) for the exact conditioned law.
+
+For the pivot rule the full conclusion is
+\begin{equation}\label{eq:fair12}
+  N=n+k,\qquad d_p(G)\le240\quad(\text{all }p),\qquad
+  M(n)\le n^{8\,000\,000\,001}\abs{\det G}.
+\end{equation}
+Indeed \(M(n)\le 2n^{3C}2^k\abs{\det G}\), and \eqref{eq:fairscale}
+bounds \(2^k\) by \(n^{5\cdot10^9}\). For distance conditioning
+replace \(2^k\) by \(4^k\) and the exponent in \eqref{eq:fair12} by
+\(13\,000\,000\,001\). In either case let \(W\) be the stated power
+of \(n\). With \(t=C+\ceil{C\log n}\) as in Section~\ref{sec:budget},
+\(\log W\le14 C\log n\le30t\log 2\).
+Thus \(W\le2^{30t}\), \(k\le6t\), and \(N+250\le2n\). The height
+\(N^5\le 2^{5(t+1)}\le2^{16t}\) follows from \(n^2\le2^t\).
+Apply Corollary~\ref{cor:seven} with \(a=250\) and
+Theorem~\ref{thm:finite} with \(40t\) bits, 249 exceptional rows and
+250 exceptional columns. The bit budget holds by the estimate in
+Section~\ref{sec:budget}, and the order is bounded by
+\[
+  N+251+501(2+80t)\le n+50000t.
+\]
+For \(n\ge n_1\) this gives an increase at most \(10^{14}\log n\).
+For \(2\le n\le n_1\), apply the result at \(n_1\) and pad.
+Since \(10^4t(n_1)\le n_1\), that base order is at most \(6n_1\).
+Thus \(c=12n_1\) works for the entire Fourier proof, using
+\(\log n\ge1/2\). The smaller constants in the main text use the
+weighted reduction.

@@ -1,0 +1,89 @@
+\section{A rational perturbation by coordinate updates}\label{sec:refresh}
+
+Here is a second proof of the perturbation used for \eqref{eq:scaled}.
+It uses uniform finite choices and will also give the complexity
+statement in Appendix~\ref{sec:algorithms}. Assume \eqref{eq:scale}.
+In each original binary row independently perform \(t\) updates.
+At every update choose a uniform coordinate, replace it by a fair bit,
+then independently complement the entire row with probability \(1/(2n)\).
+All choices are fresh, and repeated coordinates are allowed.
+
+\paragraph{Expectation.}
+Let \(L\) be any real linear form on a row, \(x\) the input, \(y\)
+the row after replacing the bit, and \(z\) the output of the update.
+Then
+\[
+ \E y=(1-1/n)x+\ones/(2n),\qquad
+ \E(|L(z)|\mid y)\ge L(y)-L(\ones)/(2n).
+\]
+For the latter bound use \(L(y)\) without a complement and
+\(-L(\ones-y)\) with a complement. The same argument for \(-L\)
+therefore gives \(\E|L(z)|\ge(1-1/n)|L(x)|\).
+Apply this to the determinant at one row at a time, keeping all other
+rows fixed. Starting from a maximizer,
+\begin{equation}\label{eq:refreshmean}
+ \E|\det B|\ge (1-1/n)^{tn}M(n)\ge e^{-2t}M(n),
+\end{equation}
+since \((1-1/n)(1+2/n)\ge1\) for \(n\ge2\).
+
+\paragraph{Subspace estimate.}
+For a space with \(P(m,l)\), the chance of hitting any one of its
+translates after \(j\) updates is at most
+\[
+ B_j(m,l)=2^{-l}+(1-2^{-l})f^j,\qquad f=1-m/(2n),
+ \qquad 0\le m\le n .
+\]
+This holds for \(j=0\) or \(l=0\). For the induction step the final
+complement can be fixed in advance, since it only changes the translate
+after multiplication by \(-1\). If the selected axis lies in the space,
+use \(B_j(m,l)\) for the preceding row. For each of at least \(m\)
+outside axes, the previous row must lie in the translate enlarged by
+that axis, and at most one fair bit works. The cost there is
+\(\frac12 B_j(m,l-1)= B_j(m,l)-f^j/2\).
+Averaging subtracts at least \(mf^j/(2n)\), sufficient for
+\(B_{j+1}(m,l)\). This proves the estimate over every field.
+
+\paragraph{Exceptional probability.}
+Use Sections~\ref{sec:exposure}--\ref{sec:retention} with the revised
+parameters
+\[
+ m=\floor{n/4096},\quad L=1024,\quad l=t,\quad
+ q=\floor{n/4},\quad a=10^6 .
+\]
+Here \(a\) is the number of specified failures after the first.
+The scale hypotheses imply \(2L\le m\), \(m+t\le\floor{n/2}\),
+\(q+m\le\floor{n/2}\) and \(q\ge n/5\). For \(L\le s<m\),
+\(v\le s\), set \(z=ts/(2n)\).
+The proof of \eqref{eq:shortcost} gives
+\[
+ \log\!\left[\binom ns\binom nv B_t(s,1)^q\right]
+ \le
+ \begin{cases}
+  2st/10^6-ts/40,& z\le1,\\
+  2n/1000+20s-n/20,& z>1 .
+ \end{cases}
+\]
+Both bounds are at most \(-8t\), using \(10^4t\le n\).
+At a later specified failure test the chance is bounded by
+\[
+ B_t(m,t)\le 2^{-t}+e^{-tm/(2n)}
+ \le 2e^{-t/16384}\le e^{-t/32768},
+\]
+since \(8192m\ge n\). Thus
+\(\binom na B_t(m,t)^a\le\exp(t-10^6t/32768)\le e^{-8t}\).
+The same certificate and first-failure unions each cost at most
+\(n^2(n^2+1)e^{-8t}\le e^{-4t}\).
+Discard \(t+1024\) terminal rows. As \(t+1024+a\le4t\), the probability
+of a nonsingular \(B\) with some \(d_p(B)>4t\) is at most \(2e^{-4t}\).
+
+Using \eqref{eq:refreshmean}, \(|\det B|\le M(n)\), and a threshold
+of \(e^{-3t}M(n)\) now gives joint success probability at least
+\[
+ e^{-2t}-e^{-3t}-2e^{-4t}\ge\tfrac12 e^{-2t}.
+\]
+Thus some \(B\) has all \(d_p(B)\le4t\) and
+\(M(n)\le e^{3t}|\det B|\le2^{6t}|\det B|\). This is the input
+of Section~\ref{sec:budget}. With \(n\ge10^{15}\), one can take
+\(t=10^6+\ceil{10^6\log n}\le4\cdot10^6\log n\) by \eqref{eq:logn},
+giving the asserted large-order constant \(4\cdot10^{10}\).
+
