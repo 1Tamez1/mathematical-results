@@ -1,0 +1,409 @@
+\documentclass[11pt,leqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[a4paper,hmargin=30mm,top=30mm,bottom=32mm,headsep=9mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\title[Vertex counts in a ball]{Local and global large deviations for vertex counts of random polytopes in a ball}
+\author{Diego Tamez}
+\date{26 December 2026. Preprint}
+\keywords{random polytope, convex hull, exponential localization, large deviations}
+\subjclass[2020]{60D05, 60F10, 52A22}
+\begin{document}
+\begin{abstract}
+We derive a common convex rate function for the number of hull vertices in a fixed-size or Poisson sample from a Euclidean ball. At speed $N^{(d-1)/(d+1)}$ the rate holds even for individual integers on compact positive ranges of the rescaled count. This gives the exponent conjectured by Calka and Schreiber. The proof uses an exponential bound for vertices exposed by deep caps and an adjacent-count inequality uniform over convex bodies. A separate conditional result describes proportional counts in dimension three.
+\end{abstract}
+\maketitle
+\section{The vertex count and its rate function}
+How unlikely is a fixed relative departure of the number of vertices from its mean? For both sampling schemes Calka and Schreiber \cite[Theorems 1 and 2 and the following paragraph]{CS} obtained a lower bound $(d-1)/(3d+5)$ for the decay exponent on the double logarithmic scale. They conjectured $(d-1)/(d+1)$. Equation (5) below gives the proposed exponent and a rate for each fixed departure. We make no claim of priority.
+
+The local geometry is related to the paraboloid growth processes of Calka, Schreiber and Yukich \cite{CSY}. A central issue at the exponential scale is that one large empty cap can affect many sites. We charge a disjoint family of empty caps for this event and control the number of extreme sites in their enlargements. A second issue is the passage from intervals to single integers. Deleting a vertex with small volume cost gives the one-sided comparison needed for this passage.
+
+Fix \(d\ge2\), let \(v_d\) be the volume of the unit $d$-ball and \(a_d=d v_d\) the area of its boundary sphere. Use uniform volume probability inside the ball. $V$ counts vertices in a sample of $N$ independent points, or in a Poisson sample of mean $N$ with this position law. The empty sample has count zero. Write
+\[
+  m=d-1,\qquad p=(d+1)/(d-1),\qquad S=N^{2/(d+1)},\qquad
+  T=S^{m/2}=N^{1/p}.
+\]
+For \(H\) large let \(L=H^3,\ h=10\sqrt H\). In the box \([0,L]^m\times(0,H)\) take a Poisson process with intensity \(dx\,dz/v_d\). For its sites \((x_i,z_i)\) let \(\Xi_H\) count those with \(x_i\in[h,L-h]^m\) satisfying for some \(u\in\mathbb R^m\)
+\[
+       z_i+\tfrac12|x_i-u|^2
+             < \min\left(H,\min_{j\ne i}\{z_j+\tfrac12|x_j-u|^2\}\right).
+\]
+Use the empty minimum \(+\infty\). Define
+\[
+   \Lambda_H(\theta)=\frac{a_d}{L^m}\log E e^{\theta\Xi_H},
+   \quad \Lambda(\theta)=\lim_{H\to\infty}\Lambda_H(\theta),\qquad
+   I(x)=\sup_{\theta\in\mathbb R}\{\theta x-\Lambda(\theta)\}.
+\]
+\begin{theorem}
+The limit \(\Lambda\) exists and is finite and convex, and for either sample law
+\[
+   \lim_{N\to\infty}T^{-1}\log E e^{\theta V}=\Lambda(\theta),\qquad
+   \sup_{|\theta|\le K}|\Lambda_H(\theta)-\Lambda(\theta)|
+                      =O_{d,K}(1/\log H)                              \tag{1}
+\]
+for each finite $K$. The good convex rate function $I$ is infinite on \(x\le0\), finite continuous on \(x>0\), with unique zero \(\mu_d>0\). Moreover
+\[
+ \begin{split}
+   I(x)&\asymp_d x^{1-p}\qquad (x\downarrow0),\\
+   I(x)&=p x\log x+O_d(x)\qquad (x\to\infty),\\
+   \mu_d&=\lim_{N\to\infty} EV/T=\lim_{H\to\infty}\Lambda'_H(0).
+ \end{split}                                                           \tag{2}
+\]
+On every compact subinterval of \(x>0\), \(\Lambda_H^*(x)=I(x)+O(1/\log H)\) with the same duality convention. For open $G$ and closed F in \(\mathbb R\),
+\[
+ \begin{split}
+   \liminf_N T^{-1}\log\Pr(V/T\in G)&\ge-\inf_{x\in G}I(x),\\
+   \limsup_N T^{-1}\log\Pr(V/T\in F)&\le-\inf_{x\in F}I(x).
+ \end{split}                                                           \tag{3}
+\]
+More precisely, uniformly when \(k/T\) belongs to a compact subinterval of \((0,\infty)\) and $k$ is integral,
+\[
+           \boxed{\quad\log\Pr(V=k)=-T I(k/T)+o(T).\quad}                \tag{4}
+\]
+In particular for each fixed \(\epsilon>0\),
+\[
+ \lim_{N\to\infty}\frac1T\log\Pr\left(\left|\frac{V}{EV}-1\right|
+                                                      >\epsilon\right)
+  =-\min\{I(\mu_d(1-\epsilon)), I(\mu_d(1+\epsilon))\}\in(-\infty,0).
+                                                                         \tag{5}
+\]
+\end{theorem}
+Taking the logarithm of the negative log probability and dividing by \(\log N\) gives the limit \((d-1)/(d+1)\). A constant factor in the parametrization of Poisson intensity does not affect that exponent.
+
+
+
+
+\section{Deletion and adjacent probabilities}
+\begin{proposition}
+Take $N$ i.i.d. volume-uniform sites in any compact convex body $K$ with interior in fixed dimension \(d\ge2\). Write \(V_N\) for the number of hull vertices and \(p_j=\Pr(V_N=j)\). Put \(a=2/(d-1),\ p=1+a\). There are constants depending only on $d$ such that for \(j_0(d)\le j\le N\)
+\[
+ \boxed{
+    \frac{p_j}{p_{j-1}}\le
+               C_d\frac{N-j+1}{j^p}\exp\left(C_d\frac{N-j}{j^p}\right).
+ }                                                                    \tag{D1}
+\]
+\par Thus uniformly over $K$, for \(k\to\infty\), \(m=N-k=o(k^p)\),
+\[
+ \boxed{
+  \Pr(V_N\ge k)=p_k(1+O_d(m/k^p)),\qquad
+  \Pr(V_N\ge k+l\mid V_N\ge k)\le (C'_d m/k^p)^l\quad(l\ge1)
+ }                                                                    \tag{D2}
+\]
+for integer $l$. In particular any conditional hull statistic has laws at total variation distance \(O_d(m/k^p)\) under the two events, taking the same measurable statistic on the $N$-list. One also has
+\[
+           \Pr(V_N\ge k)\le(C''_d N/k^p)^k,\qquad 1\le k\le N .        \tag{D3}
+\]
+\end{proposition}
+This covers \(k\gg N^{(d-1)/(d+1)}\) without smoothness or a fixed choice of container as $N$ grows. It supplies no matching lower bound for individual ratios.
+
+We give the inner approximation argument for completeness. The extra step is to bound both the insertion region and the typical volume cost of deletion relative to the remaining hull. Unweighted successful-list ratios alone do not control the volume powers here.
+
+\subsection{Many deletions satisfying two inequalities}
+
+Let $H$ be the full-dimensional hull of $j$ vertices. By an affine change depending on $H$ arrange \(\mathbb B\subset H\subset c_d\mathbb B\) with unit ball \(\mathbb B\). Indeed send a maximum-volume inscribed simplex to a fixed regular simplex of inradius one. Every point of $H$ has each simplex barycentric coordinate at most one in absolute value by the replacement determinant, giving the outer bound.
+
+There is a subset of at most \(j/4\) vertices with hull $Q$ satisfying
+\[
+                    (1-C_d j^{-a})H\subseteq Q\subseteq H.             \tag{D4}
+\]
+Take a \(\delta\)-net on the sphere of radius \(c_d+1\) of size at most \(C_d\delta^{-(d-1)}\) by packing, with \(\delta=B_d j^{-1/(d-1)}\). Project to $H$ and include up to \(d+1\) vertices per projected point by Carath\'eodory. Take \(B_d\) sufficiently large and $j$ sufficiently large thereafter. For each supporting point $x$ of $H$ with unit normal $u$ choose \(t\ge1\) so \(x+tu\) lies on this sphere. For a net point \(x+tu+e,\ |e|\le\delta\), with projection $y$, the projection inequality gives
+\[
+      t\,u\cdot(x-y)\le -|x-y|^2-e\cdot(x-y)\le\delta^2/4.
+\]
+Compare support functions and use that the support of $H$ is at least one. This proves (D4).
+
+Write \(H_i\) for $H$ after deleting $i$. For every vertex outside the selected subset, \(Q\subseteq H_i\). At each point of $H$ the total multiplicity of the sets \(H\setminus H_i\) is at most \(d+1\), since a point of the hull belongs to the convex hull of at most \(d+1\) of the vertices and deleting any other vertex preserves that representation. Hence summing over just these unselected vertices gives
+\[
+    \sum_{i\ {\rm unselected}} (|H|-|H_i|)
+               \le (d+1)|H\setminus Q|\le C_d j^{-a}|H|.
+\]
+For at least \(j/2\) of all vertices both
+\[
+   |H_i|\ge(1-C_d j^{-p})|H|,\qquad
+   x_i\in\big(H_i+C_d j^{-a}(H_i-H_i)\big)\setminus H_i               \tag{D5}
+\]
+hold, increasing constants. Indeed the volume conclusion fails for at most \(j/4\) unselected vertices by averaging. For the other conclusion (D4) gives \(x_i=(1+\epsilon)y\) with \(y\in H_i,\ 0\le\epsilon\le C'_d j^{-a}\), and \(0\in H_i\) in these coordinates. Here \(H_i-H_i=\{u-v:u,v\in H_i\}\). Both tests in (D5) are affine invariant. They are measurable without selecting any particular simplex or approximating subset.
+
+For any full-dimensional \(H'\) and \(0\le\epsilon\le1\),
+\[
+     |(H'+\epsilon(H'-H'))\setminus H'|\le C_d\epsilon |H'|.
+\]
+Apply the same simplex normalization to \(H'\), for which \(H'-H'\subseteq 2c_d\mathbb B\subseteq2c_d H'\). Scaling volume proves this claim.
+
+\subsection{Integrating a deletion}
+
+Let \(\mu\) be normalized volume on $K$ and $U$ the hull volume fraction. For \(j\le N\) write
+\[
+         I_j=\int{\bf1}_{\{\text{all vertices}\}}U^{N-j}\,d\mu^j,
+                  \qquad p_j=\binom Nj I_j .
+\]
+Indeed, almost surely the vertex labels form a unique set. For a prescribed set of labels the other points must all fall in its hull, an event of conditional probability \(U^{N-j}\). The relevant integrals are positive, for example by perturbing vertices on a small interior sphere. Sum over the at least \(j/2\) choices in (D5) and use exchangeability. For each retained \((j-1)\)-list of vertices, the removed site can lie only in a region of \(\mu\)-mass at most \(C_d j^{-a}U_{-i}\) by (D5), even when dropping other insertion tests. For such a choice \(U^{N-j}\le U_{-i}^{N-j}\exp(C_d(N-j)/j^p)\). Thus
+\[
+       I_j\le C_d j^{-a}\exp(C_d(N-j)/j^p)\,I_{j-1}.
+\]
+The extra factor \(U_{-i}\) from the region supplies precisely the additional power in \(I_{j-1}\). The binomial ratio proves (D1).
+
+For \(j>k\) the bound in (D1) is at most \(q=C'_d m/k^p\) once \(m/k^p\) is sufficiently small. Summing a geometric majorant proves the first assertion of (D2). For the second, compare each \(p_{i+l}\) with \(q^l p_i\) for \(i\ge k\) and sum. At \(m=0\) the two assertions hold directly. The variation bound follows from the mass beyond $k$ in the conditional mixture.
+
+Finally take \(j_*=\lceil B N^{1/p}\rceil\) with $B$ sufficiently large depending only on $d$. For \(k\ge j_*\), iterate (D1) beyond \(j_*\) with ratios at most \(C N/j^p\le 1/2\). This gives
+\[
+   \Pr(V_N\ge k)\le 2(CN)^{k-j_*}(j_* !/k!)^p
+                        \le (C''_d N/k^p)^k
+\]
+using \(k!\ge(k/e)^k\), \(j_*!\le j_*^{j_*}\) and \(j_*^p/N=O_d(1)\). For \(k<j_*\) enlarge the constant and use probability at most one. This proves (D3).\hfill$\square$
+\section{Exponential localization}
+\begin{proposition}
+Fix \(d\ge2\) and a solid unit $d$-ball $B$ with volume probability \(\mu\). Take $N$ independent uniform points for integer $N$, or a Poisson sample of mean $N$ and position law \(\mu\). Keep $m,p,S,T$ as in Section 1 and set $r=(d+1)/2$.
+Let $V$ be the vertex count, zero on an empty list. For \(H>0\) let \(D_H\) count the vertices $y$ admitting a unit supporting normal $u$ with
+\[
+                   u\cdot y=\max_z u\cdot z\le1-H/S ,
+\]
+where the maximum is over the sample. Ties in this test are allowed. The cap with strict inequality in the opposite direction is empty. For \(\lambda\ge0\), \(N\ge1\) and \(H\ge C_d\exp(\lambda/p)\),
+\[
+ \boxed{
+           \log E\exp(\lambda D_H)
+             \le C_d T H^{-m/2}\exp(-c_d H^r).
+ }                                                                     \tag{L1}
+\]
+Constants \(c_d,C_d\) are strictly positive and may be decreased or increased respectively. The same estimate holds for \(V-V_H\), where \(V_H\) counts sites $y$ admitting a unit $u$ with
+\[
+            u\cdot y>1-H/S,\qquad u\cdot y>u\cdot z
+                                         \quad\text{for all }z\ne y.
+\]
+In particular for each \(\epsilon>0\), in both models,
+\[
+ \boxed{\quad
+   \lim_{H\to\infty}\limsup_{N\to\infty}\frac1T
+                    \log\Pr(V-V_H>\epsilon T)=-\infty .
+ \quad}                                                               \tag{L2}
+\]
+For \(S>2H\), the part of \(V_H\) in any angular region uses only sites of radial depth \(S(1-|y|)<H\) within scaled chord \(2\sqrt{2H}\) of the region, using scale \(\sqrt S\) on the sphere. A site's inclusion needs no information outside this neighborhood. Further, for each fixed \(\lambda\ge0\), \(\log E\exp(\lambda V)\le C_{d,\lambda} T\).
+
+\end{proposition} The argument below concerns the original i.i.d. or Poisson samples, without convex-position conditioning.
+
+\subsection{Counting convex subsets and empty regions}
+
+For \(m'\) independent uniform points in any compact convex body of positive volume, the probability of convex position is at most
+\[
+        (C_d/(m')^{p-1})^{m'}\le C_d^{m'}/(m'!)^{p-1}                  \tag{L3}
+\]
+by (D3) when \(m'\ge1\). Use the value one for the empty choice. Take any deterministic finite collection of caps \(B_i\) of positive volume, using also $B$ itself, and any Borel set $A$ inside $B$. Let \(K\) be the number of global vertices in the union of the caps. Then
+\[
+ E[{\bf1}_{\{\text{no sites in }A\}} e^{\lambda K}]
+     \le \exp\left(-N\mu(A)+
+             C_d e^{\lambda/p}\sum_i (N\mu(B_i))^{1/p}\right).          \tag{L4}
+\]
+Indeed expand the exponential as a subset sum with weight \((e^\lambda-1)\) per selected vertex. Assign each selected vertex to the first covering cap. Within any one cap its selected vertices must be in convex position. For numbers \(j_i\) selected with total $J$, sum over distinct labels and divide by \(\prod_i j_i!\). After choosing labels, drop all restrictions on their positions beyond the cap membership and the within-cap convex position. The original assignment used disjoint subsets of the covering caps, so this enlargement gives an upper bound even at overlaps. For the i.i.d. law the number of ordered distinct choices is at most \(N^J\), and the remaining \(N-J\) points must avoid $A$, at cost at most \(\exp(-N\mu(A)+J)\). For the Poisson law the corresponding combined factor is exactly \(N^J\exp(-N\mu(A))\) by summing the Poisson series over the remaining count. Cap boundaries have zero volume. Thus (L3) gives the upper bound
+\[
+       e^{-N\mu(A)}
+            \prod_i\sum_{j\ge0}
+                 \frac{(C_d e^\lambda N\mu(B_i))^j}{(j!)^p}.
+\]
+Each series with numerator \(x^j\) is at most \(\exp(p x^{1/p})\), by bounding the sum of pth powers by the pth power of the sum. This proves (L4). With one whole ball and empty $A$ it also gives the last assertion of the proposition.
+\subsection{Covering the exposed sites}
+
+Suppose \(H\le2S\), since a larger $H$ gives zero. At each dyadic height \(h=2^j H\le2S,\ j\ge0\), take a deterministic chord net on the unit sphere of mesh \(\sqrt{h/S}/100\), cardinality at most \(C_d(S/h)^{m/2}\) by packing. At direction $w$ of that net form the open cap
+\[
+           A_{h,w}=\{z\in B:w\cdot z>1-h/(100 S)\}.
+\]
+Suppose a vertex in the definition of \(D_H\) has supporting normal $u$ with \(h\le S(1-u\cdot y)<2h\). Take the nearest $w$ on this net. Then \(A_{h,w}\) is empty. In fact for \(z\in A_{h,w}\),
+\[
+  1-u\cdot z\le 1-w\cdot z+|w-u|\sqrt{2(1-w\cdot z)}
+                              +|w-u|^2/2 < h/S
+\]
+since \(|z-w|^2\le2(1-w\cdot z)\). Thus \(u\cdot z>u\cdot y\), which is impossible for a site.
+
+Of all empty net caps choose a disjoint subfamily greedily in decreasing $h$, using any fixed tie breaking. Each omitted empty cap meets a chosen one of height \(h'\ge h\), direction \(w'\). For the selected cap itself take \(h'=h,\ w'=w\). In either case
+\[
+         |u-w'|\le (1/100+2\sqrt{2/100})\sqrt{h'/S}<\sqrt{h'/S}.
+\]
+Since \(1-u\cdot y<2h/S\), the same dot product inequality gives \(1-w'\cdot y\le 5 h'/S\). Thus every vertex counted by \(D_H\) is in a cap \(B_{h',w'}=\{z\in B:w'\cdot z\ge1-5 h'/S\}\) of the chosen family.
+
+For each fixed disjoint subfamily take $A$ to be the union of the selected open caps and the covering caps in (L4) to be these enlargements. By integrating ball sections the probability volume of a cap of height \(0<\delta\le1\) is comparable to \(\delta^r\) with constants depending only on $d$. Indeed its section at depth $u$ has \((d-1)\)-volume proportional to \((2u-u^2)^{m/2}\). Consequently \(N\mu(A)\ge c_d\sum h^r\) and \(N\mu(B_{h,w})\le C_d h^r\), including enlargements covering the whole ball. Here the sums use the chosen family. Since \(r/p=m/2=r-1\), the exponent in (L4) is at most \(-c'_d\sum h^r\) when \(H\ge C_d\exp(\lambda/p)\) for sufficiently large \(C_d\).
+
+Sum over the possible disjoint subfamilies, using (L4) and the covering property on the event of each choice. After the estimate just obtained one may sum the numerical bounds over every subset of net caps, including the empty subset. This gives
+\[
+  \log E e^{\lambda D_H}
+      \le \sum_{h,w}\log(1+e^{-c'_d h^r})
+      \le C_d\sum_{j\ge0}T (2^j H)^{-m/2} e^{-c'_d(2^j H)^r},
+\]
+which proves (L1).
+
+Every vertex of a finite sample in general position can be strictly exposed, also when the hull is lower dimensional. Thus \(0\le V-V_H\le D_H\). Markov's inequality at any fixed \(\lambda>0\), followed by \(H\to\infty\) and then \(\lambda\to\infty\), proves (L2). Finally, if \(u\cdot y>1-H/S>0\), its radial depth is below $H$ and its direction lies within scaled chord \(\sqrt{2H}\) of $u$. Every site preventing strict exposure in this test must satisfy the same bounds. The triangle inequality proves the asserted locality. The strict test is measurable by a countable dense set of normals, and the closed supporting test by compactness at each finite count. No assertion requires an individual cap to contain a prescribed vertex with uniformly positive probability.\hfill$\square$
+\section{Proof of the theorem}
+\subsection{Turning a layer into independent patches}
+
+
+Retain from the localization proposition the sites counted by \(V_H\), strictly exposed with plane height above \(1-H/S\). Use fixed $H$ first and take \(N\to\infty\), in particular \(S>2H\). Partition all but a vanishing area of the sphere into Borel tiles of side $L$ in coordinates scaled by \(\sqrt S\), up to a relative metric error \(o_N(1)\). Here and below interfaces may be assigned on either side since all site laws are diffuse.
+
+For precision, radially project the faces of the cube \([-1,1]^d\) to obtain the charts, subdividing the parameter faces into boxes of comparable sides \(S^{-1/4}\). In each box take the differential of the projection at its center, express its image in an orthonormal tangent frame, translate and multiply by \(\sqrt S\). The image under this affine map is a parallelepiped of bounded aspect with sides comparable to \(S^{1/4}\). Keep whole axis-parallel cubes of side $L$ inside it from a fixed grid. The fraction discarded in the boundary strips is \(O_d(L S^{-1/4})\). The projection has bounded second derivatives and uniformly bounded inverse differential in the face coordinates. Hence the chord distance times \(\sqrt S\) divided by coordinate distance is \(1+O_d(S^{-1/4})\) uniformly for distinct points of each box, by comparing the map to its center differential along the segment. The scaled area Jacobian is also \(1+O_d(S^{-1/4})\). This gives \((a_d+o(1))T/L^m\) tiles.
+
+In each tile take the central cube \([h,L-h]^m\) in its translated coordinates. Let \(Y=Y_{N,H}\) count the retained sites in all such cores. Every core point has scaled chord distance at least \(h/2\) from outside its tile for sufficiently large $N$. Indeed a shortest spherical arc to the exterior first crosses a tile boundary and its chord length to that boundary is at least \((1-o(1))h/\sqrt S\). The chord is nondecreasing along a shortest arc. The localization proposition gives locality within \(2\sqrt{2H}\), so for a core point one needs only its tile and only sites with depth \(z=S(1-|y|)<H\). In the Poisson law the resulting tile counts are independent.
+
+Write \(w(x)\) for spherical direction with scaled chart coordinate $x$ in this tile. The Poisson intensity in \((x,z)\) is
+\[
+       (1+o_N(1))(1-z/S)^m\,dx\,dz/v_d
+\]
+uniformly, since \(N=ST\). For a possible exposing normal \(w(u)\) the scaled gap to a site is
+\[
+   S\big(1-w(u)\cdot(1-z_i/S)w(x_i)\big)
+      =z_i+(1-z_i/S)\tfrac S2|w(u)-w(x_i)|^2 .
+\]
+This tends uniformly to the flat expression in Section 1. Every candidate normal giving gap below $H$ for a core site has coordinate in the tile by the same margin argument. Thus one may optimize over the fixed closed cube both here and in the flat formula. The probability of a tie at the strict feasibility threshold vanishes in the limit. In the flat law, holding all positions and all other depths fixed, this threshold for \(z_i\) is the maximum over the cube of the right side in the test of Section 1 minus \(|x_i-u|^2/2\), independent of \(z_i\). Conditional on the count the depths have continuous densities. The core boundaries also have zero probability. Uniform convergence of the gap functions, followed by bounded integration at each count and Poisson domination of the count tails with every exponential weight, now gives uniform convergence of the single-tile exponential moments. For the Poisson law this proves
+\[
+                \lim_{N\to\infty}T^{-1}\log E e^{\theta Y}
+                       =\Lambda_H(\theta) .                            \tag{6}
+\]
+For i.i.d. points there is no such independence. Use the entire radial layer with depth below $H$. Its probability content is \(b=1-(1-H/S)^d=O_H(1/S)\). Conditional on its count $n$ the two laws of the layer coincide. For \(n\le C T\), the ratio of the i.i.d. count probability to the Poisson one is
+\[
+        \frac{(N)_n}{N^n}(1-b)^{N-n}e^{Nb}
+                     =\exp(O_{H,C}(T^2/N))=\exp(o(T)),
+\]
+using the falling factorial. Under both laws \(E e^{t n}\le \exp(Nb(e^t-1))\) for \(t\ge0\). The expectation of \(e^{|\theta|n}\) on \(n>C T\) is at most \(\exp((O_{H,\theta}(1)-C)T)\), by adding one to the exponent. Jensen gives \(E e^{\theta Y}\ge e^{-|\theta|Nb}\). Choosing $C$ large proves (6) also for the i.i.d. sample.
+
+\subsection{Exponential approximation and the pressure}
+For a statistic $Z$, write $\Lambda_N^Z(\theta)=T^{-1}\log E\exp(\theta Z)$.
+
+Write \(\Lambda_N^V,\Lambda_N^Y\) for the respective log moment generating functions divided by $T$, suppressing $H$ in the latter. The discarded part of the layer outside the cores has count $R$ with mean at most
+\[
+       T\big(C_d H^{3/2}/L+o_N(1)\big)
+\]
+by the area bound and the fraction \(O_d(h/L)\) removed from whole tiles. The count is binomial or Poisson. Since \(0\le V-Y\le D_H+R\), (L1) and Cauchy--Schwarz give for \(\lambda\ge0,\ H\ge C_d e^{2\lambda/p}\)
+\[
+ \begin{split}
+ r_{N,H}(\lambda)&=T^{-1}\log E e^{\lambda(V-Y)}\\
+ &\le C_d H^{-m/2} e^{-c_d H^{(d+1)/2}}
+       +(e^{2\lambda}-1)(C_d H^{3/2}/L+o_N(1)).
+ \end{split}                                                           \tag{7}
+\]
+In particular for each \(\delta>0\),
+\[
+ \lim_{H\to\infty}\limsup_{N\to\infty}
+                T^{-1}\log\Pr(V-Y>\delta T)=-\infty                     \tag{8}
+\]
+by taking a fixed arbitrarily large \(\lambda\).
+
+Both scaled log moments are uniformly bounded on compact real intervals by \(0\le Y\le V\), (L4) with one whole ball and Jensen, using \(EV\le\log E e^V\). Convexity on larger intervals gives uniform Lipschitz bounds on each compact interval. With \(0<\eta<1/2\), H\"older's inequality gives
+\[
+ \Lambda_N^V(\theta)\le
+    (1-\eta)\Lambda_N^Y(\theta/(1-\eta))+\eta r_{N,H}(|\theta|/\eta)
+\]
+and the same inequality with $V$ and $Y$ interchanged. For \(|\theta|\le K\) choose \(\eta=8(1+K)/\log H\), $H$ sufficiently large. The right side of (7) for \(\lambda=K/\eta\) is bounded as \(N\to\infty\), uniformly for such $H$ since \(2\lambda\le\frac14\log H\). Hence
+\[
+ \limsup_{N\to\infty}\sup_{|\theta|\le K}
+                |\Lambda_N^V(\theta)-\Lambda_H(\theta)|
+                      \le C_{d,K}/\log H .
+\]
+Here (6) holds locally uniformly by the Lipschitz bounds. The triangle inequality gives the Cauchy criterion for the $H$ limit and proves (1).
+
+\subsection{Geometric bounds at both ends}
+
+For all large integers $j$ with \(j\le N\) one has
+\[
+   \left(\frac{cN}{j^p}\right)^j\exp\left(-\frac{CN}{j^{p-1}}\right)
+     \le\Pr(V=j)\le
+   \left(\frac{CN}{j^p}\right)^j\exp\left(-\frac{c(N-j)}{j^{p-1}}\right).
+                                                                         \tag{9}
+\]
+The Poisson bounds hold also for \(j>N\) with \(N-j\) in the upper bound replaced by $N$ for all $j$. The upper bounds apply from \(j=1\).
+
+For the lower bound choose $j$ directions by successively adding one farthest from the existing directions in chord distance. The minimum separation is at least \(c j^{-1/m}\) and the covering radius at most \(C j^{-1/m}\). The first follows by comparing area against a cover at the previous step, the second by packing at the last separation. Take disjoint boxes around these directions of chord radius \(c_1 j^{-1/m}\) and radial thickness \(c_2 j^{-2/m}\), reaching out to the sphere. With \(c_1\) small and then \(c_2\) sufficiently small, one site per box gives $j$ strictly exposed sites by their own radial directions. Indeed distinct directions have dot product at most \(1-c_3j^{-2/m}\), and a negative dot product cannot obstruct exposure. By covering, the support function of the selected hull is everywhere at least \(1-C_1 j^{-2/m}\). It contains a concentric ball of this radius disjoint from the boxes, enlarging \(C_1\) if necessary. Each box has probability content at least \(c j^{-p}\). Require exactly one point in each and all others in the inner ball. In the i.i.d. model the gain from label assignments is \((N)_j\ge (N/e)^j\), by the geometric mean of the largest $j$ factors of \(N!\). The remaining probability cost is at worst a factor \(\exp(-CN j^{-2/m})\). In the Poisson model the product of the mean box counts is multiplied by the probability of avoiding the complement of the inner ball for the remaining process, $i$.e. the exponential of minus $N$ times the content of that complement. This proves the claimed lower bounds.
+
+For any $j$-site hull the volume fraction $U$ is at most \(1-c j^{-2/m}\). Indeed adjoin the origin and ignore at most half the sphere covered by caps of chord radius \(c_4 j^{-1/m}\) around all nonzero directions, with \(c_4\) small. Elsewhere the radial function is bounded by the support function, at most \(1-c j^{-2/m}\). Integrate in polar coordinates. The probability of convex position of a $j$-list is at most \((C/j^{p-1})^j\) by (D3) at $N$ equal to $j$. The vertex-label decomposition in Section 2 multiplies that probability by \(\binom Nj E[U^{N-j}\mid\text{convex position}]\), taking \(0^0=1\). In the Poisson case summing over the other sites gives \(N^j E[e^{-N(1-U)}\mid\text{convex position}]/j!\) instead. These estimates prove (9).
+
+In particular for sufficiently small fixed \(\delta>0\),
+\[
+    \limsup_N T^{-1}\log\Pr(V\le\delta T)\le-c\delta^{1-p}.
+\]
+Indeed at \(y=j/T\) the positive part of \(y\log(C/y^p)\) is bounded, whereas \(y^{1-p}\ge\delta^{1-p}\) in this range, and the empty Poisson sample costs \(e^{-N}\). Splitting the Laplace transform at \(\delta T\) and sending first \(\theta\to-\infty\) and then \(\delta\downarrow0\) gives \(\lim_{\theta\to-\infty}\Lambda(\theta)=-\infty\). At every fixed \(y>0\), taking \(j=\lfloor yT\rfloor\) in the lower bound yields a finite \(C_y\) with
+\[
+                        \Lambda(\theta)\ge \theta y-C_y
+                                      \qquad(\theta\in\mathbb R).       \tag{10}
+\]
+\subsection{From flat exponential tilts to a large deviation principle}
+
+The function $I$ is convex lower semicontinuous and nonnegative. It is infinite on \(x\le0\) by the negative limit of \(\Lambda\) at \(-\infty\), and has compact level sets by the bounds obtained at \(\theta=\pm1\). On any compact subinterval \([a,b]\subset(0,\infty)\), (10) at \(y=a/2,2b\) gives a finite $M$ such that at \(\theta=\pm M\)
+\[
+                     \theta x-\Lambda(\theta)<-1
+                           \qquad(a\le x\le b).
+\]
+The same strict negativity holds for \(\Lambda_H\) for $H$ large by (1). By concavity of the objectives, equal to zero at \(\theta=0\), both maxima are attained inside this interval of parameters and (1) gives the asserted error in the dual. In particular $I$ is finite continuous on the positive half-line.
+
+The upper bound in (3) follows by exponential Markov bounds. For any finite \(c<\inf_F I\), each \(x\in F\) admits a \(\theta\) with \(\theta y-\Lambda(\theta)>c\) in a neighborhood of $x$. Use finitely many such neighborhoods on a compact part of F with slightly smaller closed neighborhoods if needed. The remainder at large positive values has an arbitrarily large decay exponent by (1) at \(\theta=1\), and negative values are impossible. Taking c up to the infimum proves the bound, including infinite infima.
+
+For the lower bound fix \(x>0\) and a small \(\delta>0\) with \((x-2\delta,x+2\delta)\subset G\). Fix large $H$. The finite Poisson integral has finite exponential moments of all real orders and \(\Lambda_H\) is differentiable. At a maximizer \(\theta_H\) of \(\theta x-\Lambda_H(\theta)\) one has \(|\theta_H|<M,\ \Lambda_H'(\theta_H)=x\), with $M$ independent of $H$. Under the probability tilt by \(e^{\theta_H Y}\), (6) at \(\theta_H\) and at \(\theta_H\pm t\) gives exponential concentration of \(Y/T\) in the \(\delta\)-neighborhood of $x$, by choosing \(t>0\) sufficiently small for this $H$ and using the derivative. Undoing the tilt gives
+\[
+  \liminf_N T^{-1}\log\Pr(|Y/T-x|<\delta)
+                        \ge-\Lambda_H^*(x)-M\delta .
+\]
+By (8) the probability of \(V-Y>\delta T\) can be subtracted from this estimate without changing the lower exponent for all sufficiently large $H$. Let $H$ grow, then let \(\delta\) decrease to zero and vary $x$. This proves (3) without assuming differentiability of \(\Lambda\).
+
+There is at least one zero of $I$ by (3) for the full line and compact level sets. For any \(\delta>0\), choose $H$ sufficiently large so (8) has strictly negative upper exponent at \(\delta\). Equation (6) at and near zero gives a strictly negative upper exponent for \(|Y/T-\Lambda_H'(0)|>\delta\). All zeros of $I$ must therefore lie within \(2\delta\) of \(\Lambda_H'(0)\) by the open-set lower bound for $V$. This proves uniqueness and convergence of \(\Lambda_H'(0)\). The unique zero \(\mu_d\) is positive. We obtain convergence of \(V/T\) to \(\mu_d\) in probability by (3) and in mean by the exponential bound at \(\theta=1\). Convexity, uniqueness and finiteness imply strict decrease on \((0,\mu_d)\) and strict increase on \((\mu_d,\infty)\). Thus (3) gives (5) by enclosing the moving thresholds between fixed neighboring ones and using continuity. When \(\epsilon\ge1\) the lower event is empty.
+
+\subsection{The individual lattice mass}
+
+Consider any \(k/T\to x>0\). The upper bound for the mass follows from (3) on arbitrarily small closed intervals about $x$. For the lower bound fix \(0<\delta<x/4\) and consider \(j/T\in(x+\delta,x+2\delta)\). Under i.i.d. sampling (D1) bounds each successive probability ratio from $k$ to $j$ by a constant \(C_x\ge1\) independent of \(\delta,N\) for $N$ sufficiently large. Indeed throughout the comparison the count is at least \(x T/2\) and \(N/T^p=1\). The same ratio upper bound works for any fixed sample size at most \(2N\) when the larger count is feasible, increasing \(C_x\). If infeasible, the upper bound on the larger mass by \(C_x\) times the previous mass holds trivially. For Poisson sampling restrict the original sample size to at most \(2N\), then sum the inequalities over that size. The discarded probability is \(e^{-\Omega(N)}\). Consequently in either model
+\[
+ \Pr(V/T\in(x+\delta,x+2\delta))
+              \le (2+\delta T) C_x^{3\delta T}\Pr(V=k)+e^{-\Omega(N)}
+\]
+for large $N$. The interval has finite rate by (3). Taking logs and a lower limit gives at least \(-I(x+3\delta/2)-3\delta\log C_x\) for the lower exponent of \(\Pr(V=k)\). Send \(\delta\downarrow0\). Compact uniformity in (4) follows by extracting a convergent subsequence of the count ratios from any proposed counterexample. Finally (9) at each fixed \(x=j/T+o(1)>0\) now bounds $I$ between
+\[
+           p x\log x-Cx+c x^{1-p}
+        \quad\text{and}\quad
+           p x\log x+Cx+C x^{1-p}.
+\]
+This completes (2). The deletion argument uses an interval above the count even on the lower side of the mean. It needs no reverse estimate for consecutive masses and no local central limit theorem.\hfill$\square$
+\section{Proportional counts in dimension three}
+The estimate (4) concerns compact intervals of $k/\sqrt N$. To see what changes when $N/k$ stays bounded, let $Q_k$ denote the conditional law of $k$ uniform points given that all are vertices. Write $U$ for the volume fraction of their hull and $P_k$ for the conditioning probability. The labels of the $k$ extreme points give the exact identity
+\[
+  \Pr(V_N=k)=\binom Nk P_k E_{Q_k}U^{N-k}.
+\]
+This identity also explains the distinction between the two sample sizes in the next result. The volume tilt is appreciable even when the fraction of points in the interior is small.
+
+\subsection{Inputs for the proportional regime}
+This section is conditional on two estimates independent of the proof of the theorem. The first is the solid-ball expansion (CELL P688, S702), with $D=12\pi c_3$, $\kappa=9h_*/2>0$ and $1/40<\alpha<8/9$. The second is the tilted-volume estimate in supplementary note T49, equation (2). For $q=N/k$ in a fixed bounded interval of $[1,\infty)$ assume
+\begin{align*}
+ \log P_k&=k\log(D/k)-\kappa k^{1/3}+\alpha\log k+C_*+
+ O(e^{-c(\log k)^{2/3}}),\\
+ \log E_{Q_k}U^{k(q-1)}
+ &=-\kappa k^{1/3}(q^{2/3}-1)-(q-1)(\ell\log k+A_{\rm vol})\\
+ &\qquad +(\ell q+\beta)\log q+O((q-1)k^{-\eta})
+\end{align*}
+for some $c,\eta>0$. Here $\ell=26/9-\alpha$, $A_{\rm vol}=C+\ell+\beta$, and the constants in the second input are specified by
+\begin{align*}
+ C&=\lim_{j\to\infty}\left(E_{Q_j}[j(1-U)]-3h_*j^{1/3}-\ell\log j\right),\\
+ \beta&=\ell-\lim_{j\to\infty}\left(\operatorname{Var}_{Q_j}[j(1-U)]-h_*j^{1/3}\right).
+\end{align*}
+Note T49, Section 5, describes finite sums for extracting the constants. Its derivation uses additional CELL estimates outside the present paper.
+
+\begin{corollary}
+Under these inputs, uniformly for the indicated integers,
+\begin{align*}
+ \Pr(V_N\ge k)\sim\Pr(V_N=k)
+ &\sim \binom Nk (D/k)^k k^{\alpha-\ell(q-1)} q^{\ell q+\beta}\\
+ &\qquad\times \exp\{-\kappa(kq^2)^{1/3}+C_*-(q-1)A_{\rm vol}\}.
+\end{align*}
+In particular, for $N=2k$ either probability is equivalent to
+\[
+ \frac{2^{2\ell+\beta}e^{C_*-A_{\rm vol}}}{\sqrt\pi}\,
+ k^{\alpha-\ell-1/2}(4D/k)^k\exp\{-2^{2/3}\kappa k^{1/3}\}.
+\]
+\end{corollary}
+\begin{proof}
+Substitute the two estimates into the label identity. The two cube-root terms combine to $-\kappa k^{1/3}q^{2/3}$, and the sum of errors tends uniformly to zero. Equation (D2) applies with $p=2$ and $N-k=O(k)$, so the upper tail differs from the mass by a relative $O(1/k)$. Finally use $\binom{2k}k\sim 4^k/\sqrt{\pi k}$.
+\end{proof}
+An invertible affine map preserves uniform volume probability and vertex labels. The statements therefore carry over to solid ellipsoids. Neither the compact-range error in (4) nor the proportional result provides a uniform relative estimate through $\sqrt N\ll k\ll N$.
+
+\section*{Research record}
+This preprint was developed with extensive AI assistance under the author's direction. The accompanying TRANSFER notes give the derivations in their original numbering, including the joint count and volume rate (T60) and the small-count correction (T67). This work has not been refereed or formally verified.
+
+\begin{thebibliography}{9}
+\bibitem{CS} P. Calka and T. Schreiber, Large deviation probabilities for the number of vertices of random polytopes in the ball, \emph{Adv. Appl. Probab.} \textbf{38} (2006), 47--58. \href{https://doi.org/10.1239/aap/1143936139}{doi:10.1239/aap/1143936139}.
+\bibitem{CSY} P. Calka, T. Schreiber and J. E. Yukich, Brownian limits, local limits and variance asymptotics for convex hulls in the ball, \href{https://arxiv.org/abs/0912.4339}{arXiv:0912.4339}.
+\end{thebibliography}
+\end{document}

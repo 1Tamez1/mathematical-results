@@ -44,6 +44,12 @@ A conditional asymptotic formula and fluctuation law for planar Gaussian samples
 
 [Paper](results/gaussian-convex-position/manuscript/gaussian-convex-position.pdf) · [Source and instructions](results/gaussian-convex-position/) · [Verification](results/gaussian-convex-position/verification/line-check.md)
 
+### Local and global large deviations for vertex counts of random polytopes in a ball
+
+A proposed proof of the concentration exponent conjectured by [Calka and Schreiber](https://doi.org/10.1239/aap/1143936139), with a common local rate for independent and Poisson samples in every fixed dimension. A separate conditional result treats a positive fraction of vertices in dimension three.
+
+[Paper](results/vertex-deviations-ball/manuscript/vertex-deviations-ball.pdf) · [Source and instructions](results/vertex-deviations-ball/) · [Verification](results/vertex-deviations-ball/verification/line-check.md) · [TRANSFER notes](results/vertex-deviations-ball/supplement/)
+
 ## Linear algebra and information theory
 
 ### Intervals of binary determinants and inverse entries
